@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIBRA · Panel docente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141923;--panel:#212938;--panel2:#2a3446;--ink:#f3efe6;--mute:#b4bccb;--acc:#f0a03a;--line:#3a4459;--ok:#58b368;--bad:#e2604c}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:14px max(12px,3vw) 40px}
+header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+h1{font:700 clamp(22px,3.6vw,30px)/1.1 Lexend,sans-serif;margin:0}h1 small{display:block;font:400 13px Nunito;color:var(--mute);margin-top:4px}
+h2{font:700 19px Lexend,sans-serif;margin:18px 0 8px}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:40px;color:var(--ink)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.go{background:var(--acc);color:#1b1408;border:0;padding:8px 16px;font-weight:700}
+.ghost{background:transparent;border:1px solid var(--line);padding:8px 14px}
+.ok{background:#24452c;border:1px solid var(--ok);padding:6px 12px}.no{background:#4a2420;border:1px solid var(--bad);padding:6px 12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 6px;border-bottom:1px solid var(--line)}
+.tabs button{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 12px;color:var(--mute);font-weight:700}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:700;font-size:13px}
+.tw{overflow-x:auto}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px}
+.note{color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.kpi b{display:block;font:700 26px Lexend,sans-serif}
+.barrow{display:grid;grid-template-columns:200px 1fr 50px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.barrow .b{height:14px;border-radius:7px;background:var(--panel2);overflow:hidden}.barrow .b i{display:block;height:100%}
+label{display:grid;gap:4px;font-weight:700;font-size:14px;margin:10px 0}
+input,select{font:inherit;font-weight:400;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px}
+.login{max-width:420px;margin:8vh auto}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:min(760px,95vw);padding:16px 18px}dialog::backdrop{background:rgba(0,0,0,.6)}
+.path{padding-left:20px}.path li{margin-bottom:6px}.ev{color:var(--mute);list-style:none;margin-left:-20px;font-size:14px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+@media(max-width:640px){.barrow{grid-template-columns:120px 1fr 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>VIBRA · Panel docente<small>Caminos y finales de cada estudiante, sin nota</small></h1><div id="who"></div></header>
+<main id="app"><p class="note">Cargando…</p></main>
+</div>
+<dialog id="dlg"><div id="dlgB"></div><div style="margin-top:12px"><button class="go" id="dlgC">Cerrar</button></div></dialog>
+<script>
+/* VIBRA: Mapocho — guion y árbol de decisiones (versión 2, con más ambiente)
+   Hechos reales: solo en "real" y "fichas", siempre con fuente (SRC).
+   Personajes, predios, resultados de laboratorio y consecuencias: inventados. */
+
+const IND = [
+  { k: 'per', n: 'Personas' },
+  { k: 'ani', n: 'Animales' },
+  { k: 'eco', n: 'Río y fauna' },
+  { k: 'con', n: 'Confianza' },
+  { k: 'sab', n: 'Datos' },
+  { k: 'coo', n: 'Coordinación' }
+];
+const START = { per: 75, ani: 65, eco: 60, con: 55, sab: 25, coo: 30 };
+
+const SRC = {
+  rmMn: { t: 'Reporte Minero, dic. 2026. Manganeso en el Mapocho', u: 'https://www.reporteminero.cl/noticia/noticias/2026/12/manganeso-mapocho-94-veces-limite-riego-los-bronces' },
+  emol08: { t: 'Emol, 8-12-2026. SMA y Lo Barnechea, agua del San Francisco', u: 'https://www.emol.com/noticias/Nacional/2026/12/08/1219396/sma-barnechea-agua-mapocho-francisco.html' },
+  emol16: { t: 'Emol, 16-12-2026. Manganeso y efectos en la salud', u: 'https://www.emol.com/noticias/Nacional/2026/12/16/1220115/manganeso-detectado-mapocho-efectos-salud.html' },
+  clinic19: { t: 'The Clinic, 19-12-2026. Antecedentes de la paralización', u: 'https://theclinic.cl/2026/12/19/un-derrame-informado-por-whatsapp-y-altas-concentraciones-de-arsenico-y-hierro-los-antecedentes-que-llevaron-a-la-sma-a-paralizar-los-bronces-por-10-dias' },
+  rmAlerta: { t: 'Reporte Minero, 19-12-2026. Alerta sanitaria RM', u: 'https://www.reporteminero.cl/noticia/noticias/2026/12/alerta-sanitaria-region-metropolitana-los-bronces-anglo-american' },
+  pauta20: { t: 'Pauta, 20-12-2026. Emergencia agrícola en la RM', u: 'https://www.pauta.cl/actualidad/2026/12/20/gobierno-decreta-emergencia-agricola-en-las-52-comunas-de-la-rm-tras-nuevas-descargas-de-los-bronces.html' },
+  clinic20: { t: 'The Clinic, 20-12-2026. Ferias libres y el Mapocho', u: 'https://www.theclinic.cl/2026/12/20/crisis-en-los-bronces-ferias-libres-advierten-impacto-en-las-ventas-y-evaluan-acciones-legales-tras-contaminacion-del-rio-mapocho/' },
+  t13: { t: 'T13, 21-12-2026. Riesgos para la fauna del Mapocho', u: 'https://www.t13.cl/noticia/nacional/no-necesario-beba-del-rio-para-exista-riesgo-peligros-enfrenta-fauna-mapocho-21-12-2026' },
+  colmevet: { t: 'Portal Agro Chile, 21-12-2026. Declaración de Colmevet', u: 'https://www.portalagrochile.cl/2026/12/21/colmevet-contaminacion-mapocho-salud-animal/' },
+  merckAs: { t: 'Merck Veterinary Manual. Inorganic arsenical toxicosis', u: 'https://www.merckvetmanual.com/toxicology/arsenic-poisoning/inorganic-arsenicals-toxicity' },
+  merckCu: { t: 'Merck Veterinary Manual. Copper poisoning in animals', u: 'https://www.merckvetmanual.com/toxicology/copper-poisoning/copper-poisoning-in-animals' },
+  merckAgua: { t: 'Merck Veterinary Manual. Contaminantes en agua de bebida para bovinos (NRC 2001)', u: 'https://www.merckvetmanual.com/multimedia/table/concentrations-of-potentially-toxic-nutrients-and-contaminants-in-drinking-water-generally-considered-safe-for-cattle' },
+  clinic16: { t: 'The Clinic, 16-12-2026. Estudio de Lo Barnechea: siete metales', u: 'https://www.theclinic.cl/2026/12/16/contaminacion-de-mina-los-bronces-lo-barnechea-detecta-siete-metales-sobre-los-limites-permitidos-en-aguas-del-rio-mapocho/' },
+  g5: { t: 'G5 Noticias, 17-12-2026. Experta de la U. de Chile y riesgos alimentarios', u: 'https://g5noticias.cl/2026/12/17/experta-de-la-u-de-chile-advierte-riesgos-sanitarios-y-alimentarios-por-contaminacion-minera-en-el-rio-mapocho/' },
+  desc10: { t: 'El Desconcierto, 10-12-2026. Denuncia ante la PDI', u: 'https://eldesconcierto.cl/medio-ambiente/contaminacion-rio-mapocho-organizaciones-ingresan-denuncia-contra-anglo-american-riesgo-salud-la-rm-n5464807' },
+  pauta17: { t: 'Pauta, 17-12-2026. La SMA formula cargos', u: 'https://www.pauta.cl/actualidad/2026/12/17/caso-los-bronces-sma-formula-cargos-contra-anglo-american-y-deriva-antecedentes-al-ministerio-publico.html' },
+  emol18: { t: 'Emol, 18-12-2026. Fiscalía y PDI en la faena', u: 'https://www.emol.com/noticias/Nacional/2026/12/18/1220378/mapocho-los-bronces-fiscalia-pdi.html' },
+  pauta19: { t: 'Pauta, 19-12-2026. La PDI amplía diligencias en la cuenca', u: 'https://www.pauta.cl/actualidad/2026/12/19/los-bronces-pdi-amplia-diligencias-en-la-faena-minera-y-distintos-sectores-de-la-cuenca-del-mapocho.html' },
+  pautaMas: { t: 'Pauta, 20-12-2026. El ministro de Minería y el comité de expertos', u: 'https://www.pauta.cl/actualidad/2026/12/20/los-bronces-ministro-de-mineria-cuestiona-los-avances-de-la-faena-y-anuncia-la-creacion-de-un-comite-de-expertos.html' },
+  pautaCong: { t: 'Pauta, 20-12-2026. Comisiones investigadoras anunciadas', u: 'https://www.pauta.cl/politica/2026/12/20/oficialismo-y-oposicion-anuncian-acciones-fiscalizadoras-en-el-congreso-por-la-contingencia-de-los-bronces.html' },
+  pauta41: { t: 'Pauta, 20-12-2026. 41 alcaldes y la SNA', u: 'https://www.pauta.cl/actualidad/2026/12/20/los-bronces-41-alcaldes-piden-extender-la-paralizacion-y-la-sna-llama-a-restablecer-el-riego.html' },
+  biobio22: { t: 'BioBioChile, 22-12-2026. Mueren cisnes, patos y peces en el Club de Golf Los Leones', u: 'https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/22/mueren-cisnes-patos-y-peces-en-laguna-del-club-de-golf-los-leones-tras-contaminacion-del-mapocho.shtml' },
+  biobio27: { t: 'BioBioChile, 27-11-2026. Anglo American apunta a deshielo y El Niño', u: 'https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/11/27/anglo-american-informa-rebalse-hacia-estero-en-mina-los-bronces-apunta-a-deshielo-y-el-nino.shtml' },
+  emol02: { t: 'Emol, 2-12-2026. La SMA ordena medidas urgentes', u: 'https://www.emol.com/noticias/Economia/2026/12/02/1218914/anglo-american-acumulacion-agua-sma.html' },
+  cnnAgua: { t: 'CNN Chile, dic. 2026. Aguas Andinas paraliza seis de ocho plantas de Aguas Cordillera', u: 'https://cnnchile.com/pais/por-problemas-en-la-calidad-del-agua-aguas-andinas-paraliza-seis-de-las-ocho-plantas-de-aguas-cordillera' },
+  clinic03: { t: 'The Clinic, 3-12-2026. El gobernador y el riesgo en el oriente', u: 'https://www.theclinic.cl/2026/12/03/orrego-emplaza-a-anglo-american-por-descargas-en-el-rio-mapocho-y-advierte-riesgos-para-el-sector-oriente-ante-olas-de-calor-el-escenario-puede-cambiar/' },
+  cnn09: { t: 'CNN Chile, 9-12-2026. Delegado y gobernador discrepan sobre racionamiento', u: 'https://www.cnnchile.com/pais/codina-y-orrego-emergencia-los-bronces-delegado-descarta-racionamiento-acusa-gobernador-alarma-publica/' },
+  emol12: { t: 'Emol, 12-12-2026. El gobernador respalda acciones legales de tres comunas', u: 'https://www.emol.com/noticias/Nacional/2026/12/12/1219815/gobernador-orrego-mapocho.html' },
+  pauta19o: { t: 'Pauta, 19-12-2026. El gobernador pide alerta sanitaria', u: 'https://www.pauta.cl/actualidad/2026/12/19/la-poblacion-necesita-respuestas-orrego-solicita-alerta-sanitaria-tras-nuevo-vertimiento-de-los-bronces.html' },
+  cnnCDE: { t: 'CNN Chile, dic. 2026. El CDE se querella y demanda por daño ambiental', u: 'https://www.cnnchile.com/pais/cde-se-querella-contra-dos-gerentes-de-los-bronces-y-demanda-a-anglo-american-por-dano-ambiental/' },
+  megaCDE: { t: 'Meganoticias, 22-12-2026. La demanda del CDE y el caudal triplicado', u: 'https://www.meganoticias.cl/nacional/539219-los-bronces-cde-anglo-american-demanda-rio-mapocho-contaminacion-mega-investiga-22-12-2026.html' },
+  clinicMas: { t: 'The Clinic, 20-12-2026. El ministro de Minería en Los Bronces', u: 'https://www.theclinic.cl/2026/12/20/ministro-mas-califica-de-gravisima-la-emergencia-en-los-bronces-salimos-preocupados-porque-vemos-poco-avance/' },
+  emol15: { t: 'Emol, 15-12-2026. Racionamiento como posibilidad', u: 'https://www.emol.com/noticias/Nacional/2026/12/15/1220055/san-martin-racionamiento-agua-mapocho.html' },
+  rmNeutra: { t: 'Reporte Minero, 19-12-2026. Falla en la planta de neutralización', u: 'https://www.reporteminero.cl/noticia/noticias/2026/12/anglo-american-descarga-toxica-rio-san-francisco-los-bronces' },
+  nuevopoder: { t: 'Nuevo Poder, 22-12-2026, según La Tercera. Lo que sabían desde agosto', u: 'https://www.nuevopoder.cl/los-bronces-ejecutivos-de-anglo-american-advirtieron-desde-agosto-riesgo-por-deshielos/' },
+  ciudadano: { t: 'El Ciudadano, 17-12-2026. La cuenca del Maipo antes de la crisis', u: 'https://www.elciudadano.com/actualidad/the-mapocho-river-before-the-los-bronces-crisis-mbrack-reveals-severe-environmental-degradation-in-the-maipo-river-basin/12/17/' },
+  nch409: { t: 'NCh409/1.Of2005. Agua potable, requisitos (Tabla 1)', u: 'https://ciperchile.cl/pdfs/11-2013/norovirus/NCh409.pdf' },
+  nch1333: { t: 'NCh1333 Of. 1978, mod. 1987. Calidad del agua para riego (Tabla 1)', u: 'https://ciperchile.cl/pdfs/11-2013/norovirus/NCh1333-1978_Mod-1987.pdf' },
+  lt21: { t: 'La Tercera, 21-12-2026. Los otros efectos del caso Los Bronces', u: 'https://www.latercera.com/pulso/noticia/los-otros-efectos-del-caso-los-bronces-produccion-e-imagen-minera-a-la-baja-y-una-compleja-integracion-con-andina/' },
+  clinic11: { t: 'The Clinic, 11-12-2026. Vecinos denuncian ante la SMA', u: 'https://theclinic.cl/2026/12/11/contaminacion-del-rio-mapocho-vecinos-denuncian-a-anglo-american-ante-la-sma-y-solicitan-suspender-instalaciones-de-los-bronces' },
+  ltProtesta: { t: 'La Tercera, 22-12-2026. Protestas del 21 de diciembre', u: 'https://www.latercera.com/nacional/noticia/tras-manifestaciones-carabineros-refuerza-seguridad-del-ministerio-del-medioambiente-y-edificio-de-anglo-american-es-enrejado/' },
+  cnnProtesta: { t: 'CNN Chile, dic. 2026. Protesta con nueve detenidos', u: 'https://www.cnnchile.com/pais/protesta-anglo-american-contaminacion-rio-mapocho-detenidos-carabineros-lesionados/' },
+  biobio21: { t: 'BioBioChile, 21-12-2026. Pérdidas de hasta US$350 millones para agricultores', u: 'https://www.biobiochile.cl/noticias/economia/actualidad-economica/2026/12/21/contaminacion-del-rio-mapocho-golpea-a-agricultores-podrian-perder-hasta-us350-millones.shtml' },
+  tvn22: { t: 'TVN, 22-12-2026. Agricultores de El Monte sin riego', u: 'https://www.tvn.cl/programas/buenos-dias-a-todos/actualidad/una-semana-para-salvar-la-cosecha-la-contaminacion-del-mapocho-deja-sin-riego' },
+  c13: { t: 'Canal 13, 22-12-2026. Tierra verde en El Monte', u: 'https://www.13.cl/programas/tu-dia/momentos/tierra-verde-en-el-monte-agricultor-denuncia-extranos-cambios-tras' },
+  h24tal: { t: '24 Horas, 20-12-2026. El alcalde de Talagante', u: 'https://www.24horas.cl/actualidad/nacional/alcalde-de-talagante-derrame-los-bronces-chernobil' },
+  bbCampos: { t: 'BioBioChile, 22-12-2026. El ministro de Agricultura confirma riego con agua contaminada', u: 'https://www.biobiochile.cl/noticias/nacional/chile/2026/12/22/ministro-campos-confirma-cultivos-fueron-regados-con-agua-contaminada-pero-no-a-niveles-perjudiciales.shtml' },
+  cnnCampos: { t: 'CNN Chile, 22-12-2026. Posible reapertura de las 19 bocatomas', u: 'https://www.cnnchile.com/lodijeronencnn/ministro-campos-plantea-que-las-19-bocatomas-de-la-rm-podrian-reabrirse-este-miercoles-todo-va-a-depender-de-las-muestras-e-indicadores-del-rio-mapocho/' },
+  ciper22: { t: 'CIPER, 22-12-2026. Radar: el CEO de Anglo American llega a Chile', u: 'https://www.ciperchile.cl/2026/12/22/radar-22-12-2026/' },
+  exante20: { t: 'Ex-Ante, 20-12-2026. 10 claves del caso Los Bronces', u: 'https://www.ex-ante.cl/nacional/claves-caso-anglo-american-los-bronces/' },
+  uch19: { t: 'Radio U. de Chile, 19-12-2026. SMA pide al Tribunal Ambiental paralizar Los Bronces por 30 días', u: 'https://radio.uchile.cl/2026/12/19/sma-solicita-al-segundo-tribunal-ambiental-autorizar-la-paralizacion-de-la-faena-los-bronces-por-30-dias/' },
+  pminero21: { t: 'Portal Minero, 21-12-2026. Tribunal Ambiental dispone paralización temporal', u: 'https://www.portalminero.com/tribunal-ambiental-dispone-paralizacion-temporal-de-los-bronces-por-contingencia-ambiental' },
+  duplos21: { t: 'Duplos, 21-12-2026. Qué debe cumplir Anglo American el 22 de diciembre', u: 'https://duplos.cl/actualidad/nacional/los-bronces-anglo-american-plazo-22-diciembre-sernageomin-medidas-mapocho/296454/2026/12/21/' },
+  bb22par: { t: 'BioBioChile, 22-12-2026. Anglo American pidió no alargar la detención', u: 'https://www.biobiochile.cl/noticias/nacional/chile/2026/12/22/anglo-american-alego-que-parar-los-bronces-podria-ser-contraproducente-y-pidio-no-alargar-detencion.shtml' },
+  ciper17rca: { t: 'CIPER, 17-12-2026. Los Bronces: lo que la RCA permitía y lo que ocurrió', u: 'https://www.ciperchile.cl/2026/12/17/los-bronces-lo-que-la-rca-permitia-y-lo-que-realmente-ocurrio/' },
+  cnn17cargos: { t: 'CNN Chile, 17-12-2026. SMA formula tres cargos contra Anglo American', u: 'https://www.cnnchile.com/pais/los-bronces-sma-formula-tres-cargos-contra-anglo-american-por-descargas-al-estero-san-francisco-que-habrian-provocado-dano-ambiental/' },
+  innovaSng: { t: 'Portal Innova, dic. 2026. Sernageomin da plazo hasta el 22 de diciembre', u: 'https://portalinnova.cl/sernageomin-da-plazo-hasta-el-22-de-diciembre-a-anglo-american-las-seis-exigencias-para-los-bronces/' },
+  enestrado: { t: 'EnEstrado, dic. 2026. El CDE y la demanda contra Anglo American', u: 'https://enestrado.com/cde-acusa-maniobra-deliberada-y-perseguira-responsabilidad-penal-de-ejecutivos-de-anglo-american-por-contaminacion-de-los-bronces/' },
+  smaCargos: { t: 'SMA, 17-12-2026. Resolución de formulación de cargos (SNIFA)', u: 'https://snifa.sma.gob.cl/General/Descargar/2060100101657' },
+  mostrador22: { t: 'El Mostrador, 22-12-2026. La piscina faltante', u: 'https://www.elmostrador.cl/juego-limpio/2026/12/22/la-piscina-faltante-y-la-vulnerabilidad-del-sistema-de-lixiviacion-de-los-bronces' },
+  desconcierto: { t: 'El Desconcierto, dic. 2026. Lo que detectó Sernageomin', u: 'https://eldesconcierto.cl/reportajes/los-bronces-tenia-sus-estanques-sobrepasados-y-espacio-emergencias-lo-que-detecto-sernageomin-derrame-n5464858' },
+  t13cadena: { t: 'T13 / Ex-Ante, 22-12-2026. La cadena de fallas paso a paso', u: 'https://www.t13.cl/noticia/ex-ante/nacional/los-bronces-como-fue-paso-paso-cadena-fallas-llevo-acido-al-rio-mapocho-durante-22-12-2026' },
+  rca2007: { t: 'RCA Los Bronces 2007 (copia en CIPER)', u: 'https://www.ciperchile.cl/wp-content/uploads/6481_2007_11_26_RE.pdf' },
+  ciper16sma: { t: 'CIPER, 16-12-2026. Informe de la SMA sobre las descargas', u: 'https://www.ciperchile.cl/2026/12/16/informe-del-sma-advierte-que-descargas-de-aguas-realizadas-por-anglo-american-no-cumplen-exigencias-de-su-permiso-ambiental/' },
+  ciper17col: { t: 'CIPER, 17-12-2026. Columna: el costo real de relativizar la exigencia ambiental', u: 'https://ciperchile.cl/2026/12/17/los-bronces-y-el-costo-real-de-relativizar-la-exigencia-ambiental' },
+  uchYerba: { t: 'U. de Chile. Estudio sobre drenaje ácido natural en alta cordillera', u: 'https://uchile.cl/noticias/228156/estudio-revela-presencia-natural-de-drenaje-acido-en-alta-cordillera' },
+  osmre: { t: 'OSMRE (EE. UU.). Acid Mine Drainage', u: 'https://www.osmre.gov/sites/default/files/pdfs/AcidMineDrainageInfo.pdf' },
+  rmSenado: { t: 'Reporte Minero, 14-12-2026. Anglo American en el Senado', u: 'https://www.reporteminero.cl/noticia/noticias/2026/12/anglo-american-senado-contingencia-los-bronces' },
+  cochilco: { t: 'Cochilco. Estado actual de la hidrometalurgia en Chile', u: 'https://cochilco.cl/web/download/593/2023/11565/estado-actual-de-la-hidrometalurgia-en-chile.pdf' },
+  tribAmb: { t: 'Segundo Tribunal Ambiental, 19-12-2026. Autoriza paralización por 10 días', u: 'https://tribunalambiental.cl/por-10-dias-corridos-tribunal-autorizo-paralizacion-de-faenas-de-los-bronces/' },
+  terram: { t: 'Terram, dic. 2026. Piden paralización indefinida', u: 'https://www.terram.cl/ante-la-contaminacion-del-rio-mapocho-exigimos-la-paralizacion-indefinida-de-las-faenas-los-bronces-hasta-garantizar-la-seguridad-ambiental-y-de-las-comunidades/' },
+  interferencia: { t: 'Interferencia, dic. 2026. El daño ambiental en el Mapocho', u: 'https://interferencia.cl/articulos/el-dano-ambiental-que-dejo-los-bronces-en-el-mapocho-de-un-derrame-acido-una-mina' },
+  uch22sma: { t: 'Radio U. de Chile, 22-12-2026. SMA desmiente versión de Anglo American', u: 'https://radio.uchile.cl/2026/12/22/sma-desmiente-version-de-anglo-american-descargas-en-los-bronces-continuaron-pese-a-reporte-de-la-minera/' },
+  cnnCese: { t: 'CNN Chile, dic. 2026. Gobierno contradice versión de Anglo American sobre el cese', u: 'https://www.cnnchile.com/pais/gobierno-contradice-version-de-anglo-american-por-cese-de-descargas-de-los-bronces-fiscalizadores-detectaron-en-terreno-con-respaldo-fotografico-que-eso-no-era-asi/' },
+  mmaMonit: { t: 'Ministerio del Medio Ambiente, dic. 2026. Comienzan monitoreos intensivos en la cuenca', u: 'https://mma.gob.cl/comienzan-monitoreos-intensivos-en-la-cuenca-del-rio-mapocho-tras-las-descargas-de-los-bronces-de-anglo-american/' },
+  ltBocatomas: { t: 'La Tercera, dic. 2026. Campos espera reabrir las 19 bocatomas', u: 'https://www.latercera.com/nacional/noticia/los-bronces-ministro-campos-espera-que-este-miercoles-se-reabran-las-19-bocatomas-del-rio-mapocho/' },
+  bbInvest: { t: 'BioBioChile Investiga, 08-12-2026. Manganeso 12 veces sobre lo tratable', u: 'https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/08/manganeso-12-veces-sobre-lo-tratable-y-acido-al-rio-como-los-bronces-termino-contaminando-el-mapocho.shtml' },
+  t13exc: { t: 'T13, 15-12-2026. Informes: Anglo American reconoce aumento de descargas', u: 'https://www.t13.cl/noticia/reportajes-teletrece/exclusivo-informes-anglo-american-reconoce-aumento-descargas-al-rio-mapocho-par-15-12-2026' },
+  angloTort: { t: 'Anglo American Chile. Depósito de relaves Las Tórtolas (ficha)', u: 'https://chile.angloamerican.com/~/media/Files/A/Anglo-American-Group-v9/Chile/operaciones/los-bronces/deposito-de-relaves-las-tortolas.pdf' },
+  dfColina: { t: 'Diario Financiero, 2016. Anglo analizará calidad del agua del río Colina tras fuga', u: 'https://www.df.cl/empresas/mineria/anglo-analizara-calidad-del-agua-del-rio-colina-tras-fuga-de-material' },
+  oms: { t: 'OMS, 2022. Ficha química del manganeso en agua de consumo', u: 'https://cdn.who.int/media/docs/default-source/wash-documents/water-safety-and-quality/chemical-fact-sheets-2022/manganese-fact-sheet-2022.pdf' }
+};
+
+/* Fichas técnicas que el estudiante puede abrir durante el juego */
+const FICHAS = {
+  agua: { t: 'Agua de bebida para el ganado', x: 'Límites superiores de agua generalmente considerada segura para bovinos: arsénico 0,05 mg/L, cobre 1,0 mg/L y manganeso 0,05 mg/L. Para riego, la NCh1333 fija manganeso 0,2, cobre 0,2, arsénico 0,1 y cadmio 0,01 mg/L.', s: ['merckAgua', 'nch1333'] },
+  arsenico: { t: 'Arsénico inorgánico en rumiantes', x: 'Cuadro agudo: diarrea acuosa profusa, a veces con sangre, cólico, deshidratación, debilidad y colapso, en horas y hasta 24 h. En necropsia, lesiones hiperémicas "en brocha" en la serosa del omaso. Agua con más de 0,25 ppm se considera potencialmente tóxica, sobre todo para animales grandes. Lo primero es retirar al animal de la fuente; la fluidoterapia y el soporte pueden valer más que los quelantes.', s: ['merckAs'] },
+  muestras: { t: 'Qué muestrear si sospechas arsénico', x: 'Contenido ruminal o abomasal sin formol, hígado y riñón (más de 3 ppm en peso húmedo se asocia a toxicidad), orina, agua y suelo, porque los animales grandes pueden lamerlo.', s: ['merckAs'] },
+  cobre: { t: 'Cobre en pequeños rumiantes', x: 'Las ovejas son las más susceptibles; también se describe en bovinos y cabras. La forma crónica es silenciosa hasta una crisis hemolítica con hemoglobinuria e ictericia. Se diagnostica midiendo cobre en hígado y riñón. Con signos clínicos, el pronóstico es pobre.', s: ['merckCu'] },
+  mnHumano: { t: 'Manganeso y personas', x: 'La OMS fija un valor guía provisional de 0,08 mg/L de manganeso en agua de consumo, pensado para proteger a lactantes alimentados con fórmula. Desde 0,02 mg/L el agua puede verse de color. Las mediciones del Mapocho son del cauce y se comparan con la norma de riego: no son mediciones del agua de la llave.', s: ['oms', 'emol16'] },
+  mascotas: { t: 'Mascotas y fauna junto al río', x: 'Recomendaciones publicadas el 21-12: mantener a las mascotas lejos del agua, lavarlas de inmediato si se mojan y llevarlas al veterinario aunque no tengan síntomas. Ante fauna silvestre enferma o muerta, no manipularla y avisar al SAG.', s: ['t13'] },
+  mnNormas: { t: 'Manganeso: las normas y lo medido', x: 'Límites: agua potable en Chile 0,1 mg/L (NCh409/1); valor guía provisional de la OMS 0,08 mg/L; riego en Chile 0,2 mg/L (NCh1333); bebida de bovinos 0,05 mg/L. Medido en el cauce: 10,9 mg/L en el San Francisco el 26-11 (unas 54 veces el límite de riego y 109 el de agua potable); 18,772 mg/L en El Arrayán el 4-12 (unas 94 y 188 veces); 14,446 mg/L en el Parque de la Familia (unas 72 y 144 veces). Es agua cruda del río, no de la llave: las plantas que captan del Mapocho se detuvieron y el suministro pasó al Maipo.', s: ['nch409', 'oms', 'nch1333', 'merckAgua', 'clinic16', 'rmMn', 'cnnAgua'] },
+  metales: { t: 'No es solo manganeso', x: 'En muestras del 26-11 hubo siete metales sobre la norma de riego: manganeso, cobre, cadmio, hierro, cobalto, aluminio y zinc, y níquel sobre valores de referencia. En el San Francisco, el cobre llegó a 8,416 mg/L, unas 42 veces el límite de riego (0,2) y 4 veces el de agua potable (2,0), y el cadmio a 0,101 mg/L, 10 veces ambos límites (0,01). En la descarga del 19-12 hubo hierro, cobre y arsénico muy sobre la solución neutralizada. Para el ganado, el cobre importa sobre todo en ovejas, y el arsénico en todos los rumiantes.', s: ['clinic16', 'clinic19', 'nch409', 'nch1333', 'merckCu', 'merckAs'] },
+  respaldo: { t: 'Redundancia y respaldo', x: 'Según CIPER, el permiso ambiental de la mina (RCA) suponía que, si se cortaba la luz, la neutralización seguiría con generadores; CIPER y la SMA concluyen que el rebalse del 25 de noviembre no calza con ese supuesto. El 19 de diciembre Sernageomin ordenó reparar cuatro bombas fuera de servicio y agregar generación de respaldo. Pregunta para discutir: ¿por qué una sola falla eléctrica terminó siendo un problema de personas, animales y ambiente?', s: ['ciper17rca', 'innovaSng'] },
+  botadero: { t: 'Botadero San Francisco', x: 'Es un cerro de roca de baja ley (unas 1.250 millones de toneladas) que se riega con ácido sulfúrico diluido para sacarle cobre; al deshielo que lo atraviesa se suma ese ácido. El líquido rico en cobre (PLS) baja a piscinas y a la Planta de Cátodos. Según los cargos de la SMA, bajo el muro Cut Off 2800, que atrapa lo que se filtra, no había contención secundaria; el 3 de diciembre las piscinas estaban al 97 %; la piscina N.º 1 quedó sepultada por el crecimiento del botadero; las líneas que desvían agua limpia de Los Machos estaban tapadas, y la planta de neutralización, diseñada para 1.500 m³/h, llegó a unos 2.200 con un solo reactor operando. No confundir con un tranque de relaves, como Pérez Caldera.', s: ['smaCargos', 'mostrador22', 'desconcierto', 't13cadena'] },
+  catodos: { t: 'Cátodos y concentrado', x: 'Los Bronces produce concentrado de cobre (sulfuros flotados, 20 a 35 % de cobre, que hay que fundir) y además cátodos (placas de 99,99 % de cobre) a partir de roca de baja ley. Para los cátodos se riega la roca con ácido; la solución rica (PLS) pasa por extracción por solventes, y lo que queda, el refino, vuelve a regar las pilas; luego la electroobtención deposita el cobre. La descarga salió de ese circuito: el 25 de noviembre fallaron las bombas de refino y, según el gerente en el Senado el 14 de diciembre, el deshielo dejó sin espacio las piscinas de PLS. Las fuentes no aclaran qué parte del circuito falló primero.', s: ['cochilco', 'rmSenado', 'biobio27'] },
+  tortolas: { t: 'Tranque Las Tórtolas (Colina)', x: 'Es el tranque de relaves de Los Bronces, a unos 40 km de Santiago, en operación desde 1992; el relave llega por cañerías y la calidad del agua se controla en pozos a 1 km aguas abajo de los muros. Según los cargos de la SMA (17-12), el yeso que sale de la neutralización se manda a Las Tórtolas por el sistema de relaves, y el plan de emergencia contemplaba enviar ahí los excesos de flujo. El 3 de diciembre se rompió la tubería del clarificador hacia el tranque y ese día no se envió nada; el envío se retomó el 6 de diciembre con 800 m³/h. Antecedente: en febrero de 2016 una fuga en el ducto hacia Las Tórtolas llegó al río Colina.', s: ['smaCargos', 'angloTort', 'dfColina'] },
+  acido: { t: '¿De dónde viene el ácido?', x: 'Hay tres fuentes que conviene distinguir. 1) El proceso: la mina agrega ácido a propósito para lixiviar cobre (PLS y refino). 2) Los botaderos: la pirita expuesta al aire y al agua forma ácido sulfúrico, y bacterias como Acidithiobacillus ferrooxidans lo aceleran. 3) Lo natural: el estero Yerba Loca tiene drenaje ácido propio, con pH entre 2,8 y 5 en deshielo. La neutralización se hace con una base, como la cal: al subir el pH, cobre, hierro y aluminio precipitan como lodos, pero el manganeso necesita pH alto y aireación, así que sigue alto aunque el pH mejore. Según reportes de la empresa analizados por terceros, el agua "neutralizada" salía con pH cercano a 5 y manganeso sobre 1.000 mg/L. Una columna en CIPER sostiene que en las mismas fechas el Yerba Loca estaba menos ácido y con menos metales que el San Francisco.', s: ['rca2007', 'ciper16sma', 'ciper17col', 'uchYerba', 'osmre'] },
+  sedimentos: { t: 'Cuánto duran los metales', x: 'Los metales pesados no se degradan: pueden acumularse durante décadas en suelos regados con agua contaminada, y los sedimentos que deja un drenaje ácido rico en cobre tardan años en revertirse. En los cultivos pueden entrar a los tejidos comestibles sin cambiar su apariencia. El agua puede verse limpia en días, pero el sedimento no. Desde el 22 de diciembre el Ministerio del Medio Ambiente y el SBAP monitorean La Ermita por 3 meses, con foco en la vida acuática y los sedimentos; al 23 de diciembre no se han publicado resultados de sedimentos, peces ni fauna del río.', s: ['g5', 'mmaMonit', 'interferencia'] },
+  estaciones: { t: 'Dónde se midió, de arriba abajo', x: 'Muro Cut Off 2800 y quebrada La Disputada (origen) → estero San Francisco: túnel Ortiga y Paso Marchant (1-12, laboratorio pagado por la minera: manganeso 165 y 118 mg/L) → La Ermita, donde el San Francisco se junta con el Molina y nace el Mapocho → El Arrayán (4-12, Gobierno Regional: manganeso 18,8 mg/L) → Los Almendros (3 al 5-12, Centro de Ecología Aplicada: manganeso de 15,1 a 36,4 mg/L; la planta San Enrique solo trata entre 0,7 y 1,2) → Parque de la Familia (4-12: 14,4 mg/L) → 19 bocatomas de riego hasta El Monte. A la salida de la planta de neutralización, el 3-12, un laboratorio externo citado por la SMA midió manganeso 1.371 mg/L, cobre 602 y pH cercano a 5. La norma de riego para manganeso es 0,2 mg/L. En el juego el equipo tiene pocas muestras: elegir dónde medir es parte de la decisión.', s: ['smaCargos', 'bbInvest', 'rmMn', 't13exc'] },
+  cadena: { t: 'La cadena alimentaria', x: 'Vías de exposición descritas: agua de bebida, forraje regado con esa agua, presas contaminadas y acumulación en carne, leche o vísceras. Colmevet pidió evaluar si los contaminantes entran a las cadenas productivas de origen animal y vegetal.', s: ['t13', 'colmevet'] }
+};
+
+/* Metales: lo medido en el cauce (agua cruda) y las normas, en mg/L */
+const METALES = [
+  { m: 'Manganeso', med: '10,9 (San Francisco, 26-11); 18,772 (El Arrayán, 4-12); 14,446 (Parque de la Familia, 4-12); 1,542 (Mapocho, El Bajo, 26-11)', pot: '0,1', rie: '0,2', s: ['clinic16', 'rmMn'] },
+  { m: 'Cobre', med: '8,416 (San Francisco, 26-11); 1,806 (Mapocho, El Bajo, 26-11); 32 veces sobre la solución neutralizada el 19-12', pot: '2,0', rie: '0,2', s: ['clinic16', 'clinic19'] },
+  { m: 'Cadmio', med: '0,101 (San Francisco, 26-11); 0,088 (Mapocho, El Bajo, 26-11)', pot: '0,01', rie: '0,01', s: ['clinic16'] },
+  { m: 'Hierro', med: '42,07 (Mapocho, El Bajo, 26-11); 215 veces sobre la solución neutralizada el 19-12', pot: '0,3', rie: '5,0', s: ['clinic16', 'clinic19'] },
+  { m: 'Arsénico', med: '16 veces sobre la solución neutralizada el 19-12; sin cifra en mg/L publicada', pot: '0,01', rie: '0,1', s: ['clinic19'] },
+  { m: 'Zinc', med: 'Sobre la norma de riego el 26-11, sin cifra publicada', pot: '3,0', rie: '2,0', s: ['clinic16'] },
+  { m: 'Cobalto', med: 'Sobre la norma de riego el 26-11, sin cifra publicada', pot: 'no regulado', rie: '0,05', s: ['clinic16'] },
+  { m: 'Aluminio', med: 'Sobre la norma de riego el 26-11, sin cifra publicada', pot: 'no regulado', rie: '5,0', s: ['clinic16'] },
+  { m: 'Níquel', med: 'Sobre valores de referencia en dos muestras del San Francisco, 26-11', pot: 'no regulado', rie: '0,2', s: ['clinic16'] }
+];
+
+/* Hechos reales que ocurren pase lo que pase (cambian el río y el contexto) */
+const REAL = {
+  r0: { date: '25 al 27-11', x: 'En la madrugada del 25 de noviembre una falla eléctrica detuvo las bombas de refino de la Planta de Cátodos; las piscinas se llenaron y, según la SMA, la solución rebalsó al estero San Francisco durante unas 2 horas. La empresa atribuyó el exceso de agua al deshielo y a El Niño: dijo que la nieve alcanzó 12 metros en algunos sectores, frente a unos 6 en temporadas normales. Según la demanda del CDE (versión de una parte), salieron entre 6.500 y 8.500 m³ y la sanitaria Aguas Cordillera recibió la alerta más de 10 horas después. El 17 de diciembre la SMA calificó de gravísimo que el reporte del 27 de noviembre llegara tarde e incompleto.', s: ['biobio27', 'ciper17rca', 'cnn17cargos', 'enestrado'], fx: {} },
+  rBot: { date: '17-12', x: 'Según los cargos de la SMA, la solución salió del sistema de drenaje del botadero de lixiviación San Francisco: bajo el muro Cut Off 2800 no había contención secundaria, el 25 de noviembre el líquido rebalsó por la quebrada La Disputada, las piscinas estaban al 97 % el 3 de diciembre y la piscina N.º 1 quedó sepultada por el crecimiento del botadero. La empresa tiene plazo hasta el 18 de enero de 2027 para explicarlo.', s: ['smaCargos', 'mostrador22', 'desconcierto'], fx: {} },
+  rAgua: { date: '1 y 2-12', x: 'Aguas Andinas paralizó seis de las ocho plantas de Aguas Cordillera, que abastecen Lo Barnechea, Vitacura y Las Condes, y mantuvo el suministro con agua del Maipo; dice que el agua entregada cumple las normas. La SMA fiscalizó la faena el 1 de diciembre y ordenó medidas urgentes; hubo un segundo vertimiento de unos 150 L/s de agua tratada.', s: ['cnnAgua', 'emol02'], fx: {} },
+  rDebate: { date: '3 al 12-12', x: 'El gobernador Claudio Orrego dijo que las seis plantas seguirán detenidas mientras no se resuelva la contaminación, porque necesitan manganeso bajo 1 mg/L y el río llegó a 10, y advirtió que con olas de calor el oriente podría tener el primer racionamiento de la región. El delegado presidencial Germán Codina descartó un racionamiento y lo acusó de generar alarma pública; Orrego respondió que la alarma la genera la contaminación. El 12-12 respaldó las acciones legales de Vitacura, Las Condes y Lo Barnechea y pidió revisar los permisos ambientales de la faena.', s: ['clinic03', 'cnn09', 'emol12'], fx: {} },
+  rRacion: { date: '15-12', x: 'La alcaldesa de Las Condes dijo que un racionamiento en el oriente es "una posibilidad real". El gobernador de Santiago advirtió que, si llega una ola de calor sin resolver el problema, no se descarta un racionamiento de agua potable.', s: ['emol15'], fx: {} },
+  rSabian: { date: '3-12, conocido el 22-12', x: 'Según La Tercera, ejecutivos de la faena reconocieron ante la SMA el 3 de diciembre que desde agosto conocían el riesgo por el aumento de los deshielos y que sus instalaciones operaban cerca de su límite.', s: ['nuevopoder'], fx: {} },
+  rMaipo: { date: 'contexto', x: 'El Mapocho cruza Santiago y se une al Maipo en la comuna de El Monte.', s: ['ciudadano'], fx: {} },
+  r1: { date: '25-11 al 4-12', x: 'Desde el 25 de noviembre hay descargas desde Los Bronces al río San Francisco, afluente del Mapocho. En muestras del 26 de noviembre, un estudio de Lo Barnechea halló siete metales sobre la norma de riego; en el San Francisco, manganeso 10,9 mg/L, cobre 8,416 mg/L y cadmio 0,101 mg/L, con pH 3,81. El 4 de diciembre el Gobierno de Santiago midió manganeso de 18,772 mg/L en El Arrayán (unas 94 veces el límite de riego) y de 14,446 mg/L en el Parque de la Familia (unas 72 veces).', s: ['clinic16', 'rmMn'], fx: { eco: -10 } },
+  rDen: { date: '10 y 11-12', x: 'MODATIMA y la comisión de medio ambiente de CONFUSAM presentaron una denuncia ante la brigada de delitos ambientales de la PDI y pidieron muestreos independientes. Vecinos de la cuenca y la Corporación Defensa de la Cuenca del Mapocho denunciaron ante la SMA y pidieron monitoreos independientes publicados a diario; su denuncia sostiene que la planta de neutralización operó al 147 % de su capacidad de diseño.', s: ['desc10', 'clinic11'], fx: {} },
+  rLeg: { date: '17 al 19-12', x: 'La SMA formuló tres cargos contra Anglo American Sur: uno grave por no prevenir los vertimientos, uno gravísimo por informar la contingencia tarde e incompleta y uno leve. Las sanciones posibles van desde multas de hasta 16 mil UTA en conjunto hasta la clausura o la revocación del permiso ambiental. La SMA envió antecedentes al Ministerio Público y al Consejo de Defensa del Estado. La Fiscalía Oriente, la PDI y peritos del Lacrim hicieron diligencias en la faena y luego aguas abajo.', s: ['pauta17', 'emol18', 'pauta19'], fx: {} },
+  rPol: { date: '20-12', x: 'En su visita a la faena, el ministro de Minería, Daniel Mas, dijo que la situación es "gravísima", que es "inaceptable la reiteración de las fallas", que "no está contenida la emergencia" y que "no tiene ningún sentido que la compañía siga produciendo cobre". Sobre el agua potable, afirmó que la que se bebe en Santiago "está absolutamente limpia", y pidió no politizar el caso. Anunció un comité de expertos. Ese día, diputados republicanos y socialistas anunciaron por separado comisiones investigadoras: unos sobre el impacto en el agua y otros sobre la oportunidad de las medidas del Gobierno. 41 alcaldes pidieron extender la paralización, y la SNA dijo que restablecer el riego es urgente.', s: ['clinicMas', 'pautaMas', 'pautaCong', 'pauta41'], fx: {} },
+  rCDE: { date: '21-12', x: 'El Consejo de Defensa del Estado demandó a Anglo American Sur ante el Segundo Tribunal Ambiental: pide reparar cauces, sedimentos y suelos agrícolas, recuperar ecosistemas, mantener vigilancia sanitaria y asegurar agua alternativa. Según la demanda, el 2 de diciembre, horas después de la orden de la SMA de reducir las descargas, la empresa "decidió triplicarlo", de unos 150 a 500 L/s, y "no se trató de un rebalse incontrolado sino de una maniobra deliberada". También se querelló contra el gerente general y la gerenta de Medio Ambiente por afectación grave del medio ambiente y por no informar a la SMA la rotura de un clarificador de la planta de neutralización. Son acusaciones del CDE, que un tribunal todavía no resuelve.', s: ['megaCDE', 'cnnCDE'], fx: {} },
+  rParal: { date: '19 al 22-12', x: 'La SMA pidió al Segundo Tribunal Ambiental paralizar Los Bronces por 30 días; el tribunal autorizó 10 días corridos desde el 19 de diciembre, hasta el 29. Se detienen la extracción y los procesos metalúrgicos, pero siguen el control de la contingencia, el monitoreo ambiental y la seguridad minera, porque los drenajes y el deshielo no paran. La mina tiene unos 1.800 trabajadores propios y contratistas; las fuentes no dicen cuántos quedaron sin labores. Sernageomin dio plazo hasta el 22 para reparar cuatro bombas, sumar respaldo eléctrico, una segunda línea de impulsión y reparar filtraciones, y hasta el 18 de enero para el proyecto de reubicar la piscina de lixiviación N.º 1. Según la empresa, la descarga al estero se detuvo a las 23:51 del 20 de diciembre; la SMA midió todavía unos 10 L/s de solución sin neutralizar la mañana del 21, con fotos, y presentó una nueva denuncia a la Fiscalía. El 22, la ministra del Medio Ambiente dijo que, según la SMA, ya había cesado; no hay hora oficial del cese. 41 alcaldes pidieron extender la paralización; la defensa de Anglo American pidió a la Corte de Santiago no alargarla.', s: ['uch19', 'tribAmb', 'pminero21', 'exante20', 'duplos21', 'bb22par', 'pauta41', 'terram', 'uch22sma', 'cnnCese'], fx: {} },
+  rEco: { date: '21-12', x: 'Los Bronces produjo 165 mil toneladas de cobre en 2025. Un analista de Plusmining estima que la mina equivale a cerca de medio punto del PIB anual y que una detención prolongada se notaría en el crecimiento; otro, de Núcleo Minero, dice que un paro de 10 días pesa poco en 2026, pero que si se extiende afectaría la recuperación de 2027.', s: ['lt21'], fx: {} },
+  rProt: { date: '21-12', x: 'Hubo dos protestas: en la mañana frente al Ministerio del Medio Ambiente y en la tarde frente a las oficinas de Anglo American en Las Condes, con unas 600 personas según Carabineros. Hubo barricadas, daños en Las Condes, Providencia y Santiago, nueve detenidos y cuatro lesionados leves. Al día siguiente, ambos edificios amanecieron con vallas.', s: ['ltProtesta', 'cnnProtesta'], fx: {} },
+  rAgro: { date: '21 y 22-12', x: 'El cierre de las bocatomas dejó sin agua del Mapocho a 19 canales de riego. El Gobierno habla de unas 12 mil hectáreas; la SNA, de 35 mil y unos 5 mil agricultores. La consultora Colliers estima pérdidas para pequeños y medianos agricultores de US$80 millones si la emergencia se controla en una o dos semanas, y de hasta US$350 millones si se pierde la temporada. Los cultivos más expuestos son hortalizas de hoja y de ciclo corto, como lechugas, acelgas y apio, además de tomate, choclo, porotos verdes y papas. El Monte, Talagante y Peñaflor concentran el 53 % de la superficie. El 20-12, el alcalde de Talagante, Sebastián Rosas, lo llamó "el Chernóbil de Chile" porque "es la catástrofe ambiental más grande que hemos tenido", calificó de "bastante lento" el actuar del Gobierno, presentó un recurso de protección contra Anglo American y ordenó cerrar los campings de la ribera del Mapocho. En El Monte, productores de cebolla dicen que pueden perder la cosecha en una semana y evalúan una demanda colectiva; otro agricultor denunció que su tierra se volvió verdosa, sin un análisis que confirme la causa. El subsecretario de Agricultura dijo que los análisis no muestran contaminación en los alimentos.', s: ['biobio21', 'h24tal', 'tvn22', 'c13'], fx: {} },
+  rCampos: { date: '22-12', x: 'El ministro de Agricultura, Jaime Campos, confirmó que entre el 25 de noviembre y el 19 de diciembre "por supuesto que se regaron" cultivos con agua del Mapocho, y dijo que, según mediciones de Achipia, los metales "no ocasionaban riesgo alguno ni para la salud humana ni para la calidad de nuestras producciones". Descartó regar con camiones aljibe por el volumen de agua y dijo que las 19 bocatomas podrían reabrirse si las muestras lo permiten: "todo va a depender de las muestras y los indicadores".', s: ['bbCampos', 'cnnCampos', 'ciper22', 'ltBocatomas'], fx: {} },
+  rCEO: { date: '22-12', x: 'El CEO mundial de Anglo American, Duncan Wanblad, llegó a Chile convocado por el Gobierno y ofreció disculpas. La Fiscalía Oriente coordina su declaración y prepara citaciones a otros altos cargos de la empresa.', s: ['ciper22'], fx: {} },
+  rGolf: { date: '22-12', x: 'El Club de Golf Los Leones, en Las Condes, informó la muerte de cisnes, patos silvestres y peces en su laguna, que se abastecía de un canal del Mapocho. Cerró las compuertas el 1 de diciembre y envió muestras a un laboratorio. La causa todavía no está confirmada.', s: ['biobio22'], fx: { eco: -10 } },
+  r2: { date: '7 y 8-12', x: 'La SMA constató la descarga detenida y el 8 de diciembre informó "descarga cero". Los parámetros mejoran, pero todavía no cumplen la norma, y la captación de agua del San Francisco sigue suspendida.', s: ['emol08'], fx: { eco: 10 } },
+  r3: { date: '18 y 19-12', x: 'El 19 de diciembre una falla operacional en la planta de neutralización dejó salir solución de lixiviación: unos 340 L/s con pH 3,6, con hierro 215, cobre 32 y arsénico 16 veces sobre la solución neutralizada. Ese día el gobernador pidió alerta sanitaria y suspender la faena; la Seremi de Salud declaró la alerta, la SMA paralizó la mina por 10 días y el Gobierno decretó emergencia agrícola en las 52 comunas de la RM, con las bocatomas de riego del Mapocho cerradas. El Ministerio de Minería y Sernageomin dieron plazo hasta el 22 de diciembre para reparar cuatro bombas de impulsión, instalar respaldo eléctrico y reparar filtraciones de la planta de neutralización.', s: ['rmNeutra', 'clinic19', 'pauta19o', 'rmAlerta', 'pauta20', 'pauta19'], fx: { eco: -25 } },
+  r4: { date: '20 y 21-12', x: 'Las ferias libres advierten que la falta de información instala la idea de que comer frutas y verduras es riesgoso. Colmevet pide una evaluación ecotoxicológica de la cuenca e incluir a veterinarios en la gestión de la emergencia.', s: ['clinic20', 'colmevet'], fx: {} }
+};
+
+const PEOPLE = {
+  narr: { n: 'Narrador', r: '' },
+  tu: { n: 'Tú', r: 'Integrante del equipo (profesión que elige el jugador)' },
+  val: { n: 'Dra. Valentina Rojas', r: 'Médico/a, CESFAM' },
+  tom: { n: 'Tomás Huenchullán', r: 'Ingeniero ambiental, municipio' },
+  efr: { n: 'Don Efraín', r: 'Criancero, 40 cabras' },
+  ant: { n: 'Antonia', r: 'Nieta de don Efraín, 8 años' },
+  mar: { n: 'Marcelo', r: 'Lechero, 15 vacas' },
+  ros: { n: 'Rosa', r: 'Hortalicera de feria' },
+  car: { n: 'Carla', r: 'Dueña de Toby' },
+  det: { n: 'Detective Ríos', r: 'Brigada de delitos ambientales, PDI' },
+  dip: { n: 'Diputada Fuentes', r: 'Comisión investigadora' },
+  jor: { n: 'Jorge', r: 'Trabajador contratista de la minería' },
+  her: { n: 'Hernán', r: 'Productor de cebollas, aguas abajo' }
+};
+
+const has = (st, f) => st.flags.includes(f);
+
+/* Nodos de decisión. vista: mapa (tablero), escena (ilustrada) o pixel (recorrido) */
+const NODES = [
+  { id: 'n0', fase: 1, date: 'Miércoles 25 de noviembre, madrugada', place: 'predio', vista: 'pixel', real: ['r0'],
+    lines: [
+      { w: 'efr', x: 'Doctora, el estero bajó de otro color esta madrugada. Las cabras no quisieron tomar.' },
+      { w: 'tom', x: 'En la mina se cortó la luz y se pararon unas bombas. Eso es lo que circula; oficial no hay nada todavía.' },
+      { w: 'val', x: 'Si es cierto, la sanitaria y los regantes de más abajo todavía no lo saben.' }
+    ],
+    ask: '¿Qué hace el equipo con lo que sabe esta madrugada?',
+    opts: [
+      { t: 'Avisar ya a la sanitaria, a los regantes y a los crianceros, aunque no esté confirmado', fx: { per: 5, ani: 5, con: 5, coo: 5 }, set: ['aviso_temprano'], ficha: 'respaldo' },
+      { t: 'Ir al estero a tomar una muestra y fotos antes de avisar', fx: { sab: 10 }, set: ['muestra0'], ficha: 'estaciones' },
+      { t: 'Avisar solo al CESFAM para que esté atento', fx: { per: 3, coo: 3 } },
+      { t: 'Esperar el aviso oficial para no alarmar', fx: { con: -5, ani: -5 }, set: ['espera0'], ficha: 'respaldo' },
+      { nivel: 'terreno', t: 'Recorrer los canales de madrugada avisando en persona a cada regante y criancero', fx: { ani: 8, con: 8, per: 3, coo: -3 }, set: ['aviso_temprano', 'cercania'] },
+      { nivel: 'fisc', t: 'Ir a fiscalizar la faena esa misma mañana y levantar acta', fx: { sab: 12, coo: 5, con: 3 }, set: ['fiscalizacion'] },
+      { nivel: 'reg', t: 'Activar la alerta del sistema regional de salud y convocar a los servicios, aunque falten datos', fx: { coo: 12, per: 5, con: -5 }, set: ['aviso_temprano', 'alerta_reg'] },
+      { nivel: 'nac', t: 'Citar a la empresa al ministerio y exigir un reporte técnico en 24 horas', fx: { coo: 8, sab: 5, con: -3 }, set: ['citacion'] }
+    ] },
+
+  { id: 'n1', fase: 1, date: 'Jueves 26 de noviembre', place: 'municipio', vista: 'mapa', real: ['r1'],
+    lines: [
+      { w: 'tom', x: 'Aguas abajo hay canales que salen del Mapocho y nadie los está mirando. Ahí beben animales y se riegan huertas.' },
+      { w: 'val', x: 'En el CESFAM todavía nadie pregunta. Pero si esto sigue, van a llegar.' },
+      { w: 'tu', x: 'Somos tres. No alcanzamos a hacer todo esta semana.' }
+    ],
+    ask: '¿Con qué parte el equipo?',
+    opts: [
+      { t: 'Muestrear el agua de canales y abrevaderos aguas abajo', fx: { sab: 15 }, set: ['muestreo'], ficha: 'mnNormas' },
+      { t: 'Hacer un catastro de predios y animales que beben de canales del Mapocho', fx: { ani: 5, sab: 10 }, set: ['catastro'] },
+      { t: 'Acordar con el CESFAM y la Seremi cómo se van a avisar los casos', fx: { coo: 15 }, set: ['protocolo'] },
+      { t: 'Esperar información oficial antes de moverse', fx: { con: -5 }, set: ['espera'] },
+      { nivel: 'terreno', t: 'Reunir a los vecinos en la sede para contar lo que se sabe y lo que no', fx: { con: 12, coo: 3 }, set: ['reunion', 'cercania'] },
+      { nivel: 'fisc', t: 'Ordenar a la empresa medidas urgentes y reportes diarios de caudal y calidad del agua', fx: { eco: 8, sab: 8, con: 3 }, set: ['medidas_urg'] },
+      { nivel: 'reg', t: 'Instalar una mesa regional con Salud, SAG, municipio y sanitaria', fx: { coo: 15, con: 3 }, set: ['mesa'] },
+      { nivel: 'nac', t: 'Pedir un informe nacional a la SMA y a Sernageomin y destinar fondos al monitoreo', fx: { sab: 10, coo: 5, eco: 3 }, set: ['vigilancia', 'fondos'] }
+    ] },
+
+  { id: 'n2', fase: 1, date: 'Jueves 3 de diciembre', place: 'predio', vista: 'escena', real: ['rAgua'],
+    entry: st => has(st, 'catastro') ? {} : { ani: -10 }, entryCd: 'Sin catastro, el caso llega tres días tarde: animales −10',
+    lines: [
+      { w: 'narr', x: 'Don Efraín estaba en tu catastro y te llamó apenas vio algo raro.', if: st => has(st, 'catastro') },
+      { w: 'narr', x: 'Don Efraín llamó al CESFAM. La doctora te pasó el caso tres días después.', if: st => !has(st, 'catastro') },
+      { w: 'efr', x: 'Dos cabras tienen diarrea con sangre y una amaneció muerta. Toman del canal, como siempre.' },
+      { w: 'tom', x: 'El agua del canal está color óxido.', if: st => !has(st, 'muestreo') },
+      { w: 'tom', x: 'Las muestras de la semana pasada ya salieron: este canal es de los peores.', if: st => has(st, 'muestreo') },
+      { w: 'val', x: 'Antonia, la nieta, juega en esa orilla todas las tardes.' }
+    ],
+    ask: '¿Qué hace el equipo en el predio?',
+    opts: [
+      { t: 'Necropsia de la cabra muerta y muestras de hígado, riñón, contenido ruminal, agua y suelo', fx: { sab: 20 }, set: ['necropsia'], ficha: 'muestras' },
+      { t: 'Cerrar el acceso al canal y dar al rebaño agua de otra fuente', fx: { ani: 15, con: 5, per: 5 }, set: ['agua_alt'], ficha: 'arsenico' },
+      { t: 'Tratar a las enfermas en el predio con fluidos y soporte, sin tomar muestras', fx: { ani: 5 }, set: ['tratar'] },
+      { t: 'Notificar al SAG y dejar el caso en sus manos', fx: { coo: 10, ani: -5 }, set: ['notif_sag'] }
+    ] },
+
+  { id: 'n3', fase: 2, date: 'Miércoles 9 de diciembre', place: 'municipio', vista: 'mapa', real: ['r2', 'rDen', 'rDebate'],
+    lines: [
+      { w: 'tom', x: 'La SMA informó descarga cero. El agua mejora, pero todavía no cumple la norma.' },
+      { w: 'val', x: 'La gente quiere volver a la normalidad. Y nosotros llevamos dos semanas sin parar.' }
+    ],
+    ask: '¿Qué hace el equipo con esta calma?',
+    opts: [
+      { t: 'Mantener una vigilancia semanal de agua, animales y personas', fx: { sab: 10, con: 5 }, set: ['vigilancia'] },
+      { t: 'Bajar la guardia: el riesgo cayó', fx: { sab: -5 }, set: ['guardia_baja'] },
+      { t: 'Formar una mesa Una Salud comunal con CESFAM, municipio, SAG, juntas de vecinos y crianceros', fx: { coo: 20, con: 5 }, set: ['mesa'] },
+      { t: 'Hacer una reunión abierta en la sede vecinal para explicar qué se sabe y qué no', fx: { con: 15, per: 5 }, set: ['reunion'] }
+    ] },
+
+  { id: 'n4', fase: 2, date: 'Lunes 14 de diciembre', place: 'lecheria', vista: 'pixel',
+    lines: [
+      { w: 'mar', x: 'Mis vacas toman del mismo canal. Vendo leche y quesillo en la feria del sábado. Si paro, no pago la cuenta del mes.' },
+      { w: 'tu', x: 'El laboratorio informó arsénico y cobre elevados en el hígado de la cabra de don Efraín.', if: st => has(st, 'necropsia') },
+      { w: 'narr', x: 'Este resultado es inventado para el juego.', if: st => has(st, 'necropsia') },
+      { w: 'tu', x: 'No tenemos ningún dato de lo que pasa en la leche.', if: st => !has(st, 'necropsia') },
+      { w: 'val', x: 'Si hay metales en la leche, el quesillo llega a muchas mesas.' }
+    ],
+    ask: '¿Qué recomienda el equipo sobre la leche de Marcelo?',
+    opts: [
+      { t: 'Suspender la venta hasta medir metales en la leche', fx: { per: 10, con: -10, sab: 5 }, set: ['leche_susp'], ficha: 'cadena' },
+      { t: 'Tomar muestras de leche y agua, y seguir vendiendo mientras tanto', fx: { sab: 10, per: -5 }, set: ['leche_muestra'] },
+      { t: 'Cambiar el agua de las vacas y no tocar la venta', fx: { ani: 10, per: -5 }, set: ['agua_vacas'] },
+      { t: 'Derivarlo a la autoridad sanitaria: no es tema del equipo', fx: st => has(st, 'mesa') ? { coo: 5 } : { con: -5, per: -10 }, fxd: 'Con mesa: coordinación +5. Sin mesa: confianza −5, personas −10' }
+    ] },
+
+  { id: 'n4b', fase: 2, date: 'Miércoles 16 de diciembre', place: 'lecheria', vista: 'pixel', real: ['rRacion'],
+    lines: [
+      { w: 'mar', x: 'Tengo 200 fardos de alfalfa regada con el canal. Es el pasto de todo el invierno.' },
+      { w: 'tom', x: 'Si el agua traía metales, también quedaron en el suelo del potrero. Eso no se va con la próxima lluvia.' },
+      { w: 'val', x: 'Y si las vacas se comen eso, ¿cuánto llega a la leche y a la carne?' }
+    ],
+    ask: '¿Qué hace el equipo con el forraje de Marcelo?',
+    opts: [
+      { t: 'Muestrear el forraje y el suelo del potrero antes de usarlo', fx: { sab: 10, ani: 5 }, set: ['muestreo_forraje'], ficha: 'agua' },
+      { t: 'Recomendar no usar ese forraje y buscar ayuda para comprar otro', fx: { ani: 10, per: 5, con: -5 }, set: ['forraje_cambio'] },
+      { t: 'Usarlo igual: hoy no hay cómo comprar otro', fx: { ani: -10, per: -5 }, set: ['forraje_igual'] },
+      { t: 'Inscribir a Marcelo en un registro de productores afectados', fx: st => has(st, 'mesa') ? { coo: 10, con: 5 } : { coo: 5 }, fxd: 'Con mesa: coordinación +10, confianza +5. Sin mesa: coordinación +5', set: ['registro_prod'] }
+    ] },
+
+  { id: 'n5b', fase: 3, date: 'Viernes 18 de diciembre', place: 'municipio', vista: 'escena', real: ['rLeg'], setOnEntry: ['pdi_pidio'],
+    lines: [
+      { w: 'det', x: 'Supimos que ustedes tienen muestras de animales y de agua aguas abajo. Las necesitamos para la investigación.', if: st => has(st, 'necropsia') || has(st, 'muestreo') || has(st, 'muestreo_forraje') },
+      { w: 'det', x: 'Estamos preguntando si alguien registró animales afectados aguas abajo. Por ahora nadie tiene muestras.', if: st => !(has(st, 'necropsia') || has(st, 'muestreo') || has(st, 'muestreo_forraje')) },
+      { w: 'narr', x: 'El detective es un personaje inventado.' },
+      { w: 'val', x: 'Lo que hagamos con esas muestras puede pesar en un juicio. O no pesar nada.' }
+    ],
+    ask: '¿Qué hace el equipo con la PDI?',
+    opts: [
+      { t: 'Entregar lo que hay con cadena de custodia y un informe técnico', fx: st => (has(st, 'necropsia') || has(st, 'muestreo') || has(st, 'muestreo_forraje')) ? { sab: 10, coo: 10, con: 5 } : { coo: 5 }, fxd: 'Si tienen muestras: datos +10, coordinación +10, confianza +5. Si no: coordinación +5', set: ['custodia'] },
+      { t: 'Publicar primero los resultados en redes para que la comunidad sepa', fx: { con: 5, sab: -5 }, set: ['muestras_redes'] },
+      { t: 'No entregar nada: el equipo no quiere quedar metido en un juicio', fx: { coo: -10 }, set: ['sin_entrega'] },
+      { t: 'Tomar muestras nuevas aguas abajo junto a la PDI', fx: { sab: 15, coo: 10, ani: -5 }, set: ['custodia'] }
+    ] },
+
+  { id: 'n5', fase: 3, date: 'Sábado 19 de diciembre', place: 'predio', vista: 'mapa', real: ['r3'],
+    entry: st => has(st, 'agua_alt') ? {} : { ani: -10 }, entryCd: 'Si el rebaño sigue bebiendo del canal: animales −10',
+    lines: [
+      { w: 'val', x: 'La Seremi declaró alerta sanitaria. Cerraron las bocatomas de riego del Mapocho.' },
+      { w: 'efr', x: 'Sin canal no tengo agua para las cabras. El pozo de la casa apenas da para nosotros.', if: st => !has(st, 'agua_alt') },
+      { w: 'efr', x: 'Menos mal que armamos el estanque. Pero se me acaba en tres días.', if: st => has(st, 'agua_alt') }
+    ],
+    ask: '¿Cómo aseguran agua para los animales?',
+    opts: [
+      { t: 'Pedir al municipio un camión aljibe para animales', fx: st => (has(st, 'mesa') || has(st, 'protocolo')) ? { ani: 15, coo: 5 } : { ani: 5 }, fxd: 'Con mesa o protocolo, llega a tiempo: animales +15. Si no, llega tarde: animales +5', set: ['aljibe'] },
+      { t: 'Organizar a los crianceros para compartir un pozo profundo', fx: { ani: 10, con: 10 }, set: ['pozo'] },
+      { t: 'Recomendar a don Efraín vender o trasladar parte del rebaño', fx: { ani: -10, con: -10 }, set: ['venta_rebano'] },
+      { t: 'Dejar que cada criancero lo resuelva por su cuenta', fx: { ani: -15, con: -10 }, set: ['abandono'] },
+      { nivel: 'terreno', t: 'Avisar canal por canal a regantes y abrevaderos antes de que llegue la mancha', fx: { ani: 10, per: 3, con: 5 }, set: ['aviso_canales', 'cercania'] },
+      { nivel: 'fisc', t: 'Pedir al Tribunal Ambiental que paralice la faena', fx: { eco: 10, coo: 3, con: 3 }, set: ['paralizar'] },
+      { nivel: 'reg', t: 'Declarar alerta sanitaria y cerrar las bocatomas de inmediato', fx: { per: 10, ani: 8, con: -3 }, set: ['alerta_reg', 'bocatomas'] },
+      { nivel: 'nac', t: 'Decretar emergencia agrícola y movilizar camiones aljibe para personas y animales', fx: { ani: 8, per: 5, coo: 5, con: 3 }, set: ['emergencia'] }
+    ] },
+
+  { id: 'n6', fase: 3, date: 'Domingo 20 de diciembre', place: 'feria', vista: 'escena', real: ['r4'],
+    lines: [
+      { w: 'ros', x: 'Yo riego con agua de pozo, no del río. Pero hoy no he vendido ni una lechuga.' },
+      { w: 'tom', x: 'Nadie ha medido los pozos de la zona. No sabemos si están bien.' }
+    ],
+    ask: '¿Qué hace el equipo en la feria?',
+    opts: [
+      { t: 'Quedarse con la Dra. Rojas a explicar qué se sabe y qué no', fx: st => has(st, 'reunion') ? { con: 20 } : { con: 15 }, fxd: 'Si ya hicieron la reunión vecinal, la gente los conoce: confianza +20. Si no: +15', ficha: 'mnHumano' },
+      { t: 'Pedir a la Seremi que muestree hortalizas y pozos de la zona', fx: { sab: 15, per: 5 }, set: ['muestreo_hort'], ficha: 'metales' },
+      { t: 'Recomendar no comer hortalizas de la zona hasta tener datos', fx: { per: 5, con: -15 }, set: ['alarma'] },
+      { t: 'No opinar: no es un tema veterinario', fx: { con: -10 } }
+    ] },
+
+  { id: 'n7', fase: 3, date: 'Lunes 21 de diciembre', place: 'clinica', vista: 'pixel', real: ['rPol', 'rCDE'],
+    lines: [
+      { w: 'car', x: 'Toby se tiró al río en el paseo de la mañana. Está decaído y vomitó dos veces.' },
+      { w: 'tu', x: 'Toby es el primer perro que llega por el río. Probablemente no será el último.' }
+    ],
+    ask: '¿Qué hace el equipo con el caso de Toby?',
+    opts: [
+      { t: 'Atenderlo, bañarlo y publicar una guía para dueños de mascotas', fx: { ani: 10, con: 10 }, set: ['guia_mascotas'], ficha: 'mascotas' },
+      { t: 'Atenderlo y registrar el caso en la vigilancia', fx: st => (has(st, 'vigilancia') || has(st, 'mesa')) ? { ani: 5, sab: 15 } : { ani: 5, sab: 5 }, fxd: 'Con vigilancia o mesa: datos +15. Si no: datos +5' },
+      { t: 'Atenderlo sin decir nada, para no alarmar', fx: { ani: 5, con: -5 } }
+    ] },
+
+  { id: 'n7c', fase: 3, date: 'Martes 22 de diciembre', place: 'lecheria', vista: 'pixel', real: ['rAgro', 'rCampos'],
+    lines: [
+      { w: 'her', x: 'Tengo 10 hectáreas de cebolla y desde el sábado no les llega agua. Si no riego esta semana, pierdo diez meses de trabajo.' },
+      { w: 'her', x: 'Mi vecina tiene lechugas y acelgas. Esas se secan mucho antes que mis cebollas.' },
+      { w: 'narr', x: 'Hernán es un personaje inventado.' },
+      { w: 'tom', x: 'Si reabren el riego antes de medir, el metal se queda en el suelo. Si no lo reabren, se pierde la cosecha.' },
+      { w: 'val', x: 'La empresa dice que la descarga paró anoche a las 23:51. La SMA dice que esta mañana todavía salían 10 litros por segundo, y tiene fotos. ¿A quién le creemos para abrir las compuertas?' },
+      { w: 'narr', x: 'Hecho real: el ministro de Agricultura espera reabrir las 19 bocatomas el 23 de diciembre; la decisión le corresponde a Salud.' }
+    ],
+    ask: '¿Qué propone el equipo sobre el riego?',
+    opts: [
+      { t: 'Pedir pozos de emergencia y riego temporal con agua analizada', fx: st => (has(st, 'mesa') || has(st, 'registro_prod')) ? { con: 10, per: 5, coo: 5 } : { con: 5, per: 5 }, fxd: 'Con mesa o registro de productores, se gestiona rápido: confianza +10, personas +5, coordinación +5. Si no: confianza +5, personas +5', set: ['pozos_riego'] },
+      { t: 'Muestrear suelo y cultivos antes de reabrir el riego', fx: { sab: 10, per: 5, con: -5 }, set: ['muestreo_suelo'], ficha: 'sedimentos' },
+      { t: 'Recomendar reabrir ya el riego del Mapocho para salvar la cosecha', fx: { con: 5, per: -10, eco: -5 }, set: ['riego_ya'], ficha: 'metales' },
+      { t: 'Apoyar la demanda colectiva de los agricultores', fx: { con: 10, coo: -5 }, set: ['demanda_agri'] },
+      { nivel: 'terreno', t: 'Tomar muestras propias en los canales antes de abrir y compartirlas con los regantes', fx: { sab: 10, con: 8, ani: 3 }, set: ['muestras_canal', 'cercania'] },
+      { nivel: 'fisc', t: 'Exigir una medición independiente del cese antes de cualquier reapertura', fx: { sab: 8, eco: 5, con: 3 }, set: ['cese_verificado'] },
+      { nivel: 'reg', t: 'Reabrir las bocatomas por tramos, solo donde las muestras lo permiten', fx: { ani: 5, per: 3, con: 5, coo: 5 }, set: ['reapertura_tramos'] },
+      { nivel: 'nac', t: 'Financiar riego de emergencia y un apoyo a productores mientras se mide', fx: { con: 8, coo: 3, eco: 3 }, set: ['apoyo_prod'] }
+    ] },
+
+  { id: 'n7b', fase: 3, date: 'Martes 22 de diciembre', place: 'humedal', vista: 'escena', real: ['rParal', 'rProt', 'rCEO', 'rGolf'],
+    lines: [
+      { w: 'tom', x: 'En el humedal de la ribera hay peces flotando y dos garzas muertas en la orilla.' },
+      { w: 'narr', x: 'El humedal es inventado. Las muertes en el Club de Golf Los Leones son reales.' },
+      { w: 'val', x: 'Los niños del sector vienen a mirar. Uno ya tomó un pez con la mano.' }
+    ],
+    ask: '¿Qué hace el equipo con la fauna muerta?',
+    opts: [
+      { t: 'Cercar la orilla, avisar al SAG y recoger los animales con protección para necropsia', fx: { eco: 10, sab: 10, per: 5 }, set: ['fauna_sag'], ficha: 'mascotas' },
+      { t: 'Muestrear agua y sedimento del humedal para seguirlo por meses', fx: { eco: 10, sab: 10 }, set: ['sedimentos'], ficha: 'sedimentos' },
+      { t: 'Pedir a los vecinos que se alejen, sin hacer nada más', fx: { per: 5, eco: -5 } },
+      { t: 'No intervenir: la fauna silvestre no es tarea del equipo', fx: { eco: -10, con: -5 } }
+    ] },
+
+  { id: 'n7d', fase: 4, date: 'Jueves 24 de diciembre', place: 'humedal', vista: 'mapa', hipotetico: true, real: ['rBot'],
+    lines: [
+      { w: 'narr', x: 'Escenario hipotético: la mina está paralizada, pero el deshielo sigue entrando al botadero. El cerro sigue goteando.' },
+      { w: 'tom', x: 'Parar la extracción no para el agua. Lo que entra al cerro tiene que salir por algún lado.' },
+      { w: 'val', x: 'Y aunque baje la acidez, el manganeso no se va tan fácil.' },
+      { w: 'narr', x: 'Hecho real: el Tribunal Ambiental dejó fuera de la paralización el control de la emergencia, el monitoreo y la seguridad, así que el bombeo y la neutralización siguen. Anglo American sostiene que los drenajes y el deshielo no se detienen con la paralización; la SMA pidió parar para que los recursos vayan a la emergencia. Según la SMA, enviar las soluciones al tranque Las Tórtolas requiere el sistema de transporte de pulpas de producción, y organizaciones ambientales advierten por los pozos y acuíferos cercanos al tranque.' }
+    ],
+    ask: '¿Qué medida pide primero el equipo para el botadero?',
+    opts: [
+      { t: 'Destapar el desvío de agua limpia de Los Machos para que menos agua toque la roca', fx: { eco: 8, coo: 3 }, set: ['desvio'], ficha: 'botadero' },
+      { t: 'Exigir una segunda barrera de contención bajo el muro Cut Off', fx: { eco: 5, coo: 5, con: 3 }, set: ['barrera'], ficha: 'catodos' },
+      { t: 'Suspender el riego con ácido del botadero mientras dure el deshielo', fx: { eco: 10, con: 3 }, set: ['sin_acido'], ficha: 'acido' },
+      { t: 'Mandar las soluciones al tranque Las Tórtolas y dar el problema por contenido', fx: { eco: -3, per: -3, con: -3 }, fxd: 'Ambiente −3, personas −3, confianza −3: el problema cambia de lugar, hacia los pozos y acuíferos cerca del tranque', set: ['tortolas'], ficha: 'tortolas' },
+      { t: 'Echar cal al río aguas abajo para subir el pH', fx: { eco: -5, con: 5, sab: 3 }, fxd: 'Ambiente −5: precipita cobre, hierro y aluminio pero deja lodos con metales en el lecho y no saca el manganeso. Confianza +5. Saber +3', set: ['cal_rio'], ficha: 'acido' },
+      { nivel: 'terreno', t: 'Armar una red de alerta comunitaria: vecinos y crianceros reportan color, olor o animales enfermos', fx: { sab: 8, con: 8 }, set: ['comunitario', 'cercania'] },
+      { nivel: 'fisc', t: 'Ordenar la segunda barrera y suspender el riego con ácido como medida provisional', fx: { eco: 12, coo: 3, con: -3 }, set: ['barrera', 'sin_acido'] },
+      { nivel: 'reg', t: 'Convocar a Sernageomin, SMA y DGA a un plan de deshielo con plazos', fx: { coo: 12, eco: 5 }, set: ['manejo_aguas'] },
+      { nivel: 'nac', t: 'Exigir a la empresa un plan de manejo de aguas como condición para reabrir', fx: { eco: 10, coo: 5, con: 3 }, set: ['manejo_aguas', 'garantias'] }
+    ] },
+
+  { id: 'n8a', fase: 4, date: 'Lunes 28 de diciembre', place: 'feria', vista: 'escena', hipotetico: true, real: ['rSabian'],
+    lines: [
+      { w: 'narr', x: 'Desde aquí el juego es un escenario hipotético: nadie sabe todavía cómo sigue la historia real.' },
+      { w: 'ros', x: 'En la tele unos dicen que fue la nieve, otros que fue la empresa. Ustedes, ¿qué dicen que falló?' },
+      { w: 'tom', x: 'Hay una falla eléctrica en las bombas, un año de nieve fuera de lo normal y una planta de neutralización que falló. Lo que todavía no sabemos es por qué no alcanzaron las previsiones.' }
+    ],
+    ask: '¿Cómo explica el equipo lo que falló?',
+    opts: [
+      { t: 'Con lo publicado: la falla eléctrica, el deshielo, la planta de neutralización y lo que aún se investiga', fx: { con: 10, sab: 5 }, set: ['causas_ok'] },
+      { t: 'Que fue el clima: un año de nieve histórica que nadie podía prever', fx: { con: -10 }, set: ['causa_clima'] },
+      { t: 'Que fue solo negligencia de la empresa', fx: { con: 5, coo: -10 }, set: ['causa_empresa'] },
+      { t: 'No hablar de causas: no es tema del equipo', fx: { con: -5 } }
+    ] },
+
+  { id: 'n8e', fase: 4, date: 'Martes 29 de diciembre', place: 'municipio', vista: 'escena', hipotetico: true, real: ['rEco'],
+    lines: [
+      { w: 'narr', x: 'El 29 de diciembre vencen los 10 días de paralización que autorizó el Tribunal Ambiental. Desde aquí, el escenario es hipotético: se discute si la faena vuelve a operar o si la paralización se extiende.' },
+      { w: 'jor', x: 'Si la mina sigue parada, a los contratistas nos mandan para la casa. Mi familia también tiene que comer.' },
+      { w: 'val', x: 'Perder el trabajo también enferma. Pero otra descarga en pleno deshielo puede ser peor que la primera.' }
+    ],
+    ask: '¿Qué postura lleva el equipo a la mesa comunal sobre la reapertura?',
+    opts: [
+      { t: 'Reabrir solo con garantías técnicas verificables y monitoreo independiente aguas abajo', fx: { con: 5, coo: 10, eco: 5 }, set: ['garantias'] },
+      { t: 'Mantener la paralización hasta reparar todo, aunque cueste empleos', fx: { eco: 10, con: -5, per: -5 }, set: ['paralizar'] },
+      { t: 'Reabrir ya: el empleo y la economía también son salud', fx: { eco: -10, per: 5, con: -5 }, set: ['reabrir'] },
+      { t: 'Pedir que la paralización se extienda, pero exigiendo que siga el manejo de aguas', fx: { eco: 8, con: 5, per: -3 }, set: ['paralizar', 'manejo_aguas'] },
+      { t: 'No opinar: es una decisión de las autoridades', fx: { coo: -5 } },
+      { nivel: 'terreno', t: 'Llevar a la mesa los testimonios de crianceros, trabajadores y regantes', fx: { con: 10, coo: 3 }, set: ['testimonios'] },
+      { nivel: 'fisc', t: 'Condicionar la reapertura a cumplir cada medida, con fiscalización en terreno', fx: { eco: 8, con: 5 }, set: ['garantias', 'manejo_aguas'] },
+      { nivel: 'reg', t: 'Pedir que la paralización se extienda hasta medir agua limpia en tres puntos del río', fx: { eco: 8, per: 3, con: 3, coo: -3 }, set: ['paralizar', 'manejo_aguas'] },
+      { nivel: 'nac', t: 'Anunciar la reapertura con plan de empleo, fondo de reparación y monitoreo independiente', fx: { eco: 3, con: 5, per: 3, coo: 5 }, set: ['garantias', 'reparacion'] }
+    ] },
+
+  { id: 'n8', fase: 4, date: 'Martes 29 de diciembre', place: 'municipio', vista: 'mapa', hipotetico: true,
+    lines: [
+      { w: 'narr', x: 'Escenario hipotético: termina la paralización de 10 días.' },
+      { w: 'tom', x: 'Si la mina vuelve a operar, lo que dejemos instalado es lo único que va a quedar.' }
+    ],
+    ask: '¿Qué deja instalado el equipo?',
+    opts: [
+      { t: 'Vigilancia permanente de agua, suelos, animales y personas', fx: st => has(st, 'mesa') ? { sab: 10, eco: 10, con: 5 } : { sab: 5, coo: 5 }, fxd: 'Con mesa, se sostiene: datos +10, río +10, confianza +5. Sin mesa: datos +5, coordinación +5', set: ['vig_perm'] },
+      { t: 'Plan de recuperación: reponer el rebaño, limpiar abrevaderos y medir suelos', fx: { ani: 15, eco: 5 } },
+      { t: 'Acompañar a la comunidad a presentar sus antecedentes a la autoridad', fx: { con: 15, coo: -5 } },
+      { t: 'Cerrar el caso: el equipo vuelve a su trabajo habitual', fx: { sab: -10, con: -10 } }
+    ] },
+
+  { id: 'n8b', fase: 4, date: 'Jueves 31 de diciembre', place: 'municipio', vista: 'mapa', hipotetico: true,
+    entry: () => ({ per: -5, ani: -5 }), entryCd: 'El calor golpea a todos: personas −5, animales −5',
+    lines: [
+      { w: 'narr', x: 'Escenario hipotético: una ola de calor coincide con el peak de consumo de agua del año, y el municipio anuncia cortes programados en el oriente.' },
+      { w: 'val', x: 'Los adultos mayores que viven solos y los postrados son los primeros en deshidratarse.' },
+      { w: 'efr', x: 'Con este calor las cabras toman el doble de agua.' }
+    ],
+    ask: '¿A quién prioriza el equipo con el agua que hay?',
+    opts: [
+      { t: 'A las personas: ubicar con el CESFAM a adultos mayores y postrados, y llevarles agua', fx: st => (has(st, 'protocolo') || has(st, 'mesa')) ? { per: 20, ani: -5 } : { per: 10, ani: -5 }, fxd: 'Con protocolo o mesa, ya saben dónde están: personas +20. Si no: personas +10. Animales −5' },
+      { t: 'A los animales: más aljibes para los abrevaderos', fx: { ani: 15, per: -5 } },
+      { t: 'Repartir parejo entre personas y animales, con turnos', fx: { per: 5, ani: 5, coo: 5 } },
+      { t: 'Pedir a cada familia que acopie agua por su cuenta', fx: { con: -10, per: -5 }, set: ['acopio'] }
+    ] },
+
+  { id: 'n9', fase: 4, date: 'Enero de 2027', place: 'municipio', vista: 'escena', hipotetico: true,
+    lines: [
+      { w: 'narr', x: 'Escenario hipotético: una comisión investigadora de la Cámara cita al equipo.' },
+      { w: 'dip', x: 'Queremos saber qué vieron ustedes en terreno y por qué la respuesta tardó tanto.' },
+      { w: 'tom', x: 'Si llevamos solo opiniones, nos van a escuchar cinco minutos.' }
+    ],
+    ask: '¿Qué lleva el equipo a la comisión?',
+    opts: [
+      { t: 'Los datos de agua, animales y personas, con lo que se sabe y lo que no', fx: st => st.ind.sab >= 50 ? { con: 10, coo: 10 } : { con: 5 }, fxd: 'Con datos en 50 o más: confianza +10, coordinación +10. Si no: confianza +5' },
+      { t: 'Los casos de la comunidad: don Efraín, Marcelo, Rosa y los demás', fx: { con: 10, per: 5 } },
+      { t: 'Una propuesta de vigilancia Una Salud permanente en la cuenca, con veterinarios incluidos', fx: { coo: 15, eco: 5 }, set: ['propuesta'] },
+      { t: 'No ir: el equipo prefiere no meterse en política', fx: { con: -10, coo: -5 } }
+    ] },
+
+  { id: 'n9b', fase: 4, date: 'Viernes 15 de enero de 2027', place: 'predio', vista: 'mapa', hipotetico: true,
+    entry: st => has(st, 'paralizar') ? { eco: -5 } : (has(st, 'garantias') || has(st, 'vig_perm') || has(st, 'mesa')) ? { eco: -10 } : { eco: -15 }, entryCd: 'Si la faena siguió paralizada: río −5. Con garantías, vigilancia o mesa: río −10. Si no: río −15',
+    lines: [
+      { w: 'narr', x: 'Escenario hipotético: el deshielo llega a su máximo y la faena vuelve a tener exceso de agua.' },
+      { w: 'tom', x: 'Si vuelve a desbordar de noche, ¿quién avisa aguas abajo antes de que el agua llegue a los canales?' }
+    ],
+    ask: '¿Qué prepara el equipo para el peak del deshielo?',
+    opts: [
+      { t: 'Una alerta temprana: medición de pH y un grupo de aviso con crianceros, municipio y CESFAM', fx: { sab: 10, ani: 10, per: 5 }, set: ['alerta'] },
+      { t: 'Pedir a las autoridades que la faena no opere hasta que pase el peak', fx: { con: 5, coo: -5 } },
+      { t: 'Guardar agua de reserva para personas y animales', fx: { per: 5, ani: 10 } },
+      { t: 'Nada nuevo: lo peor ya pasó', fx: { eco: -5 } }
+    ] },
+
+  { id: 'n9c', fase: 4, date: 'Sábado 30 de enero de 2027', place: 'humedal', vista: 'mapa', hipotetico: true, real: ['rMaipo'],
+    lines: [
+      { w: 'narr', x: 'Escenario hipotético: termina la temporada de deshielo.' },
+      { w: 'tom', x: 'Lo que bajó en diciembre siguió su camino por el Maipo. Hay comunas río abajo que riegan con esa agua y nadie ha medido nada.' },
+      { w: 'val', x: 'Y allá también hay huertas, animales y niños que se bañan en el río.' }
+    ],
+    ask: '¿Hasta dónde mira el equipo?',
+    opts: [
+      { t: 'Muestrear la confluencia con el Maipo y seguir aguas abajo hasta la desembocadura', fx: { sab: 10, eco: 10 }, set: ['aguas_abajo'] },
+      { t: 'Compartir los datos con las comunas del Maipo para que ellas muestreen', fx: { coo: 10, eco: 5 }, set: ['aguas_abajo'] },
+      { t: 'Quedarse en la propia comuna: lo de abajo es tarea de otros', fx: { eco: -10, coo: -5 } }
+    ] },
+
+  { id: 'n10', fase: 4, date: 'Junio de 2027', place: 'predio', vista: 'pixel', hipotetico: true,
+    lines: [
+      { w: 'narr', x: 'Escenario hipotético: seis meses después.' },
+      { w: 'tom', x: 'Los metales no se degradan. Lo que quedó en el sedimento y en los potreros va a seguir ahí por años.' },
+      { w: 'efr', x: 'Las cabras que me quedan ya toman del pozo. Pero el pasto de la orilla sigue ahí, y ellas lo buscan.', if: st => !has(st, 'efrain_hosp') },
+      { w: 'ant', x: 'Mi abuelo ya no está, pero yo sigo viniendo al río.', if: st => has(st, 'efrain_hosp') }
+    ],
+    ask: '¿Qué hace el equipo con lo que quedó en suelos y sedimentos?',
+    opts: [
+      { t: 'Monitorear suelos, sedimentos y forraje durante varios años', fx: { eco: 15, sab: 10 }, set: ['seguimiento'], ficha: 'sedimentos' },
+      { t: 'Reponer el rebaño y volver a la normalidad', fx: { ani: 10, eco: -5 } },
+      { t: 'Enseñar a los crianceros a muestrear sus propios abrevaderos', fx: { con: 10, ani: 5, eco: 5 }, set: ['comunitario'] },
+      { t: 'Dar por cerrada la crisis', fx: { eco: -10, sab: -10 } }
+    ] }
+];
+
+/* Sucesos de la comunidad: se disparan solos según lo que hiciste o dejaste de hacer */
+const EVENTS = [
+  { id: 'e_antonia', after: 'n2', vista: 'escena', cd: 'Ni agua alternativa ni protocolo con el CESFAM',
+    when: st => !has(st, 'agua_alt') && !has(st, 'protocolo'), fx: { per: -15, con: -5 }, set: ['antonia'],
+    lines: [{ w: 'val', x: 'Antonia llegó al CESFAM con diarrea después de jugar en el canal. Nadie nos avisó hasta hoy.' }] },
+  { id: 'e_antonia_aviso', after: 'n2', vista: 'escena', cd: 'Sin agua alternativa, pero con protocolo con el CESFAM',
+    when: st => !has(st, 'agua_alt') && has(st, 'protocolo'), fx: { per: -5, sab: 5 }, set: ['antonia'],
+    lines: [{ w: 'val', x: 'Antonia tuvo diarrea después de jugar en el canal. El CESFAM nos avisó el mismo día, como acordamos.' }] },
+  { id: 'e_rumor', after: 'n4', vista: 'mapa', cd: 'Confianza bajo 45',
+    when: st => st.ind.con < 45, fx: { con: -10, per: -5 }, set: ['rumor'],
+    lines: [{ w: 'narr', x: 'Circula un audio que dice que el agua de la llave está envenenada. En los almacenes se acaba el agua embotellada.' }] },
+  { id: 'e_aves', after: 'n4', vista: 'pixel', cd: 'Sin vigilancia ni mesa',
+    when: st => !has(st, 'vigilancia') && !has(st, 'mesa'), fx: { per: -5, eco: -5 }, set: ['aves'], ficha: 'mascotas',
+    lines: [{ w: 'narr', x: 'Un vecino encontró aves acuáticas muertas en la orilla y las llevó a su casa para enterrarlas. Nadie le dijo que no las tocara.' }] },
+  { id: 'e_vacas', after: 'n4b', vista: 'pixel', cd: 'Marcelo usa el forraje regado con el canal y nadie suspendió la leche', ficha: 'cobre',
+    when: st => has(st, 'forraje_igual') && !has(st, 'leche_susp'), fx: { ani: -10, per: -5 }, set: ['vacas'],
+    lines: [{ w: 'mar', x: 'Una vaca amaneció con las mucosas amarillas y la orina oscura. Las otras dan menos leche.' }, { w: 'narr', x: 'Este cuadro es inventado para el juego.' }] },
+  { id: 'e_miedo', after: 'n7b', vista: 'escena', cd: 'Confianza bajo 45',
+    when: st => st.ind.con < 45, fx: { con: -5, per: -5 }, set: ['miedo'],
+    lines: [{ w: 'ros', x: 'Ya nadie compra nada que venga del valle, ni siquiera lo que riego con pozo. No voy a volver a la feria.' }] },
+  { id: 'e_colina', after: 'n7d', vista: 'pixel', cd: 'Si el equipo mandó las soluciones a Las Tórtolas',
+    when: st => has(st, 'tortolas'), fx: { per: -5, ani: -8, con: -5 }, set: ['colina'],
+    lines: [{ w: 'narr', x: 'Escenario hipotético: el ducto hacia Las Tórtolas se rompe camino a Colina. El comité de agua potable rural corta el suministro, hay que contar animales y siembras afectados y llegan camiones aljibe. Algo parecido pasó de verdad en febrero de 2016, cuando una fuga en ese ducto llegó al río Colina.' }] },
+  { id: 'e_rebalse', after: 'n9b', vista: 'mapa', cd: 'Regla del juego, infraestructura frágil: sin alerta temprana ni medidas sobre el agua (desvío, barrera, sin ácido o manejo de aguas). Cerrar la mina no apaga el ácido',
+    when: st => !has(st, 'alerta') && !['desvio', 'barrera', 'sin_acido', 'manejo_aguas'].some(f => has(st, f)), fx: { ani: -15, per: -5, eco: -10 }, set: ['rebalse'],
+    lines: [{ w: 'narr', x: 'Escenario hipotético: una nueva descarga baja de noche y nadie avisa aguas abajo. Al amanecer, los rebaños de la ribera ya bebieron del canal.' }] },
+  { id: 'e_marcha', after: 'n7b', vista: 'escena', cd: 'Confianza bajo 40',
+    when: st => st.ind.con < 40, fx: { con: -5, coo: -5 }, set: ['marcha'],
+    lines: [{ w: 'ros', x: 'Los vecinos van a marchar a la municipalidad. Algunos dicen que ustedes sabían y no avisaron.' }] },
+  { id: 'e_efrain', after: 'n7', vista: 'escena', cd: 'Abandono de los crianceros, o guardia baja sin agua alternativa ni pozo ni aljibe',
+    when: st => has(st, 'abandono') || (has(st, 'guardia_baja') && !has(st, 'agua_alt') && !has(st, 'pozo') && !has(st, 'aljibe')), fx: { per: -25, con: -10 }, set: ['efrain_hosp'],
+    lines: [{ w: 'val', x: 'Sin agua para él ni para las cabras, don Efraín tomó del canal. Lo hospitalizaron anoche, muy deshidratado.' }] }
+];
+
+/* Finales: se revisan en este orden. El colapso puede ocurrir antes de terminar */
+const ENDINGS = [
+  { id: 'orilla', tipo: 'triste', t: 'La orilla', cd: 'Don Efraín hospitalizado y personas en 30 o menos',
+    when: st => has(st, 'efrain_hosp') && st.ind.per <= 30,
+    x: 'Don Efraín murió en el hospital a fines de diciembre. Antonia se fue a vivir con su madre a la ciudad y el rebaño se vendió en una semana. En la sede vecinal todavía se preguntan qué faltó.' },
+  { id: 'colapso', tipo: 'colapso', t: 'Se nos fue de las manos', cd: 'Dos o más de personas, animales, confianza, datos y coordinación en 20 o menos (se revisa después de cada decisión)',
+    when: st => ['per', 'ani', 'con', 'sab', 'coo'].filter(k => st.ind[k] <= 20).length >= 2,
+    x: 'Cada problema sin resolver alimentó al siguiente. Cuando el equipo quiso ordenar la respuesta, ya nadie seguía sus recomendaciones y los casos llegaban sin aviso.' },
+  { id: 'tarde', tipo: 'triste', t: 'Los datos llegaron tarde', cd: 'Datos 70 o más, con animales o personas en 35 o menos',
+    when: st => st.ind.sab >= 70 && (st.ind.ani <= 35 || st.ind.per <= 35),
+    x: 'El informe del equipo es de los mejores de la región. Pero mientras se juntaban las pruebas, los animales y las personas siguieron expuestos.' },
+  { id: 'rebano', tipo: 'triste', t: 'El rebaño que no fue', cd: 'Animales en 35 o menos',
+    when: st => st.ind.ani <= 35,
+    x: 'Los crianceros de la ribera perdieron o vendieron sus animales. Con ellos se fue una forma de vida del valle.' },
+  { id: 'desconfianza', tipo: 'abierto', t: 'Nadie nos cree', cd: 'Confianza en 25 o menos',
+    when: st => st.ind.con <= 25,
+    x: 'El equipo tiene razón en casi todo, pero la comunidad dejó de escucharlo. La próxima alerta, real o falsa, va a correr más rápido que cualquier dato.' },
+  { id: 'silencio', tipo: 'triste', t: 'Silencio en el río', cd: 'Río y fauna en 30 o menos, y nadie dejó vigilancia ni seguimiento del río',
+    when: st => st.ind.eco <= 30 && !['vigilancia', 'mesa', 'vig_perm', 'seguimiento', 'sedimentos', 'aguas_abajo', 'alerta'].some(f => has(st, f)),
+    x: 'Las personas y los animales salieron adelante. El río no: nadie quedó a cargo de mirarlo y, cuando la emergencia pasó, también pasó el interés. Los metales siguen en el sedimento.' },
+  { id: 'mitad', tipo: 'abierto', t: 'Una salud a medias', cd: 'Animales 70 o más y personas 50 o menos, o al revés',
+    when: st => (st.ind.ani >= 70 && st.ind.per <= 50) || (st.ind.per >= 70 && st.ind.ani <= 50),
+    x: 'El equipo cuidó muy bien una parte del problema y descuidó la otra. En la cuenca, lo que le pasa a los animales y a las personas termina siendo lo mismo.' },
+  { id: 'cuenca', tipo: 'feliz', t: 'La cuenca resiste', cd: 'Personas, animales y confianza en 55 o más, coordinación en 45 o más, y alguien sigue mirando el río',
+    when: st => ['per', 'ani', 'con'].every(k => st.ind[k] >= 55) && st.ind.coo >= 45 && ['vig_perm', 'seguimiento', 'sedimentos', 'comunitario', 'aguas_abajo', 'alerta'].some(f => has(st, f)),
+    x: 'El río va a tardar años en recuperarse, pero la comuna aprendió a mirarlo junta. Si vuelve a pasar, el aviso de un criancero llegará el mismo día al médico/a del CESFAM, al municipio y al SAG.' },
+  { id: 'sinpruebas', tipo: 'abierto', t: 'La causa sin los animales', cd: 'La PDI pidió muestras y el equipo no entregó ninguna con cadena de custodia',
+    when: st => has(st, 'pdi_pidio') && !has(st, 'custodia'),
+    x: 'La investigación penal y el proceso de la SMA siguen, pero sin pruebas de lo que pasó con los animales aguas abajo. Nadie podrá decir con datos cuánto le costó esto al valle.' },
+  { id: 'abierto', tipo: 'abierto', t: 'Mañana sigue', cd: 'Ninguno de los anteriores',
+    when: () => true,
+    x: 'Hubo aciertos y hubo costos. Lo que no se resolvió en diciembre va a volver en otra forma.' }
+];
+
+/* ---------- motor ---------- */
+function clamp(v) { return Math.max(0, Math.min(100, v)); }
+function apply(st, fx) { for (const k in fx) st.ind[k] = clamp(st.ind[k] + fx[k]); }
+function fxOf(o, st) { return typeof o.fx === 'function' ? o.fx(st) : (o.fx || {}); }
+const NIVELES = { terreno: 'Terreno', fisc: 'Fiscalización', reg: 'Regional', nac: 'Nacional' };
+const visibles = (n, st) => n.opts.map((o, i) => ({ o, i })).filter(x => !x.o.nivel || x.o.nivel === st.nivel);
+/* Dificultad: fácil = un cargo fijo; medio y difícil = el cargo rota por fase; difícil además tiene tiempo para decidir */
+const ROTACION = { 1: 'terreno', 2: 'fisc', 3: 'reg', 4: 'nac' };
+function newState(nivel, modo) { return { ind: { ...START }, flags: [], node: 'n0', path: [], seen: [], end: null, nivel: nivel || 'terreno', modo: modo || 'facil' }; }
+
+function enterNode(st) {
+  const n = NODES.find(x => x.id === st.node);
+  if (st.modo && st.modo !== 'facil') st.nivel = ROTACION[n.fase];
+  (n.real || []).forEach(r => apply(st, REAL[r].fx));
+  if (n.entry) apply(st, n.entry(st));
+  (n.setOnEntry || []).forEach(f => st.flags.push(f));
+}
+
+function endCheck(st, final) {
+  const order = final ? ENDINGS : ENDINGS.filter(e => e.id === 'colapso');
+  const e = order.find(e => e.when(st));
+  return e ? e.id : null;
+}
+
+function choose(st, i) { const n = NODES.find(x => x.id === st.node); return chooseOpt(st, n.opts[i]); }
+/* Dificultad «difícil»: si se acaba el tiempo, el equipo no decide */
+const SIN_DECIDIR = { t: 'Se acabó el tiempo: el equipo no alcanzó a decidir', fx: { con: -5, coo: -5 }, set: ['sin_decidir'], tiempo: true };
+function noDecidir(st) { return chooseOpt(st, SIN_DECIDIR); }
+function chooseOpt(st, o) {
+  const idx = NODES.findIndex(x => x.id === st.node), n = NODES[idx];
+  apply(st, fxOf(o, st));
+  (o.set || []).forEach(f => st.flags.push(f));
+  st.path.push({ node: n.id, date: n.date, ask: n.ask, a: o.t, nivel: o.nivel || '', cargo: st.nivel, tiempo: !!o.tiempo });
+  const evs = EVENTS.filter(e => e.after === n.id && e.when(st));
+  evs.forEach(e => { apply(st, e.fx); (e.set || []).forEach(f => st.flags.push(f)); st.seen.push(e.id); st.path.push({ node: e.id, ev: true, a: e.lines[0].x }); });
+  st.end = endCheck(st, false);
+  if (!st.end) {
+    const nx = NODES[idx + 1];
+    if (nx) { st.node = nx.id; enterNode(st); st.end = endCheck(st, false); }
+    else st.end = endCheck(st, true);
+  }
+  return evs;
+}
+
+function startState(nivel, modo) { const st = newState(nivel, modo); enterNode(st); return st; }
+
+window.VIBRA_DATA={ENDINGS,NODES,IND,NIVELES};
+</script>
+<script type="module">
+{
+const URL_SB='https://ftbpwebfduylulqxdbcp.supabase.co',KEY_SB='sb_publishable_z5_UG7jZcRCEfYV87aaqIw_MxtluwyJ';
+const {ENDINGS,IND,NIVELES}=window.VIBRA_DATA;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TIPO={feliz:['Feliz','#3f8f4f'],abierto:['Abierto','#b7791f'],triste:['Triste','#b83a2b'],colapso:['Colapso','#6b1f16']};
+const MODO={facil:'Fácil',medio:'Medio',dificil:'Difícil'};
+const fecha=s=>s?new Date(s).toLocaleString('es-CL',{dateStyle:'short',timeStyle:'short',timeZone:'America/Santiago'}):'';
+const finTag=id=>{const e=ENDINGS.find(x=>x.id===id);if(!e)return esc(id);const t=TIPO[e.tipo]||['','#555'];return '<span class="tag" style="background:'+t[1]+'">'+esc(e.t)+'</span>';};
+let sb,perfiles=[],partidas=[],tab='solicitudes',filtro='';
+$('dlgC').onclick=()=>$('dlg').close();
+async function init(){
+ try{const m=await import('https://esm.sh/@supabase/supabase-js@2.49.4');sb=m.createClient(URL_SB,KEY_SB,{auth:{persistSession:true,storageKey:'vibra-sesion'}});}
+ catch(e){$('app').innerHTML='<p>No se pudo conectar con el servidor de cuentas.</p>';return;}
+ const {data:{session}}=await sb.auth.getSession();if(session)await entrar();else login();}
+function login(msg){$('who').innerHTML='';$('app').innerHTML='<div class="login card"><h2>Ingreso docente</h2><label>Correo<input id="e" type="email" autocomplete="email"></label><label>Contraseña<input id="p" type="password" autocomplete="current-password"></label><button class="go" id="in">Entrar</button><p class="note" id="m">'+esc(msg||'')+'</p><p class="note"><a href="index.html" style="color:var(--acc)">Ir al juego</a></p></div>';
+ $('in').onclick=async()=>{$('m').textContent='Entrando…';const {error}=await sb.auth.signInWithPassword({email:$('e').value.trim(),password:$('p').value});if(error){$('m').textContent='Correo o contraseña incorrectos.';return;}await entrar();};}
+async function entrar(){const {data:es}=await sb.rpc('vibra_es_docente');
+ if(!es){await sb.auth.signOut();login('Esta cuenta no tiene permisos de docente en VIBRA.');return;}
+ const {data:{user}}=await sb.auth.getUser();$('who').innerHTML='<span class="note">'+esc(user.email)+'</span> <button class="ghost" id="out">Salir</button> <a class="ghost" href="index.html" style="color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px">Ir al juego</a>';
+ $('out').onclick=async()=>{await sb.auth.signOut();login();};await cargar();}
+async function cargar(){const [a,b]=await Promise.all([sb.from('vibra_perfiles').select('*').order('creado_en',{ascending:false}),sb.from('vibra_partidas').select('*').order('terminada',{ascending:false}).limit(2000)]);
+ perfiles=a.data||[];partidas=b.data||[];render();}
+const nombre=id=>(perfiles.find(p=>p.id===id)||{}).nombre||'—';
+function render(){const pend=perfiles.filter(p=>p.estado==='pendiente'&&p.rol==='estudiante');
+ let h='<div class="tabs">'+[['solicitudes','Solicitudes ('+pend.length+')'],['estudiantes','Estudiantes'],['partidas','Partidas ('+partidas.length+')'],['resumen','Resumen']].map(([k,v])=>'<button data-t="'+k+'" class="'+(tab===k?'on':'')+'">'+v+'</button>').join('')+'<button data-r="1" style="margin-left:auto">Actualizar</button></div>';
+ if(tab==='solicitudes'){h+=pend.length?'<div class="tw"><table><tr><th>Nombre</th><th>Correo</th><th>Curso</th><th>Solicitó</th><th></th></tr>'+pend.map(p=>'<tr><td>'+esc(p.nombre)+'</td><td>'+esc(p.correo)+'</td><td>'+esc(p.curso||'')+'</td><td>'+fecha(p.creado_en)+'</td><td><button class="ok" data-a="'+p.id+'">Aprobar</button> <button class="no" data-x="'+p.id+'">Rechazar</button></td></tr>').join('')+'</table></div>':'<p class="note">No hay solicitudes pendientes.</p>';}
+ if(tab==='estudiantes'){const est=perfiles.filter(p=>p.rol==='estudiante');h+=est.length?'<div class="tw"><table><tr><th>Nombre</th><th>Curso</th><th>Estado</th><th>Partidas</th><th>Último final</th><th></th></tr>'+est.map(p=>{const ps=partidas.filter(x=>x.usuario===p.id);return '<tr><td>'+esc(p.nombre)+'<div class="note">'+esc(p.correo)+'</div></td><td>'+esc(p.curso||'')+'</td><td>'+esc(p.estado)+'</td><td>'+ps.length+'</td><td>'+(ps[0]?finTag(ps[0].final):'')+'</td><td>'+(ps.length?'<button class="ghost" data-f="'+p.id+'">Ver partidas</button> ':'')+(p.estado!=='aprobado'?'<button class="ok" data-a="'+p.id+'">Aprobar</button>':'<button class="no" data-x="'+p.id+'">Quitar acceso</button>')+'</td></tr>';}).join('')+'</table></div>':'<p class="note">Todavía no hay estudiantes registrados.</p>';}
+ if(tab==='partidas'){const est=perfiles.filter(p=>partidas.some(x=>x.usuario===p.id));const lista=partidas.filter(x=>!filtro||x.usuario===filtro);
+  h+='<div class="filters"><label>Estudiante<select id="fil"><option value="">Todos</option>'+est.map(p=>'<option value="'+p.id+'"'+(filtro===p.id?' selected':'')+'>'+esc(p.nombre)+'</option>').join('')+'</select></label><button class="ghost" id="csv">Descargar CSV</button></div>';
+  h+=lista.length?'<div class="tw"><table><tr><th>Terminó</th><th>Estudiante</th><th>Dificultad</th><th>Perfil</th><th>Decisiones</th><th>Final</th><th></th></tr>'+lista.map((x,i)=>{const c=x.camino||{};const pasos=(c.pasos||[]).filter(p=>!p.ev);return '<tr><td>'+fecha(x.terminada)+'</td><td>'+esc(nombre(x.usuario))+'</td><td>'+esc(MODO[c.modo]||'')+'</td><td>'+esc([c.profesion,c.cargo].filter(Boolean).join(' · '))+'</td><td>'+pasos.length+'</td><td>'+finTag(x.final)+'</td><td><button class="ghost" data-v="'+x.id+'">Ver camino</button></td></tr>';}).join('')+'</table></div>':'<p class="note">Todavía no hay partidas guardadas.</p>';}
+ if(tab==='resumen'){const n=partidas.length,est=new Set(partidas.map(x=>x.usuario)).size;const cnt={};partidas.forEach(x=>cnt[x.final]=(cnt[x.final]||0)+1);const max=Math.max(1,...Object.values(cnt));
+  h+='<div class="kpis"><div class="kpi"><b>'+perfiles.filter(p=>p.rol==='estudiante'&&p.estado==='aprobado').length+'</b>estudiantes aprobados</div><div class="kpi"><b>'+est+'</b>han jugado</div><div class="kpi"><b>'+n+'</b>partidas terminadas</div></div><h2>Finales alcanzados</h2>'+ENDINGS.map(e=>{const v=cnt[e.id]||0;const t=TIPO[e.tipo]||['','#555'];return '<div class="barrow"><span>'+esc(e.t)+'</span><span class="b"><i style="width:'+(100*v/max)+'%;background:'+t[1]+'"></i></span><span>'+v+'</span></div>';}).join('')+'<p class="note">No hay finales buenos ni malos: el resumen sirve para conversar en clase qué decisiones llevaron a cada uno.</p>';}
+ $('app').innerHTML=h;
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();});
+ document.querySelector('[data-r]').onclick=cargar;
+ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>revisar(b.dataset.a,'aprobado'));
+ document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(confirm('¿Seguro? El estudiante no podrá jugar ni guardar partidas.'))revisar(b.dataset.x,'rechazado');});
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;tab='partidas';render();});
+ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>verCamino(b.dataset.v));
+ const fil=$('fil');if(fil)fil.onchange=e=>{filtro=e.target.value;render();};
+ const csv=$('csv');if(csv)csv.onclick=descargar;}
+async function revisar(id,estado){const {error}=await sb.rpc('vibra_revisar',{p_id:id,p_estado:estado});if(error){alert('No se pudo guardar: '+error.message);return;}await cargar();}
+function verCamino(id){const x=partidas.find(p=>p.id===id);const c=x.camino||{};const e=ENDINGS.find(y=>y.id===x.final)||{t:x.final,x:''};
+ $('dlgB').innerHTML='<h2 style="margin-top:0">'+esc(nombre(x.usuario))+' · '+finTag(x.final)+'</h2><p class="note">'+fecha(x.iniciada)+' a '+fecha(x.terminada)+' · Dificultad '+esc(MODO[c.modo]||'')+(c.profesion?' · '+esc(c.profesion):'')+'</p><p>'+esc(e.x)+'</p><h3>Indicadores al final</h3><p>'+IND.map(i=>esc(i.n)+': <b>'+((x.indicadores||{})[i.k]??'')+'</b>').join(' · ')+'</p><h3>Camino</h3><ol class="path">'+(c.pasos||[]).map(p=>p.ev?'<li class="ev">Suceso: '+esc(p.a)+'</li>':'<li><b>'+esc(p.date)+':</b> '+esc(p.a)+(p.cargo&&c.modo!=='facil'?' <span class="note">('+esc(NIVELES[p.cargo]||p.cargo)+')</span>':'')+(p.nivel?' <span class="tag" style="background:#4a3a7a">★ cargo</span>':'')+(p.tiempo?' <span class="tag" style="background:#6b1f16">sin tiempo</span>':'')+'</li>').join('')+'</ol>';$('dlg').showModal();}
+function descargar(){const rows=[['estudiante','correo','terminada','dificultad','profesion','cargo','final','decisiones','personas','animales','rio','confianza','datos','coordinacion']];
+ partidas.filter(x=>!filtro||x.usuario===filtro).forEach(x=>{const c=x.camino||{},p=perfiles.find(y=>y.id===x.usuario)||{},i=x.indicadores||{};rows.push([p.nombre,p.correo,x.terminada,MODO[c.modo]||'',c.profesion||'',c.cargo||'',(ENDINGS.find(e=>e.id===x.final)||{}).t||x.final,(c.pasos||[]).filter(s=>!s.ev).length,i.per,i.ani,i.eco,i.con,i.sab,i.coo]);});
+ const txt='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download='vibra-partidas.csv';a.click();}
+init();
+}
+</script>
+</body>
+</html>
