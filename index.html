@@ -46,6 +46,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .stage>svg,.stage>canvas{position:absolute;inset:0;width:100%;height:100%}
 .stage>canvas{image-rendering:pixelated}
 .mov{position:absolute;inset:0;pointer-events:none}
+.pban{position:absolute;left:36.5%;top:59.6%;width:27%;height:6.5%;display:grid;place-items:center;font:700 clamp(8px,1.2vw,12px) 'Pixelify Sans',sans-serif;color:#1d2433;opacity:0;transition:opacity .3s;white-space:nowrap;overflow:hidden}
+.pnota{position:absolute;width:16.6%;height:11%;display:grid;place-items:center;text-align:center;font:600 clamp(7px,1.05vw,11.5px)/1.05 'Pixelify Sans',sans-serif;color:#1d2433;opacity:0;transition:opacity .4s;padding:0 2px}
+.ch button.ms{border-color:#3f8f6a;background:#1f3a30}.msb{font-size:11.5px;font-weight:700;color:#c9f2dc;background:#2f6f52;border-radius:10px;padding:1px 8px;white-space:nowrap}
 .mlab{position:absolute;transform:translate(10px,-50%);white-space:nowrap;font:600 clamp(10px,1.45vw,14px)/1.1 'Pixelify Sans',Nunito,sans-serif;color:#fff;background:rgba(15,19,27,.78);padding:2px 6px;border-radius:3px;box-shadow:0 0 0 1px #0f131b}
 .mlab.l{transform:translate(calc(-100% - 10px),-50%)}.mlab b{color:#ffd166}
 .mreg{position:absolute;font:500 clamp(10px,1.3vw,13px) 'Pixelify Sans',Nunito,sans-serif;color:#1d2433;background:rgba(255,255,255,.72);padding:1px 6px;border-radius:3px}
@@ -485,7 +488,8 @@ const NODES = [
       { nivel: 'terreno', t: 'Avisar canal por canal a regantes y abrevaderos antes de que llegue la mancha', fx: { ani: 10, per: 3, con: 5 }, set: ['aviso_canales', 'cercania'] },
       { nivel: 'fisc', t: 'Pedir al Tribunal Ambiental que paralice la faena', fx: { eco: 10, coo: 3, con: 3 }, set: ['paralizar'] },
       { nivel: 'reg', t: 'Declarar alerta sanitaria y cerrar las bocatomas de inmediato', fx: { per: 10, ani: 8, con: -3 }, set: ['alerta_reg', 'bocatomas'] },
-      { nivel: 'nac', t: 'Decretar emergencia agrícola y movilizar camiones aljibe para personas y animales', fx: { ani: 8, per: 5, coo: 5, con: 3 }, set: ['emergencia'] }
+      { nivel: 'nac', t: 'Decretar emergencia agrícola y movilizar camiones aljibe para personas y animales', fx: { ani: 8, per: 5, coo: 5, con: 3 }, set: ['emergencia'] },
+      { mesa: 'mesa_agua', t: 'Activar el plan que acordó la mesa: aviso inmediato a regantes, APR y crianceros, y agua para los animales en 24 horas', fx: { per: 8, ani: 12, coo: 5, con: 5 }, set: ['aviso_canales', 'agua_alt'] }
     ] },
 
   { id: 'n6', fase: 3, date: 'Domingo 20 de diciembre', place: 'feria', vista: 'escena', real: ['r4'],
@@ -531,7 +535,8 @@ const NODES = [
       { nivel: 'terreno', t: 'Tomar muestras propias en los canales antes de abrir y compartirlas con los regantes', fx: { sab: 10, con: 8, ani: 3 }, set: ['muestras_canal', 'cercania'] },
       { nivel: 'fisc', t: 'Exigir una medición independiente del cese antes de cualquier reapertura', fx: { sab: 8, eco: 5, con: 3 }, set: ['cese_verificado'] },
       { nivel: 'reg', t: 'Reabrir las bocatomas por tramos, solo donde las muestras lo permiten', fx: { ani: 5, per: 3, con: 5, coo: 5 }, set: ['reapertura_tramos'] },
-      { nivel: 'nac', t: 'Financiar riego de emergencia y un apoyo a productores mientras se mide', fx: { con: 8, coo: 3, eco: 3 }, set: ['apoyo_prod'] }
+      { nivel: 'nac', t: 'Financiar riego de emergencia y un apoyo a productores mientras se mide', fx: { con: 8, coo: 3, eco: 3 }, set: ['apoyo_prod'] },
+      { mesa: 'mesa_datos', t: 'Muestreo conjunto de leche, forraje y agua que propuso la mesa, con un laboratorio acreditado y forraje de reemplazo pagado por el municipio', fx: { ani: 12, sab: 12, con: 5 }, set: ['muestreo_forraje', 'leche_muestra'] }
     ] },
 
   { id: 'n7b', fase: 3, date: 'Martes 22 de diciembre', place: 'humedal', vista: 'escena', real: ['rParal', 'rProt', 'rCEO', 'rGolf'],
@@ -565,7 +570,8 @@ const NODES = [
       { nivel: 'terreno', t: 'Armar una red de alerta comunitaria: vecinos y crianceros reportan color, olor o animales enfermos', fx: { sab: 8, con: 8 }, set: ['comunitario', 'cercania'] },
       { nivel: 'fisc', t: 'Ordenar la segunda barrera y suspender el riego con ácido como medida provisional', fx: { eco: 12, coo: 3, con: -3 }, set: ['barrera', 'sin_acido'] },
       { nivel: 'reg', t: 'Convocar a Sernageomin, SMA y DGA a un plan de deshielo con plazos', fx: { coo: 12, eco: 5 }, set: ['manejo_aguas'] },
-      { nivel: 'nac', t: 'Exigir a la empresa un plan de manejo de aguas como condición para reabrir', fx: { eco: 10, coo: 5, con: 3 }, set: ['manejo_aguas', 'garantias'] }
+      { nivel: 'nac', t: 'Exigir a la empresa un plan de manejo de aguas como condición para reabrir', fx: { eco: 10, coo: 5, con: 3 }, set: ['manejo_aguas', 'garantias'] },
+      { mesa: 'mesa_empresa', t: 'Llevar la propuesta de la mesa: monitoreo independiente del botadero y del estero, con vecinos presentes en cada muestreo', fx: { sab: 12, con: 10, eco: 3 }, set: ['seguimiento'] }
     ] },
 
   { id: 'n8a', fase: 4, date: 'Lunes 28 de diciembre', place: 'feria', vista: 'escena', hipotetico: true, real: ['rSabian'],
@@ -598,7 +604,8 @@ const NODES = [
       { nivel: 'terreno', t: 'Llevar a la mesa los testimonios de crianceros, trabajadores y regantes', fx: { con: 10, coo: 3 }, set: ['testimonios'] },
       { nivel: 'fisc', t: 'Condicionar la reapertura a cumplir cada medida, con fiscalización en terreno', fx: { eco: 8, con: 5 }, set: ['garantias', 'manejo_aguas'] },
       { nivel: 'reg', t: 'Pedir que la paralización se extienda hasta medir agua limpia en tres puntos del río', fx: { eco: 8, per: 3, con: 3, coo: -3 }, set: ['paralizar', 'manejo_aguas'] },
-      { nivel: 'nac', t: 'Anunciar la reapertura con plan de empleo, fondo de reparación y monitoreo independiente', fx: { eco: 3, con: 5, per: 3, coo: 5 }, set: ['garantias', 'reparacion'] }
+      { nivel: 'nac', t: 'Anunciar la reapertura con plan de empleo, fondo de reparación y monitoreo independiente', fx: { eco: 3, con: 5, per: 3, coo: 5 }, set: ['garantias', 'reparacion'] },
+      { mesa: 'mesa_comunidad', t: 'Proponer lo que acordó la mesa: reapertura por tramos, con metas de calidad del agua y vigilancia Una Salud en cada tramo', fx: { coo: 10, eco: 5, con: 8 }, set: ['reapertura_tramos', 'vig_perm'] }
     ] },
 
   { id: 'n8', fase: 4, date: 'Martes 29 de diciembre', place: 'municipio', vista: 'mapa', hipotetico: true,
@@ -759,7 +766,7 @@ function clamp(v) { return Math.max(0, Math.min(100, v)); }
 function apply(st, fx) { for (const k in fx) st.ind[k] = clamp(st.ind[k] + fx[k]); }
 function fxOf(o, st) { return typeof o.fx === 'function' ? o.fx(st) : (o.fx || {}); }
 const NIVELES = { terreno: 'Terreno', fisc: 'Fiscalización', reg: 'Regional', nac: 'Nacional' };
-const visibles = (n, st) => n.opts.map((o, i) => ({ o, i })).filter(x => !x.o.nivel || x.o.nivel === st.nivel);
+const visibles = (n, st) => n.opts.map((o, i) => ({ o, i })).filter(x => (!x.o.nivel || x.o.nivel === st.nivel) && (!x.o.mesa || has(st, x.o.mesa)));
 /* Dificultad: fácil = un cargo fijo; medio y difícil = el cargo rota por fase; difícil además tiene tiempo para decidir */
 const ROTACION = { 1: 'terreno', 2: 'fisc', 3: 'reg', 4: 'nac' };
 function newState(nivel, modo) { return { ind: { ...START }, flags: [], node: 'n0', path: [], seen: [], end: null, nivel: nivel || 'terreno', modo: modo || 'facil' }; }
@@ -782,11 +789,31 @@ function choose(st, i) { const n = NODES.find(x => x.id === st.node); return cho
 /* Dificultad «difícil»: si se acaba el tiempo, el equipo no decide */
 const SIN_DECIDIR = { t: 'Se acabó el tiempo: el equipo no alcanzó a decidir', fx: { con: -5, coo: -5 }, set: ['sin_decidir'], tiempo: true };
 function noDecidir(st) { return chooseOpt(st, SIN_DECIDIR); }
+
+/* Primera sesión de la mesa Una Salud (decisión del juego, hipotética). Se decide una vez, al formarse la mesa. */
+const MESA_DEC = {
+  ask: 'Primera sesión de la mesa: ¿qué va a priorizar la mesa en su plan de trabajo?',
+  opts: [
+    { t: 'Agua primero: asegurar agua de bebida para personas y animales en los sectores sin riego', fx: { per: 5, ani: 8 }, set: ['mesa_agua'], abre: 'Más adelante podrás activar un plan de aviso y agua para animales (19 de diciembre).' },
+    { t: 'Datos primero: un plan de muestreo conjunto de agua, suelo, forraje, leche y animales', fx: { sab: 10 }, set: ['mesa_datos'], abre: 'Más adelante podrás impulsar un muestreo conjunto de leche, forraje y agua (22 de diciembre).' },
+    { t: 'Exigir a la empresa: monitoreo independiente y un plan de reparación con plazos', fx: { coo: 5, eco: 3 }, set: ['mesa_empresa'], abre: 'Más adelante podrás pedir un monitoreo independiente del botadero y del estero (24 de diciembre).' },
+    { t: 'La comunidad primero: una sola vocería y acuerdos con vecinos y regantes antes de cada medida', fx: { con: 10 }, set: ['mesa_comunidad'], abre: 'Más adelante podrás proponer una reapertura por tramos acordada con la comunidad (29 de diciembre).' }
+  ]
+};
+const mesaPendiente = st => !st.end && has(st, 'mesa') && !st.mesaHecha;
+function decidirMesa(st, i) {
+  const o = MESA_DEC.opts[i]; st.mesaHecha = true;
+  apply(st, o.fx); (o.set || []).forEach(f => st.flags.push(f));
+  const prev = st.path.filter(p => !p.ev).slice(-1)[0];
+  st.path.push({ node: 'mesa', date: prev ? prev.date : '', ask: MESA_DEC.ask, a: o.t, mesaDec: true, cargo: st.nivel });
+  return o;
+}
+
 function chooseOpt(st, o) {
   const idx = NODES.findIndex(x => x.id === st.node), n = NODES[idx];
   apply(st, fxOf(o, st));
   (o.set || []).forEach(f => st.flags.push(f));
-  st.path.push({ node: n.id, date: n.date, ask: n.ask, a: o.t, nivel: o.nivel || '', cargo: st.nivel, tiempo: !!o.tiempo });
+  st.path.push({ node: n.id, date: n.date, ask: n.ask, a: o.t, nivel: o.nivel || '', mesa: !!o.mesa, cargo: st.nivel, tiempo: !!o.tiempo });
   const evs = EVENTS.filter(e => e.after === n.id && e.when(st));
   evs.forEach(e => { apply(st, e.fx); (e.set || []).forEach(f => st.flags.push(f)); st.seen.push(e.id); st.path.push({ node: e.id, ev: true, a: e.lines[0].x }); });
   st.end = endCheck(st, false);
@@ -1082,8 +1109,84 @@ function mapa(cv,st,mide,tort){if(!cv||!cv.getContext)return;x=cv.getContext('2d
  const still=typeof requestAnimationFrame!=='function'||(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches);
  if(still){mapFrame(0,st,mide,tort);return;}
  const tick=ts=>{if(cv.isConnected===false){mloop=0;return;}mapFrame(Math.floor(ts/120),st,mide,tort);mloop=requestAnimationFrame(tick);};mloop=requestAnimationFrame(tick);}
+
+/* ---------- escenas especiales (reconstrucciones en pixel art) ---------- */
+let cloop=0;
+const mini=(a,b,shirt,skin,hair,leg,arm)=>{R(a-1,b-1,6,12,OUT);R(a,b,4,3,skin);R(a,b,4,1,hair);R(a,b+3,4,4,shirt);R(a,b+7,4,2,'#2b3550');
+ if(leg){R(a,b+9,1,1,'#1b1b22');R(a+3,b+9,1,1,'#1b1b22');}else{R(a+1,b+9,1,1,'#1b1b22');R(a+2,b+9,1,1,'#1b1b22');}if(arm){R(a-1,b+1,1,3,skin);}};
+const PAL=[['#c8412f','#d9a47e','#3a2a1f'],['#2f7d4f','#b8805a','#222222'],['#2d5f9a','#e4b894','#a2622e'],['#7a4fa0','#c98d68','#2a1c14'],['#e57a1e','#8d5a3b','#1f1a17'],['#3f7a4f','#f1c9a5','#5a3b26'],['#c7563a','#c08a62','#cfc8bd'],['#5a5f6e','#d8a07a','#3a2418']];
+function skyMix(k,top,bot){R(0,48,192,20,mixc(top,bot,1));for(let i=0;i<8;i++)R(0,i*7,192,7,mixc(top,bot,i/7*0.9+k*0.1));}
+function mixc(a,b,k){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);const m=(s)=>Math.round(((A>>s)&255)*(1-k)+((B>>s)&255)*k);return 'rgb('+m(16)+','+m(8)+','+m(0)+')';}
+function protesta(T){const t=Math.floor(T*8);const night=T>=9&&T<14,day2=T>=14;
+ if(day2)skyMix(0,'#9fc3e6','#f2d9b2');else if(night)skyMix(0,'#2b3157','#c9744a');else skyMix(0,'#6fa6da','#f2d0a0');
+ mts();
+ /* edificios de Las Condes */
+ R(0,40,192,30,'#51597a');[[6,26],[30,34],[150,30],[172,22]].forEach(([a,h])=>{R(a,70-h,18,h,'#454d68');for(let y=72-h;y<68;y+=4)for(let k=0;k<4;k++)R(a+2+k*4,y,2,2,((a+y+k)%3)?'#6c7898':'#f2d98a');});
+ /* torre de oficinas de vidrio (sin logo) */
+ R(62,10,70,62,'#3c5f80');R(62,10,70,2,'#9cc6e4');for(let y=14;y<70;y+=5)for(let x=65;x<130;x+=6)R(x,y,4,3,((x+y+(t>>4))%7)?'#5f8fb5':'#bfe3f7');R(90,58,14,14,'#2b3550');R(92,60,4,12,'#9cc6e4');R(98,60,4,12,'#9cc6e4');
+ /* calle */
+ R(0,72,192,36,'#6b6f7e');R(0,72,192,2,'#8a8f9e');for(let i=0;i<192;i+=18)R(i,92,10,1,'#c9c9c9');
+ if(!day2){
+  /* multitud: llega entre 0 y 4 s */
+  const n=Math.min(27,Math.floor(T*9));
+  for(let q=0;q<n;q++){const row=q%3,col=Math.floor(q/3);const gx=8+col*16+row*5,gy=76+row*8;const arr=Math.max(0,1-(T*9-q)/8);const px=Math.round(gx-arr*60);
+   const p=PAL[q%PAL.length];const jump=T>4&&((t+q*3)%8<2)?1:0;mini(px,gy-jump,p[0],p[1],p[2],arr>0?(t+q)%2:0,T>4&&q%4===0);
+   if(T>4&&q%3===0){const sx=px-1,sy=gy-8-jump;R(sx+2,sy+4,1,5,'#7a5634');R(sx-1,sy,8,5,OUT);R(sx,sy+1,6,3,q%2?'#f4efe6':'#ffd166');R(sx+1,sy+2,4,1,q%2?'#2f6f8f':'#c8412f');}}
+  /* lienzo */
+  if(T>4.5){R(70,64,52,9,OUT);R(71,65,50,7,'#f4efe6');R(72,66,48,1,'#4fb7e8');R(72,70,48,1,'#4fb7e8');R(70,73,1,6,'#7a5634');R(121,73,1,6,'#7a5634');}
+  /* barricada y humo */
+  if(T>9){R(150,84,22,6,OUT);R(151,85,20,4,'#5a4a3a');R(153,83,3,2,'#7a6a5a');R(163,83,4,2,'#7a6a5a');const fl=(t>>1)%2;R(156,80+fl,3,4,'#e8573f');R(160,79-fl,3,5,'#f2a03a');R(158,81,2,2,'#ffd166');
+   for(let k=0;k<10;k++){const age=((t+k*5)%40);R(158+Math.round(Math.sin((k+age)/4)*3)+(age>>3),78-age,3+(age>>4),2,age<20?'#8a8f9e':'#b3b7c2');}}
+  /* furgón policial con balizas */
+  if(T>10.5){const vx=Math.max(164,Math.round(164+(12-T)*40));R(vx-1,91,30,13,OUT);R(vx,92,28,10,'#3f6f4f');R(vx,100,28,2,'#2b4a36');R(vx+1,94,6,4,'#9cc6e4');R(vx+10,94,14,3,'#e9eef2');R(vx+3,103,5,3,'#111');R(vx+20,103,5,3,'#111');const b=(t>>1)%2;R(vx+8,90,4,2,b?'#2f6fe8':'#e8573f');R(vx+14,90,4,2,b?'#e8573f':'#2f6fe8');}
+ } else {
+  /* a la mañana siguiente: vallas */
+  for(let x=4;x<188;x+=2)R(x,72,1,10,'#9aa3ad');R(4,72,184,1,'#c3cad2');R(4,77,184,1,'#c3cad2');R(4,81,184,1,'#c3cad2');
+  for(let k=0;k<6;k++){const a=((t*2+k*40)%220)-20;R(a,96,3,1,'#c9c9c9');}
+  const px=((t*1.5)%230)-20;mini(Math.round(px),88,'#5a5f6e','#d8a07a','#3a2418',(t>>1)%2,0);}
+}
+function ceo(T){const t=Math.floor(T*8);
+ const eve=T>=11;if(eve)skyMix(0,'#3b4a7a','#e9a26a');else skyMix(0,'#7fb3e3','#f2e0b8');
+ mts();R(0,64,192,44,'#7f8a73');R(0,74,192,14,'#5c6170');for(let i=0;i<192;i+=14)R(i,80,8,1,'#e9e9e9');
+ /* terminal */
+ R(120,44,72,22,'#c9ced6');R(120,44,72,3,'#8a93a3');for(let x=124;x<190;x+=7)R(x,50,5,10,'#5f8fb5');
+ /* avión: baja y aterriza */
+ const land=Math.min(1,T/5);const ax=Math.round(-50+land*120),ay=Math.round(18+land*50);const taxi=T>5?Math.min(30,(T-5)*10):0;const px=ax+Math.round(taxi);
+ const pl=(a,b)=>{R(a-1,b-1,44,9,OUT);R(a,b,42,7,'#eef1f4');R(a,b+5,42,2,'#c9ced6');R(a+40,b+1,4,4,'#eef1f4');R(a+2,b-5,6,6,'#2d5f9a');R(a+14,b+5,14,3,'#aeb6c2');for(let k=0;k<7;k++)R(a+10+k*4,b+2,2,2,'#5f8fb5');R(a+38,b+2,3,2,'#2b3550');};
+ pl(px,ay);
+ /* escalera y figura de espaldas, pequeña y sin rostro */
+ if(T>8){const sx=px+30,sy=ay+7;for(let k=0;k<5;k++)R(sx+k*2,sy+k*2,3,1,'#8a93a3');R(sx+1,sy,1,11,'#6b7380');
+  const d=Math.min(1,(T-8.5)/2.5);const d2=T>11?Math.min(1,(T-11)/1.5):0;const fx=Math.round(sx+2+d*10+d2*10),fy=Math.round(sy-6+d*10);
+  if(T>8.5){R(fx-1,fy-1,5,11,OUT);R(fx,fy,3,2,'#4a3a2e');R(fx,fy+2,3,5,'#1f2433');R(fx,fy+7,3,2,'#1f2433');}}
+ /* prensa con cámaras y flashes */
+ if(T>9.5){for(let q=0;q<5;q++){const gx=154+q*8,gy=70;const p=PAL[(q+2)%PAL.length];mini(gx,gy,p[0],p[1],p[2],0,1);R(gx-3,gy+1,3,2,'#222');if(((t+q*5)%11)===0){R(gx-4,gy-1,5,5,'#ffffff');R(gx-6,gy+1,9,1,'#fff7c2');}}
+  if(T>12){R(136,54,16,8,'#fff');R(140,62,3,2,'#fff');const dd=(t>>2)%4;for(let i=0;i<3;i++)R(139+i*4,57,2,2,i<dd?'#1c2240':'#c9cfdc');}}
+}
+
+function mesaScene(T){const t=Math.floor(T*8);
+ R(0,0,192,108,'#c9b99a');R(0,0,192,4,'#a8977a');for(let x=0;x<192;x+=24)R(x,4,1,60,'#bba98a');
+ /* ventana con cordillera */
+ R(150,10,36,26,OUT);R(151,11,34,24,'#9cc6e4');for(let i=0;i<34;i++){const h=Math.abs(((i+4)%16)-8);R(151+i,24+h*0.6|0,1,11-(h*0.6|0),'#8fa0bd');}R(151,30,34,5,'#8fae54');R(167,11,1,24,OUT);
+ /* pizarra */
+ R(14,8,126,40,OUT);R(15,9,124,38,'#f4f6f7');R(15,46,124,2,'#9aa3ad');R(60,48,30,1,'#7a8590');
+ const notas=[[19,12,'#ffd166'],[60,12,'#9be3a3'],[101,12,'#a9cfff'],[39,30,'#ffb3c1'],[80,30,'#d9c8ff']];
+ notas.forEach(([a,b,c],i)=>{if(T>3+i*2){R(a-1,b-1,34,14,'#b8bec6');R(a,b,32,12,c);R(a,b,32,1,sh(c,.85));}});
+ /* piso y mesa */
+ R(0,64,192,44,'#8a6f55');for(let x=0;x<192;x+=16)R(x,64,1,44,'#7d6449');
+ const gente=['val','tom','tu','efr',{piel:'#c78a62',pelo:'#222222',ropa:'#3f7a4f',peinado:'corto',extra:['chaleco']},{piel:'#e4b894',pelo:'#a2622e',ropa:'#2d5f9a',peinado:'bob',extra:['credencial']},{piel:'#d8a07a',pelo:'#3a2418',ropa:'#7a4fa0',peinado:'largo',extra:[]}];
+ const habla=Math.floor(T/1.6)%gente.length;
+ gente.forEach((k,i)=>{const px=16+i*24;spr(k,px,58,{nod:((t+i*3)>>3)%2===1,blink:((t+i*7)%37)===0,talk:i===habla&&(t>>1)%2===0});});
+ R(8,74,176,4,OUT);R(9,75,174,3,'#6b4a30');R(9,75,174,1,'#8a6440');R(10,78,172,10,'#5a3e28');R(12,88,4,14,'#3d2a1b');R(176,88,4,14,'#3d2a1b');
+ for(let i=0;i<7;i++){const px=20+i*24;R(px,73,6,2,'#f4f4f2');if(i%2)R(px+8,72,3,3,'#e9eef2');}
+ const hp=16+habla*24;R(hp-2,46,16,9,OUT);R(hp-1,47,14,7,'#fff');R(hp+4,55,3,2,'#fff');const dd=(t>>2)%4;for(let j=0;j<3;j++)R(hp+1+j*4,50,2,2,j<dd?'#1c2240':'#c9cfdc');
+}
+function cinePx(cv,kind,onT){if(!cv||!cv.getContext)return;x=cv.getContext('2d');if(!x)return;x.imageSmoothingEnabled=false;
+ if(cloop&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(cloop);cloop=0;const f=kind==='ceo'?ceo:kind==='mesa'?mesaScene:protesta;
+ const still=typeof requestAnimationFrame!=='function'||(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+ if(still){f(16);onT&&onT(16);return;}
+ let s0=null;const tick=ts=>{if(s0===null)s0=ts;if(cv.isConnected===false){cloop=0;return;}const T=(ts-s0)/1000;f(T);onT&&onT(T);cloop=requestAnimationFrame(tick);};cloop=requestAnimationFrame(tick);}
 const setTu=pj=>{TU={piel:pj.piel,pelo:pj.pelo,ropa:pj.ropa,peinado:pj.peinado==='gorro'?'gorro':pj.peinado,gorro:'#2f6f8f',extra:['credencial']};};
-return {draw,setTu,mapa,MP};
+return {draw,setTu,mapa,MP,cinePx};
 })();
 
 
@@ -1182,7 +1285,25 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify({st,ui}));}catch(e){
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.st&&d.ui&&NODES.some(n=>n.id===d.st.node))return d;}catch(e){}return null;}
 function fresh(){const pj=ui&&ui.pj;st=startState(pj?nivelPJ(pj):'terreno',pj&&pj.modo||'facil');ui={stage:pj?'intro2':'intro',ri:0,li:0,last:null,pj};}
 const node=()=>NODES.find(n=>n.id===st.node);
-const entrada0=()=>{const n=node();return CINE[n.id]?'video':(n.real&&n.real.length?'noticia':'linea');};
+const PXC={
+ n7:{kind:'protesta',titulo:'21 de diciembre: protestas en Santiago',fx:()=>'Fuentes: '+SRC.ltProtesta.t+'; '+SRC.cnnProtesta.t+'.',caps:[
+  [0,'Lunes 21 de diciembre. En la mañana hubo una protesta frente al Ministerio del Medio Ambiente.'],
+  [4,'En la tarde, unas 600 personas, según Carabineros, se reunieron frente a las oficinas de Anglo American en Las Condes.'],
+  [9,'Hubo barricadas y daños en Las Condes, Providencia y Santiago. Nueve personas fueron detenidas y cuatro tuvieron lesiones leves.'],
+  [14,'Al día siguiente, los edificios del ministerio y de la empresa amanecieron con vallas.']]},
+ mesa:{kind:'mesa',titulo:'Primera sesión de la mesa Una Salud',fx:()=>'Escena del juego: la mesa y sus integrantes son inventados.',notas:['Agua para los animales','Aviso a regantes y APR','Muestreo conjunto','Monitoreo independiente','Reapertura por tramos'],caps:[
+  [0,'La mesa se reúne por primera vez: salud humana y animal, medio ambiente, agricultura, la sanitaria, crianceros y vecinos en la misma sala.'],
+  [4,'Cada integrante cuenta lo que ve desde su lugar: pacientes, animales, agua y cultivos. De la discusión salen propuestas.'],
+  [9,'Ahora la mesa tiene que decidir qué priorizar. Lo que elija abre una «Propuesta de la mesa» más adelante.']]},
+ n7b:{kind:'ceo',titulo:'22 de diciembre: llega el CEO de Anglo American',fx:()=>'Fuente: '+SRC.ciper22.t+'.',caps:[
+  [0,'Martes 22 de diciembre. El CEO mundial de Anglo American, Duncan Wanblad, llega a Chile convocado por el Gobierno.'],
+  [8,'Según CIPER, ofreció disculpas por la emergencia.'],
+  [12,'La Fiscalía Oriente coordina su declaración y prepara citaciones a otros altos cargos de la empresa.']]}
+};
+const NOTAPOS=[[19,12],[60,12],[101,12],[39,30],[80,30]];
+function pxCine(id){const c=PXC[id];const el=$('stage');el.innerHTML='<canvas width="192" height="108" role="img" aria-label="'+esc(c.titulo)+'"></canvas><span class="when">'+esc(c.titulo)+'</span>'+(c.kind==='protesta'?'<span class="pban" id="pBan">¡Agua limpia para el Mapocho!</span>':'')+(c.notas?c.notas.map((x,i)=>'<span class="pnota" id="pN'+i+'" style="left:'+(NOTAPOS[i][0]/1.92).toFixed(1)+'%;top:'+(NOTAPOS[i][1]/1.08).toFixed(1)+'%">'+esc(x)+'</span>').join(''):'')+'<div class="cap" id="cCap"></div>';
+ const cap=el.querySelector('#cCap'),ban=el.querySelector('#pBan');let last=-1;PX.cinePx(el.querySelector('canvas'),c.kind,T=>{if(ban)ban.style.opacity=(T>4.5&&T<14)?'1':'0';if(c.notas)c.notas.forEach((x,i)=>{const e=el.querySelector('#pN'+i);if(e)e.style.opacity=T>3+i*2?'1':'0';});let ci=0;c.caps.forEach((cp,i)=>{if(T>=cp[0])ci=i;});if(ci!==last){last=ci;cap.innerHTML=esc(c.caps[ci][1])+(ci===c.caps.length-1?'<small>'+esc(c.fx())+'</small>':'');}});}
+const entrada0=()=>{const n=node();return (CINE[n.id]||PXC[n.id])?'video':(n.real&&n.real.length?'noticia':'linea');};
 const entrada=()=>{const n=node();if(st.modo!=='facil'){ui.rolVisto=ui.rolVisto||[];if(!ui.rolVisto.includes(n.fase)){ui.rolVisto.push(n.fase);return 'rol';}}return entrada0();};
 const lines=()=>node().lines.filter(l=>!l.if||l.if(st));
 const srcs=ks=>(ks||[]).map(k=>SRC[k]?'<a href="'+esc(SRC[k].u)+'" target="_blank" rel="noopener">'+esc(SRC[k].t)+'</a>':'').filter(Boolean).join(' · ');
@@ -1191,7 +1312,7 @@ function metT(){if(typeof METALES==='undefined')return '';return '<div style="ov
 function fxLine(fx){const p=[];IND.forEach(i=>{const v=fx&&fx[i.k];if(v)p.push('<span class="delta '+(v>0?'up':'dn')+'">'+i.n+' '+(v>0?'+':'−')+Math.abs(v)+'</span>');});return p.join(' · ')||'<span class="fx">Sin cambios en los indicadores</span>';}
 
 /* ---------- barra de etapas ---------- */
-function etapas(){const idx=NODES.findIndex(n=>n.id===st.node);const done=st.end?st.path.filter(p=>!p.ev).length:idx;const cur=st.end?null:node();
+function etapas(){const idx=NODES.findIndex(n=>n.id===st.node);const done=st.end?st.path.filter(p=>!p.ev&&!p.mesaDec).length:idx;const cur=st.end?null:node();
  let o='<div class="etop"><b>'+(st.end?'Fin del recorrido':esc(FN[cur.fase]))+(ui.stage!=='intro'&&ui.stage!=='intro2'?' · '+esc(MODOS[st.modo||'facil'][0])+(st.modo!=='facil'?' · '+esc(ROLC[st.nivel]):''):'')+'</b><span>'+(st.end?'Llegaste a la estación '+done+' de '+NODES.length+' · <b class="pct">'+Math.round(100*done/NODES.length)+' %</b>':'Estación '+(idx+1)+' de '+NODES.length+' · faltan '+(NODES.length-idx-1)+' · <b class="pct">'+Math.round(100*idx/NODES.length)+' %</b>')+'</span></div><div class="metro" role="img" aria-label="Avance: estación '+(st.end?done:idx+1)+' de '+NODES.length+'">';
  NODES.forEach((n,i)=>{const nx=NODES[i+1];const cls=i<done?'ok':(i===idx&&!st.end)?'now':'';o+='<div class="est '+cls+(!nx||i===0||nx.fase!==n.fase?' comb':'')+'" style="--c:'+LC[n.fase]+'" title="'+esc(n.date)+'"><span class="dot"></span>'+(nx?'<span class="tramo" style="--c2:'+LC[nx.fase]+'"></span>':'')+'</div>';});
  o+='</div><div class="mleg">'+[1,2,3,4].map(f=>'<span><i style="background:'+LC[f]+'"></i>'+esc(FN[f].replace(/^Fase (\d) · /,'$1 · '))+'</span>').join('')+'</div>';
@@ -1228,6 +1349,8 @@ function render(){etapas();inds(ui.prevInd);const b=$('box');
  if(ui.stage==='fin'){finScreen();return;}
  const n=node();
  if(ui.stage==='rol'){applyPJ();pxScene(n.place,'tu','<span class="when">'+esc(FN[n.fase])+'</span>');b.innerHTML='<div class="real" style="border-color:#c49aff"><div class="k" style="color:#c49aff">Cambio de rol · '+esc(FN[n.fase])+'</div><div class="txt" style="margin:6px 0 0">Desde ahora estás en el nivel <b>'+esc(ROLN[st.nivel])+'</b>. Las decisiones marcadas con ★ son propias de este nivel.</div></div><div class="row"><button class="go" id="bNext">Seguir</button></div>';$('bNext').onclick=()=>{ui.stage=entrada0();ui.ri=0;ui.li=0;save();render();};$('bNext').focus();return;}
+ if(ui.stage==='video'&&PXC[n.id]&&!CINE[n.id]){b.innerHTML='<div class="who">'+esc(PXC[n.id].titulo)+'</div><p class="note">Reconstrucción animada en pixel art de lo que informó la prensa. No es una grabación real, y las personas no son retratos de nadie.</p><div class="row"><button class="go" id="bNext">Continuar</button><button class="ghost" id="bReplay">Ver de nuevo</button></div>';
+  pxCine(n.id);$('bReplay').onclick=()=>pxCine(n.id);$('bNext').onclick=()=>{ui.stage=n.real&&n.real.length?'noticia':'linea';ui.ri=0;ui.li=0;save();render();};return;}
  if(ui.stage==='video'){b.innerHTML='<div class="who">'+esc(CINE[n.id].titulo)+'</div><p class="note">Reconstrucción animada de lo que informaron las autoridades. No es una grabación real.</p><div class="row"><button class="go" id="bNext">Continuar</button><button class="ghost" id="bReplay">Ver de nuevo</button></div>';
   cine(n.id);$('bReplay').onclick=()=>cine(n.id);$('bNext').onclick=()=>{cancelAnimationFrame(cineRAF);ui.stage=n.real&&n.real.length?'noticia':'linea';ui.ri=0;ui.li=0;save();render();};return;}
  if(ui.stage==='noticia'){const r=REAL[n.real[ui.ri]];stage('narr');
@@ -1237,28 +1360,31 @@ function render(){etapas();inds(ui.prevInd);const b=$('box');
   b.innerHTML='<div class="dlgw">'+retrato(l.w)+'<div>'+(l.w==='narr'?'':'<div class="who">'+esc(p.n)+'<span class="role">'+esc(p.r)+'</span></div>')+'<div class="txt"'+(l.w==='narr'?' style="font-style:italic;color:var(--mute)"':'')+'>'+esc(l.x)+'</div><div class="row"><button class="go" id="bNext">'+(ui.li<L.length-1?'Seguir':'Decidir')+'</button></div>';
   $('bNext').onclick=()=>{ui.li++;if(ui.li>=L.length)ui.stage='decidir';save();render();};$('bNext').focus();return;}
  if(ui.stage==='decidir'){stage('tu');clearInterval(window._vt);const vis=visibles(n,st);let L=0;
-  b.innerHTML=(st.modo==='dificil'?'<div class="timer"><span id="tTxt"></span><div class="bar"><i id="tBar"></i></div></div>':'')+'<div class="ask">'+esc(n.ask)+'</div><div class="ch">'+vis.map(({o,i})=>'<button data-i="'+i+'"'+(o.nivel?' class="nv"':'')+'><span class="l">'+(o.nivel?'★':'ABCDEF'[L++])+'</span><span>'+(o.nivel?'<span class="nvb">Por tu cargo</span> ':'')+esc(o.t)+'</span></button>').join('')+'</div>';
+  b.innerHTML=(st.modo==='dificil'?'<div class="timer"><span id="tTxt"></span><div class="bar"><i id="tBar"></i></div></div>':'')+'<div class="ask">'+esc(n.ask)+'</div><div class="ch">'+vis.map(({o,i})=>'<button data-i="'+i+'"'+(o.nivel?' class="nv"':o.mesa?' class="ms"':'')+'><span class="l">'+(o.nivel?'★':o.mesa?'◆':'ABCDEF'[L++])+'</span><span>'+(o.nivel?'<span class="nvb">Por tu cargo</span> ':o.mesa?'<span class="msb">Propuesta de la mesa</span> ':'')+esc(o.t)+'</span></button>').join('')+'</div>';
   b.querySelectorAll('[data-i]').forEach(btn=>btn.onclick=()=>{clearInterval(window._vt);pick(+btn.dataset.i);});
   if(st.modo==='dificil'){const t0=Date.now()-((ui.tGastado||0)*1000);const tick=()=>{const left=Math.max(0,TIEMPO-(Date.now()-t0)/1000);ui.tGastado=TIEMPO-left;const tx=$('tTxt'),tb=$('tBar');if(tx)tx.textContent='Tiempo para decidir: '+Math.ceil(left)+' s';if(tb){tb.style.width=(100*left/TIEMPO)+'%';tb.style.background=left<15?'var(--bad)':'var(--acc)';}if(left<=0){clearInterval(window._vt);sinTiempo();}};tick();window._vt=setInterval(tick,250);}
   return;}
- if(ui.stage==='resultado'){const r=ui.last;stage('narr');
+ if(ui.stage==='resultado'){const r=ui.last;if(r.mesa)pxCine('mesa');else stage('narr');
   let o='<div class="who">'+(r.t===SIN_DECIDIR.t?'Sin decisión':'Elegiste')+'</div><div class="txt">'+esc(r.t)+'</div><div>'+(r.fxd?'<span class="fx">'+esc(r.fxd)+'</span>':fxLine(r.fx))+'</div>';
   if(r.ficha)o+=fichaHTML(r.ficha);
   (r.evs||[]).forEach(e=>{o+='<div class="ev"><div class="k">Suceso</div>'+e.lines.map(l=>'<div>'+(l.w==='narr'?'':'<b>'+esc((PEOPLE[l.w]||{}).n)+':</b> ')+esc(l.x)+'</div>').join('')+'<div style="margin-top:6px">'+fxLine(e.fx)+'</div></div>';});
+  if(mesaPendiente(st)){o+='<div class="ev" style="border-color:#3f8f6a"><div class="k">Primera sesión de la mesa</div><div class="ask">'+esc(MESA_DEC.ask)+'</div><div class="ch">'+MESA_DEC.opts.map((x,i)=>'<button class="ms" data-m="'+i+'"><span class="l">'+'ABCD'[i]+'</span><span>'+esc(x.t)+'<br><small class="fx">'+esc(x.abre)+'</small></span></button>').join('')+'</div></div>';
+   b.innerHTML=o;b.querySelectorAll('[data-m]').forEach(btn=>btn.onclick=()=>{const prev={...st.ind};const x=decidirMesa(st,+btn.dataset.m);ui.mesaElegida={t:x.t,fx:x.fx,abre:x.abre};ui.prevInd=prev;save();render();});return;}
+  if(ui.mesaElegida&&r.mesa){const m=ui.mesaElegida;o+='<div class="ev" style="border-color:#3f8f6a"><div class="k">La mesa priorizó</div><div>'+esc(m.t)+'</div><div style="margin-top:6px">'+fxLine(m.fx)+'</div><div class="note">'+esc(m.abre)+'</div></div>';}
   o+='<div class="row" style="margin-top:12px"><button class="go" id="bNext">'+(st.end?'Ver el final':'Continuar')+'</button></div>';
-  b.innerHTML=o;$('bNext').onclick=()=>{ui.prevInd=null;if(st.end){ui.stage='fin';}else{ui.stage=entrada();ui.ri=0;ui.li=0;}save();render();window.scrollTo({top:0,behavior:'smooth'});};$('bNext').focus();}
+  b.innerHTML=o;$('bNext').onclick=()=>{ui.prevInd=null;ui.mesaElegida=null;if(st.end){ui.stage='fin';}else{ui.stage=entrada();ui.ri=0;ui.li=0;}save();render();window.scrollTo({top:0,behavior:'smooth'});};$('bNext').focus();}
 }
 function sinTiempo(){const prev={...st.ind};const before=st.seen.length;noDecidir(st);const evIds=st.seen.slice(before);ui.tGastado=0;ui.last={t:SIN_DECIDIR.t,fx:SIN_DECIDIR.fx,fxd:'',ficha:'',evs:evIds.map(id=>EVENTS.find(e=>e.id===id)).filter(Boolean)};ui.prevInd=prev;ui.stage='resultado';save();render();}
 function pick(i){ui.tGastado=0;const n=node(),o=n.opts[i],prev={...st.ind};const fx=fxOf(o,st);
  const before=st.seen.length;choose(st,i);const evIds=st.seen.slice(before);
- ui.last={t:o.t,fx,fxd:o.fxd||'',ficha:o.ficha||'',evs:evIds.map(id=>EVENTS.find(e=>e.id===id)).filter(Boolean)};
+ ui.last={t:o.t,mesa:(o.set||[]).includes('mesa'),fx,fxd:o.fxd||'',ficha:o.ficha||'',evs:evIds.map(id=>EVENTS.find(e=>e.id===id)).filter(Boolean)};
  ui.prevInd=prev;ui.stage='resultado';
  if(o.ficha&&!(ui.fichas||[]).includes(o.ficha))ui.fichas=[...(ui.fichas||[]),o.ficha];
  save();render();}
 function finScreen(){const e=ENDINGS.find(x=>x.id===st.end);const t=TIPO[e.tipo]||['Final','#555'];
  if(node().vista==='mapa'){$('stage').innerHTML=mapa(st,node())+'<span class="when">Final</span>';mapaAnim();}else pxScene(node().place,'','<span class="when">Final</span>');
  const pasos=st.path.filter(p=>!p.ev);
- $('box').innerHTML='<div class="fin"><span class="tipo" style="background:'+t[1]+'">'+t[0]+'</span><h2>'+esc(e.t)+'</h2><p class="txt">'+esc(e.x)+'</p><p class="note">Por qué llegaste aquí: '+esc(e.cd)+'.</p><h3>Tu camino</h3><ol class="path">'+st.path.map(p=>p.ev?'<li style="list-style:none;margin-left:-20px" class="fx">Suceso: '+esc(p.a)+'</li>':'<li><b>'+esc(p.date)+':</b> '+esc(p.a)+(st.modo!=='facil'&&p.cargo?' <span class="fx">('+esc(ROLC[p.cargo])+')</span>':'')+(p.nivel?' <span class="nvb">★ cargo</span>':'')+'</li>').join('')+'</ol><p class="note">Dificultad: '+MODOS[st.modo||'facil'][0]+'. Decisiones tomadas: '+pasos.length+' de '+NODES.length+'. </p><p class="note" id="guardado">'+(st._guardada==='ok'?'Tu partida quedó guardada para tu profesor.':'')+'</p><div class="row"><button class="go" id="bAgain">Jugar otra vez</button></div></div>';
+ $('box').innerHTML='<div class="fin"><span class="tipo" style="background:'+t[1]+'">'+t[0]+'</span><h2>'+esc(e.t)+'</h2><p class="txt">'+esc(e.x)+'</p><p class="note">Por qué llegaste aquí: '+esc(e.cd)+'.</p><h3>Tu camino</h3><ol class="path">'+st.path.map(p=>p.ev?'<li style="list-style:none;margin-left:-20px" class="fx">Suceso: '+esc(p.a)+'</li>':'<li><b>'+esc(p.date)+':</b> '+esc(p.a)+(st.modo!=='facil'&&p.cargo?' <span class="fx">('+esc(ROLC[p.cargo])+')</span>':'')+(p.nivel?' <span class="nvb">★ cargo</span>':p.mesa?' <span class="msb">◆ mesa</span>':p.mesaDec?' <span class="msb">Decisión de la mesa</span>':'')+'</li>').join('')+'</ol><p class="note">Dificultad: '+MODOS[st.modo||'facil'][0]+'. Decisiones tomadas: '+pasos.filter(p=>!p.mesaDec).length+' de '+NODES.length+'. </p><p class="note" id="guardado">'+(st._guardada==='ok'?'Tu partida quedó guardada para tu profesor.':'')+'</p><div class="row"><button class="go" id="bAgain">Jugar otra vez</button></div></div>';
  $('bAgain').onclick=()=>{const f=ui.fichas,pj=ui.pj;fresh();ui.fichas=f;ui.pj=pj;st=startState(nivelPJ(pj),pj.modo||'facil');st._inicio=new Date().toISOString();ui.rolVisto=[];applyPJ();ui.stage=entrada();save();render();window.scrollTo({top:0,behavior:'smooth'});};
  if(!st._guardada&&window.VIBRA_GUARDAR){st._guardada='enviando';save();const pj=ui.pj||{};window.VIBRA_GUARDAR({simulador:'mapocho',version:'1.0',iniciada:st._inicio||new Date().toISOString(),final:st.end,indicadores:st.ind,camino:{modo:st.modo,nivel:st.nivel,profesion:rolPJ(pj),cargo:cargoPJ(pj),pasos:st.path}}).then(r=>{st._guardada=r.ok?'ok':'error';save();const g=$('guardado');if(g)g.textContent=r.ok?'Tu partida quedó guardada para tu profesor.':'No se pudo guardar la partida ('+r.motivo+').';});}
  try{const h=JSON.parse(localStorage.getItem(KEY+'-hist')||'[]');if(!h.some(x=>x.t===st._t)){st._t=Date.now();h.push({t:st._t,f:e.id});localStorage.setItem(KEY+'-hist',JSON.stringify(h.slice(-50)));save();}}catch(err){}}

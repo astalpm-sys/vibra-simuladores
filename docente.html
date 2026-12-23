@@ -352,7 +352,8 @@ const NODES = [
       { nivel: 'terreno', t: 'Avisar canal por canal a regantes y abrevaderos antes de que llegue la mancha', fx: { ani: 10, per: 3, con: 5 }, set: ['aviso_canales', 'cercania'] },
       { nivel: 'fisc', t: 'Pedir al Tribunal Ambiental que paralice la faena', fx: { eco: 10, coo: 3, con: 3 }, set: ['paralizar'] },
       { nivel: 'reg', t: 'Declarar alerta sanitaria y cerrar las bocatomas de inmediato', fx: { per: 10, ani: 8, con: -3 }, set: ['alerta_reg', 'bocatomas'] },
-      { nivel: 'nac', t: 'Decretar emergencia agrícola y movilizar camiones aljibe para personas y animales', fx: { ani: 8, per: 5, coo: 5, con: 3 }, set: ['emergencia'] }
+      { nivel: 'nac', t: 'Decretar emergencia agrícola y movilizar camiones aljibe para personas y animales', fx: { ani: 8, per: 5, coo: 5, con: 3 }, set: ['emergencia'] },
+      { mesa: 'mesa_agua', t: 'Activar el plan que acordó la mesa: aviso inmediato a regantes, APR y crianceros, y agua para los animales en 24 horas', fx: { per: 8, ani: 12, coo: 5, con: 5 }, set: ['aviso_canales', 'agua_alt'] }
     ] },
 
   { id: 'n6', fase: 3, date: 'Domingo 20 de diciembre', place: 'feria', vista: 'escena', real: ['r4'],
@@ -398,7 +399,8 @@ const NODES = [
       { nivel: 'terreno', t: 'Tomar muestras propias en los canales antes de abrir y compartirlas con los regantes', fx: { sab: 10, con: 8, ani: 3 }, set: ['muestras_canal', 'cercania'] },
       { nivel: 'fisc', t: 'Exigir una medición independiente del cese antes de cualquier reapertura', fx: { sab: 8, eco: 5, con: 3 }, set: ['cese_verificado'] },
       { nivel: 'reg', t: 'Reabrir las bocatomas por tramos, solo donde las muestras lo permiten', fx: { ani: 5, per: 3, con: 5, coo: 5 }, set: ['reapertura_tramos'] },
-      { nivel: 'nac', t: 'Financiar riego de emergencia y un apoyo a productores mientras se mide', fx: { con: 8, coo: 3, eco: 3 }, set: ['apoyo_prod'] }
+      { nivel: 'nac', t: 'Financiar riego de emergencia y un apoyo a productores mientras se mide', fx: { con: 8, coo: 3, eco: 3 }, set: ['apoyo_prod'] },
+      { mesa: 'mesa_datos', t: 'Muestreo conjunto de leche, forraje y agua que propuso la mesa, con un laboratorio acreditado y forraje de reemplazo pagado por el municipio', fx: { ani: 12, sab: 12, con: 5 }, set: ['muestreo_forraje', 'leche_muestra'] }
     ] },
 
   { id: 'n7b', fase: 3, date: 'Martes 22 de diciembre', place: 'humedal', vista: 'escena', real: ['rParal', 'rProt', 'rCEO', 'rGolf'],
@@ -432,7 +434,8 @@ const NODES = [
       { nivel: 'terreno', t: 'Armar una red de alerta comunitaria: vecinos y crianceros reportan color, olor o animales enfermos', fx: { sab: 8, con: 8 }, set: ['comunitario', 'cercania'] },
       { nivel: 'fisc', t: 'Ordenar la segunda barrera y suspender el riego con ácido como medida provisional', fx: { eco: 12, coo: 3, con: -3 }, set: ['barrera', 'sin_acido'] },
       { nivel: 'reg', t: 'Convocar a Sernageomin, SMA y DGA a un plan de deshielo con plazos', fx: { coo: 12, eco: 5 }, set: ['manejo_aguas'] },
-      { nivel: 'nac', t: 'Exigir a la empresa un plan de manejo de aguas como condición para reabrir', fx: { eco: 10, coo: 5, con: 3 }, set: ['manejo_aguas', 'garantias'] }
+      { nivel: 'nac', t: 'Exigir a la empresa un plan de manejo de aguas como condición para reabrir', fx: { eco: 10, coo: 5, con: 3 }, set: ['manejo_aguas', 'garantias'] },
+      { mesa: 'mesa_empresa', t: 'Llevar la propuesta de la mesa: monitoreo independiente del botadero y del estero, con vecinos presentes en cada muestreo', fx: { sab: 12, con: 10, eco: 3 }, set: ['seguimiento'] }
     ] },
 
   { id: 'n8a', fase: 4, date: 'Lunes 28 de diciembre', place: 'feria', vista: 'escena', hipotetico: true, real: ['rSabian'],
@@ -465,7 +468,8 @@ const NODES = [
       { nivel: 'terreno', t: 'Llevar a la mesa los testimonios de crianceros, trabajadores y regantes', fx: { con: 10, coo: 3 }, set: ['testimonios'] },
       { nivel: 'fisc', t: 'Condicionar la reapertura a cumplir cada medida, con fiscalización en terreno', fx: { eco: 8, con: 5 }, set: ['garantias', 'manejo_aguas'] },
       { nivel: 'reg', t: 'Pedir que la paralización se extienda hasta medir agua limpia en tres puntos del río', fx: { eco: 8, per: 3, con: 3, coo: -3 }, set: ['paralizar', 'manejo_aguas'] },
-      { nivel: 'nac', t: 'Anunciar la reapertura con plan de empleo, fondo de reparación y monitoreo independiente', fx: { eco: 3, con: 5, per: 3, coo: 5 }, set: ['garantias', 'reparacion'] }
+      { nivel: 'nac', t: 'Anunciar la reapertura con plan de empleo, fondo de reparación y monitoreo independiente', fx: { eco: 3, con: 5, per: 3, coo: 5 }, set: ['garantias', 'reparacion'] },
+      { mesa: 'mesa_comunidad', t: 'Proponer lo que acordó la mesa: reapertura por tramos, con metas de calidad del agua y vigilancia Una Salud en cada tramo', fx: { coo: 10, eco: 5, con: 8 }, set: ['reapertura_tramos', 'vig_perm'] }
     ] },
 
   { id: 'n8', fase: 4, date: 'Martes 29 de diciembre', place: 'municipio', vista: 'mapa', hipotetico: true,
@@ -626,7 +630,7 @@ function clamp(v) { return Math.max(0, Math.min(100, v)); }
 function apply(st, fx) { for (const k in fx) st.ind[k] = clamp(st.ind[k] + fx[k]); }
 function fxOf(o, st) { return typeof o.fx === 'function' ? o.fx(st) : (o.fx || {}); }
 const NIVELES = { terreno: 'Terreno', fisc: 'Fiscalización', reg: 'Regional', nac: 'Nacional' };
-const visibles = (n, st) => n.opts.map((o, i) => ({ o, i })).filter(x => !x.o.nivel || x.o.nivel === st.nivel);
+const visibles = (n, st) => n.opts.map((o, i) => ({ o, i })).filter(x => (!x.o.nivel || x.o.nivel === st.nivel) && (!x.o.mesa || has(st, x.o.mesa)));
 /* Dificultad: fácil = un cargo fijo; medio y difícil = el cargo rota por fase; difícil además tiene tiempo para decidir */
 const ROTACION = { 1: 'terreno', 2: 'fisc', 3: 'reg', 4: 'nac' };
 function newState(nivel, modo) { return { ind: { ...START }, flags: [], node: 'n0', path: [], seen: [], end: null, nivel: nivel || 'terreno', modo: modo || 'facil' }; }
@@ -649,11 +653,31 @@ function choose(st, i) { const n = NODES.find(x => x.id === st.node); return cho
 /* Dificultad «difícil»: si se acaba el tiempo, el equipo no decide */
 const SIN_DECIDIR = { t: 'Se acabó el tiempo: el equipo no alcanzó a decidir', fx: { con: -5, coo: -5 }, set: ['sin_decidir'], tiempo: true };
 function noDecidir(st) { return chooseOpt(st, SIN_DECIDIR); }
+
+/* Primera sesión de la mesa Una Salud (decisión del juego, hipotética). Se decide una vez, al formarse la mesa. */
+const MESA_DEC = {
+  ask: 'Primera sesión de la mesa: ¿qué va a priorizar la mesa en su plan de trabajo?',
+  opts: [
+    { t: 'Agua primero: asegurar agua de bebida para personas y animales en los sectores sin riego', fx: { per: 5, ani: 8 }, set: ['mesa_agua'], abre: 'Más adelante podrás activar un plan de aviso y agua para animales (19 de diciembre).' },
+    { t: 'Datos primero: un plan de muestreo conjunto de agua, suelo, forraje, leche y animales', fx: { sab: 10 }, set: ['mesa_datos'], abre: 'Más adelante podrás impulsar un muestreo conjunto de leche, forraje y agua (22 de diciembre).' },
+    { t: 'Exigir a la empresa: monitoreo independiente y un plan de reparación con plazos', fx: { coo: 5, eco: 3 }, set: ['mesa_empresa'], abre: 'Más adelante podrás pedir un monitoreo independiente del botadero y del estero (24 de diciembre).' },
+    { t: 'La comunidad primero: una sola vocería y acuerdos con vecinos y regantes antes de cada medida', fx: { con: 10 }, set: ['mesa_comunidad'], abre: 'Más adelante podrás proponer una reapertura por tramos acordada con la comunidad (29 de diciembre).' }
+  ]
+};
+const mesaPendiente = st => !st.end && has(st, 'mesa') && !st.mesaHecha;
+function decidirMesa(st, i) {
+  const o = MESA_DEC.opts[i]; st.mesaHecha = true;
+  apply(st, o.fx); (o.set || []).forEach(f => st.flags.push(f));
+  const prev = st.path.filter(p => !p.ev).slice(-1)[0];
+  st.path.push({ node: 'mesa', date: prev ? prev.date : '', ask: MESA_DEC.ask, a: o.t, mesaDec: true, cargo: st.nivel });
+  return o;
+}
+
 function chooseOpt(st, o) {
   const idx = NODES.findIndex(x => x.id === st.node), n = NODES[idx];
   apply(st, fxOf(o, st));
   (o.set || []).forEach(f => st.flags.push(f));
-  st.path.push({ node: n.id, date: n.date, ask: n.ask, a: o.t, nivel: o.nivel || '', cargo: st.nivel, tiempo: !!o.tiempo });
+  st.path.push({ node: n.id, date: n.date, ask: n.ask, a: o.t, nivel: o.nivel || '', mesa: !!o.mesa, cargo: st.nivel, tiempo: !!o.tiempo });
   const evs = EVENTS.filter(e => e.after === n.id && e.when(st));
   evs.forEach(e => { apply(st, e.fx); (e.set || []).forEach(f => st.flags.push(f)); st.seen.push(e.id); st.path.push({ node: e.id, ev: true, a: e.lines[0].x }); });
   st.end = endCheck(st, false);
@@ -700,7 +724,7 @@ function render(){const pend=perfiles.filter(p=>p.estado==='pendiente'&&p.rol===
  if(tab==='estudiantes'){const est=perfiles.filter(p=>p.rol==='estudiante');h+=est.length?'<div class="tw"><table><tr><th>Nombre</th><th>Curso</th><th>Estado</th><th>Partidas</th><th>Último final</th><th></th></tr>'+est.map(p=>{const ps=partidas.filter(x=>x.usuario===p.id);return '<tr><td>'+esc(p.nombre)+'<div class="note">'+esc(p.correo)+'</div></td><td>'+esc(p.curso||'')+'</td><td>'+esc(p.estado)+'</td><td>'+ps.length+'</td><td>'+(ps[0]?finTag(ps[0].final):'')+'</td><td>'+(ps.length?'<button class="ghost" data-f="'+p.id+'">Ver partidas</button> ':'')+(p.estado!=='aprobado'?'<button class="ok" data-a="'+p.id+'">Aprobar</button>':'<button class="no" data-x="'+p.id+'">Quitar acceso</button>')+'</td></tr>';}).join('')+'</table></div>':'<p class="note">Todavía no hay estudiantes registrados.</p>';}
  if(tab==='partidas'){const est=perfiles.filter(p=>partidas.some(x=>x.usuario===p.id));const lista=partidas.filter(x=>!filtro||x.usuario===filtro);
   h+='<div class="filters"><label>Estudiante<select id="fil"><option value="">Todos</option>'+est.map(p=>'<option value="'+p.id+'"'+(filtro===p.id?' selected':'')+'>'+esc(p.nombre)+'</option>').join('')+'</select></label><button class="ghost" id="csv">Descargar CSV</button></div>';
-  h+=lista.length?'<div class="tw"><table><tr><th>Terminó</th><th>Estudiante</th><th>Dificultad</th><th>Perfil</th><th>Decisiones</th><th>Final</th><th></th></tr>'+lista.map((x,i)=>{const c=x.camino||{};const pasos=(c.pasos||[]).filter(p=>!p.ev);return '<tr><td>'+fecha(x.terminada)+'</td><td>'+esc(nombre(x.usuario))+'</td><td>'+esc(MODO[c.modo]||'')+'</td><td>'+esc([c.profesion,c.cargo].filter(Boolean).join(' · '))+'</td><td>'+pasos.length+'</td><td>'+finTag(x.final)+'</td><td><button class="ghost" data-v="'+x.id+'">Ver camino</button></td></tr>';}).join('')+'</table></div>':'<p class="note">Todavía no hay partidas guardadas.</p>';}
+  h+=lista.length?'<div class="tw"><table><tr><th>Terminó</th><th>Estudiante</th><th>Dificultad</th><th>Perfil</th><th>Decisiones</th><th>Final</th><th></th></tr>'+lista.map((x,i)=>{const c=x.camino||{};const pasos=(c.pasos||[]).filter(p=>!p.ev&&!p.mesaDec);return '<tr><td>'+fecha(x.terminada)+'</td><td>'+esc(nombre(x.usuario))+'</td><td>'+esc(MODO[c.modo]||'')+'</td><td>'+esc([c.profesion,c.cargo].filter(Boolean).join(' · '))+'</td><td>'+pasos.length+'</td><td>'+finTag(x.final)+'</td><td><button class="ghost" data-v="'+x.id+'">Ver camino</button></td></tr>';}).join('')+'</table></div>':'<p class="note">Todavía no hay partidas guardadas.</p>';}
  if(tab==='resumen'){const n=partidas.length,est=new Set(partidas.map(x=>x.usuario)).size;const cnt={};partidas.forEach(x=>cnt[x.final]=(cnt[x.final]||0)+1);const max=Math.max(1,...Object.values(cnt));
   h+='<div class="kpis"><div class="kpi"><b>'+perfiles.filter(p=>p.rol==='estudiante'&&p.estado==='aprobado').length+'</b>estudiantes aprobados</div><div class="kpi"><b>'+est+'</b>han jugado</div><div class="kpi"><b>'+n+'</b>partidas terminadas</div></div><h2>Finales alcanzados</h2>'+ENDINGS.map(e=>{const v=cnt[e.id]||0;const t=TIPO[e.tipo]||['','#555'];return '<div class="barrow"><span>'+esc(e.t)+'</span><span class="b"><i style="width:'+(100*v/max)+'%;background:'+t[1]+'"></i></span><span>'+v+'</span></div>';}).join('')+'<p class="note">No hay finales buenos ni malos: el resumen sirve para conversar en clase qué decisiones llevaron a cada uno.</p>';}
  $('app').innerHTML=h;
@@ -714,9 +738,9 @@ function render(){const pend=perfiles.filter(p=>p.estado==='pendiente'&&p.rol===
  const csv=$('csv');if(csv)csv.onclick=descargar;}
 async function revisar(id,estado){const {error}=await sb.rpc('vibra_revisar',{p_id:id,p_estado:estado});if(error){alert('No se pudo guardar: '+error.message);return;}await cargar();}
 function verCamino(id){const x=partidas.find(p=>p.id===id);const c=x.camino||{};const e=ENDINGS.find(y=>y.id===x.final)||{t:x.final,x:''};
- $('dlgB').innerHTML='<h2 style="margin-top:0">'+esc(nombre(x.usuario))+' · '+finTag(x.final)+'</h2><p class="note">'+fecha(x.iniciada)+' a '+fecha(x.terminada)+' · Dificultad '+esc(MODO[c.modo]||'')+(c.profesion?' · '+esc(c.profesion):'')+'</p><p>'+esc(e.x)+'</p><h3>Indicadores al final</h3><p>'+IND.map(i=>esc(i.n)+': <b>'+((x.indicadores||{})[i.k]??'')+'</b>').join(' · ')+'</p><h3>Camino</h3><ol class="path">'+(c.pasos||[]).map(p=>p.ev?'<li class="ev">Suceso: '+esc(p.a)+'</li>':'<li><b>'+esc(p.date)+':</b> '+esc(p.a)+(p.cargo&&c.modo!=='facil'?' <span class="note">('+esc(NIVELES[p.cargo]||p.cargo)+')</span>':'')+(p.nivel?' <span class="tag" style="background:#4a3a7a">★ cargo</span>':'')+(p.tiempo?' <span class="tag" style="background:#6b1f16">sin tiempo</span>':'')+'</li>').join('')+'</ol>';$('dlg').showModal();}
+ $('dlgB').innerHTML='<h2 style="margin-top:0">'+esc(nombre(x.usuario))+' · '+finTag(x.final)+'</h2><p class="note">'+fecha(x.iniciada)+' a '+fecha(x.terminada)+' · Dificultad '+esc(MODO[c.modo]||'')+(c.profesion?' · '+esc(c.profesion):'')+'</p><p>'+esc(e.x)+'</p><h3>Indicadores al final</h3><p>'+IND.map(i=>esc(i.n)+': <b>'+((x.indicadores||{})[i.k]??'')+'</b>').join(' · ')+'</p><h3>Camino</h3><ol class="path">'+(c.pasos||[]).map(p=>p.ev?'<li class="ev">Suceso: '+esc(p.a)+'</li>':'<li><b>'+esc(p.date)+':</b> '+esc(p.a)+(p.cargo&&c.modo!=='facil'?' <span class="note">('+esc(NIVELES[p.cargo]||p.cargo)+')</span>':'')+(p.nivel?' <span class="tag" style="background:#4a3a7a">★ cargo</span>':'')+(p.mesa?' <span class="tag" style="background:#2f6f52">◆ mesa</span>':'')+(p.mesaDec?' <span class="tag" style="background:#2f6f52">decisión de la mesa</span>':'')+(p.tiempo?' <span class="tag" style="background:#6b1f16">sin tiempo</span>':'')+'</li>').join('')+'</ol>';$('dlg').showModal();}
 function descargar(){const rows=[['estudiante','correo','terminada','dificultad','profesion','cargo','final','decisiones','personas','animales','rio','confianza','datos','coordinacion']];
- partidas.filter(x=>!filtro||x.usuario===filtro).forEach(x=>{const c=x.camino||{},p=perfiles.find(y=>y.id===x.usuario)||{},i=x.indicadores||{};rows.push([p.nombre,p.correo,x.terminada,MODO[c.modo]||'',c.profesion||'',c.cargo||'',(ENDINGS.find(e=>e.id===x.final)||{}).t||x.final,(c.pasos||[]).filter(s=>!s.ev).length,i.per,i.ani,i.eco,i.con,i.sab,i.coo]);});
+ partidas.filter(x=>!filtro||x.usuario===filtro).forEach(x=>{const c=x.camino||{},p=perfiles.find(y=>y.id===x.usuario)||{},i=x.indicadores||{};rows.push([p.nombre,p.correo,x.terminada,MODO[c.modo]||'',c.profesion||'',c.cargo||'',(ENDINGS.find(e=>e.id===x.final)||{}).t||x.final,(c.pasos||[]).filter(s=>!s.ev&&!s.mesaDec).length,i.per,i.ani,i.eco,i.con,i.sab,i.coo]);});
  const txt='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download='vibra-partidas.csv';a.click();}
 init();
 }

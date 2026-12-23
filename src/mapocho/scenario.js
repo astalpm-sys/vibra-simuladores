@@ -303,7 +303,8 @@ const NODES = [
       { nivel: 'terreno', t: 'Avisar canal por canal a regantes y abrevaderos antes de que llegue la mancha', fx: { ani: 10, per: 3, con: 5 }, set: ['aviso_canales', 'cercania'] },
       { nivel: 'fisc', t: 'Pedir al Tribunal Ambiental que paralice la faena', fx: { eco: 10, coo: 3, con: 3 }, set: ['paralizar'] },
       { nivel: 'reg', t: 'Declarar alerta sanitaria y cerrar las bocatomas de inmediato', fx: { per: 10, ani: 8, con: -3 }, set: ['alerta_reg', 'bocatomas'] },
-      { nivel: 'nac', t: 'Decretar emergencia agrícola y movilizar camiones aljibe para personas y animales', fx: { ani: 8, per: 5, coo: 5, con: 3 }, set: ['emergencia'] }
+      { nivel: 'nac', t: 'Decretar emergencia agrícola y movilizar camiones aljibe para personas y animales', fx: { ani: 8, per: 5, coo: 5, con: 3 }, set: ['emergencia'] },
+      { mesa: 'mesa_agua', t: 'Activar el plan que acordó la mesa: aviso inmediato a regantes, APR y crianceros, y agua para los animales en 24 horas', fx: { per: 8, ani: 12, coo: 5, con: 5 }, set: ['aviso_canales', 'agua_alt'] }
     ] },
 
   { id: 'n6', fase: 3, date: 'Domingo 20 de diciembre', place: 'feria', vista: 'escena', real: ['r4'],
@@ -349,7 +350,8 @@ const NODES = [
       { nivel: 'terreno', t: 'Tomar muestras propias en los canales antes de abrir y compartirlas con los regantes', fx: { sab: 10, con: 8, ani: 3 }, set: ['muestras_canal', 'cercania'] },
       { nivel: 'fisc', t: 'Exigir una medición independiente del cese antes de cualquier reapertura', fx: { sab: 8, eco: 5, con: 3 }, set: ['cese_verificado'] },
       { nivel: 'reg', t: 'Reabrir las bocatomas por tramos, solo donde las muestras lo permiten', fx: { ani: 5, per: 3, con: 5, coo: 5 }, set: ['reapertura_tramos'] },
-      { nivel: 'nac', t: 'Financiar riego de emergencia y un apoyo a productores mientras se mide', fx: { con: 8, coo: 3, eco: 3 }, set: ['apoyo_prod'] }
+      { nivel: 'nac', t: 'Financiar riego de emergencia y un apoyo a productores mientras se mide', fx: { con: 8, coo: 3, eco: 3 }, set: ['apoyo_prod'] },
+      { mesa: 'mesa_datos', t: 'Muestreo conjunto de leche, forraje y agua que propuso la mesa, con un laboratorio acreditado y forraje de reemplazo pagado por el municipio', fx: { ani: 12, sab: 12, con: 5 }, set: ['muestreo_forraje', 'leche_muestra'] }
     ] },
 
   { id: 'n7b', fase: 3, date: 'Martes 22 de diciembre', place: 'humedal', vista: 'escena', real: ['rParal', 'rProt', 'rCEO', 'rGolf'],
@@ -383,7 +385,8 @@ const NODES = [
       { nivel: 'terreno', t: 'Armar una red de alerta comunitaria: vecinos y crianceros reportan color, olor o animales enfermos', fx: { sab: 8, con: 8 }, set: ['comunitario', 'cercania'] },
       { nivel: 'fisc', t: 'Ordenar la segunda barrera y suspender el riego con ácido como medida provisional', fx: { eco: 12, coo: 3, con: -3 }, set: ['barrera', 'sin_acido'] },
       { nivel: 'reg', t: 'Convocar a Sernageomin, SMA y DGA a un plan de deshielo con plazos', fx: { coo: 12, eco: 5 }, set: ['manejo_aguas'] },
-      { nivel: 'nac', t: 'Exigir a la empresa un plan de manejo de aguas como condición para reabrir', fx: { eco: 10, coo: 5, con: 3 }, set: ['manejo_aguas', 'garantias'] }
+      { nivel: 'nac', t: 'Exigir a la empresa un plan de manejo de aguas como condición para reabrir', fx: { eco: 10, coo: 5, con: 3 }, set: ['manejo_aguas', 'garantias'] },
+      { mesa: 'mesa_empresa', t: 'Llevar la propuesta de la mesa: monitoreo independiente del botadero y del estero, con vecinos presentes en cada muestreo', fx: { sab: 12, con: 10, eco: 3 }, set: ['seguimiento'] }
     ] },
 
   { id: 'n8a', fase: 4, date: 'Lunes 28 de diciembre', place: 'feria', vista: 'escena', hipotetico: true, real: ['rSabian'],
@@ -416,7 +419,8 @@ const NODES = [
       { nivel: 'terreno', t: 'Llevar a la mesa los testimonios de crianceros, trabajadores y regantes', fx: { con: 10, coo: 3 }, set: ['testimonios'] },
       { nivel: 'fisc', t: 'Condicionar la reapertura a cumplir cada medida, con fiscalización en terreno', fx: { eco: 8, con: 5 }, set: ['garantias', 'manejo_aguas'] },
       { nivel: 'reg', t: 'Pedir que la paralización se extienda hasta medir agua limpia en tres puntos del río', fx: { eco: 8, per: 3, con: 3, coo: -3 }, set: ['paralizar', 'manejo_aguas'] },
-      { nivel: 'nac', t: 'Anunciar la reapertura con plan de empleo, fondo de reparación y monitoreo independiente', fx: { eco: 3, con: 5, per: 3, coo: 5 }, set: ['garantias', 'reparacion'] }
+      { nivel: 'nac', t: 'Anunciar la reapertura con plan de empleo, fondo de reparación y monitoreo independiente', fx: { eco: 3, con: 5, per: 3, coo: 5 }, set: ['garantias', 'reparacion'] },
+      { mesa: 'mesa_comunidad', t: 'Proponer lo que acordó la mesa: reapertura por tramos, con metas de calidad del agua y vigilancia Una Salud en cada tramo', fx: { coo: 10, eco: 5, con: 8 }, set: ['reapertura_tramos', 'vig_perm'] }
     ] },
 
   { id: 'n8', fase: 4, date: 'Martes 29 de diciembre', place: 'municipio', vista: 'mapa', hipotetico: true,
@@ -577,7 +581,7 @@ function clamp(v) { return Math.max(0, Math.min(100, v)); }
 function apply(st, fx) { for (const k in fx) st.ind[k] = clamp(st.ind[k] + fx[k]); }
 function fxOf(o, st) { return typeof o.fx === 'function' ? o.fx(st) : (o.fx || {}); }
 const NIVELES = { terreno: 'Terreno', fisc: 'Fiscalización', reg: 'Regional', nac: 'Nacional' };
-const visibles = (n, st) => n.opts.map((o, i) => ({ o, i })).filter(x => !x.o.nivel || x.o.nivel === st.nivel);
+const visibles = (n, st) => n.opts.map((o, i) => ({ o, i })).filter(x => (!x.o.nivel || x.o.nivel === st.nivel) && (!x.o.mesa || has(st, x.o.mesa)));
 /* Dificultad: fácil = un cargo fijo; medio y difícil = el cargo rota por fase; difícil además tiene tiempo para decidir */
 const ROTACION = { 1: 'terreno', 2: 'fisc', 3: 'reg', 4: 'nac' };
 function newState(nivel, modo) { return { ind: { ...START }, flags: [], node: 'n0', path: [], seen: [], end: null, nivel: nivel || 'terreno', modo: modo || 'facil' }; }
@@ -600,11 +604,31 @@ function choose(st, i) { const n = NODES.find(x => x.id === st.node); return cho
 /* Dificultad «difícil»: si se acaba el tiempo, el equipo no decide */
 const SIN_DECIDIR = { t: 'Se acabó el tiempo: el equipo no alcanzó a decidir', fx: { con: -5, coo: -5 }, set: ['sin_decidir'], tiempo: true };
 function noDecidir(st) { return chooseOpt(st, SIN_DECIDIR); }
+
+/* Primera sesión de la mesa Una Salud (decisión del juego, hipotética). Se decide una vez, al formarse la mesa. */
+const MESA_DEC = {
+  ask: 'Primera sesión de la mesa: ¿qué va a priorizar la mesa en su plan de trabajo?',
+  opts: [
+    { t: 'Agua primero: asegurar agua de bebida para personas y animales en los sectores sin riego', fx: { per: 5, ani: 8 }, set: ['mesa_agua'], abre: 'Más adelante podrás activar un plan de aviso y agua para animales (19 de diciembre).' },
+    { t: 'Datos primero: un plan de muestreo conjunto de agua, suelo, forraje, leche y animales', fx: { sab: 10 }, set: ['mesa_datos'], abre: 'Más adelante podrás impulsar un muestreo conjunto de leche, forraje y agua (22 de diciembre).' },
+    { t: 'Exigir a la empresa: monitoreo independiente y un plan de reparación con plazos', fx: { coo: 5, eco: 3 }, set: ['mesa_empresa'], abre: 'Más adelante podrás pedir un monitoreo independiente del botadero y del estero (24 de diciembre).' },
+    { t: 'La comunidad primero: una sola vocería y acuerdos con vecinos y regantes antes de cada medida', fx: { con: 10 }, set: ['mesa_comunidad'], abre: 'Más adelante podrás proponer una reapertura por tramos acordada con la comunidad (29 de diciembre).' }
+  ]
+};
+const mesaPendiente = st => !st.end && has(st, 'mesa') && !st.mesaHecha;
+function decidirMesa(st, i) {
+  const o = MESA_DEC.opts[i]; st.mesaHecha = true;
+  apply(st, o.fx); (o.set || []).forEach(f => st.flags.push(f));
+  const prev = st.path.filter(p => !p.ev).slice(-1)[0];
+  st.path.push({ node: 'mesa', date: prev ? prev.date : '', ask: MESA_DEC.ask, a: o.t, mesaDec: true, cargo: st.nivel });
+  return o;
+}
+
 function chooseOpt(st, o) {
   const idx = NODES.findIndex(x => x.id === st.node), n = NODES[idx];
   apply(st, fxOf(o, st));
   (o.set || []).forEach(f => st.flags.push(f));
-  st.path.push({ node: n.id, date: n.date, ask: n.ask, a: o.t, nivel: o.nivel || '', cargo: st.nivel, tiempo: !!o.tiempo });
+  st.path.push({ node: n.id, date: n.date, ask: n.ask, a: o.t, nivel: o.nivel || '', mesa: !!o.mesa, cargo: st.nivel, tiempo: !!o.tiempo });
   const evs = EVENTS.filter(e => e.after === n.id && e.when(st));
   evs.forEach(e => { apply(st, e.fx); (e.set || []).forEach(f => st.flags.push(f)); st.seen.push(e.id); st.path.push({ node: e.id, ev: true, a: e.lines[0].x }); });
   st.end = endCheck(st, false);
