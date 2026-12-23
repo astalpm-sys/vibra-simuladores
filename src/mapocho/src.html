@@ -6,7 +6,7 @@
 <title>VIBRA: Mapocho</title>
 <meta name="claude:search" content="Versión de prueba jugable de VIBRA: Mapocho, simulador de Una Salud para el Magíster en Una Salud. El jugador forma parte de un equipo con un médico/a y un ingeniero ambiental durante las descargas de Los Bronces al río Mapocho (noviembre de 2026 a junio de 2027). Toma 21 decisiones con hechos reales citados, ve cómo cambian seis indicadores (personas, animales, río y fauna, confianza, datos y coordinación) y llega a uno de 10 finales. Tiene mapa del río, escenas ilustradas y pixel art, una barra de etapas tipo línea de metro con porcentaje y fichas técnicas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Nunito:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#141923;--panel:#212938;--panel2:#2a3446;--ink:#f3efe6;--mute:#b4bccb;--acc:#f0a03a;--line:#3a4459;--ok:#58b368;--bad:#e2604c;--warn:#e0a53a}
 *{box-sizing:border-box;min-width:0}
@@ -14,7 +14,7 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:980px;margin:0 auto;padding:12px max(12px,3vw) 40px}
 header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
-h1{font:700 clamp(24px,4vw,34px)/1.05 Lexend,sans-serif;margin:0}
+h1{font:700 clamp(26px,4.4vw,38px)/1.05 'Pixelify Sans',Lexend,sans-serif;margin:0;letter-spacing:.02em}
 h1 small{display:block;font:400 13px Nunito,sans-serif;color:var(--mute);margin-top:4px}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
 button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;color:var(--ink)}
@@ -45,6 +45,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .stage{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;max-height:56vh;width:100%;background:#9cc6e4}
 .stage>svg,.stage>canvas{position:absolute;inset:0;width:100%;height:100%}
 .stage>canvas{image-rendering:pixelated}
+.mov{position:absolute;inset:0;pointer-events:none}
+.mlab{position:absolute;transform:translate(10px,-50%);white-space:nowrap;font:600 clamp(10px,1.45vw,14px)/1.1 'Pixelify Sans',Nunito,sans-serif;color:#fff;background:rgba(15,19,27,.78);padding:2px 6px;border-radius:3px;box-shadow:0 0 0 1px #0f131b}
+.mlab.l{transform:translate(calc(-100% - 10px),-50%)}.mlab b{color:#ffd166}
+.mreg{position:absolute;font:500 clamp(10px,1.3vw,13px) 'Pixelify Sans',Nunito,sans-serif;color:#1d2433;background:rgba(255,255,255,.72);padding:1px 6px;border-radius:3px}
+.mleg{position:absolute;right:10px;bottom:10px;display:grid;gap:3px;max-width:46%;background:rgba(15,19,27,.86);border:2px solid #0f131b;box-shadow:0 0 0 2px #4a5673;padding:8px 10px;border-radius:4px;font-size:clamp(11px,1.4vw,13.5px);line-height:1.3}
+.mleg b{font:700 clamp(12px,1.6vw,15px) 'Pixelify Sans',Lexend,sans-serif;color:var(--acc)}.mleg i{font-style:normal;color:#ffd166}
+.mleg .sw{display:inline-block;width:14px;height:8px;margin-right:6px;vertical-align:middle;border:1px solid #0f131b}.mleg .sw.dot{width:8px;height:8px;background:#fff}.mleg .sw.fl{width:6px;height:10px;background:#c49aff}
+@media(max-width:640px){.mleg{max-width:58%;padding:6px 8px}.mreg{display:none}}
+
 .when{position:absolute;left:12px;top:10px;background:rgba(20,25,35,.82);padding:4px 12px;border-radius:20px;font-size:13.5px;max-width:calc(100% - 24px)}
 .vtag{position:absolute;right:12px;top:10px;background:rgba(20,25,35,.82);padding:4px 10px;border-radius:20px;font-size:12px;color:var(--mute)}
 .hip{position:absolute;left:12px;bottom:10px;background:#5b3b8c;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
@@ -52,7 +61,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .por.l{right:auto;left:4%}
 /* caja de texto */
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:-8px;position:relative}
-.who{font:700 16px Lexend,sans-serif;color:var(--acc)}
+.who{font:700 18px 'Pixelify Sans',Lexend,sans-serif;color:var(--acc)}
+.dlgw{display:flex;gap:14px;align-items:flex-start}.retr{flex:0 0 auto;width:96px;height:96px;background:#2a3446;border:3px solid #0f131b;box-shadow:0 0 0 2px #4a5673;border-radius:4px;image-rendering:pixelated}.retr svg{width:100%;height:100%;display:block;animation:rbob 1.8s steps(1) infinite}.retr .blink{opacity:0;animation:rblink 4.2s steps(1) infinite}.retr .mouth{opacity:0}.retr.habla .mouth{animation:rtalk .32s steps(1) 9}@keyframes rbob{0%{transform:translateY(0)}50%{transform:translateY(2.5%)}}@keyframes rblink{0%{opacity:0}94%{opacity:1}97%{opacity:0}}@keyframes rtalk{0%{opacity:1}50%{opacity:0}}@media(prefers-reduced-motion:reduce){.retr svg,.retr .blink,.retr.habla .mouth{animation:none}}
+.box{box-shadow:0 0 0 2px #0f131b inset}
+@media(max-width:640px){.retr{width:72px;height:72px}}
 .role{color:var(--mute);font-size:13.5px;margin-left:8px;font-family:Nunito,sans-serif;font-weight:400}
 .txt{font-size:17.5px;margin:6px 0 12px;max-width:72ch}
 .real{border-left:4px solid #5fb3d9;background:var(--panel2);border-radius:10px;padding:10px 12px;margin:2px 0 12px}
@@ -146,46 +158,25 @@ return {setTu,retrato:()=>por('tu').replace('class="por l"','class="prev"'),scen
 })();
 
 /* ---------- arte: pixel ---------- */
-const PX=(()=>{
-let x;
-/*ARTE_PX*/
-SP.ant={h:'#2a1c14',s:'#c98d68',c:'#e86f8a',p:'#7a3a50',k:'#1b1b22',mod:{0:'..h..h..'}};
-SP.mar={h:'#2d5f9a',s:'#c78a62',c:'#2d5f9a',p:'#2b3550',k:'#1b1b22'};
-SP.car={h:'#a2622e',s:'#e4b894',c:'#7a4fa0',p:'#2b3550',k:'#1b1b22'};
-SP.det={h:'#222222',s:'#bf8862',c:'#1f2a3a',p:'#1f2a3a',k:'#111111'};
-SP.dip={h:'#3a2418',s:'#d8a07a',c:'#5a5f6e',p:'#3a3d48',k:'#111111'};
-SP.jor={h:'#f2d23a',s:'#b47b56',c:'#e57a1e',p:'#2b3550',k:'#1b1b22'};
-SP.her={h:'#d8c79a',s:'#b8805a',c:'#6a7a3a',p:'#4a3d2c',k:'#2a1d14'};
-function lake(){R(0,62,192,46,'#7f9d5a');for(let i=20;i<172;i++){const h=Math.round(9*Math.sqrt(1-((i-96)/76)**2));R(i,86-h,1,h*2,'#5d8fa8');}}
-const FONDOS={municipio:city,clinica:city,predio:farm,lecheria:farm,feria:market,humedal:lake};
-function draw(cv,place,w,st){x=cv.getContext('2d');x.imageSmoothingEnabled=false;sky();mts();(FONDOS[place]||city)();
- if(place==='predio'){goat(70,74,0,'#f2efe8');goat(88,82,st&&st.ind.ani<45?1:0,'#d9c3a0');goat(100,80,st&&st.ind.ani<35?1:0,'#f2efe8');}
- if(place==='lecheria'){R(80,72,14,6,'#f4f2ee');R(94,70,4,4,'#f4f2ee');R(82,78,2,4,'#4a3d32');R(90,78,2,4,'#4a3d32');R(110,74,14,6,'#3b2f2a');R(124,72,4,4,'#3b2f2a');R(112,80,2,4,'#4a3d32');R(120,80,2,4,'#4a3d32');}
- if(place==='humedal'){const dead=st&&st.ind.eco<45;[[60,84],[120,88]].forEach(([a,b])=>{R(a,b,8,3,'#f2f0ea');if(!dead){R(a+6,b-5,1,5,'#1d1d1d');R(a+6,b-6,2,1,'#d43f2a');}else R(a+8,b+1,3,1,'#1d1d1d');});}
- const team={tu:[18,72],val:[30,72],tom:[42,72]};for(const k in team)spr(k,team[k][0],team[k][1]);
- if(w&&!team[w]&&w!=='narr'&&SP[w]){spr(w,130,72);bubble(130,72);}else if(team[w])bubble(team[w][0],team[w][1]);}
-const setTu=pj=>{SP.tu={h:pj.peinado==='gorro'?'#2f6f8f':pj.pelo,s:pj.piel,c:pj.ropa,p:'#2b3550',k:'#1b1b22',mod:pj.peinado==='largo'?{8:'h.cccc.h'}:pj.peinado==='mono'?{0:'...hh...'}:undefined};};
-return {draw,setTu};
-})();
+/*RETRATOS*/
+/*PX2*/
 
 /* ---------- mapa del río ---------- */
 const ESTACIONES=[['Muro Cut Off',770,70],['Túnel Ortiga',700,120],['Paso Marchant',640,165],['La Ermita',560,215],['El Arrayán',480,265],['Los Almendros',420,305],['Parque de la Familia',330,345],['Bocatomas de riego',230,400],['El Monte',110,470]];
+function mapaAnim(){const cv=$('stage').querySelector('canvas.mcv');if(cv)PX.mapa(cv,st,['muestreo','muestra0','vigilancia','vig_perm','seguimiento','sedimentos'].some(f=>has(st,f)),has(st,'tortolas')||has(st,'colina'));}
 function mapa(st,n){
- const e=st.ind.eco,rc=e>=60?'#4fb7e8':e>=40?'#c9a24a':'#b5532c';
- let s='<svg viewBox="0 0 900 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa del estero San Francisco y el río Mapocho"><rect width="900" height="520" fill="#1d2633"/>';
- s+='<path d="M560 0 L900 0 L900 260 L760 200 L700 110Z" fill="#3a4659"/><path d="M640 0 L700 0 L760 60 L700 70Z" fill="#e9eef2" opacity=".9"/>';
- s+='<path d="M560 330 Q420 300 300 380 L180 520 L520 520Z" fill="#2c3644"/>';
- for(let i=0;i<34;i++){const xx=300+((i*53)%220),yy=360+((i*37)%120);s+='<rect x="'+xx+'" y="'+yy+'" width="12" height="'+(10+(i%4)*8)+'" fill="#3c4a5e"/>';}
- s+='<text x="410" y="505" fill="#7f8ea6" font-size="16" font-family="Nunito">Santiago</text><text x="760" y="235" fill="#7f8ea6" font-size="15" font-family="Nunito">Los Bronces</text>';
- s+='<path d="M560 215 Q600 120 640 40" stroke="#4fb7e8" stroke-width="5" fill="none" opacity=".8"/><text x="604" y="40" fill="#7f8ea6" font-size="13" font-family="Nunito">río Molina</text>';
- s+='<path d="M'+ESTACIONES.map(p=>p[1]+' '+p[2]).join(' L')+'" stroke="'+rc+'" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
- if(has(st,'tortolas')||has(st,'colina'))s+='<path d="M700 110 Q560 40 380 60" stroke="#b9b39a" stroke-width="4" stroke-dasharray="8 6" fill="none"/><circle cx="370" cy="60" r="12" fill="#b9b39a"/><text x="250" y="40" fill="#d6cfb6" font-size="14" font-family="Nunito">Tranque Las Tórtolas</text>';
- ESTACIONES.forEach((p,i)=>{s+='<circle cx="'+p[1]+'" cy="'+p[2]+'" r="9" fill="#fff" stroke="'+rc+'" stroke-width="4"/><text x="'+(p[1]+(i<4?14:-14))+'" y="'+(p[2]+5)+'" fill="#e4e8ef" font-size="14" font-family="Nunito" text-anchor="'+(i<4?'start':'end')+'">'+p[0]+'</text>';});
+ const e=st.ind.eco,est=e>=60?'Se recupera':e>=40?'Dañado':'Muy dañado',rc=e>=60?'#4fb7e8':e>=40?'#b9963f':'#c0582c';
  const mide=['muestreo','muestra0','vigilancia','vig_perm','seguimiento','sedimentos'].some(f=>has(st,f));
- if(mide)[3,5,7].forEach(i=>{const p=ESTACIONES[i];s+='<rect x="'+(p[1]-6)+'" y="'+(p[2]-26)+'" width="12" height="16" rx="2" fill="#c49aff"/>';});
- s+='<g transform="translate(20 20)"><rect width="190" height="76" rx="10" fill="rgba(20,25,35,.85)"/><text x="12" y="24" fill="#b4bccb" font-size="13" font-family="Nunito">Estado del río</text><rect x="12" y="34" width="20" height="8" rx="4" fill="'+rc+'"/><text x="40" y="43" fill="#f3efe6" font-size="14" font-family="Nunito">'+(e>=60?'Se recupera':e>=40?'Dañado':'Muy dañado')+' ('+e+')</text><text x="12" y="64" fill="#b4bccb" font-size="12" font-family="Nunito">'+(mide?'Rectángulos: puntos que el equipo mide':'El equipo aún no mide en el río')+'</text></g>';
- return s+'</svg>';
-}
+ const tort=has(st,'tortolas')||has(st,'colina');
+ const P=PX.MP,pc=(v,m)=>(v/m*100).toFixed(2)+'%';
+ let h='<canvas width="192" height="108" class="mcv" role="img" aria-label="Mapa del recorrido del agua desde la mina Los Bronces hasta El Monte"></canvas><div class="mov">';
+ const side=[1,1,1,1,0,0,0,0,0];
+ ESTACIONES.forEach((s,i)=>{h+='<span class="mlab '+(side[i]?'r':'l')+'" style="left:'+pc(P[i][0],192)+';top:'+pc(P[i][1],108)+'"><b>'+(i+1)+'</b> '+esc(s[0])+'</span>';});
+ h+='<span class="mreg" style="left:80%;top:2%">Mina Los Bronces</span><span class="mreg" style="left:61%;top:3%">río Molina</span><span class="mreg" style="left:40%;top:86%">Santiago</span><span class="mreg" style="left:3%;top:74%">Campos de riego</span>';
+ if(tort)h+='<span class="mreg" style="left:30%;top:12%">Tranque Las Tórtolas</span>';
+ h+='</div><div class="mleg"><b>Recorrido del agua</b><span>El agua baja de la mina <i>(1)</i> hasta El Monte <i>(9)</i>.</span><span><i class="sw" style="background:'+rc+'"></i>Río: '+est+' ('+e+' de 100)</span><span><i class="sw dot"></i>Lugares reales del recorrido</span><span><i class="sw fl"></i>'+(mide?'Tu equipo toma muestras aquí':'Tu equipo aún no mide')+'</span></div>';
+ return h;}
+
 
 
 /* ---------- cinemática: la descarga ---------- */
@@ -284,18 +275,20 @@ function inds(prev){$('inds').innerHTML=IND.map(i=>{const v=st.ind[i.k],d=prev?v
 /* ---------- escenario ---------- */
 function stage(w){const n=node(),el=$('stage');const v=n.vista;
  const cap='<span class="when">'+esc(n.date)+'</span><span class="vtag">'+({mapa:'Mapa',escena:'Escena',pixel:'Pixel'}[v])+'</span>'+(n.hipotetico?'<span class="hip">Escenario hipotético</span>':'');
- if(v==='mapa'&&(ui.stage==='decidir'||ui.stage==='noticia'||ui.stage==='resultado'||!w||w==='narr'))el.innerHTML=mapa(st,n)+cap;
- else if(v==='pixel'){el.innerHTML='<canvas width="192" height="108" role="img" aria-label="Escena en pixel art"></canvas>'+cap;PX.draw(el.querySelector('canvas'),n.place,w,st);}
- else el.innerHTML=VN.scene(n.place,st,w)+cap;}
+ if(v==='mapa'&&(ui.stage==='decidir'||ui.stage==='noticia'||ui.stage==='resultado'||!w||w==='narr')){el.innerHTML=mapa(st,n)+cap;mapaAnim();}
+ else if(false){el.innerHTML='<canvas width="192" height="108" role="img" aria-label="Escena en pixel art"></canvas>'+cap;PX.draw(el.querySelector('canvas'),n.place,w,st);}
+ else{el.innerHTML='<canvas width="192" height="108" role="img" aria-label="Escena en pixel art"></canvas>'+cap;PX.draw(el.querySelector('canvas'),n.place,w,st);}}
+function pxScene(place,w,cap){const el=$('stage');el.innerHTML='<canvas width="192" height="108" role="img" aria-label="Escena en pixel art"></canvas>'+(cap||'');PX.draw(el.querySelector('canvas'),place,w,st);}
+const retrato=w=>{if(!w||w==='narr')return '';const p=w==='tu'?RETRATOS.deJugador(ui.pj||PJ0):RETRATOS.PJ[w];return p?'<div class="retr habla">'+RETRATOS.svg(p,'',(PEOPLE[w]||{}).n)+'</div>':'';};
 
 /* ---------- pantallas ---------- */
 function render(){etapas();inds(ui.prevInd);const b=$('box');
- if(ui.stage==='intro'||ui.stage==='intro2'){ui.pj=ui.pj||{...PJ0};applyPJ();$('stage').innerHTML=VN.scene('municipio',st,'tu')+'<span class="when">VIBRA: Mapocho</span>';
+ if(ui.stage==='intro'||ui.stage==='intro2'){ui.pj=ui.pj||{...PJ0};applyPJ();pxScene('municipio','tu','<span class="when">VIBRA: Mapocho</span>');
   const sw=(k,arr)=>'<div class="sw" role="radiogroup" aria-label="'+k+'">'+arr.map(c=>Array.isArray(c)?'<button class="opt'+(ui.pj[k]===c[0]?' on':'')+'" data-k="'+k+'" data-v="'+c[0]+'">'+c[1]+'</button>':'<button class="dotc'+(ui.pj[k]===c?' on':'')+'" style="background:'+c+'" data-k="'+k+'" data-v="'+c+'" aria-label="'+k+' '+c+'"></button>').join('')+'</div>';
   b.innerHTML='<div class="intro"><div class="who">Bienvenida al equipo</div><p class="txt">Formas parte de un equipo Una Salud en Lo Barnechea, junto a la Dra. Valentina Rojas (médico/a del CESFAM) y Tomás Huenchullán (ingeniero ambiental del municipio). Cada integrante aporta desde su profesión y su cargo. El cargo es un rótulo: el caso es el mismo para todos.</p>'+
-  '<div class="pj"><div class="pjf"><label for="pjN"><b>Tu nombre</b></label><input id="pjN" maxlength="24" autocomplete="off" placeholder="Por ejemplo, Camila o Diego" value="'+esc(ui.pj.nombre)+'"><label for="pjP"><b>Tu profesión</b></label><select id="pjP"><option value="">Elige tu profesión</option>'+PROF.map(x=>'<option'+(ui.pj.prof===x?' selected':'')+'>'+x+'</option>').join('')+'</select><input id="pjO" maxlength="40" autocomplete="off" placeholder="Escribe tu profesión" value="'+esc(ui.pj.otra||'')+'"'+(ui.pj.prof==='Otra'?'':' hidden')+'><b>Dificultad</b><div class="sw">'+Object.entries(MODOS).map(([k,v])=>'<button class="opt'+(ui.pj.modo===k?' on':'')+'" data-modo="'+k+'">'+v[0]+'</button>').join('')+'</div><div class="note" id="modoTxt">'+MODOS[ui.pj.modo||'facil'][1]+'</div><div id="cargoBox"'+(ui.pj.modo&&ui.pj.modo!=='facil'?' hidden':'')+'><label for="pjC"><b>Tu cargo</b></label><select id="pjC">'+CARGOS.map(x=>'<option'+((ui.pj.cargo||'Sin cargo directivo')===x?' selected':'')+'>'+x+'</option>').join('')+'</select><input id="pjCO" maxlength="40" autocomplete="off" placeholder="Escribe tu cargo" value="'+esc(ui.pj.cargoOtro||'')+'"'+(ui.pj.cargo==='Otro'?'':' hidden')+'><select id="pjNO"'+(ui.pj.cargo==='Otro'?'':' hidden')+'>'+Object.entries(ROLN).map(([k,v])=>'<option value="'+k+'"'+(ui.pj.nivelOtro===k?' selected':'')+'>Nivel: '+v+'</option>').join('')+'</select><div class="note" id="nivelTxt">Tu nivel de poder: '+ROLN[nivelPJ(ui.pj)]+'. Algunas decisiones cambian según el nivel.</div></div><b>Piel</b>'+sw('piel',OPC.piel)+'<b>Pelo</b>'+sw('pelo',OPC.pelo)+'<b>Peinado</b>'+sw('peinado',OPC.peinado)+'<b>Ropa</b>'+sw('ropa',OPC.ropa)+'</div><div class="pjv" id="pjV">'+VN.retrato()+'</div></div>'+
+  '<div class="pj"><div class="pjf"><label for="pjN"><b>Tu nombre</b></label><input id="pjN" maxlength="24" autocomplete="off" placeholder="Por ejemplo, Camila o Diego" value="'+esc(ui.pj.nombre)+'"><label for="pjP"><b>Tu profesión</b></label><select id="pjP"><option value="">Elige tu profesión</option>'+PROF.map(x=>'<option'+(ui.pj.prof===x?' selected':'')+'>'+x+'</option>').join('')+'</select><input id="pjO" maxlength="40" autocomplete="off" placeholder="Escribe tu profesión" value="'+esc(ui.pj.otra||'')+'"'+(ui.pj.prof==='Otra'?'':' hidden')+'><b>Dificultad</b><div class="sw">'+Object.entries(MODOS).map(([k,v])=>'<button class="opt'+(ui.pj.modo===k?' on':'')+'" data-modo="'+k+'">'+v[0]+'</button>').join('')+'</div><div class="note" id="modoTxt">'+MODOS[ui.pj.modo||'facil'][1]+'</div><div id="cargoBox"'+(ui.pj.modo&&ui.pj.modo!=='facil'?' hidden':'')+'><label for="pjC"><b>Tu cargo</b></label><select id="pjC">'+CARGOS.map(x=>'<option'+((ui.pj.cargo||'Sin cargo directivo')===x?' selected':'')+'>'+x+'</option>').join('')+'</select><input id="pjCO" maxlength="40" autocomplete="off" placeholder="Escribe tu cargo" value="'+esc(ui.pj.cargoOtro||'')+'"'+(ui.pj.cargo==='Otro'?'':' hidden')+'><select id="pjNO"'+(ui.pj.cargo==='Otro'?'':' hidden')+'>'+Object.entries(ROLN).map(([k,v])=>'<option value="'+k+'"'+(ui.pj.nivelOtro===k?' selected':'')+'>Nivel: '+v+'</option>').join('')+'</select><div class="note" id="nivelTxt">Tu nivel de poder: '+ROLN[nivelPJ(ui.pj)]+'. Algunas decisiones cambian según el nivel.</div></div><b>Piel</b>'+sw('piel',OPC.piel)+'<b>Pelo</b>'+sw('pelo',OPC.pelo)+'<b>Peinado</b>'+sw('peinado',OPC.peinado)+'<b>Ropa</b>'+sw('ropa',OPC.ropa)+'</div><div class="pjv" id="pjV">'+RETRATOS.svg(RETRATOS.deJugador(ui.pj),'','Tu personaje')+'</div></div>'+
   '<p>Entre noviembre de 2026 y junio de 2027 vas a tomar 21 decisiones durante las descargas de Los Bronces al estero San Francisco y al río Mapocho. Los hechos marcados como <b>hecho real</b> ocurrieron y llevan su fuente. Los personajes son inventados. Desde el 24 de diciembre todo es un escenario hipotético.</p><ul><li>No hay puntaje ni respuesta correcta: solo consecuencias.</li><li>Seis indicadores cambian con cada decisión. Si dos o más caen a 20 o menos, la situación se escapa de las manos.</li><li>Puedes jugar todas las veces que quieras: cada camino termina distinto.</li></ul><div class="row"><button class="go" id="bGo">Empezar</button></div></div>';
-  const redraw=()=>{applyPJ();$('pjV').innerHTML=VN.retrato();$('stage').innerHTML=VN.scene('municipio',st,'tu')+'<span class="when">VIBRA: Mapocho</span>';save();};
+  const redraw=()=>{applyPJ();$('pjV').innerHTML=RETRATOS.svg(RETRATOS.deJugador(ui.pj),'','Tu personaje');pxScene('municipio','tu','<span class="when">VIBRA: Mapocho</span>');save();};
   b.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{ui.pj[x.dataset.k]=x.dataset.v;b.querySelectorAll('[data-k="'+x.dataset.k+'"]').forEach(y=>y.classList.toggle('on',y===x));redraw();});
   $('pjN').oninput=e=>{ui.pj.nombre=e.target.value.trim().slice(0,24);applyPJ();save();};
   $('pjP').onchange=e=>{ui.pj.prof=e.target.value;$('pjO').hidden=ui.pj.prof!=='Otra';applyPJ();save();};
@@ -308,14 +301,14 @@ function render(){etapas();inds(ui.prevInd);const b=$('box');
   $('bGo').onclick=()=>{st=startState(nivelPJ(ui.pj),ui.pj.modo||'facil');st._inicio=new Date().toISOString();ui.rolVisto=[];applyPJ();ui.stage=entrada();ui.ri=0;ui.li=0;save();render();};return;}
  if(ui.stage==='fin'){finScreen();return;}
  const n=node();
- if(ui.stage==='rol'){applyPJ();$('stage').innerHTML=VN.scene(n.place,st,'tu')+'<span class="when">'+esc(FN[n.fase])+'</span>';b.innerHTML='<div class="real" style="border-color:#c49aff"><div class="k" style="color:#c49aff">Cambio de rol · '+esc(FN[n.fase])+'</div><div class="txt" style="margin:6px 0 0">Desde ahora estás en el nivel <b>'+esc(ROLN[st.nivel])+'</b>. Las decisiones marcadas con ★ son propias de este nivel.</div></div><div class="row"><button class="go" id="bNext">Seguir</button></div>';$('bNext').onclick=()=>{ui.stage=entrada0();ui.ri=0;ui.li=0;save();render();};$('bNext').focus();return;}
+ if(ui.stage==='rol'){applyPJ();pxScene(n.place,'tu','<span class="when">'+esc(FN[n.fase])+'</span>');b.innerHTML='<div class="real" style="border-color:#c49aff"><div class="k" style="color:#c49aff">Cambio de rol · '+esc(FN[n.fase])+'</div><div class="txt" style="margin:6px 0 0">Desde ahora estás en el nivel <b>'+esc(ROLN[st.nivel])+'</b>. Las decisiones marcadas con ★ son propias de este nivel.</div></div><div class="row"><button class="go" id="bNext">Seguir</button></div>';$('bNext').onclick=()=>{ui.stage=entrada0();ui.ri=0;ui.li=0;save();render();};$('bNext').focus();return;}
  if(ui.stage==='video'){b.innerHTML='<div class="who">'+esc(CINE[n.id].titulo)+'</div><p class="note">Reconstrucción animada de lo que informaron las autoridades. No es una grabación real.</p><div class="row"><button class="go" id="bNext">Continuar</button><button class="ghost" id="bReplay">Ver de nuevo</button></div>';
   cine(n.id);$('bReplay').onclick=()=>cine(n.id);$('bNext').onclick=()=>{cancelAnimationFrame(cineRAF);ui.stage=n.real&&n.real.length?'noticia':'linea';ui.ri=0;ui.li=0;save();render();};return;}
  if(ui.stage==='noticia'){const r=REAL[n.real[ui.ri]];stage('narr');
   b.innerHTML='<div class="real"><div class="k">Hecho real · '+esc(r.date)+'</div><div class="txt" style="margin:6px 0 0">'+esc(r.x)+'</div><div class="srcs">Fuente: '+srcs(r.s)+'</div></div><div class="row"><button class="go" id="bNext">Seguir</button></div>';
   $('bNext').onclick=()=>{ui.ri++;if(ui.ri>=n.real.length){ui.stage='linea';ui.li=0;}save();render();};$('bNext').focus();return;}
  if(ui.stage==='linea'){const L=lines();if(!L.length){ui.stage='decidir';render();return;}const l=L[ui.li];stage(l.w);const p=PEOPLE[l.w]||{n:'',r:''};
-  b.innerHTML=(l.w==='narr'?'':'<div class="who">'+esc(p.n)+'<span class="role">'+esc(p.r)+'</span></div>')+'<div class="txt"'+(l.w==='narr'?' style="font-style:italic;color:var(--mute)"':'')+'>'+esc(l.x)+'</div><div class="row"><button class="go" id="bNext">'+(ui.li<L.length-1?'Seguir':'Decidir')+'</button></div>';
+  b.innerHTML='<div class="dlgw">'+retrato(l.w)+'<div>'+(l.w==='narr'?'':'<div class="who">'+esc(p.n)+'<span class="role">'+esc(p.r)+'</span></div>')+'<div class="txt"'+(l.w==='narr'?' style="font-style:italic;color:var(--mute)"':'')+'>'+esc(l.x)+'</div><div class="row"><button class="go" id="bNext">'+(ui.li<L.length-1?'Seguir':'Decidir')+'</button></div>';
   $('bNext').onclick=()=>{ui.li++;if(ui.li>=L.length)ui.stage='decidir';save();render();};$('bNext').focus();return;}
  if(ui.stage==='decidir'){stage('tu');clearInterval(window._vt);const vis=visibles(n,st);let L=0;
   b.innerHTML=(st.modo==='dificil'?'<div class="timer"><span id="tTxt"></span><div class="bar"><i id="tBar"></i></div></div>':'')+'<div class="ask">'+esc(n.ask)+'</div><div class="ch">'+vis.map(({o,i})=>'<button data-i="'+i+'"'+(o.nivel?' class="nv"':'')+'><span class="l">'+(o.nivel?'★':'ABCDEF'[L++])+'</span><span>'+(o.nivel?'<span class="nvb">Por tu cargo</span> ':'')+esc(o.t)+'</span></button>').join('')+'</div>';
@@ -337,7 +330,7 @@ function pick(i){ui.tGastado=0;const n=node(),o=n.opts[i],prev={...st.ind};const
  if(o.ficha&&!(ui.fichas||[]).includes(o.ficha))ui.fichas=[...(ui.fichas||[]),o.ficha];
  save();render();}
 function finScreen(){const e=ENDINGS.find(x=>x.id===st.end);const t=TIPO[e.tipo]||['Final','#555'];
- $('stage').innerHTML=(node().vista==='mapa'?mapa(st,node()):VN.scene(node().place,st,''))+'<span class="when">Final</span>';
+ if(node().vista==='mapa'){$('stage').innerHTML=mapa(st,node())+'<span class="when">Final</span>';mapaAnim();}else pxScene(node().place,'','<span class="when">Final</span>');
  const pasos=st.path.filter(p=>!p.ev);
  $('box').innerHTML='<div class="fin"><span class="tipo" style="background:'+t[1]+'">'+t[0]+'</span><h2>'+esc(e.t)+'</h2><p class="txt">'+esc(e.x)+'</p><p class="note">Por qué llegaste aquí: '+esc(e.cd)+'.</p><h3>Tu camino</h3><ol class="path">'+st.path.map(p=>p.ev?'<li style="list-style:none;margin-left:-20px" class="fx">Suceso: '+esc(p.a)+'</li>':'<li><b>'+esc(p.date)+':</b> '+esc(p.a)+(st.modo!=='facil'&&p.cargo?' <span class="fx">('+esc(ROLC[p.cargo])+')</span>':'')+(p.nivel?' <span class="nvb">★ cargo</span>':'')+'</li>').join('')+'</ol><p class="note">Dificultad: '+MODOS[st.modo||'facil'][0]+'. Decisiones tomadas: '+pasos.length+' de '+NODES.length+'. </p><p class="note" id="guardado">'+(st._guardada==='ok'?'Tu partida quedó guardada para tu profesor.':'')+'</p><div class="row"><button class="go" id="bAgain">Jugar otra vez</button></div></div>';
  $('bAgain').onclick=()=>{const f=ui.fichas,pj=ui.pj;fresh();ui.fichas=f;ui.pj=pj;st=startState(nivelPJ(pj),pj.modo||'facil');st._inicio=new Date().toISOString();ui.rolVisto=[];applyPJ();ui.stage=entrada();save();render();window.scrollTo({top:0,behavior:'smooth'});};

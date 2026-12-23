@@ -8,9 +8,10 @@ import os, re
 D = os.path.dirname(os.path.abspath(__file__))
 rd = lambda p: open(os.path.join(D, p), encoding='utf-8').read()
 src = rd('src.html')
-scen = rd('../arbol/scenario.js')
+scen = rd('scenario.js')
 base = (src.replace('/*ARTE_VN*/', rd('arte_vn.js'))
-           .replace('/*ARTE_PX*/', rd('arte_px.js'))
+           .replace('/*RETRATOS*/', rd('retratos.js'))
+           .replace('/*PX2*/', rd('px2.js'))
            .replace('/*SCENARIO*/', scen)
            .replace("['Metal','Medido','Agua potable','Riego']", "['Metal','Medido (mg/L)','Agua potable (NCh409)','Riego (NCh1333)']"))
 # prueba
