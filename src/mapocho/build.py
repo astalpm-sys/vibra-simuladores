@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arma VIBRA: Mapocho.
+"""Arma VIBRA: Anglo American 2026-2027 (antes Mapocho).
 - index.html: versión de prueba sin cuentas (artefacto privado)
 - final/index.html: versión final con cuentas de estudiantes (para publicar)
 - final/docente.html: panel docente
@@ -8,7 +8,7 @@ import os, re
 D = os.path.dirname(os.path.abspath(__file__))
 rd = lambda p: open(os.path.join(D, p), encoding='utf-8').read()
 src = rd('src.html')
-scen = rd('scenario.js')
+scen = rd('../arbol/scenario.js')
 base = (src.replace('/*ARTE_VN*/', rd('arte_vn.js'))
            .replace('/*RETRATOS*/', rd('retratos.js'))
            .replace('/*PX2*/', rd('px2.js'))
@@ -30,7 +30,7 @@ body.gated .wrap{filter:blur(3px);pointer-events:none;user-select:none}
 </style>"""
 final = (base.replace('</head>', css + '\n</head>', 1)
              .replace('<!--CUENTAS_GATE-->', '<div id="gate" hidden></div>\n<script type="module">\n' + rd('cuentas.js') + '\n</script>')
-             .replace('<title>VIBRA: Mapocho</title>', '<title>VIBRA: Mapocho</title>')
+             .replace('<title>VIBRA: Anglo American 2026-2027</title>', '<title>VIBRA: Anglo American 2026-2027</title>')
              .replace('<small>Versión de prueba · Equipo Una Salud</small>', '<small>Simulador Una Salud · Magíster en Una Salud</small>')
              .replace('<p class="note">Versión de prueba privada: todavía sin cuentas de estudiantes ni panel docente. El avance se guarda en este navegador.</p>',
                       '<p class="note">Los hechos marcados como reales llevan su fuente; los personajes son inventados. Desde el 24 de diciembre de 2026 el caso es un escenario hipotético.</p>'))

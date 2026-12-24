@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIBRA · Panel docente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141923;--panel:#212938;--panel2:#2a3446;--ink:#f3efe6;--mute:#b4bccb;--acc:#f0a03a;--line:#3a4459;--ok:#58b368;--bad:#e2604c}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:14px max(12px,3vw) 40px}
+header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+h1{font:700 clamp(22px,3.6vw,30px)/1.1 Lexend,sans-serif;margin:0}h1 small{display:block;font:400 13px Nunito;color:var(--mute);margin-top:4px}
+h2{font:700 19px Lexend,sans-serif;margin:18px 0 8px}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:40px;color:var(--ink)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.go{background:var(--acc);color:#1b1408;border:0;padding:8px 16px;font-weight:700}
+.ghost{background:transparent;border:1px solid var(--line);padding:8px 14px}
+.ok{background:#24452c;border:1px solid var(--ok);padding:6px 12px}.no{background:#4a2420;border:1px solid var(--bad);padding:6px 12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 6px;border-bottom:1px solid var(--line)}
+.tabs button{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 12px;color:var(--mute);font-weight:700}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:700;font-size:13px}
+.tw{overflow-x:auto}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px}
+.note{color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.kpi b{display:block;font:700 26px Lexend,sans-serif}
+.barrow{display:grid;grid-template-columns:200px 1fr 50px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.barrow .b{height:14px;border-radius:7px;background:var(--panel2);overflow:hidden}.barrow .b i{display:block;height:100%}
+label{display:grid;gap:4px;font-weight:700;font-size:14px;margin:10px 0}
+input,select{font:inherit;font-weight:400;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px}
+.login{max-width:420px;margin:8vh auto}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:min(760px,95vw);padding:16px 18px}dialog::backdrop{background:rgba(0,0,0,.6)}
+.path{padding-left:20px}.path li{margin-bottom:6px}.ev{color:var(--mute);list-style:none;margin-left:-20px;font-size:14px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+@media(max-width:640px){.barrow{grid-template-columns:120px 1fr 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>VIBRA · Panel docente<small>Caminos y finales de cada estudiante, sin nota</small></h1><div id="who"></div></header>
+<main id="app"><p class="note">Cargando…</p></main>
+</div>
+<dialog id="dlg"><div id="dlgB"></div><div style="margin-top:12px"><button class="go" id="dlgC">Cerrar</button></div></dialog>
+<script>
+/*JUEGOS*/
+window.VIBRA_DATA={JUEGOS};/*DEMO*/
+</script>
+<script type="module">
+{
+const URL_SB='https://ftbpwebfduylulqxdbcp.supabase.co',KEY_SB='sb_publishable_z5_UG7jZcRCEfYV87aaqIw_MxtluwyJ';
+const {JUEGOS}=window.VIBRA_DATA;
+const JG=id=>JUEGOS.find(j=>j.id===(id||'mapocho'))||JUEGOS[0];const NIVELES=JUEGOS[0].niveles;
+const finDe=x=>JG(x.simulador).finales.find(e=>e.id===x.final);let fJuego='';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TIPO={feliz:['Feliz','#3f8f4f'],abierto:['Abierto','#b7791f'],triste:['Triste','#b83a2b'],colapso:['Colapso','#6b1f16']};
+const MODO={facil:'Fácil',medio:'Medio',dificil:'Difícil'};
+const fecha=s=>s?new Date(s).toLocaleString('es-CL',{dateStyle:'short',timeStyle:'short',timeZone:'America/Santiago'}):'';
+const finTag=x=>{const e=finDe(x);if(!e)return esc(x.final);const t=TIPO[e.tipo]||['','#555'];return '<span class="tag" style="background:'+t[1]+'">'+esc(e.t)+'</span>';};
+let sb,perfiles=[],partidas=[],tab='solicitudes',filtro='';
+$('dlgC').onclick=()=>$('dlg').close();
+async function init(){
+ if(window.VIBRA_DEMO){perfiles=window.VIBRA_DEMO.perfiles;partidas=window.VIBRA_DEMO.partidas;$('who').innerHTML='<span class="note">Versión de prueba con datos de ejemplo: los estudiantes y sus partidas son inventados.</span> <a class="ghost" href="index.html" style="color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px">Ir a VIBRA</a>';tab='partidas';render();return;}
+ try{const m=await import('https://esm.sh/@supabase/supabase-js@2.49.4');sb=m.createClient(URL_SB,KEY_SB,{auth:{persistSession:true,storageKey:'vibra-sesion'}});}
+ catch(e){$('app').innerHTML='<p>No se pudo conectar con el servidor de cuentas.</p>';return;}
+ const {data:{session}}=await sb.auth.getSession();if(session)await entrar();else login();}
+function login(msg){$('who').innerHTML='';$('app').innerHTML='<div class="login card"><h2>Ingreso docente</h2><label>Correo<input id="e" type="email" autocomplete="email"></label><label>Contraseña<input id="p" type="password" autocomplete="current-password"></label><button class="go" id="in">Entrar</button><p class="note" id="m">'+esc(msg||'')+'</p><p class="note"><a href="index.html" style="color:var(--acc)">Ir al juego</a></p></div>';
+ $('in').onclick=async()=>{$('m').textContent='Entrando…';const {error}=await sb.auth.signInWithPassword({email:$('e').value.trim(),password:$('p').value});if(error){$('m').textContent='Correo o contraseña incorrectos.';return;}await entrar();};}
+async function entrar(){const {data:es}=await sb.rpc('vibra_es_docente');
+ if(!es){await sb.auth.signOut();login('Esta cuenta no tiene permisos de docente en VIBRA.');return;}
+ const {data:{user}}=await sb.auth.getUser();$('who').innerHTML='<span class="note">'+esc(user.email)+'</span> <button class="ghost" id="out">Salir</button> <a class="ghost" href="index.html" style="color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px">Ir al juego</a>';
+ $('out').onclick=async()=>{await sb.auth.signOut();login();};await cargar();}
+async function cargar(){if(window.VIBRA_DEMO){render();return;}const [a,b]=await Promise.all([sb.from('vibra_perfiles').select('*').order('creado_en',{ascending:false}),sb.from('vibra_partidas').select('*').order('terminada',{ascending:false}).limit(2000)]);
+ perfiles=a.data||[];partidas=b.data||[];render();}
+const nombre=id=>(perfiles.find(p=>p.id===id)||{}).nombre||'—';
+function render(){const pend=perfiles.filter(p=>p.estado==='pendiente'&&p.rol==='estudiante');
+ let h='<div class="tabs">'+[['solicitudes','Solicitudes ('+pend.length+')'],['estudiantes','Estudiantes'],['partidas','Partidas ('+partidas.length+')'],['resumen','Resumen']].map(([k,v])=>'<button data-t="'+k+'" class="'+(tab===k?'on':'')+'">'+v+'</button>').join('')+'<button data-r="1" style="margin-left:auto">Actualizar</button></div>';
+ if(tab==='solicitudes'){h+=pend.length?'<div class="tw"><table><tr><th>Nombre</th><th>Correo</th><th>Curso</th><th>Solicitó</th><th></th></tr>'+pend.map(p=>'<tr><td>'+esc(p.nombre)+'</td><td>'+esc(p.correo)+'</td><td>'+esc(p.curso||'')+'</td><td>'+fecha(p.creado_en)+'</td><td><button class="ok" data-a="'+p.id+'">Aprobar</button> <button class="no" data-x="'+p.id+'">Rechazar</button></td></tr>').join('')+'</table></div>':'<p class="note">No hay solicitudes pendientes.</p>';}
+ if(tab==='estudiantes'){const est=perfiles.filter(p=>p.rol==='estudiante');h+=est.length?'<div class="tw"><table><tr><th>Nombre</th><th>Curso</th><th>Estado</th><th>Partidas</th><th>Último final</th><th></th></tr>'+est.map(p=>{const ps=partidas.filter(x=>x.usuario===p.id);return '<tr><td>'+esc(p.nombre)+'<div class="note">'+esc(p.correo)+'</div></td><td>'+esc(p.curso||'')+'</td><td>'+esc(p.estado)+'</td><td>'+ps.length+'</td><td>'+(ps[0]?finTag(ps[0]):'')+'</td><td>'+(ps.length?'<button class="ghost" data-f="'+p.id+'">Ver partidas</button> ':'')+(p.estado!=='aprobado'?'<button class="ok" data-a="'+p.id+'">Aprobar</button>':'<button class="no" data-x="'+p.id+'">Quitar acceso</button>')+'</td></tr>';}).join('')+'</table></div>':'<p class="note">Todavía no hay estudiantes registrados.</p>';}
+ if(tab==='partidas'){const est=perfiles.filter(p=>partidas.some(x=>x.usuario===p.id));const lista=partidas.filter(x=>(!filtro||x.usuario===filtro)&&(!fJuego||(x.simulador||'mapocho')===fJuego));
+  h+='<div class="filters"><label>Estudiante<select id="fil"><option value="">Todos</option>'+est.map(p=>'<option value="'+p.id+'"'+(filtro===p.id?' selected':'')+'>'+esc(p.nombre)+'</option>').join('')+'</select></label><label>Juego<select id="filJ"><option value="">Todos</option>'+JUEGOS.map(j=>'<option value="'+j.id+'"'+(fJuego===j.id?' selected':'')+'>'+esc(j.corto)+'</option>').join('')+'</select></label><button class="ghost" id="csv">Descargar CSV</button></div>';
+  h+=lista.length?'<div class="tw"><table><tr><th>Terminó</th><th>Estudiante</th><th>Juego</th><th>Dificultad</th><th>Perfil</th><th>Decisiones</th><th>Final</th><th></th></tr>'+lista.map((x,i)=>{const c=x.camino||{};const pasos=(c.pasos||[]).filter(p=>!p.ev&&!p.mesaDec&&!p.inst);return '<tr><td>'+fecha(x.terminada)+'</td><td>'+esc(nombre(x.usuario))+'</td><td>'+esc(JG(x.simulador).corto)+'</td><td>'+esc(MODO[c.modo]||'')+'</td><td>'+esc([c.profesion,c.cargo].filter(Boolean).join(' · '))+'</td><td>'+pasos.length+'</td><td>'+finTag(x)+'</td><td><button class="ghost" data-v="'+x.id+'">Ver camino</button></td></tr>';}).join('')+'</table></div>':'<p class="note">Todavía no hay partidas guardadas.</p>';}
+ if(tab==='resumen'){const n=partidas.length,est=new Set(partidas.map(x=>x.usuario)).size;const cnt={};partidas.forEach(x=>cnt[x.final]=(cnt[x.final]||0)+1);const max=Math.max(1,...Object.values(cnt));
+  h+='<div class="kpis"><div class="kpi"><b>'+perfiles.filter(p=>p.rol==='estudiante'&&p.estado==='aprobado').length+'</b>estudiantes aprobados</div><div class="kpi"><b>'+est+'</b>han jugado</div><div class="kpi"><b>'+n+'</b>partidas terminadas</div></div>'+JUEGOS.map(j=>{const ps=partidas.filter(x=>(x.simulador||'mapocho')===j.id);const cn={};ps.forEach(x=>cn[x.final]=(cn[x.final]||0)+1);const mx=Math.max(1,...Object.values(cn));return '<h2>'+esc(j.titulo)+' <span class="note">('+ps.length+' partidas)</span></h2>'+j.finales.map(e=>{const v=cn[e.id]||0;const t=TIPO[e.tipo]||['','#555'];return '<div class="barrow"><span>'+esc(e.t)+'</span><span class="b"><i style="width:'+(100*v/mx)+'%;background:'+t[1]+'"></i></span><span>'+v+'</span></div>';}).join('')}).join('')+'<p class="note">No hay finales buenos ni malos: el resumen sirve para conversar en clase qué decisiones llevaron a cada uno.</p>';}
+ $('app').innerHTML=h;
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();});
+ document.querySelector('[data-r]').onclick=cargar;
+ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>revisar(b.dataset.a,'aprobado'));
+ document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(confirm('¿Seguro? El estudiante no podrá jugar ni guardar partidas.'))revisar(b.dataset.x,'rechazado');});
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;tab='partidas';render();});
+ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>verCamino(b.dataset.v));
+ const fil=$('fil');if(fil)fil.onchange=e=>{filtro=e.target.value;render();};const filJ=$('filJ');if(filJ)filJ.onchange=e=>{fJuego=e.target.value;render();};
+ const csv=$('csv');if(csv)csv.onclick=descargar;}
+async function revisar(id,estado){if(window.VIBRA_DEMO){const p=perfiles.find(x=>x.id===id);if(p)p.estado=estado;render();return;}const {error}=await sb.rpc('vibra_revisar',{p_id:id,p_estado:estado});if(error){alert('No se pudo guardar: '+error.message);return;}await cargar();}
+function verCamino(id){const x=partidas.find(p=>p.id===id);const c=x.camino||{};const e=finDe(x)||{t:x.final,x:''};const IND=JG(x.simulador).ind;
+ $('dlgB').innerHTML='<h2 style="margin-top:0">'+esc(nombre(x.usuario))+' · '+finTag(x)+'</h2><p class="note"><b>'+esc(JG(x.simulador).titulo)+'</b> · '+fecha(x.iniciada)+' a '+fecha(x.terminada)+' · Dificultad '+esc(MODO[c.modo]||'')+(c.profesion?' · '+esc(c.profesion):'')+'</p><p>'+esc(e.x)+'</p><h3>Indicadores al final</h3><p>'+IND.map(i=>esc(i.n)+': <b>'+((x.indicadores||{})[i.k]??'')+'</b>').join(' · ')+'</p><h3>Camino</h3><ol class="path">'+(c.pasos||[]).map(p=>p.ev?'<li class="ev">Suceso: '+esc(p.a)+'</li>':'<li><b>'+esc(p.date)+':</b> '+esc(p.a)+(p.cargo&&c.modo!=='facil'?' <span class="note">('+esc(NIVELES[p.cargo]||p.cargo)+')</span>':'')+(p.nivel?' <span class="tag" style="background:#4a3a7a">★ cargo</span>':'')+(p.mesa?' <span class="tag" style="background:#2f6f52">◆ mesa</span>':'')+(p.mesaDec?' <span class="tag" style="background:#2f6f52">decisión de la mesa</span>':'')+(p.inst?' <span class="tag" style="background:#6b5414">como '+esc(p.rol)+'</span>':'')+(p.tiempo?' <span class="tag" style="background:#6b1f16">sin tiempo</span>':'')+'</li>').join('')+'</ol>';$('dlg').showModal();}
+function descargar(){const rows=[['estudiante','correo','terminada','juego','dificultad','profesion','cargo','final','decisiones','personas','animales','rio_o_costa','confianza','datos','coordinacion']];
+ partidas.filter(x=>(!filtro||x.usuario===filtro)&&(!fJuego||(x.simulador||'mapocho')===fJuego)).forEach(x=>{const c=x.camino||{},p=perfiles.find(y=>y.id===x.usuario)||{},i=x.indicadores||{};rows.push([p.nombre,p.correo,x.terminada,JG(x.simulador).corto,MODO[c.modo]||'',c.profesion||'',c.cargo||'',(finDe(x)||{}).t||x.final,(c.pasos||[]).filter(s=>!s.ev&&!s.mesaDec&&!s.inst).length,i.per,i.ani,i.eco,i.con,i.sab,i.coo]);});
+ const txt='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download='vibra-partidas.csv';a.click();}
+init();
+}
+</script>
+</body>
+</html>

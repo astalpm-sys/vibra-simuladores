@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Arma VIBRA con portada para elegir el juego.
+prueba/: versión de prueba (sin cuentas; panel docente con datos de ejemplo).
+final/: lo que iría al repo vibra-simuladores (con cuentas y panel docente real). Publicar espera el sí del profesor.
+Antes: python3 ../vibra-mapocho/juego/build.py y python3 ../vibra-h5n1/juego/build.py"""
+import os, json, subprocess, re
+D = os.path.dirname(os.path.abspath(__file__))
+P = lambda *a: os.path.join(D, *a)
+rd = lambda p: open(p, encoding='utf-8').read()
+def wr(p, s):
+    os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf-8').write(s)
+J = json.loads(subprocess.check_output(['node', P('datos.js')]))
+JS = 'const JUEGOS=' + json.dumps(J, ensure_ascii=False) + ';'
+LISTA = [{k: j[k] for k in ('id', 'ruta', 'titulo', 'corto', 'periodo', 'resumen', 'arte', 'decisiones', 'nfinales')} for j in J]
+JSL = 'const JUEGOS=' + json.dumps(LISTA, ensure_ascii=False) + ';'
+VOLVER = '<div class="tools"><a class="tbtn" href="../index.html" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">Elegir otro juego</a>'
+JUEGO = {'mapocho': '../vibra-mapocho/juego', 'h5n1': '../vibra-h5n1/juego'}
+CSS = """<style>
+body.gated .wrap{filter:blur(3px);pointer-events:none;user-select:none}
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(10,14,22,.72);padding:16px}
+#gate[hidden]{display:none}
+.gbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;width:min(440px,100%);max-height:94vh;overflow:auto}
+.gbox h2{font:700 26px Lexend,sans-serif;margin:0 0 6px;color:var(--acc)}
+.gbox label{display:grid;gap:4px;font-weight:700;font-size:14px;margin:10px 0}
+.gbox input{font:inherit;font-weight:400;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.gmsg{min-height:1.4em;color:var(--mute);font-size:14px}.gmsg.bad{color:var(--bad)}
+#cuenta{display:flex;gap:8px;align-items:center}#cuenta a{color:var(--acc)}
+</style>"""
+inicio = rd(P('inicio_src.html')).replace('/*JUEGOS*/', JSL)
+doc = rd(P('docente_src.html')).replace('/*JUEGOS*/', JS)
+# ---------- prueba ----------
+wr(P('prueba', 'index.html'), inicio.replace('<!--FOOT-->', 'Versión de prueba privada: las partidas se guardan solo en este navegador. <a href="docente.html">Ver el panel docente con datos de ejemplo</a>.'))
+for j in J:
+    g = rd(P(JUEGO[j['id']], 'index.html')).replace('<div class="tools">', VOLVER, 1)
+    wr(P('prueba', j['ruta'], 'index.html'), g)
+demo = subprocess.check_output(['node', P('demo.js')]).decode('utf-8')
+wr(P('prueba', 'docente.html'), doc.replace('/*DEMO*/', 'window.VIBRA_DEMO=' + demo + ';'))
+# ---------- final ----------
+cuentas = rd(P('..', 'vibra-mapocho', 'juego', 'cuentas.js')).replace("href=\"docente.html\"", "href=\"../docente.html\"")
+wr(P('final', 'index.html'), inicio.replace('<!--FOOT-->', 'Usas la misma cuenta en todos los juegos. Si eres docente: <a href="docente.html">panel docente</a>.'))
+NOTA = {'mapocho': None, 'h5n1': 'Los hechos marcados como reales llevan su fuente; los personajes, los diálogos y los sucesos son inventados, y lo hipotético va rotulado.'}
+for j in J:
+    if j['id'] == 'mapocho':
+        g = rd(P(JUEGO['mapocho'], 'final', 'index.html')).replace('href="docente.html"', 'href="../docente.html"')
+        if 'cuentas' not in g: raise SystemExit('falta cuentas en mapocho final')
+        g = g.replace("href=\\\"docente.html\\\"", "href=\\\"../docente.html\\\"").replace('href="docente.html"', 'href="../docente.html"')
+        g = re.sub(r"'docente\.html'", "'../docente.html'", g)
+        g = g.replace("<a href=\"docente.html\">", "<a href=\"../docente.html\">")
+        g = g.replace('<div class="tools">', VOLVER, 1)
+    else:
+        g = rd(P(JUEGO[j['id']], 'index.html'))
+        g = (g.replace('</head>', CSS + '\n</head>', 1)
+              .replace('<small>Versión de prueba · Equipo Una Salud</small>', '<small>Simulador Una Salud · Magíster en Una Salud</small>')
+              .replace('<p class="note">Versión de prueba privada: todavía sin cuentas de estudiantes ni panel docente. El avance se guarda en este navegador.</p>', '<p class="note">' + NOTA['h5n1'] + '</p>')
+              .replace('<div class="tools">', VOLVER, 1))
+        g = g.replace('<div id="gate" hidden></div>', '')
+        g = g.replace('<dialog id="dlg">', '<div id="gate" hidden></div>\n<script type="module">\n' + cuentas + '\n</script>\n<dialog id="dlg">', 1)
+    wr(P('final', j['ruta'], 'index.html'), g)
+wr(P('final', 'docente.html'), doc.replace('/*DEMO*/', ''))
+print('ok', [j['titulo'] for j in J])

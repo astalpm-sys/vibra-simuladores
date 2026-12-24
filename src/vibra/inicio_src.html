@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIBRA · Simuladores Una Salud</title>
+<meta name="claude:search" content="Portada de VIBRA, una serie de simuladores tipo videojuego de Una Salud para el Magíster en Una Salud. El estudiante elige un juego, cada uno sobre un caso real de Chile, y juega con su cuenta. Tarjetas en pixel art con el nombre, el período y un resumen de cada caso, y espacio para los casos que vienen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Nunito:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141923;--panel:#212938;--panel2:#2a3446;--ink:#f3efe6;--mute:#b4bccb;--acc:#f0a03a;--line:#3a4459}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:16px max(14px,3vw) 48px}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+h1{font:700 clamp(36px,7vw,60px)/1 'Pixelify Sans',Lexend,sans-serif;margin:0;letter-spacing:.03em;color:var(--acc)}
+h1 small{display:block;font:400 15px Nunito,sans-serif;color:var(--mute);margin-top:8px;letter-spacing:0}
+.lead{max-width:62ch;color:var(--ink);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;display:block;background:#000}
+.card .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{font:700 22px/1.15 'Pixelify Sans',Lexend,sans-serif;margin:0}
+.per{font-size:14px;color:var(--mute)}
+.card p{margin:0}
+.meta{font-size:14px;color:var(--mute)}
+.go{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#1b1408;border-radius:10px;min-height:44px;padding:10px 20px;font-weight:700;text-decoration:none;margin-top:auto;align-self:flex-start}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.prox{border-style:dashed;background:transparent}
+.prox .in{justify-content:center;min-height:220px}
+.foot{margin-top:28px;font-size:14px;color:var(--mute)}
+.foot a{color:var(--acc)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel2);color:var(--mute);align-self:flex-start}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>VIBRA<small>Simuladores Una Salud · Magíster en Una Salud</small></h1><span id="cuenta" class="meta"></span></header>
+<p class="lead">Elige un juego. Cada uno es un caso real de Chile, con hechos reales y personajes inventados. No hay puntaje: tus decisiones cambian lo que pasa con las personas, los animales y el ambiente, y cada partida termina distinta. Usas la misma cuenta en todos.</p>
+<div class="grid" id="grid"></div>
+<p class="foot" id="foot"><!--FOOT--></p>
+</div>
+<script>
+/*JUEGOS*/
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const g=document.getElementById('grid');
+g.innerHTML=JUEGOS.map(j=>'<article class="card"><canvas width="192" height="108" data-arte="'+esc(j.arte)+'" role="img" aria-label="'+esc(j.titulo)+'"></canvas><div class="in"><h2>'+esc(j.titulo)+'</h2><span class="per">'+esc(j.periodo)+'</span><p>'+esc(j.resumen)+'</p><span class="meta">'+j.decisiones+' decisiones · '+j.nfinales+' finales posibles</span><a class="go" href="'+esc(j.ruta)+'index.html">Jugar</a></div></article>').join('')
+ +'<article class="card prox"><div class="in"><span class="tag">Próximamente</span><h2>Nuevos casos</h2><p class="meta">Aquí aparecerán los próximos simuladores de la serie.</p></div></article>';
+/* miniaturas en pixel art */
+const ARTE={
+ rio:(R,t)=>{for(let i=0;i<6;i++)R(0,i*8,192,8,['#5f9fd8','#78b0e0','#93c1e6','#b4d2e8','#d8dfdf','#f2d9b2'][i]);for(let i=0;i<192;i++){const h=Math.abs(((i+20)%64)-32);R(i,30+(18+h)*.6|0,1,70,'#9aa8c4');}for(let i=0;i<192;i++){const h=Math.abs(((i+5)%48)-24);R(i,44+h*.7|0,1,60,'#71809e');}R(0,62,192,46,'#8fae54');for(let i=0;i<192;i++){const y=86+Math.round(Math.sin((i+t*1.5)/14)*2);R(i,y,1,6,'#a5562a');if(((i+t*3)*7)%23===0)R(i,y+1,2,1,'#c9783e');}R(140,44,30,18,'#e9dcc2');R(138,40,34,4,'#b0472c');for(let k=0;k<3;k++){const a=40+k*24;R(a,74,10,4,'#f2efe8');R(a-3,71,3,3,'#f2efe8');R(a+1,78,1,3,'#5a4a3a');R(a+7,78,1,3,'#5a4a3a');}},
+ costa:(R,t)=>{for(let i=0;i<6;i++)R(0,i*8,192,8,['#5f9fd8','#78b0e0','#93c1e6','#b4d2e8','#d8dfdf','#f2d9b2'][i]);R(0,48,192,30,'#2f6f9f');for(let y=50;y<76;y+=4)for(let i=0;i<192;i+=12){const o=(i+t*2+y*3)%24;if(o<6)R((i+o)%192,y,5,1,'#5c9ccc');}R(0,76,192,32,'#d9c79a');R(0,76,192,2,'#efe0b6');
+  const pel=(a,b,d)=>{if(d){R(a,b+4,10,3,'#8f8c86');R(a+10,b+5,5,1,'#e0b03a');return;}R(a,b,9,5,'#8f8c86');R(a+7,b-4,3,4,'#e9e4dc');R(a+10,b-3,6,2,'#e0b03a');R(a+1,b+5,1,2,'#5b5145');R(a+6,b+5,1,2,'#5b5145');};
+  pel(40,86,0);pel(70,92,1);pel(150,88,0);R(100,88,22,5,'#6b4a30');R(118,86,6,4,'#6b4a30');for(let k=0;k<4;k++){const gx=(k*53+t*2)%220-14,gy=14+k*7;R(gx,gy,9,3,'#8f8c86');R(gx+8,gy+1,4,1,'#e0b03a');}}
+};
+const cvs=[...document.querySelectorAll('canvas[data-arte]')];
+const quiet=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(t){cvs.forEach(cv=>{const x=cv.getContext&&cv.getContext('2d');if(!x)return;x.imageSmoothingEnabled=false;const R=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};(ARTE[cv.dataset.arte]||ARTE.costa)(R,t);});}
+if(quiet||typeof requestAnimationFrame!=='function')draw(0);else{const tick=ts=>{draw(Math.floor(ts/120));requestAnimationFrame(tick);};requestAnimationFrame(tick);}
+}
+</script>
+</body>
+</html>
