@@ -63,6 +63,9 @@ const GLOSARIO = [
 const START = { per: 75, ani: 65, eco: 60, con: 55, sab: 25, coo: 30, agr: 65 };
 
 const SRC = {
+  serforPeru: { t: 'El Comercio (Ecuador), 30-11-2022. Perú reporta la muerte de 13.000 aves marinas silvestres por influenza aviar (comunicado del Serfor del 29-11-2022)', u: 'https://www.elcomercio.com/actualidad/mundo/peru-muerte-aves-marinas-silvestres-influenza-aviar.html' },
+  megaIqq: { t: 'Meganoticias, 08-12-2022. SAG confirma casos de gripe aviar en Iquique y Antofagasta', u: 'https://www.meganoticias.cl/nacional/398753-sag-confirma-casos-gripe-aviar-iquique-antofagasta-arica-pelicanos-muertos-08-12-2022.html' },
+  ulloa23: { t: 'Ulloa M. y col., 2023. Mass mortality event in South American sea lions (Otaria flavescens) correlated to highly pathogenic avian influenza (HPAI) H5N1 outbreak in Chile. Veterinary Quarterly', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10588531' },
   sagArica: { t: 'SAG, 07-12-2022. Ministro Valenzuela confirma primer caso de influenza aviar H5N1 en ave silvestre encontrada en Arica', u: 'https://www.sag.gob.cl/noticias/ministro-valenzuela-confirma-primer-caso-de-influenza-aviar-h5n1-en-ave-silvestre-encontrada-en-arica' },
   res7192: { t: 'SAG, Resolución Exenta N.º 7192/2022. Declara emergencia y activa comité', u: 'https://www.sag.cl/sites/default/files/RESOLUCI%C3%93N%20EXENTA%20N%C2%BA%2071922022_Declara%20emergencia%20y%20activa%20comit%C3%A9.pdf' },
   res7589: { t: 'Diario Oficial, 18-01-2023. SAG, Resolución Exenta N.º 7.589: suspende la caza y captura de aves silvestres', u: 'https://www.diariooficial.interior.gob.cl/publicaciones/2023/01/18/43454/01/2255243.pdf' },
@@ -121,7 +124,9 @@ const METALES = [
 
 /* Hechos reales que ocurren pase lo que pase */
 const REAL = {
-  rArica: { date: '7-12-2022', x: 'El ministro de Agricultura confirma el primer caso de influenza aviar H5N1 en Chile: un ave silvestre encontrada en mal estado en Arica. El SAG pide no manipular aves enfermas o muertas y avisar por sus canales, y aclara que el consumo y la exportación de productos avícolas no están afectados.', s: ['sagArica'], fx: {} },
+  rPeru: { date: '29-11-2022', x: 'En Perú, el Serfor informa que al menos 13.869 aves marinas silvestres han muerto por influenza aviar H5N1 en la costa, entre ellas 10.257 pelícanos.', s: ['serforPeru'], fx: {} },
+  rIqq: { date: '8-12-2022', x: 'Un día después del caso de Arica, el SAG confirma influenza aviar H5N1 en un pelícano en Iquique y en otro en Antofagasta. Por ahora solo hay aves silvestres afectadas, no aves de corral.', s: ['megaIqq'], fx: {} },
+  rArica: { date: '7-12-2022', x: 'El ministro de Agricultura confirma el primer caso de influenza aviar H5N1 en Chile: un ave silvestre encontrada en mal estado en Arica. El SAG pide no manipular aves enfermas o muertas y avisar por sus canales, y aclara que el consumo y la exportación de productos avícolas no están afectados. Un estudio posterior indica que ese primer caso se confirmó en muestras de pelícanos muertos.', s: ['sagArica', 'ulloa23'], fx: {} },
   rEmerg: { date: '9-12-2022', x: 'El SAG declara emergencia zoosanitaria y activa su sistema de emergencia a nivel nacional (Resolución Exenta 7192/2022).', s: ['res7192'], fx: { coo: 3 } },
   rCaza: { date: '29-12-2022', x: 'El SAG suspende las autorizaciones de caza y captura de aves silvestres y de recolección de sus huevos y crías, mientras dure la emergencia (Resolución Exenta 7.589, publicada el 18-01-2023).', s: ['res7589'], fx: {} },
   rLobo: { date: '16-2-2023', x: 'Sernapesca confirma el primer mamífero marino con influenza aviar en Chile: un lobo marino macho de unos 250 kilos, varado con problemas respiratorios en la playa El Huáscar, en Antofagasta. Pide no tocar ni alimentar a los animales y avisar al 800 320 032.', s: ['cnnLobo'], fx: { eco: -3 } },
@@ -166,7 +171,7 @@ const has = (st, f) => st.flags.includes(f);
    fase 1: llega el virus · fase 2: el salto · fase 3: el balance · fase 4: el virus vuelve */
 const NODES = [
   /* ---------- Fase 1 · Llega el virus (dic. 2022 a feb. 2023) ---------- */
-  { id: 'n0', fase: 1, date: 'Miércoles 7 de diciembre de 2022', place: 'caleta', vista: 'pixel', real: ['rArica'],
+  { id: 'n0', fase: 1, date: 'Miércoles 7 de diciembre de 2022', place: 'caleta', vista: 'pixel', real: ['rPeru', 'rArica', 'rIqq'],
     lines: [
       { w: 'art', x: 'Los pelícanos se caen del aire, doctora. Caminan torcidos por la orilla y se mueren. Nunca había visto algo así.' },
       { w: 'ign', x: 'En Perú pasó lo mismo hace unas semanas. Si es influenza aviar, cada cadáver en la playa es virus para el que lo toque.' },
