@@ -3,14 +3,53 @@
    Personajes, predios, resultados de laboratorio y consecuencias: inventados. */
 
 const IND = [
-  { k: 'per', n: 'Personas' },
-  { k: 'ani', n: 'Animales' },
-  { k: 'eco', n: 'Río y fauna' },
-  { k: 'con', n: 'Confianza' },
-  { k: 'sab', n: 'Datos' },
-  { k: 'coo', n: 'Coordinación' },
-  { k: 'agr', n: 'Economía local' }
+  { k: 'per', n: 'Personas', d: 'La salud y la seguridad de quienes viven, trabajan o se recrean junto al río, y el acceso a agua potable segura.', up: 'Avisar a tiempo, cerrar bajadas al río, asegurar agua potable, vigilar la salud de los expuestos.', dn: 'Demoras en avisar, contacto con agua contaminada, cortes de agua sin alternativa.' },
+  { k: 'ani', n: 'Animales', d: 'La salud del ganado, las mascotas y la fauna silvestre que beben del estero o del río, o comen forraje regado con él.', up: 'Agua y forraje alternativos, vigilancia veterinaria, necropsias, rescate de fauna.', dn: 'Animales bebiendo del cauce, forraje contaminado, nadie mirando a los animales.' },
+  { k: 'eco', n: 'Río y fauna', d: 'El estado del ecosistema: agua, sedimentos, peces, aves y riberas. Es el color del río en el mapa.', up: 'Cortar la fuente, monitorear sedimentos, restaurar riberas, supervisión independiente de la faena.', dn: 'Nuevas descargas, esperar a que el caudal limpie solo, metales acumulados en el lecho.' },
+  { k: 'con', n: 'Confianza', d: 'Cuánto cree la comunidad en lo que dicen las autoridades y el equipo.', up: 'Informar con claridad qué se sabe y qué no, datos públicos, escuchar a los afectados.', dn: 'Decir que no hay riesgo sin pruebas, ocultar datos, que mida solo la empresa.' },
+  { k: 'sab', n: 'Datos', d: 'Cuánto se sabe de verdad sobre lo que pasó: muestras, laboratorios, series de tiempo.', up: 'Muestrear arriba y abajo, varias matrices, laboratorio independiente, cadena de custodia.', dn: 'Muestras sueltas, decidir sin medir, depender solo de la empresa.' },
+  { k: 'coo', n: 'Coordinación', d: 'Qué tan bien trabajan juntos los servicios: salud, agricultura, medio ambiente, municipios, policía y empresa de agua potable.', up: 'Mesas de trabajo, un solo vocero, planes con responsables claros.', dn: 'Cada servicio por su cuenta, mensajes contradictorios, equipos agotados.' },
+  { k: 'agr', n: 'Economía local', d: 'El sustento de agricultores, crianceros, feriantes, comercio y turismo de la cuenca.', up: 'Agua de riego alternativa, apoyo y compensación a productores, reabrir cuando hay datos.', dn: 'Bocatomas cerradas por mucho tiempo, ventas suspendidas, clausuras sin apoyo.' }
 ];
+const IND_REGLA = 'Cada indicador va de 0 a 100. Todos parten en un valor distinto y cambian con cada decisión, con cada hecho real y con la presión de la crisis. No hay puntaje: los indicadores deciden cómo termina tu partida. Si dos o más de personas, animales, confianza, datos, coordinación o economía local caen a 20 o menos, la situación se escapa de las manos.';
+/* Glosario: siglas y términos que aparecen en el juego. */
+const GLOSARIO = [
+  ['SMA', 'Superintendencia del Medio Ambiente', 'Fiscaliza a las empresas y puede sancionarlas o pedir que se paralicen.'],
+  ['SAG', 'Servicio Agrícola y Ganadero', 'Vela por la salud de animales y cultivos; hace necropsias y muestreos agrícolas.'],
+  ['PDI', 'Policía de Investigaciones', 'Policía que investiga delitos por orden de la Fiscalía; toma muestras con cadena de custodia.'],
+  ['CDE', 'Consejo de Defensa del Estado', 'Defiende los intereses del Estado en tribunales; demandó por daño ambiental.'],
+  ['Seremi', 'Secretaría Regional Ministerial', 'Representa a un ministerio en la región (por ejemplo, Salud o Medio Ambiente).'],
+  ['CESFAM', 'Centro de Salud Familiar', 'Consultorio de atención primaria de salud de la comuna.'],
+  ['DGA', 'Dirección General de Aguas', 'Mide caudales y calidad del agua de ríos y pozos.'],
+  ['Sernageomin', 'Servicio Nacional de Geología y Minería', 'Fiscaliza la seguridad de las faenas mineras; puede clausurarlas.'],
+  ['SBAP', 'Servicio de Biodiversidad y Áreas Protegidas', 'Cuida la biodiversidad y la fauna silvestre.'],
+  ['SISS', 'Superintendencia de Servicios Sanitarios', 'Fiscaliza a las empresas de agua potable y alcantarillado.'],
+  ['APR', 'Agua Potable Rural', 'Sistemas comunitarios que entregan agua potable en zonas rurales.'],
+  ['RCA', 'Resolución de Calificación Ambiental', 'Permiso ambiental de un proyecto, con las condiciones que debe cumplir.'],
+  ['PLS', 'Solución de lixiviación cargada', 'Líquido ácido con cobre disuelto que sale del botadero hacia la planta de cátodos.'],
+  ['NTU', 'Unidades nefelométricas de turbiedad', 'Miden qué tan turbia está el agua.'],
+  ['OMS', 'Organización Mundial de la Salud', 'Organismo de Naciones Unidas que da valores guía para el agua potable.'],
+  ['SNA', 'Sociedad Nacional de Agricultura', 'Gremio que agrupa a agricultores.'],
+  ['RM', 'Región Metropolitana', 'Región de Santiago.'],
+  ['PEIN', 'Plan de Emergencia', 'Plan que la empresa debe activar ante un incidente.'],
+  ['CEO', 'Gerente general (director ejecutivo)', 'Máxima autoridad ejecutiva de una empresa.'],
+  ['Amuch', 'Asociación de Municipalidades de Chile', 'Agrupa a alcaldes y alcaldesas de varias comunas.'],
+  ['empresa de agua potable', 'Aguas Andinas y su filial Aguas Cordillera', 'Captan agua del río, la potabilizan y la distribuyen en Santiago; Aguas Cordillera abastece Lo Barnechea, Vitacura y Las Condes.'],
+  ['bocatoma', 'Bocatoma', 'Compuerta o entrada por donde se capta agua del río para riego o para agua potable.'],
+  ['captación', 'Captación', 'Toma de agua cruda desde el río hacia una planta.'],
+  ['crianceros', 'Crianceros', 'Personas que crían ganado, como cabras u ovejas.'],
+  ['cadena de custodia', 'Cadena de custodia', 'Registro de quién tomó, guardó y entregó cada muestra, para que valga como prueba en un juicio.'],
+  ['necropsia', 'Necropsia', 'Examen de un animal muerto para saber de qué murió.'],
+  ['relaves', 'Relaves', 'Desechos molidos y húmedos que deja la minería, guardados en tranques.'],
+  ['botadero', 'Botadero', 'Cerro de roca minera que se riega con ácido para disolver el cobre.'],
+  ['drenaje ácido', 'Drenaje ácido', 'Agua ácida con metales que escurre desde roca minera o natural.'],
+  ['pH', 'pH', 'Mide la acidez del agua: 7 es neutro; mientras más bajo, más ácida.'],
+  ['mg/L', 'Miligramos por litro', 'Cantidad de una sustancia disuelta en cada litro de agua.'],
+  ['Tribunal Ambiental', 'Tribunal Ambiental', 'Tribunal que revisa medidas como paralizar una faena.'],
+  ['Fiscalía', 'Fiscalía (Ministerio Público)', 'Investiga los delitos y acusa a los responsables.'],
+  ['imputado', 'Imputado', 'Persona investigada por un delito; no significa que sea culpable.']
+];
+
 const START = { per: 75, ani: 65, eco: 60, con: 55, sab: 25, coo: 30, agr: 60 };
 
 const SRC = {
@@ -163,7 +202,7 @@ const METALES = [
 /* Hechos reales que ocurren pase lo que pase (cambian el río y el contexto) */
 const REAL = {
   rDetect: { date: '25-11', x: 'La primera alerta no vino de la minera, sino del agua potable. Aguas Andinas toma muestras del agua cruda que capta del río para saber si se puede potabilizar. Según la demanda del CDE citada por La Tercera, el rebalse empezó a las 3:40; cerca de las 12:00 un operador de la planta San Enrique, de Aguas Cordillera, vio el río amarillo, y a las 12:50 midió turbiedad de 282 NTU y pH 4,45 en el agua cruda. El aviso preliminar de Anglo American llegó a las 14:16, 10 horas y 36 minutos después, y la captación se cerró a las 14:37. Aguas Andinas dice que sus sensores en línea detectaron la caída del pH y que ya tenía las plantas detenidas cuando la minera avisó; las horas de una y otra versión no calzan del todo.', s: ['ltAviso', 't13AA'], fx: {} },
-  r0: { date: '25 al 27-11', x: 'En la madrugada del 25 de noviembre una falla eléctrica detuvo las bombas de refino de la Planta de Cátodos; las piscinas se llenaron y, según la SMA, la solución rebalsó al estero San Francisco durante unas 2 horas. La empresa atribuyó el exceso de agua al deshielo y a El Niño: dijo que la nieve alcanzó 12 metros en algunos sectores, frente a unos 6 en temporadas normales. Según la demanda del CDE (versión de una parte), salieron entre 6.500 y 8.500 m³ y la sanitaria Aguas Cordillera recibió la alerta más de 10 horas después. El 17 de diciembre la SMA calificó de gravísimo que el reporte del 27 de noviembre llegara tarde e incompleto.', s: ['biobio27', 'ciper17rca', 'cnn17cargos', 'enestrado'], fx: {} },
+  r0: { date: '25 al 27-11', x: 'En la madrugada del 25 de noviembre una falla eléctrica detuvo las bombas de refino de la Planta de Cátodos; las piscinas se llenaron y, según la SMA, la solución rebalsó al estero San Francisco durante unas 2 horas. La empresa atribuyó el exceso de agua al deshielo y a El Niño: dijo que la nieve alcanzó 12 metros en algunos sectores, frente a unos 6 en temporadas normales. Según la demanda del CDE (versión de una parte), salieron entre 6.500 y 8.500 m³ y la empresa de agua potable Aguas Cordillera, filial de Aguas Andinas, recibió la alerta más de 10 horas después. El 17 de diciembre la SMA calificó de gravísimo que el reporte del 27 de noviembre llegara tarde e incompleto.', s: ['biobio27', 'ciper17rca', 'cnn17cargos', 'enestrado'], fx: {} },
   rAlcaldes: { date: '21-12', x: 'Alcaldes de la Región Metropolitana se reunieron con el ministro de Minería, Daniel Mas, en La Moneda. Según la alcaldesa de Las Condes, el ministro se comprometió a informar a diario el estado del agua, el suelo y los alimentos. Ella propuso una plataforma entre servicios para transparentar los datos de la DGA y de la Seremi de Salud, y evaluar un decreto de escasez hídrica.', s: ['bbAlcaldes'], fx: {} },
   rSalud: { date: '20 y 22-12', x: 'La ministra de Salud, May Chomali, dijo el 20-12 que el agua potable es "absolutamente segura" y que las compuertas de riego se cerraron antes de que llegara el ácido. El 22-12, en el Senado, informó 110 muestras de agua, suelo, sedimento y hortalizas en análisis y sumarios sanitarios contra la empresa, y pidió no bañarse ni acercarse al río, y no dar agua de canales a los animales.', s: ['bbChomali20', 'ltChomali', 'bbChomali22'], fx: {} },
   rMasCEO: { date: '22-12, en la noche', x: 'El ministro de Minería se reunió con el CEO de Anglo American y le dijo: "Hemos perdido la confianza en la compañía". Habló de un primer acuerdo de reparación para agricultores, sin montos ni plazos, y exigió dejar de enviar solución ácida al tranque Pérez Caldera.', s: ['ltMasCEO'], fx: {} },
@@ -228,11 +267,11 @@ const NODES = [
     lines: [
       { w: 'efr', x: 'Doctora, el estero bajó de otro color esta madrugada. Las cabras no quisieron tomar.' },
       { w: 'tom', x: 'En la mina se cortó la luz y se pararon unas bombas. Eso es lo que circula; oficial no hay nada todavía.' },
-      { w: 'val', x: 'Si es cierto, la sanitaria y los regantes de más abajo todavía no lo saben.' }
+      { w: 'val', x: 'Si es cierto, la empresa de agua potable y los regantes de más abajo todavía no lo saben.' }
     ],
     ask: '¿Qué hace el equipo con lo que sabe esta madrugada?',
     opts: [
-      { t: 'Avisar ya a la sanitaria, a los regantes y a los crianceros, aunque no esté confirmado', fx: { per: 5, ani: 5, con: 5, coo: 5 }, set: ['aviso_temprano'], ficha: 'respaldo' },
+      { t: 'Avisar ya a la empresa de agua potable, a los regantes y a los crianceros, aunque no esté confirmado', fx: { per: 5, ani: 5, con: 5, coo: 5 }, set: ['aviso_temprano'], ficha: 'respaldo' },
       { t: 'Ir al estero a tomar una muestra y fotos antes de avisar', fx: { sab: 10 }, set: ['muestra0'], ficha: 'estaciones' },
       { t: 'Avisar solo al CESFAM para que esté atento', fx: { per: 3, coo: 3 } },
       { t: 'Esperar el aviso oficial para no alarmar', fx: { con: -5, ani: -5 }, set: ['espera0'], ficha: 'respaldo' },
@@ -256,7 +295,7 @@ const NODES = [
       { t: 'Esperar información oficial antes de moverse', fx: { con: -5 }, set: ['espera'] },
       { nivel: 'terreno', t: 'Reunir a los vecinos en la sede para contar lo que se sabe y lo que no', fx: { con: 12, coo: 3 }, set: ['reunion', 'cercania'] },
       { nivel: 'fisc', t: 'Ordenar a la empresa medidas urgentes y reportes diarios de caudal y calidad del agua', fx: { eco: 8, sab: 8, con: 3 }, set: ['medidas_urg'] },
-      { nivel: 'reg', t: 'Instalar una mesa regional con Salud, SAG, municipio y sanitaria', fx: { coo: 15, con: 3 }, set: ['mesa'] },
+      { nivel: 'reg', t: 'Instalar una mesa regional con Salud, SAG, municipio y la empresa de agua potable', fx: { coo: 15, con: 3 }, set: ['mesa'] },
       { nivel: 'nac', t: 'Pedir un informe nacional a la SMA y a Sernageomin y destinar fondos al monitoreo', fx: { sab: 10, coo: 5, eco: 3 }, set: ['vigilancia', 'fondos'] }
     ] },
 
@@ -690,12 +729,12 @@ const INST = [
       { t: 'Llamar a la minera para preguntar si pasó algo aguas arriba', fx: { sab: 2, coo: -2 } },
       { t: 'Cerrar la captación y guardar muestras rotuladas del agua cruda para un laboratorio externo', fx: { per: 7, sab: 6, con: 3 }, set: ['custodia_temprana'] }] },
   { id: 'i1', after: 'n0', date: '25 de noviembre, tarde', rol: 'Profesional de turno de la SMA', escena: 'aviso', real: ['r0'],
-    ask: 'La sanitaria ya cerró su captación y la empresa recién confirma un rebalse que empezó de madrugada. ¿A quién avisas primero?',
+    ask: 'La empresa de agua potable ya cerró su captación y la minera recién confirma un rebalse que empezó de madrugada. ¿A quién avisas primero?',
     opts: [
-      { t: 'A la sanitaria, a la DGA y a la Seremi de Salud de inmediato, aunque falten datos', fx: { per: 6, eco: 3, coo: 5 }, set: ['aviso_temprano'] },
+      { t: 'A la empresa de agua potable, a la DGA y a la Seremi de Salud de inmediato, aunque falten datos', fx: { per: 6, eco: 3, coo: 5 }, set: ['aviso_temprano'] },
       { t: 'A tu jefatura, y esperar el informe escrito de la empresa para no alarmar', fx: { per: -6, con: -4 } },
       { t: 'A todos los servicios y municipios de la cuenca, con un mensaje claro de qué se sabe y qué no', fx: { per: 5, coo: 8, con: 3 }, set: ['aviso_temprano'] },
-      { t: 'Pedir a la empresa que avise ella a la sanitaria y a los regantes', fx: { per: -4, coo: -3 } }] },
+      { t: 'Pedir a la minera que avise ella a la empresa de agua potable y a los regantes', fx: { per: -4, coo: -3 } }] },
   { id: 'i2', after: 'n2', date: '3 de diciembre', rol: 'Fiscalizador/a de la SMA en terreno', escena: 'terreno', real: ['r2'],
     ask: 'Llegas al estero San Francisco con tu equipo. ¿Cómo ordenas el muestreo?',
     opts: [
@@ -720,7 +759,7 @@ const INST = [
   { id: 'i4', after: 'n7', date: '21 de diciembre', rol: 'Delegado/a presidencial de la Región Metropolitana', escena: 'sala', real: ['rAlcaldes'],
     ask: 'Los alcaldes piden información diaria y un plan. ¿Cómo coordinas a los servicios?',
     opts: [
-      { t: 'Un comité diario con Salud, SAG, SMA, Sernageomin, DGA, la sanitaria, municipios y regantes, con un informe público cada tarde', fx: { coo: 12, con: 6 }, set: ['comite'] },
+      { t: 'Un comité diario con Salud, SAG, SMA, Sernageomin, DGA, la empresa de agua potable, municipios y regantes, con un informe público cada tarde', fx: { coo: 12, con: 6 }, set: ['comite'] },
       { t: 'Reuniones por separado con cada servicio', fx: { coo: 3 } },
       { t: 'Dejar que cada ministerio informe por su cuenta', fx: { coo: -6, con: -6 } },
       { t: 'Una plataforma pública con los datos de la DGA y de Salud, como pidieron los alcaldes', fx: { sab: 6, con: 8, coo: 4 }, set: ['datos_abiertos'] }] },

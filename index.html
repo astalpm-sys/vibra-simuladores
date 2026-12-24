@@ -35,6 +35,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .mleg{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--mute);margin-top:6px}.mleg i{display:inline-block;width:14px;height:5px;border-radius:3px;margin-right:5px;vertical-align:middle}
 /* indicadores */
 .inds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.lnk{background:none;border:0;color:var(--acc,#f0a03a);text-decoration:underline;font:inherit;font-size:13.5px;padding:0 0 8px;cursor:pointer}
+abbr.g{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}abbr.g .gx{font-size:.9em;color:var(--mute)}
+#gpop{position:fixed;z-index:50;max-width:300px;background:#22293a;border:1px solid #4a5672;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.35;box-shadow:0 6px 24px #0008}
+#gpop b{display:block;margin-bottom:3px}
+.glos dt{font-weight:700;margin-top:10px}.glos dd{margin:2px 0 0 0}
+.indx{border-left:4px solid;padding:4px 0 4px 10px;margin:12px 0}.indx p{margin:3px 0}
 .pl{border:1px solid #3a4560;border-radius:10px;margin:10px 0;padding:8px 12px}.pl legend{font-weight:700;padding:0 6px}.pl label{display:block;padding:5px 0;font-size:15px;cursor:pointer}.pl input{margin-right:8px;transform:scale(1.15)}.notas{margin:8px 0 0 18px;padding:0;font-size:14.5px;line-height:1.4}
 .ind{font-size:12.5px;color:var(--mute);line-height:1.2}
 .ind b{color:var(--ink);font-size:14px;float:right}
@@ -130,9 +136,9 @@ body.gated .wrap{filter:blur(3px);pointer-events:none;user-select:none}
 <body>
 <div class="wrap">
 <header><h1>VIBRA: Mapocho<small>Simulador Una Salud · Magíster en Una Salud</small></h1>
-<div class="tools"><span id="cuenta"></span><button class="tbtn" id="bFichas">Fichas</button><button class="tbtn" id="bFuentes">Fuentes</button><button class="tbtn" id="bReset">Empezar de nuevo</button></div></header>
+<div class="tools"><span id="cuenta"></span><button class="tbtn" id="bGlos">Glosario</button><button class="tbtn" id="bFichas">Fichas</button><button class="tbtn" id="bFuentes">Fuentes</button><button class="tbtn" id="bReset">Empezar de nuevo</button></div></header>
 <div class="etapas" id="etapas"></div>
-<div class="inds" id="inds"></div>
+<div class="inds" id="inds"></div><button class="lnk" id="bInd">¿Qué mide cada indicador?</button>
 <div class="stage" id="stage"></div>
 <div class="box" id="box" aria-live="polite"></div>
 <p class="note">Los hechos marcados como reales llevan su fuente; los personajes son inventados. Desde el 24 de diciembre de 2026 el caso es un escenario hipotético.</p>
@@ -190,14 +196,53 @@ init();
    Personajes, predios, resultados de laboratorio y consecuencias: inventados. */
 
 const IND = [
-  { k: 'per', n: 'Personas' },
-  { k: 'ani', n: 'Animales' },
-  { k: 'eco', n: 'Río y fauna' },
-  { k: 'con', n: 'Confianza' },
-  { k: 'sab', n: 'Datos' },
-  { k: 'coo', n: 'Coordinación' },
-  { k: 'agr', n: 'Economía local' }
+  { k: 'per', n: 'Personas', d: 'La salud y la seguridad de quienes viven, trabajan o se recrean junto al río, y el acceso a agua potable segura.', up: 'Avisar a tiempo, cerrar bajadas al río, asegurar agua potable, vigilar la salud de los expuestos.', dn: 'Demoras en avisar, contacto con agua contaminada, cortes de agua sin alternativa.' },
+  { k: 'ani', n: 'Animales', d: 'La salud del ganado, las mascotas y la fauna silvestre que beben del estero o del río, o comen forraje regado con él.', up: 'Agua y forraje alternativos, vigilancia veterinaria, necropsias, rescate de fauna.', dn: 'Animales bebiendo del cauce, forraje contaminado, nadie mirando a los animales.' },
+  { k: 'eco', n: 'Río y fauna', d: 'El estado del ecosistema: agua, sedimentos, peces, aves y riberas. Es el color del río en el mapa.', up: 'Cortar la fuente, monitorear sedimentos, restaurar riberas, supervisión independiente de la faena.', dn: 'Nuevas descargas, esperar a que el caudal limpie solo, metales acumulados en el lecho.' },
+  { k: 'con', n: 'Confianza', d: 'Cuánto cree la comunidad en lo que dicen las autoridades y el equipo.', up: 'Informar con claridad qué se sabe y qué no, datos públicos, escuchar a los afectados.', dn: 'Decir que no hay riesgo sin pruebas, ocultar datos, que mida solo la empresa.' },
+  { k: 'sab', n: 'Datos', d: 'Cuánto se sabe de verdad sobre lo que pasó: muestras, laboratorios, series de tiempo.', up: 'Muestrear arriba y abajo, varias matrices, laboratorio independiente, cadena de custodia.', dn: 'Muestras sueltas, decidir sin medir, depender solo de la empresa.' },
+  { k: 'coo', n: 'Coordinación', d: 'Qué tan bien trabajan juntos los servicios: salud, agricultura, medio ambiente, municipios, policía y empresa de agua potable.', up: 'Mesas de trabajo, un solo vocero, planes con responsables claros.', dn: 'Cada servicio por su cuenta, mensajes contradictorios, equipos agotados.' },
+  { k: 'agr', n: 'Economía local', d: 'El sustento de agricultores, crianceros, feriantes, comercio y turismo de la cuenca.', up: 'Agua de riego alternativa, apoyo y compensación a productores, reabrir cuando hay datos.', dn: 'Bocatomas cerradas por mucho tiempo, ventas suspendidas, clausuras sin apoyo.' }
 ];
+const IND_REGLA = 'Cada indicador va de 0 a 100. Todos parten en un valor distinto y cambian con cada decisión, con cada hecho real y con la presión de la crisis. No hay puntaje: los indicadores deciden cómo termina tu partida. Si dos o más de personas, animales, confianza, datos, coordinación o economía local caen a 20 o menos, la situación se escapa de las manos.';
+/* Glosario: siglas y términos que aparecen en el juego. */
+const GLOSARIO = [
+  ['SMA', 'Superintendencia del Medio Ambiente', 'Fiscaliza a las empresas y puede sancionarlas o pedir que se paralicen.'],
+  ['SAG', 'Servicio Agrícola y Ganadero', 'Vela por la salud de animales y cultivos; hace necropsias y muestreos agrícolas.'],
+  ['PDI', 'Policía de Investigaciones', 'Policía que investiga delitos por orden de la Fiscalía; toma muestras con cadena de custodia.'],
+  ['CDE', 'Consejo de Defensa del Estado', 'Defiende los intereses del Estado en tribunales; demandó por daño ambiental.'],
+  ['Seremi', 'Secretaría Regional Ministerial', 'Representa a un ministerio en la región (por ejemplo, Salud o Medio Ambiente).'],
+  ['CESFAM', 'Centro de Salud Familiar', 'Consultorio de atención primaria de salud de la comuna.'],
+  ['DGA', 'Dirección General de Aguas', 'Mide caudales y calidad del agua de ríos y pozos.'],
+  ['Sernageomin', 'Servicio Nacional de Geología y Minería', 'Fiscaliza la seguridad de las faenas mineras; puede clausurarlas.'],
+  ['SBAP', 'Servicio de Biodiversidad y Áreas Protegidas', 'Cuida la biodiversidad y la fauna silvestre.'],
+  ['SISS', 'Superintendencia de Servicios Sanitarios', 'Fiscaliza a las empresas de agua potable y alcantarillado.'],
+  ['APR', 'Agua Potable Rural', 'Sistemas comunitarios que entregan agua potable en zonas rurales.'],
+  ['RCA', 'Resolución de Calificación Ambiental', 'Permiso ambiental de un proyecto, con las condiciones que debe cumplir.'],
+  ['PLS', 'Solución de lixiviación cargada', 'Líquido ácido con cobre disuelto que sale del botadero hacia la planta de cátodos.'],
+  ['NTU', 'Unidades nefelométricas de turbiedad', 'Miden qué tan turbia está el agua.'],
+  ['OMS', 'Organización Mundial de la Salud', 'Organismo de Naciones Unidas que da valores guía para el agua potable.'],
+  ['SNA', 'Sociedad Nacional de Agricultura', 'Gremio que agrupa a agricultores.'],
+  ['RM', 'Región Metropolitana', 'Región de Santiago.'],
+  ['PEIN', 'Plan de Emergencia', 'Plan que la empresa debe activar ante un incidente.'],
+  ['CEO', 'Gerente general (director ejecutivo)', 'Máxima autoridad ejecutiva de una empresa.'],
+  ['Amuch', 'Asociación de Municipalidades de Chile', 'Agrupa a alcaldes y alcaldesas de varias comunas.'],
+  ['empresa de agua potable', 'Aguas Andinas y su filial Aguas Cordillera', 'Captan agua del río, la potabilizan y la distribuyen en Santiago; Aguas Cordillera abastece Lo Barnechea, Vitacura y Las Condes.'],
+  ['bocatoma', 'Bocatoma', 'Compuerta o entrada por donde se capta agua del río para riego o para agua potable.'],
+  ['captación', 'Captación', 'Toma de agua cruda desde el río hacia una planta.'],
+  ['crianceros', 'Crianceros', 'Personas que crían ganado, como cabras u ovejas.'],
+  ['cadena de custodia', 'Cadena de custodia', 'Registro de quién tomó, guardó y entregó cada muestra, para que valga como prueba en un juicio.'],
+  ['necropsia', 'Necropsia', 'Examen de un animal muerto para saber de qué murió.'],
+  ['relaves', 'Relaves', 'Desechos molidos y húmedos que deja la minería, guardados en tranques.'],
+  ['botadero', 'Botadero', 'Cerro de roca minera que se riega con ácido para disolver el cobre.'],
+  ['drenaje ácido', 'Drenaje ácido', 'Agua ácida con metales que escurre desde roca minera o natural.'],
+  ['pH', 'pH', 'Mide la acidez del agua: 7 es neutro; mientras más bajo, más ácida.'],
+  ['mg/L', 'Miligramos por litro', 'Cantidad de una sustancia disuelta en cada litro de agua.'],
+  ['Tribunal Ambiental', 'Tribunal Ambiental', 'Tribunal que revisa medidas como paralizar una faena.'],
+  ['Fiscalía', 'Fiscalía (Ministerio Público)', 'Investiga los delitos y acusa a los responsables.'],
+  ['imputado', 'Imputado', 'Persona investigada por un delito; no significa que sea culpable.']
+];
+
 const START = { per: 75, ani: 65, eco: 60, con: 55, sab: 25, coo: 30, agr: 60 };
 
 const SRC = {
@@ -350,7 +395,7 @@ const METALES = [
 /* Hechos reales que ocurren pase lo que pase (cambian el río y el contexto) */
 const REAL = {
   rDetect: { date: '25-11', x: 'La primera alerta no vino de la minera, sino del agua potable. Aguas Andinas toma muestras del agua cruda que capta del río para saber si se puede potabilizar. Según la demanda del CDE citada por La Tercera, el rebalse empezó a las 3:40; cerca de las 12:00 un operador de la planta San Enrique, de Aguas Cordillera, vio el río amarillo, y a las 12:50 midió turbiedad de 282 NTU y pH 4,45 en el agua cruda. El aviso preliminar de Anglo American llegó a las 14:16, 10 horas y 36 minutos después, y la captación se cerró a las 14:37. Aguas Andinas dice que sus sensores en línea detectaron la caída del pH y que ya tenía las plantas detenidas cuando la minera avisó; las horas de una y otra versión no calzan del todo.', s: ['ltAviso', 't13AA'], fx: {} },
-  r0: { date: '25 al 27-11', x: 'En la madrugada del 25 de noviembre una falla eléctrica detuvo las bombas de refino de la Planta de Cátodos; las piscinas se llenaron y, según la SMA, la solución rebalsó al estero San Francisco durante unas 2 horas. La empresa atribuyó el exceso de agua al deshielo y a El Niño: dijo que la nieve alcanzó 12 metros en algunos sectores, frente a unos 6 en temporadas normales. Según la demanda del CDE (versión de una parte), salieron entre 6.500 y 8.500 m³ y la sanitaria Aguas Cordillera recibió la alerta más de 10 horas después. El 17 de diciembre la SMA calificó de gravísimo que el reporte del 27 de noviembre llegara tarde e incompleto.', s: ['biobio27', 'ciper17rca', 'cnn17cargos', 'enestrado'], fx: {} },
+  r0: { date: '25 al 27-11', x: 'En la madrugada del 25 de noviembre una falla eléctrica detuvo las bombas de refino de la Planta de Cátodos; las piscinas se llenaron y, según la SMA, la solución rebalsó al estero San Francisco durante unas 2 horas. La empresa atribuyó el exceso de agua al deshielo y a El Niño: dijo que la nieve alcanzó 12 metros en algunos sectores, frente a unos 6 en temporadas normales. Según la demanda del CDE (versión de una parte), salieron entre 6.500 y 8.500 m³ y la empresa de agua potable Aguas Cordillera, filial de Aguas Andinas, recibió la alerta más de 10 horas después. El 17 de diciembre la SMA calificó de gravísimo que el reporte del 27 de noviembre llegara tarde e incompleto.', s: ['biobio27', 'ciper17rca', 'cnn17cargos', 'enestrado'], fx: {} },
   rAlcaldes: { date: '21-12', x: 'Alcaldes de la Región Metropolitana se reunieron con el ministro de Minería, Daniel Mas, en La Moneda. Según la alcaldesa de Las Condes, el ministro se comprometió a informar a diario el estado del agua, el suelo y los alimentos. Ella propuso una plataforma entre servicios para transparentar los datos de la DGA y de la Seremi de Salud, y evaluar un decreto de escasez hídrica.', s: ['bbAlcaldes'], fx: {} },
   rSalud: { date: '20 y 22-12', x: 'La ministra de Salud, May Chomali, dijo el 20-12 que el agua potable es "absolutamente segura" y que las compuertas de riego se cerraron antes de que llegara el ácido. El 22-12, en el Senado, informó 110 muestras de agua, suelo, sedimento y hortalizas en análisis y sumarios sanitarios contra la empresa, y pidió no bañarse ni acercarse al río, y no dar agua de canales a los animales.', s: ['bbChomali20', 'ltChomali', 'bbChomali22'], fx: {} },
   rMasCEO: { date: '22-12, en la noche', x: 'El ministro de Minería se reunió con el CEO de Anglo American y le dijo: "Hemos perdido la confianza en la compañía". Habló de un primer acuerdo de reparación para agricultores, sin montos ni plazos, y exigió dejar de enviar solución ácida al tranque Pérez Caldera.', s: ['ltMasCEO'], fx: {} },
@@ -415,11 +460,11 @@ const NODES = [
     lines: [
       { w: 'efr', x: 'Doctora, el estero bajó de otro color esta madrugada. Las cabras no quisieron tomar.' },
       { w: 'tom', x: 'En la mina se cortó la luz y se pararon unas bombas. Eso es lo que circula; oficial no hay nada todavía.' },
-      { w: 'val', x: 'Si es cierto, la sanitaria y los regantes de más abajo todavía no lo saben.' }
+      { w: 'val', x: 'Si es cierto, la empresa de agua potable y los regantes de más abajo todavía no lo saben.' }
     ],
     ask: '¿Qué hace el equipo con lo que sabe esta madrugada?',
     opts: [
-      { t: 'Avisar ya a la sanitaria, a los regantes y a los crianceros, aunque no esté confirmado', fx: { per: 5, ani: 5, con: 5, coo: 5 }, set: ['aviso_temprano'], ficha: 'respaldo' },
+      { t: 'Avisar ya a la empresa de agua potable, a los regantes y a los crianceros, aunque no esté confirmado', fx: { per: 5, ani: 5, con: 5, coo: 5 }, set: ['aviso_temprano'], ficha: 'respaldo' },
       { t: 'Ir al estero a tomar una muestra y fotos antes de avisar', fx: { sab: 10 }, set: ['muestra0'], ficha: 'estaciones' },
       { t: 'Avisar solo al CESFAM para que esté atento', fx: { per: 3, coo: 3 } },
       { t: 'Esperar el aviso oficial para no alarmar', fx: { con: -5, ani: -5 }, set: ['espera0'], ficha: 'respaldo' },
@@ -443,7 +488,7 @@ const NODES = [
       { t: 'Esperar información oficial antes de moverse', fx: { con: -5 }, set: ['espera'] },
       { nivel: 'terreno', t: 'Reunir a los vecinos en la sede para contar lo que se sabe y lo que no', fx: { con: 12, coo: 3 }, set: ['reunion', 'cercania'] },
       { nivel: 'fisc', t: 'Ordenar a la empresa medidas urgentes y reportes diarios de caudal y calidad del agua', fx: { eco: 8, sab: 8, con: 3 }, set: ['medidas_urg'] },
-      { nivel: 'reg', t: 'Instalar una mesa regional con Salud, SAG, municipio y sanitaria', fx: { coo: 15, con: 3 }, set: ['mesa'] },
+      { nivel: 'reg', t: 'Instalar una mesa regional con Salud, SAG, municipio y la empresa de agua potable', fx: { coo: 15, con: 3 }, set: ['mesa'] },
       { nivel: 'nac', t: 'Pedir un informe nacional a la SMA y a Sernageomin y destinar fondos al monitoreo', fx: { sab: 10, coo: 5, eco: 3 }, set: ['vigilancia', 'fondos'] }
     ] },
 
@@ -877,12 +922,12 @@ const INST = [
       { t: 'Llamar a la minera para preguntar si pasó algo aguas arriba', fx: { sab: 2, coo: -2 } },
       { t: 'Cerrar la captación y guardar muestras rotuladas del agua cruda para un laboratorio externo', fx: { per: 7, sab: 6, con: 3 }, set: ['custodia_temprana'] }] },
   { id: 'i1', after: 'n0', date: '25 de noviembre, tarde', rol: 'Profesional de turno de la SMA', escena: 'aviso', real: ['r0'],
-    ask: 'La sanitaria ya cerró su captación y la empresa recién confirma un rebalse que empezó de madrugada. ¿A quién avisas primero?',
+    ask: 'La empresa de agua potable ya cerró su captación y la minera recién confirma un rebalse que empezó de madrugada. ¿A quién avisas primero?',
     opts: [
-      { t: 'A la sanitaria, a la DGA y a la Seremi de Salud de inmediato, aunque falten datos', fx: { per: 6, eco: 3, coo: 5 }, set: ['aviso_temprano'] },
+      { t: 'A la empresa de agua potable, a la DGA y a la Seremi de Salud de inmediato, aunque falten datos', fx: { per: 6, eco: 3, coo: 5 }, set: ['aviso_temprano'] },
       { t: 'A tu jefatura, y esperar el informe escrito de la empresa para no alarmar', fx: { per: -6, con: -4 } },
       { t: 'A todos los servicios y municipios de la cuenca, con un mensaje claro de qué se sabe y qué no', fx: { per: 5, coo: 8, con: 3 }, set: ['aviso_temprano'] },
-      { t: 'Pedir a la empresa que avise ella a la sanitaria y a los regantes', fx: { per: -4, coo: -3 } }] },
+      { t: 'Pedir a la minera que avise ella a la empresa de agua potable y a los regantes', fx: { per: -4, coo: -3 } }] },
   { id: 'i2', after: 'n2', date: '3 de diciembre', rol: 'Fiscalizador/a de la SMA en terreno', escena: 'terreno', real: ['r2'],
     ask: 'Llegas al estero San Francisco con tu equipo. ¿Cómo ordenas el muestreo?',
     opts: [
@@ -907,7 +952,7 @@ const INST = [
   { id: 'i4', after: 'n7', date: '21 de diciembre', rol: 'Delegado/a presidencial de la Región Metropolitana', escena: 'sala', real: ['rAlcaldes'],
     ask: 'Los alcaldes piden información diaria y un plan. ¿Cómo coordinas a los servicios?',
     opts: [
-      { t: 'Un comité diario con Salud, SAG, SMA, Sernageomin, DGA, la sanitaria, municipios y regantes, con un informe público cada tarde', fx: { coo: 12, con: 6 }, set: ['comite'] },
+      { t: 'Un comité diario con Salud, SAG, SMA, Sernageomin, DGA, la empresa de agua potable, municipios y regantes, con un informe público cada tarde', fx: { coo: 12, con: 6 }, set: ['comite'] },
       { t: 'Reuniones por separado con cada servicio', fx: { coo: 3 } },
       { t: 'Dejar que cada ministerio informe por su cuenta', fx: { coo: -6, con: -6 } },
       { t: 'Una plataforma pública con los datos de la DGA y de Salud, como pidieron los alcaldes', fx: { sab: 6, con: 8, coo: 4 }, set: ['datos_abiertos'] }] },
@@ -1573,7 +1618,7 @@ const PXC={
   [9,'Hubo barricadas y daños en Las Condes, Providencia y Santiago. Nueve personas fueron detenidas y cuatro tuvieron lesiones leves.'],
   [14,'Al día siguiente, los edificios del ministerio y de la empresa amanecieron con vallas.']]},
  mesa:{kind:'mesa',titulo:'Primera sesión de la mesa Una Salud',fx:()=>'Escena del juego: la mesa y sus integrantes son inventados.',notas:['Agua para los animales','Aviso a regantes y APR','Muestreo conjunto','Monitoreo independiente','Reapertura por tramos'],caps:[
-  [0,'La mesa se reúne por primera vez: salud humana y animal, medio ambiente, agricultura, la sanitaria, crianceros y vecinos en la misma sala.'],
+  [0,'La mesa se reúne por primera vez: salud humana y animal, medio ambiente, agricultura, la empresa de agua potable, crianceros y vecinos en la misma sala.'],
   [4,'Cada integrante cuenta lo que ve desde su lugar: pacientes, animales, agua y cultivos. De la discusión salen propuestas.'],
   [9,'Ahora la mesa tiene que decidir qué priorizar. Lo que elija abre una «Propuesta de la mesa» más adelante.']]},
  n7b:{kind:'ceo',titulo:'22 de diciembre: llega el CEO de Anglo American',fx:()=>'Fuente: '+SRC.ciper22.t+'.',caps:[
@@ -1598,7 +1643,7 @@ function etapas(){const idx=NODES.findIndex(n=>n.id===st.node);const done=st.end
  NODES.forEach((n,i)=>{const nx=NODES[i+1];const cls=i<done?'ok':(i===idx&&!st.end)?'now':'';o+='<div class="est '+cls+(!nx||i===0||nx.fase!==n.fase?' comb':'')+'" style="--c:'+LC[n.fase]+'" title="'+esc(n.date)+'"><span class="dot"></span>'+(nx?'<span class="tramo" style="--c2:'+LC[nx.fase]+'"></span>':'')+'</div>';});
  o+='</div><div class="mleg">'+[1,2,3,4].map(f=>'<span><i style="background:'+LC[f]+'"></i>'+esc(FN[f].replace(/^Fase (\d) · /,'$1 · '))+'</span>').join('')+'</div>';
  $('etapas').innerHTML=o;}
-function inds(prev){$('inds').innerHTML=IND.map(i=>{const v=st.ind[i.k],d=prev?v-prev[i.k]:0;return '<div class="ind'+(v<=20?' low':'')+'">'+i.n+' <b>'+v+'</b>'+(d?' <span class="delta '+(d>0?'up':'dn')+'">'+(d>0?'+':'−')+Math.abs(d)+'</span>':'')+'<div class="bar"><i style="width:'+v+'%;background:'+COL[i.k]+'"></i></div></div>';}).join('');}
+function inds(prev){$('inds').innerHTML=IND.map(i=>{const v=st.ind[i.k],d=prev?v-prev[i.k]:0;return '<div class="ind'+(v<=20?' low':'')+'" title="'+esc(i.d)+'">'+i.n+' <b>'+v+'</b>'+(d?' <span class="delta '+(d>0?'up':'dn')+'">'+(d>0?'+':'−')+Math.abs(d)+'</span>':'')+'<div class="bar"><i style="width:'+v+'%;background:'+COL[i.k]+'"></i></div></div>';}).join('');}
 
 /* ---------- escenario ---------- */
 function stage(w){const n=node(),el=$('stage');const v=n.vista;
@@ -1615,7 +1660,7 @@ function render(){etapas();inds(ui.prevInd);const b=$('box');
   const sw=(k,arr)=>'<div class="sw" role="radiogroup" aria-label="'+k+'">'+arr.map(c=>Array.isArray(c)?'<button class="opt'+(ui.pj[k]===c[0]?' on':'')+'" data-k="'+k+'" data-v="'+c[0]+'">'+c[1]+'</button>':'<button class="dotc'+(ui.pj[k]===c?' on':'')+'" style="background:'+c+'" data-k="'+k+'" data-v="'+c+'" aria-label="'+k+' '+c+'"></button>').join('')+'</div>';
   b.innerHTML='<div class="intro"><div class="who">Bienvenida al equipo</div><p class="txt">Formas parte de un equipo Una Salud en Lo Barnechea, junto a la Dra. Valentina Rojas (médico/a del CESFAM) y Tomás Huenchullán (ingeniero ambiental del municipio). Cada integrante aporta desde su profesión y su cargo. Los hechos son los mismos para todos; según tu cargo cambian algunas de tus opciones, y en ciertos momentos asumirás otros cargos de la cadena institucional.</p>'+
   '<div class="pj"><div class="pjf"><label for="pjN"><b>Tu nombre</b></label><input id="pjN" maxlength="24" autocomplete="off" placeholder="Por ejemplo, Camila o Diego" value="'+esc(ui.pj.nombre)+'"><label for="pjP"><b>Tu profesión</b></label><select id="pjP"><option value="">Elige tu profesión</option>'+PROF.map(x=>'<option'+(ui.pj.prof===x?' selected':'')+'>'+x+'</option>').join('')+'</select><input id="pjO" maxlength="40" autocomplete="off" placeholder="Escribe tu profesión" value="'+esc(ui.pj.otra||'')+'"'+(ui.pj.prof==='Otra'?'':' hidden')+'><b>Dificultad</b><div class="sw">'+Object.entries(MODOS).map(([k,v])=>'<button class="opt'+(ui.pj.modo===k?' on':'')+'" data-modo="'+k+'">'+v[0]+'</button>').join('')+'</div><div class="note" id="modoTxt">'+MODOS[ui.pj.modo||'facil'][1]+'</div><div id="cargoBox"'+(ui.pj.modo&&ui.pj.modo!=='facil'?' hidden':'')+'><label for="pjC"><b>Tu cargo</b></label><select id="pjC">'+CARGOS.map(x=>'<option'+((ui.pj.cargo||'Sin cargo directivo')===x?' selected':'')+'>'+x+'</option>').join('')+'</select><input id="pjCO" maxlength="40" autocomplete="off" placeholder="Escribe tu cargo" value="'+esc(ui.pj.cargoOtro||'')+'"'+(ui.pj.cargo==='Otro'?'':' hidden')+'><select id="pjNO"'+(ui.pj.cargo==='Otro'?'':' hidden')+'>'+Object.entries(ROLN).map(([k,v])=>'<option value="'+k+'"'+(ui.pj.nivelOtro===k?' selected':'')+'>Nivel: '+v+'</option>').join('')+'</select><div class="note" id="nivelTxt">Tu nivel de poder: '+ROLN[nivelPJ(ui.pj)]+'. Algunas decisiones cambian según el nivel.</div></div><b>Piel</b>'+sw('piel',OPC.piel)+'<b>Pelo</b>'+sw('pelo',OPC.pelo)+'<b>Peinado</b>'+sw('peinado',OPC.peinado)+'<b>Ropa</b>'+sw('ropa',OPC.ropa)+'</div><div class="pjv" id="pjV">'+RETRATOS.svg(RETRATOS.deJugador(ui.pj),'','Tu personaje')+'</div></div>'+
-  '<p>Entre noviembre de 2026 y junio de 2027 vas a tomar 21 decisiones durante las descargas de Los Bronces al estero San Francisco y al río Mapocho. Los hechos marcados como <b>hecho real</b> ocurrieron y llevan su fuente. Los personajes son inventados. Desde el 24 de diciembre todo es un escenario hipotético.</p><ul><li>No hay puntaje ni respuesta correcta: solo consecuencias.</li><li>Siete indicadores cambian con cada decisión. Si dos o más caen a 20 o menos, la situación se escapa de las manos.</li><li>Puedes jugar todas las veces que quieras: cada camino termina distinto.</li></ul><div class="row"><button class="go" id="bGo">Empezar</button></div></div>';
+  '<p>Entre noviembre de 2026 y junio de 2027 vas a tomar 21 decisiones durante las descargas de Los Bronces al estero San Francisco y al río Mapocho. Los hechos marcados como <b>hecho real</b> ocurrieron y llevan su fuente. Los personajes son inventados. Desde el 24 de diciembre todo es un escenario hipotético.</p><ul><li>No hay puntaje ni respuesta correcta: solo consecuencias.</li><li>Siete indicadores, arriba de la escena, muestran cómo está la cuenca: personas, animales, río y fauna, confianza, datos, coordinación y economía local. Van de 0 a 100 y cambian con cada decisión. Si dos o más caen a 20 o menos, la situación se escapa de las manos. Toca «¿Qué mide cada indicador?» para ver el detalle.</li><li>Las siglas aparecen explicadas la primera vez; si olvidas una, tócala o abre el <b>Glosario</b>.</li><li>Puedes jugar todas las veces que quieras: cada camino termina distinto.</li></ul><div class="row"><button class="go" id="bGo">Empezar</button></div></div>';
   const redraw=()=>{applyPJ();$('pjV').innerHTML=RETRATOS.svg(RETRATOS.deJugador(ui.pj),'','Tu personaje');pxScene('municipio','tu','<span class="when">VIBRA: Mapocho</span>');save();};
   b.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{ui.pj[x.dataset.k]=x.dataset.v;b.querySelectorAll('[data-k="'+x.dataset.k+'"]').forEach(y=>y.classList.toggle('on',y===x));redraw();});
   $('pjN').oninput=e=>{ui.pj.nombre=e.target.value.trim().slice(0,24);applyPJ();save();};
@@ -1696,6 +1741,28 @@ function finScreen(){const e=ENDINGS.find(x=>x.id===st.end);const t=TIPO[e.tipo]
 /* ---------- diálogos ---------- */
 function dlg(html){$('dlgBody').innerHTML=html;const d=$('dlg');if(d.showModal)d.showModal();else d.setAttribute('open','');}
 $('dlgClose').onclick=()=>{const d=$('dlg');d.close?d.close():d.removeAttribute('open');};
+
+/* ---------- Siglas y glosario ---------- */
+const GL=GLOSARIO.map(([k,n,d])=>({k,n,d}));
+const GL_RE=new RegExp('(^|[^A-Za-zÁÉÍÓÚáéíóúñÑ])('+GL.map(x=>x.k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|')+')(?:es|s)?(?![A-Za-zÁÉÍÓÚáéíóúñÑ])','g');
+const GL_EXP=new Set(['SMA','SAG','PDI','CDE','Seremi','CESFAM','DGA','Sernageomin','SBAP','SISS','APR','RCA','PLS','NTU','OMS','SNA','RM','PEIN','CEO','Amuch']);
+function glosar(root){if(!root)return;ui.glVistas=ui.glVistas||[];const vistas=new Set(ui.glVistas);
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||p.closest('abbr,script,style,textarea,select,option,a,legend.nogl,.srcs'))return NodeFilter.FILTER_REJECT;GL_RE.lastIndex=0;return GL_RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+ const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(n=>{const t=n.nodeValue;const f=document.createDocumentFragment();let last=0;GL_RE.lastIndex=0;let m;
+  while((m=GL_RE.exec(t))){const ini=m.index+m[1].length,full=m[0].slice(m[1].length);f.appendChild(document.createTextNode(t.slice(last,ini)));const e=GL.find(x=>x.k===m[2]);const a=document.createElement('abbr');a.className='g';a.dataset.g=e.k;a.title=e.n+'. '+e.d;a.tabIndex=0;a.textContent=full;
+   if(GL_EXP.has(e.k)&&!vistas.has(e.k)){const s=document.createElement('span');s.className='gx';s.textContent=' ('+e.n+')';a.appendChild(s);vistas.add(e.k);}
+   f.appendChild(a);last=ini+full.length;}
+  f.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(f,n);});
+ ui.glVistas=[...vistas];}
+function glPop(a){let p=$('gpop');if(!p){p=document.createElement('div');p.id='gpop';p.setAttribute('role','tooltip');document.body.appendChild(p);}const e=GL.find(x=>x.k===a.dataset.g);p.innerHTML='<b>'+esc(e.k)+(e.n.toLowerCase()!==e.k.toLowerCase()?' · '+esc(e.n):'')+'</b>'+esc(e.d);const r=a.getBoundingClientRect();p.style.left=Math.max(8,Math.min(innerWidth-316,r.left))+'px';p.style.top=(r.bottom+6+300>innerHeight?Math.max(8,r.top-110):r.bottom+6)+'px';p.hidden=false;}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('abbr.g');const p=$('gpop');if(a){e.preventDefault();e.stopPropagation();glPop(a);}else if(p)p.hidden=true;},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('abbr.g'))glPop(e.target);if(e.key==='Escape'&&$('gpop'))$('gpop').hidden=true;});
+const glObs=new MutationObserver(()=>{glObs.disconnect();try{glosar($('box'));glosar($('dlgBody'));}finally{glObs.observe($('box'),{childList:true,subtree:true});glObs.observe($('dlgBody'),{childList:true,subtree:true});}});
+glObs.observe($('box'),{childList:true,subtree:true});glObs.observe($('dlgBody'),{childList:true,subtree:true});
+$('bGlos').onclick=()=>{dlg('<h3>Glosario</h3><p class="note">Siglas y términos del caso. En el juego puedes tocar cualquier sigla subrayada para ver qué significa.</p><dl class="glos">'+GL.map(e=>'<dt>'+esc(e.k)+(e.n.toLowerCase()!==e.k.toLowerCase()?' · '+esc(e.n):'')+'</dt><dd>'+esc(e.d)+'</dd>').join('')+'</dl>');};
+$('bInd').onclick=()=>{dlg('<h3>¿Qué mide cada indicador?</h3><p>'+esc(IND_REGLA)+'</p>'+IND.map(i=>'<div class="indx" style="border-color:'+COL[i.k]+'"><b>'+esc(i.n)+'</b><p>'+esc(i.d)+'</p><p><span class="delta up">Sube</span> '+esc(i.up)+'</p><p><span class="delta dn">Baja</span> '+esc(i.dn)+'</p></div>').join('')+'<p class="note">En el mapa del recorrido del agua, el color del río sigue al indicador «Río y fauna»: azul si se recupera, café si está dañado y rojizo si está muy dañado. Debajo de cada decisión verás cuánto subió o bajó cada indicador.</p>');};
+
 $('bFichas').onclick=()=>{const fs=ui.fichas||[];dlg('<h3>Fichas que has abierto</h3>'+(fs.length?fs.map(fichaHTML).join(''):'<p class="note">Todavía ninguna. Algunas decisiones abren una ficha técnica con fuentes.</p>')+'<p class="note">Las fichas se guardan aunque empieces de nuevo.</p>');};
 $('bFuentes').onclick=()=>{dlg('<h3>Fuentes del caso</h3><ul>'+Object.values(SRC).map(s=>'<li><a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.t)+'</a></li>').join('')+'</ul>');};
 $('bReset').onclick=()=>{if(confirm('¿Empezar una partida nueva? Se pierde la partida actual.')){const f=ui.fichas;fresh();ui.fichas=f;ui.stage='intro';save();render();}};
