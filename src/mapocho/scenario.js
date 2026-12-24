@@ -47,6 +47,10 @@ const GLOSARIO = [
   ['mg/L', 'Miligramos por litro', 'Cantidad de una sustancia disuelta en cada litro de agua.'],
   ['Tribunal Ambiental', 'Tribunal Ambiental', 'Tribunal que revisa medidas como paralizar una faena.'],
   ['Fiscalía', 'Fiscalía (Ministerio Público)', 'Investiga los delitos y acusa a los responsables.'],
+  ['Sernapesca', 'Servicio Nacional de Pesca y Acuicultura', 'Fiscaliza la pesca y protege los recursos del mar y de los ríos.'],
+  ['humedal urbano', 'Humedal urbano', 'Humedal dentro de una ciudad reconocido y protegido por ley por el Ministerio del Medio Ambiente.'],
+  ['clarificador', 'Clarificador', 'Gran estanque de la planta de neutralización donde los sólidos se van al fondo y el agua tratada sale por arriba.'],
+  ['caudal', 'Caudal', 'Cantidad de agua que pasa por un punto en un tiempo, por ejemplo litros por segundo.'],
   ['imputado', 'Imputado', 'Persona investigada por un delito; no significa que sea culpable.']
 ];
 
@@ -80,6 +84,17 @@ const SRC = {
   ltAviso: { t: 'La Tercera, 22-12-2026. Anglo American tardó más de 10 horas en reportar a Aguas Andinas el primer rebalse', u: 'https://www.latercera.com/nacional/noticia/lo-pregunte-y-no-me-supieron-decir-anglo-american-tardo-mas-de-10-horas-en-reportar-a-aguas-andinas-primer-rebalse-de-los-bronces/' },
   t13AA: { t: 'T13, 15-12-2026. Aguas Andinas afirma que Anglo American avisó después de la contaminación del Mapocho', u: 'https://www.t13.cl/noticia/nacional/ya-teniamos-las-plantas-detenidas-aguas-andinas-afirma-anglo-american-les-aviso-15-12-2026' },
   bbCDE30: { t: 'BioBioChile, 23-12-2026. CDE advierte que el río Mapocho tardará 30 años en retomar la normalidad', u: 'https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/23/cde-advierte-que-rio-mapocho-tardara-30-anos-en-retomar-normalidad-tras-crisis-en-los-bronces.shtml' },
+  bbCarta: { t: 'BioBioChile, 21-12-2026. Anglo American advirtió a la SMA sobre riesgo de deshielo 16 días antes del primer derrame', u: 'https://www.biobiochile.cl/noticias/nacional/chile/2026/12/21/anglo-american-advirtio-a-la-sma-sobre-riesgo-de-deshielo-16-dias-antes-de-primer-derrame.shtml' },
+  ciperFalla: { t: 'CIPER, 22-12-2026. Anglo American no reportó a la SMA falla en su planta de tratamiento que agudizó la crisis', u: 'https://ciperchile.cl/2026/12/22/descargas-al-rio-mapocho-anglo-american-no-reporto-a-la-sma-falla-en-su-planta-de-tratamiento-de-aguas-que-agudizo-la-crisis' },
+  megaManiobra: { t: 'Meganoticias, 22-12-2026. «Fue una maniobra deliberada»: CDE demanda a Anglo American por triplicar descarga tras orden de reducirla', u: 'https://www.meganoticias.cl/nacional/539219-los-bronces-cde-anglo-american-demanda-rio-mapocho-contaminacion-mega-investiga-22-12-2026.html' },
+  bb241: { t: 'BioBioChile, 22-12-2026. Anglo American vertió 241 millones de litros de solución industrial al río', u: 'https://biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/22/desastre-en-lo-barnechea-anglo-american-vertio-241-millones-de-litros-de-solucion-industrial-al-rio.shtml' },
+  bbCortes: { t: 'BioBioChile, 22-12-2026. Qué escenario podría generar cortes de agua en la RM', u: 'https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/22/que-escenario-podria-generar-cortes-de-agua-en-la-rm-ante-emergencia-ambiental-en-los-bronces.shtml' },
+  t13Golf: { t: 'T13, 22-12-2026. Club de Golf Los Leones denuncia muerte de cisnes, patos y peces tras contaminación del río', u: 'https://www.t13.cl/noticia/nacional/club-golf-leones-denuncia-muerte-cisnes-patos-peces-tras-contaminacion-del-rio-22-12-2026' },
+  h24pH: { t: '24 Horas, 22-12-2026. Mapocho y Maipo: la acidez del agua en la confluencia', u: 'https://www.24horas.cl/actualidad/nacional/mapocho-maipo-agua-acidez-los-bronces' },
+  bbSernapesca: { t: 'BioBioChile, 22-12-2026. Sernapesca presenta denuncia por descargas de Los Bronces al río San Francisco', u: 'https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/22/sernapesca-presenta-denuncia-por-descargas-de-los-bronces-a-rio-san-francisco-por-presencia-de-metales.shtml' },
+  desPesca: { t: 'El Desconcierto, 22-12-2026. Pescadores artesanales exigen aclarar si metales del Mapocho llegaron al litoral central', u: 'https://eldesconcierto.cl/medio-ambiente/pescadores-artesanales-exigen-aclarar-si-metales-del-mapocho-llegaron-al-litoral-central-y-contaminaron-peces-n5465143' },
+  g5Mundaca: { t: 'G5 Noticias, 20-12-2026. Gobernador Mundaca y expertos de la PUCV toman muestras del río Maipo en San Antonio', u: 'https://g5noticias.cl/2026/12/20/gobernador-mundaca-y-expertos-de-la-pucv-toman-muestras-del-rio-maipo-en-la-provincia-de-san-antonio/' },
+  cnnHumedal: { t: 'CNN Chile, ene. 2026. Río Mapocho es declarado humedal urbano: más de 600 hectáreas quedarán protegidas', u: 'https://www.cnnchile.com/pais/rio-mapocho-es-declarado-humedal-urbano-mas-de-600-hectareas-quedaran-protegidas/' },
   cnnAgua: { t: 'CNN Chile, dic. 2026. Aguas Andinas paraliza seis de ocho plantas de Aguas Cordillera', u: 'https://cnnchile.com/pais/por-problemas-en-la-calidad-del-agua-aguas-andinas-paraliza-seis-de-las-ocho-plantas-de-aguas-cordillera' },
   clinic03: { t: 'The Clinic, 3-12-2026. El gobernador y el riesgo en el oriente', u: 'https://www.theclinic.cl/2026/12/03/orrego-emplaza-a-anglo-american-por-descargas-en-el-rio-mapocho-y-advierte-riesgos-para-el-sector-oriente-ante-olas-de-calor-el-escenario-puede-cambiar/' },
   cnn09: { t: 'CNN Chile, 9-12-2026. Delegado y gobernador discrepan sobre racionamiento', u: 'https://www.cnnchile.com/pais/codina-y-orrego-emergencia-los-bronces-delegado-descarta-racionamiento-acusa-gobernador-alarma-publica/' },
@@ -202,6 +217,7 @@ const METALES = [
 /* Hechos reales que ocurren pase lo que pase (cambian el río y el contexto) */
 const REAL = {
   rDetect: { date: '25-11', x: 'La primera alerta no vino de la minera, sino del agua potable. Aguas Andinas toma muestras del agua cruda que capta del río para saber si se puede potabilizar. Según la demanda del CDE citada por La Tercera, el rebalse empezó a las 3:40; cerca de las 12:00 un operador de la planta San Enrique, de Aguas Cordillera, vio el río amarillo, y a las 12:50 midió turbiedad de 282 NTU y pH 4,45 en el agua cruda. El aviso preliminar de Anglo American llegó a las 14:16, 10 horas y 36 minutos después, y la captación se cerró a las 14:37. Aguas Andinas dice que sus sensores en línea detectaron la caída del pH y que ya tenía las plantas detenidas cuando la minera avisó; las horas de una y otra versión no calzan del todo.', s: ['ltAviso', 't13AA'], fx: {} },
+  rAntes: { date: '9 y 10-11', x: 'Dieciséis días antes del primer derrame, el 9 de noviembre, Anglo American escribió a la SMA que en algunos sectores de la faena había caído la mayor cantidad de nieve de los últimos 40 años y prometió medidas preventivas: limpiar obras de contención, revisar canales, derivar excesos al tranque Las Tórtolas y revisar bombas. Después la SMA dijo que la empresa no acreditó varias de ellas. El 10 de noviembre, según la SMA citada por CIPER, quedó fuera de servicio una de las dos líneas de cal de la planta de neutralización y uno de sus reactores, que la empresa atribuyó a un accidente durante una mantención. La planta siguió con una sola línea.', s: ['bbCarta', 'ciperFalla'], fx: {} },
   r0: { date: '25 al 27-11', x: 'En la madrugada del 25 de noviembre una falla eléctrica detuvo las bombas de refino de la Planta de Cátodos; las piscinas se llenaron y, según la SMA, la solución rebalsó al estero San Francisco durante unas 2 horas. La empresa atribuyó el exceso de agua al deshielo y a El Niño: dijo que la nieve alcanzó 12 metros en algunos sectores, frente a unos 6 en temporadas normales. Según la demanda del CDE (versión de una parte), salieron entre 6.500 y 8.500 m³ y la empresa de agua potable Aguas Cordillera, filial de Aguas Andinas, recibió la alerta más de 10 horas después. El 17 de diciembre la SMA calificó de gravísimo que el reporte del 27 de noviembre llegara tarde e incompleto.', s: ['biobio27', 'ciper17rca', 'cnn17cargos', 'enestrado'], fx: {} },
   rAlcaldes: { date: '21-12', x: 'Alcaldes de la Región Metropolitana se reunieron con el ministro de Minería, Daniel Mas, en La Moneda. Según la alcaldesa de Las Condes, el ministro se comprometió a informar a diario el estado del agua, el suelo y los alimentos. Ella propuso una plataforma entre servicios para transparentar los datos de la DGA y de la Seremi de Salud, y evaluar un decreto de escasez hídrica.', s: ['bbAlcaldes'], fx: {} },
   rSalud: { date: '20 y 22-12', x: 'La ministra de Salud, May Chomali, dijo el 20-12 que el agua potable es "absolutamente segura" y que las compuertas de riego se cerraron antes de que llegara el ácido. El 22-12, en el Senado, informó 110 muestras de agua, suelo, sedimento y hortalizas en análisis y sumarios sanitarios contra la empresa, y pidió no bañarse ni acercarse al río, y no dar agua de canales a los animales.', s: ['bbChomali20', 'ltChomali', 'bbChomali22'], fx: {} },
@@ -214,6 +230,12 @@ const REAL = {
   rCaut: { date: '21 y 23-12', x: 'El CDE pidió al Segundo Tribunal Ambiental medidas cautelares por 30 días: prohibir descargas de dos piscinas, detección permanente de derrames, bombeo mínimo de 510 L/s con respaldo, reservas de cal y supervisión técnica independiente. Anglo American pidió rechazarlas y descarta culpa o dolo.', s: ['mostCaut'], fx: {} },
   rCatast: { date: '23-12', x: 'Un exministro de Salud pidió en el Senado declarar estado de catástrofe en la cuenca. La ministra Chomali respondió que "no se ha considerado necesario" por ahora.', s: ['dinamoCatast'], fx: {} },
   rCDE30: { date: '23-12', x: 'Juan Peribonio, del Consejo de Defensa del Estado, dijo a Tele13 Radio que el daño es severo e irreparable y que, según los cálculos del CDE, el plan de compensación ecológica que exige a la minera tardaría 30 años en devolver el río a su curso normal. El CDE pide compensación ecológica, no pagos a las comunidades. La nota no explica cómo se calculó la cifra.', s: ['bbCDE30'], fx: { eco: -2 } },
+  rManiobra: { date: '27-11 y 2-12', x: 'Según la demanda del CDE, el 27 de noviembre se rompió la línea que alimenta el clarificador de la planta de neutralización y empezó a salir solución hacia el estero; la empresa lo informó a la SMA el 29, atribuyéndolo al deshielo. El 2 de diciembre a las 15:34 la SMA le ordenó desviar sus flujos para descargar lo menos posible al río. Entre las 17:00 y las 18:00, según el CDE, la empresa abrió un desvío que mandaba la solución directo al río, saltándose el clarificador, y subió el caudal de unos 150 a 500 litros por segundo para vaciarlo y repararlo. El CDE lo llama una maniobra deliberada; la empresa dice que necesitaba reparar el equipo.', s: ['megaManiobra', 'ciperFalla'], fx: {} },
+  r241: { date: '30-11 al 9-12', x: 'BioBioChile sumó los memorandos técnicos de la propia empresa: entre el 30 de noviembre y el 9 de diciembre se descargaron unos 241 millones de litros al estero San Francisco, con caudales informados de 329, 384, 596 y 648 litros por segundo. En diciembre ese estero lleva en promedio 470 litros por segundo, según la DGA. Es una estimación: un caudalímetro estuvo fuera de servicio entre el 28 de noviembre y el 4 de diciembre.', s: ['bb241'], fx: {} },
+  rEnero: { date: '21 y 22-12', x: 'El ministro de Minería, Daniel Mas, dijo que la emergencia no está contenida, que el peak del deshielo se espera entre el 10 y el 15 de enero y que sigue hasta fines de enero. Advirtió que si el caudal supera lo que la faena puede tratar, unos 4.500 m³ por hora, podría haber nuevos derrames, y no descartó restricciones de agua en alguna comuna, avisadas con anticipación.', s: ['bbCortes'], fx: {} },
+  rProto30: { date: '21-12', x: 'En su demanda, el CDE pide que la minera avise por teléfono cualquier descarga, rebalse, filtración o cambio de color del agua en un máximo de 30 minutos, y por escrito en la hora siguiente. Ya existía un acuerdo para llamar de inmediato al centro de operaciones de la empresa de agua potable; el 25 de noviembre esa empresa se enteró por sus propias mediciones.', s: ['megaManiobra'], fx: {} },
+  rHumedal: { date: 'Enero de 2026', x: 'Menos de un año antes del derrame, el Ministerio del Medio Ambiente reconoció al río Mapocho como humedal urbano, a pedido de 13 comunas: más de 600 hectáreas desde Lo Barnechea hasta Padre Hurtado, con especies amenazadas como la rana chilena y el pejerrey chileno.', s: ['cnnHumedal'], fx: {} },
+  rCosta: { date: '20 al 22-12', x: 'El agua llegó hasta el mar. En la confluencia del Mapocho con el Maipo, a unos 92 km del derrame, se midió pH 4,9 en el Mapocho y 7,9 en el Maipo, según un reportaje de TVN citado por 24 Horas. Sernapesca presentó una denuncia porque subieron el cobre, el aluminio y el manganeso, y advirtió que el daño a peces nativos y a la vida del fondo no siempre se ve como peces muertos. En la costa de San Antonio, el gobernador de la provincia tomó muestras del Maipo con la Universidad Católica de Valparaíso y la Armada midió en el borde costero. Los pescadores artesanales piden muestrear peces, mariscos, algas y sedimentos con ellos presentes y publicar los resultados: «nadie nos ha dicho si los metales llegaron a los mariscos y a los peces».', s: ['h24pH', 'bbSernapesca', 'g5Mundaca', 'desPesca'], fx: { eco: -1 } },
   rLondres: { date: '23-12', x: 'La organización London Mining Network protestó frente a la sede de Anglo American en Londres, con carteles como "No más ríos muertos".', s: ['bbLondres'], fx: {} },
   rPDI: { date: '18 y 19-12', x: 'Por orden de la Fiscalía Oriente, la brigada de delitos ambientales de la PDI hizo más de ocho horas de peritajes en Los Bronces: tomó muestras de agua en puntos definidos, incautó celulares, computadores y archivos, y al día siguiente siguió con entrevistas y muestras en la faena y aguas abajo.', s: ['megaPDI', 'h24PDI'], fx: {} },
   rFauna: { date: '23-12', x: 'El SAG y la PDI hicieron peritajes en la laguna del Club de Golf Los Leones y harán necropsias y exámenes toxicológicos a cisnes, patos y peces muertos. El subsecretario de Agricultura dijo que las muertes serían anteriores al 19-12. En El Monte, la alcaldesa confirmó peces muertos y un veterinario municipal describió nado errático en el bagrecito. El Colegio Médico Veterinario pidió monitoreo de fauna silvestre con enfoque Una Salud.', s: ['agroGolf', 'bbElMonte', 'agroColmevet'], fx: {} },
@@ -237,7 +259,7 @@ const REAL = {
   rAgro: { date: '21 y 22-12', x: 'El cierre de las bocatomas dejó sin agua del Mapocho a 19 canales de riego. El Gobierno habla de unas 12 mil hectáreas; la SNA, de 35 mil y unos 5 mil agricultores. La consultora Colliers estima pérdidas para pequeños y medianos agricultores de US$80 millones si la emergencia se controla en una o dos semanas, y de hasta US$350 millones si se pierde la temporada. Los cultivos más expuestos son hortalizas de hoja y de ciclo corto, como lechugas, acelgas y apio, además de tomate, choclo, porotos verdes y papas. El Monte, Talagante y Peñaflor concentran el 53 % de la superficie. El 20-12, el alcalde de Talagante, Sebastián Rosas, lo llamó "el Chernóbil de Chile" porque "es la catástrofe ambiental más grande que hemos tenido", calificó de "bastante lento" el actuar del Gobierno, presentó un recurso de protección contra Anglo American y ordenó cerrar los campings de la ribera del Mapocho. En El Monte, productores de cebolla dicen que pueden perder la cosecha en una semana y evalúan una demanda colectiva; otro agricultor denunció que su tierra se volvió verdosa, sin un análisis que confirme la causa. El subsecretario de Agricultura dijo que los análisis no muestran contaminación en los alimentos.', s: ['biobio21', 'h24tal', 'tvn22', 'c13'], fx: { agr: -10 } },
   rCampos: { date: '22-12', x: 'El ministro de Agricultura, Jaime Campos, confirmó que entre el 25 de noviembre y el 19 de diciembre "por supuesto que se regaron" cultivos con agua del Mapocho, y dijo que, según mediciones de Achipia, los metales "no ocasionaban riesgo alguno ni para la salud humana ni para la calidad de nuestras producciones". Descartó regar con camiones aljibe por el volumen de agua y dijo que las 19 bocatomas podrían reabrirse si las muestras lo permiten: "todo va a depender de las muestras y los indicadores".', s: ['bbCampos', 'cnnCampos', 'ciper22', 'ltBocatomas'], fx: {} },
   rCEO: { date: '22-12', x: 'El CEO mundial de Anglo American, Duncan Wanblad, llegó a Chile convocado por el Gobierno y ofreció disculpas. La Fiscalía Oriente coordina su declaración y prepara citaciones a otros altos cargos de la empresa.', s: ['ciper22'], fx: {} },
-  rGolf: { date: '22-12', x: 'El Club de Golf Los Leones, en Las Condes, informó la muerte de cisnes, patos silvestres y peces en su laguna, que se abastecía de un canal del Mapocho. Cerró las compuertas el 1 de diciembre y envió muestras a un laboratorio. La causa todavía no está confirmada.', s: ['biobio22'], fx: { eco: -10 } },
+  rGolf: { date: '22-12', x: 'El Club de Golf Los Leones, en Las Condes, informó la muerte de cisnes, patos silvestres y peces en su laguna, que se abastecía de un canal del Mapocho. Según su carta a los socios, supo de la emergencia por los medios y cerró las compuertas el 1 de diciembre, seis días después del primer derrame; desde entonces llena la laguna con agua de pozo. Envió muestras de agua a un laboratorio y espera resultados para fines de diciembre. La causa todavía no está confirmada.', s: ['biobio22', 't13Golf'], fx: { eco: -10 } },
   r2: { date: '7 y 8-12', x: 'La SMA constató la descarga detenida y el 8 de diciembre informó "descarga cero". Los parámetros mejoran, pero todavía no cumplen la norma, y la captación de agua del San Francisco sigue suspendida.', s: ['emol08'], fx: { eco: 10 } },
   r3: { date: '18 y 19-12', x: 'El 19 de diciembre una falla operacional en la planta de neutralización dejó salir solución de lixiviación: unos 340 L/s con pH 3,6, con hierro 215, cobre 32 y arsénico 16 veces sobre la solución neutralizada. Ese día el gobernador pidió alerta sanitaria y suspender la faena; la Seremi de Salud declaró la alerta, la SMA paralizó la mina por 10 días y el Gobierno decretó emergencia agrícola en las 52 comunas de la RM, con las bocatomas de riego del Mapocho cerradas. El Ministerio de Minería y Sernageomin dieron plazo hasta el 22 de diciembre para reparar cuatro bombas de impulsión, instalar respaldo eléctrico y reparar filtraciones de la planta de neutralización.', s: ['rmNeutra', 'clinic19', 'pauta19o', 'rmAlerta', 'pauta20', 'pauta19'], fx: { eco: -25 } },
   r4: { date: '20 y 21-12', x: 'Las ferias libres advierten que la falta de información instala la idea de que comer frutas y verduras es riesgoso. Colmevet pide una evaluación ecotoxicológica de la cuenca e incluir a veterinarios en la gestión de la emergencia.', s: ['clinic20', 'colmevet'], fx: {} }
@@ -263,7 +285,7 @@ const has = (st, f) => st.flags.includes(f);
 
 /* Nodos de decisión. vista: mapa (tablero), escena (ilustrada) o pixel (recorrido) */
 const NODES = [
-  { id: 'n0', fase: 1, date: 'Miércoles 25 de noviembre, madrugada', place: 'predio', vista: 'pixel', real: ['r0'],
+  { id: 'n0', fase: 1, date: 'Miércoles 25 de noviembre, madrugada', place: 'predio', vista: 'pixel', real: ['rAntes', 'r0'],
     lines: [
       { w: 'efr', x: 'Doctora, el estero bajó de otro color esta madrugada. Las cabras no quisieron tomar.' },
       { w: 'tom', x: 'En la mina se cortó la luz y se pararon unas bombas. Eso es lo que circula; oficial no hay nada todavía.' },
@@ -299,7 +321,7 @@ const NODES = [
       { nivel: 'nac', t: 'Pedir un informe nacional a la SMA y a Sernageomin y destinar fondos al monitoreo', fx: { sab: 10, coo: 5, eco: 3 }, set: ['vigilancia', 'fondos'] }
     ] },
 
-  { id: 'n2', fase: 1, date: 'Jueves 3 de diciembre', place: 'predio', vista: 'escena', real: ['rAgua'],
+  { id: 'n2', fase: 1, date: 'Jueves 3 de diciembre', place: 'predio', vista: 'escena', real: ['rAgua', 'rManiobra'],
     entry: st => has(st, 'catastro') ? {} : { ani: -10 }, entryCd: 'Sin catastro, el caso llega tres días tarde: animales −10',
     lines: [
       { w: 'narr', x: 'Don Efraín estaba en tu catastro y te llamó apenas vio algo raro.', if: st => has(st, 'catastro') },
@@ -317,7 +339,7 @@ const NODES = [
       { t: 'Notificar al SAG y dejar el caso en sus manos', fx: { coo: 10, ani: -5 }, set: ['notif_sag'] }
     ] },
 
-  { id: 'n3', fase: 2, date: 'Miércoles 9 de diciembre', place: 'municipio', vista: 'mapa', real: ['r2', 'rDen', 'rDebate'],
+  { id: 'n3', fase: 2, date: 'Miércoles 9 de diciembre', place: 'municipio', vista: 'mapa', real: ['r2', 'r241', 'rDen', 'rDebate'],
     lines: [
       { w: 'tom', x: 'La SMA informó descarga cero. El agua mejora, pero todavía no cumple la norma.' },
       { w: 'val', x: 'La gente quiere volver a la normalidad. Y nosotros llevamos dos semanas sin parar.' }
@@ -408,7 +430,7 @@ const NODES = [
       { t: 'No opinar: no es un tema veterinario', fx: { con: -10 } }
     ] },
 
-  { id: 'n7', fase: 3, date: 'Lunes 21 de diciembre', place: 'clinica', vista: 'pixel', real: ['rPol', 'rCDE'],
+  { id: 'n7', fase: 3, date: 'Lunes 21 de diciembre', place: 'clinica', vista: 'pixel', real: ['rPol', 'rCDE', 'rProto30'],
     lines: [
       { w: 'car', x: 'Toby se tiró al río en el paseo de la mañana. Está decaído y vomitó dos veces.' },
       { w: 'tu', x: 'Toby es el primer perro que llega por el río. Probablemente no será el último.' }
@@ -420,7 +442,7 @@ const NODES = [
       { t: 'Atenderlo sin decir nada, para no alarmar', fx: { ani: 5, con: -5 } }
     ] },
 
-  { id: 'n7c', fase: 3, date: 'Martes 22 de diciembre', place: 'lecheria', vista: 'pixel', real: ['rAgro', 'rCampos'],
+  { id: 'n7c', fase: 3, date: 'Martes 22 de diciembre', place: 'lecheria', vista: 'pixel', real: ['rAgro', 'rCampos', 'rEnero'],
     lines: [
       { w: 'her', x: 'Tengo 10 hectáreas de cebolla y desde el sábado no les llega agua. Si no riego esta semana, pierdo diez meses de trabajo.' },
       { w: 'her', x: 'Mi vecina tiene lechugas y acelgas. Esas se secan mucho antes que mis cebollas.' },
@@ -442,7 +464,7 @@ const NODES = [
       { mesa: 'mesa_datos', t: 'Muestreo conjunto de leche, forraje y agua que propuso la mesa, con un laboratorio acreditado y forraje de reemplazo pagado por el municipio', fx: { ani: 12, sab: 12, con: 5 }, set: ['muestreo_forraje', 'leche_muestra'] }
     ] },
 
-  { id: 'n7b', fase: 3, date: 'Martes 22 de diciembre', place: 'humedal', vista: 'escena', real: ['rParal', 'rProt', 'rCEO', 'rGolf'],
+  { id: 'n7b', fase: 3, date: 'Martes 22 de diciembre', place: 'humedal', vista: 'escena', real: ['rParal', 'rProt', 'rCEO', 'rGolf', 'rHumedal', 'rCosta'],
     lines: [
       { w: 'tom', x: 'En el humedal de la ribera hay peces flotando y dos garzas muertas en la orilla.' },
       { w: 'narr', x: 'El humedal es inventado. Las muertes en el Club de Golf Los Leones son reales.' },
@@ -721,7 +743,7 @@ function decidirMesa(st, i) {
 /* Ruta institucional: momentos en que el jugador asume un cargo alto, en orden cronológico.
    Los hechos citados son reales; la decisión y su efecto son del juego (hipotéticos). */
 const INST = [
-  { id: 'idet', after: 'n0', date: '25 de noviembre, mediodía', rol: 'Operador/a de la planta de agua potable', escena: 'aviso', real: ['rDetect'],
+  { id: 'idet', after: 'n0', date: '25 de noviembre, mediodía', rol: 'Operador/a de la planta de agua potable', escena: 'aviso', real: ['rDetect', 'rProto30'],
     ask: 'Los sensores del agua cruda marcan una caída brusca del pH y el río baja amarillo. Nadie te ha avisado de nada. ¿Qué haces?',
     opts: [
       { t: 'Cerrar la captación de inmediato y avisar a la jefatura, a la SISS y a la Seremi de Salud', fx: { per: 8, coo: 4, con: 2, agr: -1 }, set: ['aviso_temprano'] },
