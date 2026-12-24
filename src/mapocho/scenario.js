@@ -8,9 +8,10 @@ const IND = [
   { k: 'eco', n: 'Río y fauna' },
   { k: 'con', n: 'Confianza' },
   { k: 'sab', n: 'Datos' },
-  { k: 'coo', n: 'Coordinación' }
+  { k: 'coo', n: 'Coordinación' },
+  { k: 'agr', n: 'Economía local' }
 ];
-const START = { per: 75, ani: 65, eco: 60, con: 55, sab: 25, coo: 30 };
+const START = { per: 75, ani: 65, eco: 60, con: 55, sab: 25, coo: 30, agr: 60 };
 
 const SRC = {
   rmMn: { t: 'Reporte Minero, dic. 2026. Manganeso en el Mapocho', u: 'https://www.reporteminero.cl/noticia/noticias/2026/12/manganeso-mapocho-94-veces-limite-riego-los-bronces' },
@@ -37,6 +38,9 @@ const SRC = {
   biobio22: { t: 'BioBioChile, 22-12-2026. Mueren cisnes, patos y peces en el Club de Golf Los Leones', u: 'https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/22/mueren-cisnes-patos-y-peces-en-laguna-del-club-de-golf-los-leones-tras-contaminacion-del-mapocho.shtml' },
   biobio27: { t: 'BioBioChile, 27-11-2026. Anglo American apunta a deshielo y El Niño', u: 'https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/11/27/anglo-american-informa-rebalse-hacia-estero-en-mina-los-bronces-apunta-a-deshielo-y-el-nino.shtml' },
   emol02: { t: 'Emol, 2-12-2026. La SMA ordena medidas urgentes', u: 'https://www.emol.com/noticias/Economia/2026/12/02/1218914/anglo-american-acumulacion-agua-sma.html' },
+  ltAviso: { t: 'La Tercera, 22-12-2026. Anglo American tardó más de 10 horas en reportar a Aguas Andinas el primer rebalse', u: 'https://www.latercera.com/nacional/noticia/lo-pregunte-y-no-me-supieron-decir-anglo-american-tardo-mas-de-10-horas-en-reportar-a-aguas-andinas-primer-rebalse-de-los-bronces/' },
+  t13AA: { t: 'T13, 15-12-2026. Aguas Andinas afirma que Anglo American avisó después de la contaminación del Mapocho', u: 'https://www.t13.cl/noticia/nacional/ya-teniamos-las-plantas-detenidas-aguas-andinas-afirma-anglo-american-les-aviso-15-12-2026' },
+  bbCDE30: { t: 'BioBioChile, 23-12-2026. CDE advierte que el río Mapocho tardará 30 años en retomar la normalidad', u: 'https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/23/cde-advierte-que-rio-mapocho-tardara-30-anos-en-retomar-normalidad-tras-crisis-en-los-bronces.shtml' },
   cnnAgua: { t: 'CNN Chile, dic. 2026. Aguas Andinas paraliza seis de ocho plantas de Aguas Cordillera', u: 'https://cnnchile.com/pais/por-problemas-en-la-calidad-del-agua-aguas-andinas-paraliza-seis-de-las-ocho-plantas-de-aguas-cordillera' },
   clinic03: { t: 'The Clinic, 3-12-2026. El gobernador y el riesgo en el oriente', u: 'https://www.theclinic.cl/2026/12/03/orrego-emplaza-a-anglo-american-por-descargas-en-el-rio-mapocho-y-advierte-riesgos-para-el-sector-oriente-ante-olas-de-calor-el-escenario-puede-cambiar/' },
   cnn09: { t: 'CNN Chile, 9-12-2026. Delegado y gobernador discrepan sobre racionamiento', u: 'https://www.cnnchile.com/pais/codina-y-orrego-emergencia-los-bronces-delegado-descarta-racionamiento-acusa-gobernador-alarma-publica/' },
@@ -61,6 +65,33 @@ const SRC = {
   h24tal: { t: '24 Horas, 20-12-2026. El alcalde de Talagante', u: 'https://www.24horas.cl/actualidad/nacional/alcalde-de-talagante-derrame-los-bronces-chernobil' },
   bbCampos: { t: 'BioBioChile, 22-12-2026. El ministro de Agricultura confirma riego con agua contaminada', u: 'https://www.biobiochile.cl/noticias/nacional/chile/2026/12/22/ministro-campos-confirma-cultivos-fueron-regados-con-agua-contaminada-pero-no-a-niveles-perjudiciales.shtml' },
   cnnCampos: { t: 'CNN Chile, 22-12-2026. Posible reapertura de las 19 bocatomas', u: 'https://www.cnnchile.com/lodijeronencnn/ministro-campos-plantea-que-las-19-bocatomas-de-la-rm-podrian-reabrirse-este-miercoles-todo-va-a-depender-de-las-muestras-e-indicadores-del-rio-mapocho/' },
+  coopClaus: { t: 'Cooperativa, 23-12-2026. Ministro Mas anuncia clausura de Los Bronces', u: 'https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/ministro-mas-anuncio-clausura-de-los-bronces-por-incumplimiento-de/2026-12-23/155702.html' },
+  ltClaus: { t: 'La Tercera, 23-12-2026. Sernageomin ordena clausura temporal de Los Bronces', u: 'https://www.latercera.com/nacional/noticia/sernageomin-ordena-clausura-temporal-de-los-bronces-hasta-que-cumpla-exigencias-solicitadas/' },
+  bbImput: { t: 'BioBioChile, 23-12-2026. CEO de Anglo American declara como imputado', u: 'https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/23/ceo-de-anglo-american-llega-a-fiscalia-oriente-para-declarar-como-imputado-por-desastre-en-los-bronces.shtml' },
+  ltMasCEO: { t: 'La Tercera, 23-12-2026. Mas: se perdió la confianza en la compañía', u: 'https://www.latercera.com/pulso/noticia/mas-le-dijo-al-ceo-de-anglo-american-que-se-perdio-la-confianza-en-la-compania-y-habla-de-un-primer-acuerdo-de-reparacion-para-los-agricultores/' },
+  ltChomali: { t: 'La Tercera, 22-12-2026. Ministra Chomali en el Senado', u: 'https://www.latercera.com/nacional/noticia/ministra-chomali-remarca-que-la-situacion-todavia-no-esta-controlada-en-los-bronces-hasta-anoche-tarde-todavia-seguia-un-pequeno-flujo/' },
+  bbChomali20: { t: 'BioBioChile, 20-12-2026. Ministra de Salud: el agua potable es segura', u: 'https://www.biobiochile.cl/noticias/nacional/chile/2026/12/20/ministra-de-salud-afirma-que-el-agua-que-estamos-tomando-es-absolutamente-segura.shtml' },
+  bbChomali22: { t: 'BioBioChile, 22-12-2026. Chomali llama a no acercarse al Mapocho', u: 'https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/22/chomali-llama-a-no-acercarse-al-rio-mapocho-no-sabemos-cuales-son-los-efectos-no-es-un-paseo.shtml' },
+  dinamoCatast: { t: 'El Dínamo, 23-12-2026. Chomali sobre estado de catástrofe', u: 'https://www.eldinamo.cl/politica/2026/12/23/no-se-ha-considerado-necesario-may-chomali-tras-solicitud-de-manalich-de-declarar-estado-de-catastrofe' },
+  pautaVoc: { t: 'Pauta, 23-12-2026. Gobierno centraliza la vocería en el ministro Mas', u: 'https://www.pauta.cl/actualidad/2026/12/23/no-hay-ninguna-crisis-gobierno-aborda-emergencia-de-los-bronces-y-respalda-gestion-de-ministra-toledo.html' },
+  megaParques: { t: 'Meganoticias, 23-12-2026. Parquemet cierra piscina Tupahue y Parque de la Familia', u: 'https://www.meganoticias.cl/nacional/539337-parquemet-cierre-parques-piscina-tupahue-parque-familia-zoo-23-12-2026.html' },
+  coopParques: { t: 'Cooperativa, 23-12-2026. Cierres preventivos en tres parques', u: 'https://www.cooperativa.cl/noticias/pais/ciudades/santiago/dictan-cierres-preventivos-en-tres-parques-de-la-rm-tras-derrame-en-el/2026-12-23/165552.html' },
+  ovejMonit: { t: 'Ovejero Noticias, 23-12-2026. Comienzan monitoreos intensivos en la cuenca', u: 'https://www.ovejeronoticias.cl/2026/12/comenzaron-los-monitoreos-intensivos-en-la-cuenca-del-rio-mapocho-tras-las-descargas-de-los-bronces-de-anglo-american/' },
+  cnnColmed: { t: 'CNN Chile, 23-12-2026. Mas responde al Colegio Médico sobre hortalizas', u: 'https://www.cnnchile.com/pais/ministro-mas-hortalizas-seguras-consumo-contaminacion-mapocho/' },
+  bbLondres: { t: 'BioBioChile, 23-12-2026. Protesta frente a Anglo American en Londres', u: 'https://www.biobiochile.cl/noticias/internacional/europa/2026/12/23/desastre-de-los-bronces-cruza-fronteras-realizan-protesta-frente-a-sede-de-anglo-american-en-londres.shtml' },
+  mostCaut: { t: 'El Mostrador, 23-12-2026. Anglo American pide rechazar cautelares del CDE', u: 'https://www.elmostrador.cl/noticias/pais/2026/12/23/anglo-american-pide-rechazar-cautelares-del-cde-y-descarta-culpa-o-dolo-por-dano-al-mapocho/' },
+  bbAlcaldes: { t: 'BioBioChile, 21-12-2026. Alcaldes tras reunión con el ministro Mas', u: 'https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/21/tras-reunion-con-ministro-mas-alcaldes-advierten-nuevos-derrames-al-rio-mapocho-y-anuncian-querellas.shtml' },
+  megaPDI: { t: 'Meganoticias, 18-12-2026. Más de ocho horas de peritajes de la PDI en Los Bronces', u: 'https://www.meganoticias.cl/nacional/539021-mas-de-ocho-horas-de-peritajes-en-los-bronces-pdi-incauto-equipos-electronicos-y-muestras-de-agua-18-12-2026.html' },
+  h24PDI: { t: '24 Horas, 19-12-2026. PDI realiza nuevas pericias en Los Bronces', u: 'https://www.24horas.cl/actualidad/nacional/pdi-realiza-nuevas-pericias-en-los-bronces-por-contaminacion-rio-mapocho' },
+  agroGolf: { t: 'Portal Agro Chile, 23-12-2026. SAG y PDI indagan muerte de fauna en club de golf', u: 'https://www.portalagrochile.cl/2026/12/23/club-de-golf-los-leones-muerte-aves-peces/' },
+  bbElMonte: { t: 'BioBioChile, 23-12-2026. Denuncian peces muertos en El Monte', u: 'https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/23/mira-como-mueren-los-peces-en-el-rio-denuncian-aparicion-de-especies-muertas-en-el-monte.shtml' },
+  agroColmevet: { t: 'Portal Agro Chile, 23-12-2026. Colmevet alerta daño de años a la fauna silvestre', u: 'https://www.portalagrochile.cl/2026/12/23/colmevet-fauna-silvestre-mapocho/' },
+  cnnZoo: { t: 'CNN Chile, dic. 2026. Parquemet cierra recintos de forma preventiva', u: 'https://www.cnnchile.com/pais/parquemet-cierre-de-recintos-medida-preventiva-contaminacion-rio-mapocho/' },
+  cnnAmuch: { t: 'CNN Chile, 23-12-2026. Amuch presenta denuncia penal por la crisis del Mapocho', u: 'https://www.cnnchile.com/pais/amuch-denuncia-penal-anglo-american-crisis-mapocho-catalina-san-martin/' },
+  mostSanMartin: { t: 'El Mostrador, 23-12-2026. Alcaldesa de Las Condes emplaza al Gobierno', u: 'https://www.elmostrador.cl/noticias/pais/2026/12/23/crisis-del-mapocho-alcaldesa-de-las-condes-emplaza-al-gobierno-tras-muerte-de-aves-y-peces/' },
+  bbCogrid: { t: 'BioBioChile, 18-12-2026. Orrego pide revisar la RCA tras el Cogrid', u: 'https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/18/orrego-exige-al-gobierno-revisar-la-rca-de-los-bronces-tras-cogrid-por-emergencia-en-el-rio-mapocho.shtml' },
+  bbOrrego22: { t: 'BioBioChile, 22-12-2026. Orrego convoca a expertos por Los Bronces', u: 'https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/22/orrego-convoca-a-expertos-por-los-bronces-y-emplaza-al-gobierno-por-tener-que-mendigar-informacion.shtml' },
+  gsOrrego23: { t: 'Gobierno de Santiago, 23-12-2026. Orrego y alcaldes rurales piden transparentar mediciones', u: 'https://www.gobiernosantiago.cl/2026/12/23/gobernador-orrego-y-alcaldes-rurales-emplazan-al-ejecutivo-a-transparentar-las-mediciones-del-rio-mapocho-aguas-abajo/' },
   ciper22: { t: 'CIPER, 22-12-2026. Radar: el CEO de Anglo American llega a Chile', u: 'https://www.ciperchile.cl/2026/12/22/radar-22-12-2026/' },
   exante20: { t: 'Ex-Ante, 20-12-2026. 10 claves del caso Los Bronces', u: 'https://www.ex-ante.cl/nacional/claves-caso-anglo-american-los-bronces/' },
   uch19: { t: 'Radio U. de Chile, 19-12-2026. SMA pide al Tribunal Ambiental paralizar Los Bronces por 30 días', u: 'https://radio.uchile.cl/2026/12/19/sma-solicita-al-segundo-tribunal-ambiental-autorizar-la-paralizacion-de-la-faena-los-bronces-por-30-dias/' },
@@ -131,7 +162,25 @@ const METALES = [
 
 /* Hechos reales que ocurren pase lo que pase (cambian el río y el contexto) */
 const REAL = {
+  rDetect: { date: '25-11', x: 'La primera alerta no vino de la minera, sino del agua potable. Aguas Andinas toma muestras del agua cruda que capta del río para saber si se puede potabilizar. Según la demanda del CDE citada por La Tercera, el rebalse empezó a las 3:40; cerca de las 12:00 un operador de la planta San Enrique, de Aguas Cordillera, vio el río amarillo, y a las 12:50 midió turbiedad de 282 NTU y pH 4,45 en el agua cruda. El aviso preliminar de Anglo American llegó a las 14:16, 10 horas y 36 minutos después, y la captación se cerró a las 14:37. Aguas Andinas dice que sus sensores en línea detectaron la caída del pH y que ya tenía las plantas detenidas cuando la minera avisó; las horas de una y otra versión no calzan del todo.', s: ['ltAviso', 't13AA'], fx: {} },
   r0: { date: '25 al 27-11', x: 'En la madrugada del 25 de noviembre una falla eléctrica detuvo las bombas de refino de la Planta de Cátodos; las piscinas se llenaron y, según la SMA, la solución rebalsó al estero San Francisco durante unas 2 horas. La empresa atribuyó el exceso de agua al deshielo y a El Niño: dijo que la nieve alcanzó 12 metros en algunos sectores, frente a unos 6 en temporadas normales. Según la demanda del CDE (versión de una parte), salieron entre 6.500 y 8.500 m³ y la sanitaria Aguas Cordillera recibió la alerta más de 10 horas después. El 17 de diciembre la SMA calificó de gravísimo que el reporte del 27 de noviembre llegara tarde e incompleto.', s: ['biobio27', 'ciper17rca', 'cnn17cargos', 'enestrado'], fx: {} },
+  rAlcaldes: { date: '21-12', x: 'Alcaldes de la Región Metropolitana se reunieron con el ministro de Minería, Daniel Mas, en La Moneda. Según la alcaldesa de Las Condes, el ministro se comprometió a informar a diario el estado del agua, el suelo y los alimentos. Ella propuso una plataforma entre servicios para transparentar los datos de la DGA y de la Seremi de Salud, y evaluar un decreto de escasez hídrica.', s: ['bbAlcaldes'], fx: {} },
+  rSalud: { date: '20 y 22-12', x: 'La ministra de Salud, May Chomali, dijo el 20-12 que el agua potable es "absolutamente segura" y que las compuertas de riego se cerraron antes de que llegara el ácido. El 22-12, en el Senado, informó 110 muestras de agua, suelo, sedimento y hortalizas en análisis y sumarios sanitarios contra la empresa, y pidió no bañarse ni acercarse al río, y no dar agua de canales a los animales.', s: ['bbChomali20', 'ltChomali', 'bbChomali22'], fx: {} },
+  rMasCEO: { date: '22-12, en la noche', x: 'El ministro de Minería se reunió con el CEO de Anglo American y le dijo: "Hemos perdido la confianza en la compañía". Habló de un primer acuerdo de reparación para agricultores, sin montos ni plazos, y exigió dejar de enviar solución ácida al tranque Pérez Caldera.', s: ['ltMasCEO'], fx: {} },
+  rClaus: { date: '23-12', x: 'Sernageomin había exigido cinco medidas el 18-12; cuatro vencían el 22-12 a las 23:59. Al no cumplirse, ordenó la clausura temporal de Los Bronces hasta que la empresa cumpla. El ministro Mas dijo: "El Estado de Chile va a imponer con toda su fuerza el orden".', s: ['ltClaus', 'coopClaus'], fx: { agr: -3 } },
+  rImput: { date: '23-12', x: 'El CEO de Anglo American declaró por más de cuatro horas como imputado ante la Fiscalía Oriente, que investiga posibles responsabilidades penales por los derrames. Ser imputado no significa ser culpable.', s: ['bbImput', 'coopClaus'], fx: {} },
+  rVoc: { date: '23-12', x: 'El vocero de Gobierno informó que, por decisión del Presidente, las comunicaciones sobre la emergencia quedan centralizadas en el ministro de Minería, para evitar contradicciones. Ese mismo día, el Colegio Médico sugirió preferir verduras congeladas, y el ministro respondió que las hortalizas que se venden "se pueden comer".', s: ['pautaVoc', 'cnnColmed'], fx: {} },
+  rParques: { date: '23-12', x: 'Parquemet cerró la piscina Tupahue, el Parque de la Familia y las bajadas al río del Parque Mapocho Río mientras siga la alerta sanitaria. Pidió evitar el contacto con el agua y que las mascotas no entren ni beban del río.', s: ['megaParques', 'coopParques'], fx: { agr: -2 } },
+  rMonit: { date: '22 y 23-12', x: 'El Servicio de Biodiversidad y la Seremi del Medio Ambiente iniciaron un monitoreo intensivo de ecosistemas acuáticos y sedimentos en la confluencia del estero San Francisco con el río Molina, y aumentarán la frecuencia del monitoreo del agua durante tres meses.', s: ['ovejMonit'], fx: {} },
+  rCaut: { date: '21 y 23-12', x: 'El CDE pidió al Segundo Tribunal Ambiental medidas cautelares por 30 días: prohibir descargas de dos piscinas, detección permanente de derrames, bombeo mínimo de 510 L/s con respaldo, reservas de cal y supervisión técnica independiente. Anglo American pidió rechazarlas y descarta culpa o dolo.', s: ['mostCaut'], fx: {} },
+  rCatast: { date: '23-12', x: 'Un exministro de Salud pidió en el Senado declarar estado de catástrofe en la cuenca. La ministra Chomali respondió que "no se ha considerado necesario" por ahora.', s: ['dinamoCatast'], fx: {} },
+  rCDE30: { date: '23-12', x: 'Juan Peribonio, del Consejo de Defensa del Estado, dijo a Tele13 Radio que el daño es severo e irreparable y que, según los cálculos del CDE, el plan de compensación ecológica que exige a la minera tardaría 30 años en devolver el río a su curso normal. El CDE pide compensación ecológica, no pagos a las comunidades. La nota no explica cómo se calculó la cifra.', s: ['bbCDE30'], fx: { eco: -2 } },
+  rLondres: { date: '23-12', x: 'La organización London Mining Network protestó frente a la sede de Anglo American en Londres, con carteles como "No más ríos muertos".', s: ['bbLondres'], fx: {} },
+  rPDI: { date: '18 y 19-12', x: 'Por orden de la Fiscalía Oriente, la brigada de delitos ambientales de la PDI hizo más de ocho horas de peritajes en Los Bronces: tomó muestras de agua en puntos definidos, incautó celulares, computadores y archivos, y al día siguiente siguió con entrevistas y muestras en la faena y aguas abajo.', s: ['megaPDI', 'h24PDI'], fx: {} },
+  rFauna: { date: '23-12', x: 'El SAG y la PDI hicieron peritajes en la laguna del Club de Golf Los Leones y harán necropsias y exámenes toxicológicos a cisnes, patos y peces muertos. El subsecretario de Agricultura dijo que las muertes serían anteriores al 19-12. En El Monte, la alcaldesa confirmó peces muertos y un veterinario municipal describió nado errático en el bagrecito. El Colegio Médico Veterinario pidió monitoreo de fauna silvestre con enfoque Una Salud.', s: ['agroGolf', 'bbElMonte', 'agroColmevet'], fx: {} },
+  rZoo: { date: '23-12', x: 'Parquemet informó que en el Zoológico Nacional los animales, el riego y la limpieza usan solo agua potable, descartó afectaciones inmediatas y anunció mediciones y monitoreos técnicos.', s: ['megaParques', 'cnnZoo'], fx: {} },
+  rMuni: { date: '23-12', x: 'Alcaldes de la Asociación de Municipalidades de Chile, entre ellos la alcaldesa de Las Condes, Catalina San Martín, presentaron una denuncia penal ante la Fiscalía Oriente. Ese día ella pidió más certeza sobre las fechas de las mediciones y que el ministro de Agricultura vaya a las comunas rurales.', s: ['cnnAmuch', 'mostSanMartin'], fx: {} },
+  rOrrego: { date: '18, 22 y 23-12', x: 'El 18-12, tras el comité regional de emergencia (Cogrid) convocado por el delegado presidencial, el gobernador de Santiago, Claudio Orrego, pidió revisar la resolución ambiental de la faena. El 22-12 reunió a 25 expertos, pidió una auditoría "del más alto nivel" y una línea base del río, y dijo que los académicos no pueden andar "mendigando información". El 23-12, con los alcaldes de Talagante, Peñaflor, El Monte y Padre Hurtado, pidió publicar las mediciones aguas abajo, medir suelos, sedimentos, pozos y norias, y ayuda inmediata a los agricultores.', s: ['bbCogrid', 'bbOrrego22', 'gsOrrego23'], fx: {} },
   rBot: { date: '17-12', x: 'Según los cargos de la SMA, la solución salió del sistema de drenaje del botadero de lixiviación San Francisco: bajo el muro Cut Off 2800 no había contención secundaria, el 25 de noviembre el líquido rebalsó por la quebrada La Disputada, las piscinas estaban al 97 % el 3 de diciembre y la piscina N.º 1 quedó sepultada por el crecimiento del botadero. La empresa tiene plazo hasta el 18 de enero de 2027 para explicarlo.', s: ['smaCargos', 'mostrador22', 'desconcierto'], fx: {} },
   rAgua: { date: '1 y 2-12', x: 'Aguas Andinas paralizó seis de las ocho plantas de Aguas Cordillera, que abastecen Lo Barnechea, Vitacura y Las Condes, y mantuvo el suministro con agua del Maipo; dice que el agua entregada cumple las normas. La SMA fiscalizó la faena el 1 de diciembre y ordenó medidas urgentes; hubo un segundo vertimiento de unos 150 L/s de agua tratada.', s: ['cnnAgua', 'emol02'], fx: {} },
   rDebate: { date: '3 al 12-12', x: 'El gobernador Claudio Orrego dijo que las seis plantas seguirán detenidas mientras no se resuelva la contaminación, porque necesitan manganeso bajo 1 mg/L y el río llegó a 10, y advirtió que con olas de calor el oriente podría tener el primer racionamiento de la región. El delegado presidencial Germán Codina descartó un racionamiento y lo acusó de generar alarma pública; Orrego respondió que la alarma la genera la contaminación. El 12-12 respaldó las acciones legales de Vitacura, Las Condes y Lo Barnechea y pidió revisar los permisos ambientales de la faena.', s: ['clinic03', 'cnn09', 'emol12'], fx: {} },
@@ -144,9 +193,9 @@ const REAL = {
   rPol: { date: '20-12', x: 'En su visita a la faena, el ministro de Minería, Daniel Mas, dijo que la situación es "gravísima", que es "inaceptable la reiteración de las fallas", que "no está contenida la emergencia" y que "no tiene ningún sentido que la compañía siga produciendo cobre". Sobre el agua potable, afirmó que la que se bebe en Santiago "está absolutamente limpia", y pidió no politizar el caso. Anunció un comité de expertos. Ese día, diputados republicanos y socialistas anunciaron por separado comisiones investigadoras: unos sobre el impacto en el agua y otros sobre la oportunidad de las medidas del Gobierno. 41 alcaldes pidieron extender la paralización, y la SNA dijo que restablecer el riego es urgente.', s: ['clinicMas', 'pautaMas', 'pautaCong', 'pauta41'], fx: {} },
   rCDE: { date: '21-12', x: 'El Consejo de Defensa del Estado demandó a Anglo American Sur ante el Segundo Tribunal Ambiental: pide reparar cauces, sedimentos y suelos agrícolas, recuperar ecosistemas, mantener vigilancia sanitaria y asegurar agua alternativa. Según la demanda, el 2 de diciembre, horas después de la orden de la SMA de reducir las descargas, la empresa "decidió triplicarlo", de unos 150 a 500 L/s, y "no se trató de un rebalse incontrolado sino de una maniobra deliberada". También se querelló contra el gerente general y la gerenta de Medio Ambiente por afectación grave del medio ambiente y por no informar a la SMA la rotura de un clarificador de la planta de neutralización. Son acusaciones del CDE, que un tribunal todavía no resuelve.', s: ['megaCDE', 'cnnCDE'], fx: {} },
   rParal: { date: '19 al 22-12', x: 'La SMA pidió al Segundo Tribunal Ambiental paralizar Los Bronces por 30 días; el tribunal autorizó 10 días corridos desde el 19 de diciembre, hasta el 29. Se detienen la extracción y los procesos metalúrgicos, pero siguen el control de la contingencia, el monitoreo ambiental y la seguridad minera, porque los drenajes y el deshielo no paran. La mina tiene unos 1.800 trabajadores propios y contratistas; las fuentes no dicen cuántos quedaron sin labores. Sernageomin dio plazo hasta el 22 para reparar cuatro bombas, sumar respaldo eléctrico, una segunda línea de impulsión y reparar filtraciones, y hasta el 18 de enero para el proyecto de reubicar la piscina de lixiviación N.º 1. Según la empresa, la descarga al estero se detuvo a las 23:51 del 20 de diciembre; la SMA midió todavía unos 10 L/s de solución sin neutralizar la mañana del 21, con fotos, y presentó una nueva denuncia a la Fiscalía. El 22, la ministra del Medio Ambiente dijo que, según la SMA, ya había cesado; no hay hora oficial del cese. 41 alcaldes pidieron extender la paralización; la defensa de Anglo American pidió a la Corte de Santiago no alargarla.', s: ['uch19', 'tribAmb', 'pminero21', 'exante20', 'duplos21', 'bb22par', 'pauta41', 'terram', 'uch22sma', 'cnnCese'], fx: {} },
-  rEco: { date: '21-12', x: 'Los Bronces produjo 165 mil toneladas de cobre en 2025. Un analista de Plusmining estima que la mina equivale a cerca de medio punto del PIB anual y que una detención prolongada se notaría en el crecimiento; otro, de Núcleo Minero, dice que un paro de 10 días pesa poco en 2026, pero que si se extiende afectaría la recuperación de 2027.', s: ['lt21'], fx: {} },
+  rEco: { date: '21-12', x: 'Los Bronces produjo 165 mil toneladas de cobre en 2025. Un analista de Plusmining estima que la mina equivale a cerca de medio punto del PIB anual y que una detención prolongada se notaría en el crecimiento; otro, de Núcleo Minero, dice que un paro de 10 días pesa poco en 2026, pero que si se extiende afectaría la recuperación de 2027.', s: ['lt21'], fx: { agr: -2 } },
   rProt: { date: '21-12', x: 'Hubo dos protestas: en la mañana frente al Ministerio del Medio Ambiente y en la tarde frente a las oficinas de Anglo American en Las Condes, con unas 600 personas según Carabineros. Hubo barricadas, daños en Las Condes, Providencia y Santiago, nueve detenidos y cuatro lesionados leves. Al día siguiente, ambos edificios amanecieron con vallas.', s: ['ltProtesta', 'cnnProtesta'], fx: {} },
-  rAgro: { date: '21 y 22-12', x: 'El cierre de las bocatomas dejó sin agua del Mapocho a 19 canales de riego. El Gobierno habla de unas 12 mil hectáreas; la SNA, de 35 mil y unos 5 mil agricultores. La consultora Colliers estima pérdidas para pequeños y medianos agricultores de US$80 millones si la emergencia se controla en una o dos semanas, y de hasta US$350 millones si se pierde la temporada. Los cultivos más expuestos son hortalizas de hoja y de ciclo corto, como lechugas, acelgas y apio, además de tomate, choclo, porotos verdes y papas. El Monte, Talagante y Peñaflor concentran el 53 % de la superficie. El 20-12, el alcalde de Talagante, Sebastián Rosas, lo llamó "el Chernóbil de Chile" porque "es la catástrofe ambiental más grande que hemos tenido", calificó de "bastante lento" el actuar del Gobierno, presentó un recurso de protección contra Anglo American y ordenó cerrar los campings de la ribera del Mapocho. En El Monte, productores de cebolla dicen que pueden perder la cosecha en una semana y evalúan una demanda colectiva; otro agricultor denunció que su tierra se volvió verdosa, sin un análisis que confirme la causa. El subsecretario de Agricultura dijo que los análisis no muestran contaminación en los alimentos.', s: ['biobio21', 'h24tal', 'tvn22', 'c13'], fx: {} },
+  rAgro: { date: '21 y 22-12', x: 'El cierre de las bocatomas dejó sin agua del Mapocho a 19 canales de riego. El Gobierno habla de unas 12 mil hectáreas; la SNA, de 35 mil y unos 5 mil agricultores. La consultora Colliers estima pérdidas para pequeños y medianos agricultores de US$80 millones si la emergencia se controla en una o dos semanas, y de hasta US$350 millones si se pierde la temporada. Los cultivos más expuestos son hortalizas de hoja y de ciclo corto, como lechugas, acelgas y apio, además de tomate, choclo, porotos verdes y papas. El Monte, Talagante y Peñaflor concentran el 53 % de la superficie. El 20-12, el alcalde de Talagante, Sebastián Rosas, lo llamó "el Chernóbil de Chile" porque "es la catástrofe ambiental más grande que hemos tenido", calificó de "bastante lento" el actuar del Gobierno, presentó un recurso de protección contra Anglo American y ordenó cerrar los campings de la ribera del Mapocho. En El Monte, productores de cebolla dicen que pueden perder la cosecha en una semana y evalúan una demanda colectiva; otro agricultor denunció que su tierra se volvió verdosa, sin un análisis que confirme la causa. El subsecretario de Agricultura dijo que los análisis no muestran contaminación en los alimentos.', s: ['biobio21', 'h24tal', 'tvn22', 'c13'], fx: { agr: -10 } },
   rCampos: { date: '22-12', x: 'El ministro de Agricultura, Jaime Campos, confirmó que entre el 25 de noviembre y el 19 de diciembre "por supuesto que se regaron" cultivos con agua del Mapocho, y dijo que, según mediciones de Achipia, los metales "no ocasionaban riesgo alguno ni para la salud humana ni para la calidad de nuestras producciones". Descartó regar con camiones aljibe por el volumen de agua y dijo que las 19 bocatomas podrían reabrirse si las muestras lo permiten: "todo va a depender de las muestras y los indicadores".', s: ['bbCampos', 'cnnCampos', 'ciper22', 'ltBocatomas'], fx: {} },
   rCEO: { date: '22-12', x: 'El CEO mundial de Anglo American, Duncan Wanblad, llegó a Chile convocado por el Gobierno y ofreció disculpas. La Fiscalía Oriente coordina su declaración y prepara citaciones a otros altos cargos de la empresa.', s: ['ciper22'], fx: {} },
   rGolf: { date: '22-12', x: 'El Club de Golf Los Leones, en Las Condes, informó la muerte de cisnes, patos silvestres y peces en su laguna, que se abastecía de un canal del Mapocho. Cerró las compuertas el 1 de diciembre y envió muestras a un laboratorio. La causa todavía no está confirmada.', s: ['biobio22'], fx: { eco: -10 } },
@@ -368,7 +417,7 @@ const NODES = [
       { t: 'No intervenir: la fauna silvestre no es tarea del equipo', fx: { eco: -10, con: -5 } }
     ] },
 
-  { id: 'n7d', fase: 4, date: 'Jueves 24 de diciembre', place: 'humedal', vista: 'mapa', hipotetico: true, real: ['rBot'],
+  { id: 'n7d', fase: 4, date: 'Jueves 24 de diciembre', place: 'humedal', vista: 'mapa', hipotetico: true, real: ['rClaus', 'rImput', 'rCDE30', 'rParques', 'rMonit', 'rLondres', 'rBot'],
     lines: [
       { w: 'narr', x: 'Escenario hipotético: la mina está paralizada, pero el deshielo sigue entrando al botadero. El cerro sigue goteando.' },
       { w: 'tom', x: 'Parar la extracción no para el agua. Lo que entra al cerro tiene que salir por algún lado.' },
@@ -547,8 +596,8 @@ const ENDINGS = [
   { id: 'orilla', tipo: 'triste', t: 'La orilla', cd: 'Don Efraín hospitalizado y personas en 30 o menos',
     when: st => has(st, 'efrain_hosp') && st.ind.per <= 30,
     x: 'Don Efraín murió en el hospital a fines de diciembre. Antonia se fue a vivir con su madre a la ciudad y el rebaño se vendió en una semana. En la sede vecinal todavía se preguntan qué faltó.' },
-  { id: 'colapso', tipo: 'colapso', t: 'Se nos fue de las manos', cd: 'Dos o más de personas, animales, confianza, datos y coordinación en 20 o menos (se revisa después de cada decisión)',
-    when: st => ['per', 'ani', 'con', 'sab', 'coo'].filter(k => st.ind[k] <= 20).length >= 2,
+  { id: 'colapso', tipo: 'colapso', t: 'Se nos fue de las manos', cd: 'Dos o más de personas, animales, confianza, datos, coordinación y economía local en 20 o menos (se revisa después de cada decisión)',
+    when: st => ['per', 'ani', 'con', 'sab', 'coo', 'agr'].filter(k => st.ind[k] <= 20).length >= 2,
     x: 'Cada problema sin resolver alimentó al siguiente. Cuando el equipo quiso ordenar la respuesta, ya nadie seguía sus recomendaciones y los casos llegaban sin aviso.' },
   { id: 'tarde', tipo: 'triste', t: 'Los datos llegaron tarde', cd: 'Datos 70 o más, con animales o personas en 35 o menos',
     when: st => st.ind.sab >= 70 && (st.ind.ani <= 35 || st.ind.per <= 35),
@@ -562,11 +611,14 @@ const ENDINGS = [
   { id: 'silencio', tipo: 'triste', t: 'Silencio en el río', cd: 'Río y fauna en 30 o menos, y nadie dejó vigilancia ni seguimiento del río',
     when: st => st.ind.eco <= 30 && !['vigilancia', 'mesa', 'vig_perm', 'seguimiento', 'sedimentos', 'aguas_abajo', 'alerta'].some(f => has(st, f)),
     x: 'Las personas y los animales salieron adelante. El río no: nadie quedó a cargo de mirarlo y, cuando la emergencia pasó, también pasó el interés. Los metales siguen en el sedimento.' },
+  { id: 'campo', tipo: 'triste', t: 'Un río sin campo', cd: 'Economía local en 25 o menos',
+    x: 'El río empieza a recuperarse, pero muchos agricultores, feriantes y trabajadores de la cuenca no aguantaron meses sin riego ni ventas. Algunos predios se venden, la feria del barrio se achica y la gente joven se va. La emergencia sanitaria y ecológica también fue una emergencia económica, y esa parte quedó sin resolver.',
+    when: st => st.ind.agr <= 25 },
   { id: 'mitad', tipo: 'abierto', t: 'Una salud a medias', cd: 'Animales 70 o más y personas 50 o menos, o al revés',
     when: st => (st.ind.ani >= 70 && st.ind.per <= 50) || (st.ind.per >= 70 && st.ind.ani <= 50),
     x: 'El equipo cuidó muy bien una parte del problema y descuidó la otra. En la cuenca, lo que le pasa a los animales y a las personas termina siendo lo mismo.' },
-  { id: 'cuenca', tipo: 'feliz', t: 'La cuenca resiste', cd: 'Personas, animales y confianza en 55 o más, coordinación en 45 o más, y alguien sigue mirando el río',
-    when: st => ['per', 'ani', 'con'].every(k => st.ind[k] >= 55) && st.ind.coo >= 45 && ['vig_perm', 'seguimiento', 'sedimentos', 'comunitario', 'aguas_abajo', 'alerta'].some(f => has(st, f)),
+  { id: 'cuenca', tipo: 'feliz', t: 'La cuenca resiste', cd: 'Personas, animales y confianza en 55 o más, coordinación en 45 o más, economía local en 35 o más, y alguien sigue mirando el río',
+    when: st => ['per', 'ani', 'con'].every(k => st.ind[k] >= 55) && st.ind.coo >= 45 && st.ind.agr >= 35 && ['vig_perm', 'seguimiento', 'sedimentos', 'comunitario', 'aguas_abajo', 'alerta'].some(f => has(st, f)),
     x: 'El río va a tardar años en recuperarse, pero la comuna aprendió a mirarlo junta. Si vuelve a pasar, el aviso de un criancero llegará el mismo día al médico/a del CESFAM, al municipio y al SAG.' },
   { id: 'sinpruebas', tipo: 'abierto', t: 'La causa sin los animales', cd: 'La PDI pidió muestras y el equipo no entregó ninguna con cadena de custodia',
     when: st => has(st, 'pdi_pidio') && !has(st, 'custodia'),
@@ -579,7 +631,10 @@ const ENDINGS = [
 /* ---------- motor ---------- */
 function clamp(v) { return Math.max(0, Math.min(100, v)); }
 function apply(st, fx) { for (const k in fx) st.ind[k] = clamp(st.ind[k] + fx[k]); }
-function fxOf(o, st) { return typeof o.fx === 'function' ? o.fx(st) : (o.fx || {}); }
+/* Economía local (agricultores, comercio, turismo): regla del juego según lo que cada opción hace. */
+const AGR_SET = { bocatomas: -6, paralizar: -3, clausura: -3, leche_susp: -5, venta_rebano: -6, sin_entrega: -4, reabrir: 6, riego_ya: 5, reapertura_tramos: 6, apoyo_prod: 5, registro_prod: 4, demanda_agri: 3, aljibe: 3, pozos_riego: 4, pozo: 3, agua_alt: 3, forraje_cambio: 3, muestreo_hort: 2, leche_muestra: 2, muestreo_forraje: 2, miedo: -4, rumor: -3 };
+function agrDe(o) { return (o.set || []).reduce((a, f) => a + (AGR_SET[f] || 0), 0); }
+function fxOf(o, st) { const b = typeof o.fx === 'function' ? o.fx(st) : (o.fx || {}); if (b.agr !== undefined) return b; const a = agrDe(o); return a ? { ...b, agr: a } : b; }
 const NIVELES = { terreno: 'Terreno', fisc: 'Fiscalización', reg: 'Regional', nac: 'Nacional' };
 const visibles = (n, st) => n.opts.map((o, i) => ({ o, i })).filter(x => (!x.o.nivel || x.o.nivel === st.nivel) && (!x.o.mesa || has(st, x.o.mesa)));
 /* Dificultad: fácil = un cargo fijo; medio y difícil = el cargo rota por fase; difícil además tiene tiempo para decidir */
@@ -624,8 +679,196 @@ function decidirMesa(st, i) {
   return o;
 }
 
+/* Ruta institucional: momentos en que el jugador asume un cargo alto, en orden cronológico.
+   Los hechos citados son reales; la decisión y su efecto son del juego (hipotéticos). */
+const INST = [
+  { id: 'idet', after: 'n0', date: '25 de noviembre, mediodía', rol: 'Operador/a de la planta de agua potable', escena: 'aviso', real: ['rDetect'],
+    ask: 'Los sensores del agua cruda marcan una caída brusca del pH y el río baja amarillo. Nadie te ha avisado de nada. ¿Qué haces?',
+    opts: [
+      { t: 'Cerrar la captación de inmediato y avisar a la jefatura, a la SISS y a la Seremi de Salud', fx: { per: 8, coo: 4, con: 2, agr: -1 }, set: ['aviso_temprano'] },
+      { t: 'Repetir la medición antes de cerrar, para no cortar el agua por un error del sensor', fx: { per: -4, sab: 3 } },
+      { t: 'Llamar a la minera para preguntar si pasó algo aguas arriba', fx: { sab: 2, coo: -2 } },
+      { t: 'Cerrar la captación y guardar muestras rotuladas del agua cruda para un laboratorio externo', fx: { per: 7, sab: 6, con: 3 }, set: ['custodia_temprana'] }] },
+  { id: 'i1', after: 'n0', date: '25 de noviembre, tarde', rol: 'Profesional de turno de la SMA', escena: 'aviso', real: ['r0'],
+    ask: 'La sanitaria ya cerró su captación y la empresa recién confirma un rebalse que empezó de madrugada. ¿A quién avisas primero?',
+    opts: [
+      { t: 'A la sanitaria, a la DGA y a la Seremi de Salud de inmediato, aunque falten datos', fx: { per: 6, eco: 3, coo: 5 }, set: ['aviso_temprano'] },
+      { t: 'A tu jefatura, y esperar el informe escrito de la empresa para no alarmar', fx: { per: -6, con: -4 } },
+      { t: 'A todos los servicios y municipios de la cuenca, con un mensaje claro de qué se sabe y qué no', fx: { per: 5, coo: 8, con: 3 }, set: ['aviso_temprano'] },
+      { t: 'Pedir a la empresa que avise ella a la sanitaria y a los regantes', fx: { per: -4, coo: -3 } }] },
+  { id: 'i2', after: 'n2', date: '3 de diciembre', rol: 'Fiscalizador/a de la SMA en terreno', escena: 'terreno', real: ['r2'],
+    ask: 'Llegas al estero San Francisco con tu equipo. ¿Cómo ordenas el muestreo?',
+    opts: [
+      { t: 'Muestrear desde el muro hasta El Monte, dos veces al día, con cadena de custodia', fx: { sab: 12, eco: 3, coo: 2 }, set: ['muestreo'] },
+      { t: 'Muestrear solo en el punto de descarga', fx: { sab: 4 } },
+      { t: 'Pedir a la empresa sus propios datos y revisarlos en la oficina', fx: { sab: 2, con: -5 } },
+      { t: 'Sumar a la DGA, al SAG y a Salud para medir agua, sedimento, forraje y animales a la vez', fx: { sab: 10, coo: 6, ani: 3 }, set: ['muestreo'] }] },
+  { id: 'ipdi', after: 'n5b', date: '18 de diciembre', rol: 'Fiscal de medio ambiente a cargo de la investigación', escena: 'terreno', real: ['rPDI'],
+    ask: 'Ordenas la primera diligencia de la PDI en la faena. ¿Qué pides?',
+    opts: [
+      { t: 'Muestras de agua con cadena de custodia en la faena y aguas abajo', fx: { sab: 8, eco: 2 }, set: ['custodia'] },
+      { t: 'Incautar celulares, computadores y correos para reconstruir quién decidió qué', fx: { con: 6, coo: 2 } },
+      { t: 'Las dos cosas a la vez, y entrevistar a trabajadores de la planta', fx: { sab: 8, con: 6, coo: 3 }, set: ['custodia'] },
+      { t: 'Esperar el informe de la SMA antes de ir a la faena', fx: { con: -6, sab: -2 } }] },
+  { id: 'i3', after: 'n5', date: '19 de diciembre', rol: 'Seremi de Salud de la Región Metropolitana', escena: 'sala', real: ['r3', 'rSalud'],
+    ask: 'El río baja verde y llegan los primeros resultados. ¿Qué decides?',
+    opts: [
+      { t: 'Decretar alerta sanitaria y cerrar todas las bocatomas ahora', fx: { per: 8, eco: 2, con: 3, ani: -3, agr: -8 }, set: ['alerta', 'bocatomas'] },
+      { t: 'Esperar los resultados del laboratorio antes de decretar nada', fx: { per: -8, con: -6 } },
+      { t: 'Cerrar solo las bocatomas más cercanas a la descarga', fx: { per: 3, ani: 2, con: -2, agr: -3 } },
+      { t: 'Decretar alerta y publicar recomendaciones: no bañarse, no regar con agua del río, no dar agua de canal a los animales', fx: { per: 8, ani: 5, con: 6, agr: -8 }, set: ['alerta', 'bocatomas'] }] },
+  { id: 'i4', after: 'n7', date: '21 de diciembre', rol: 'Delegado/a presidencial de la Región Metropolitana', escena: 'sala', real: ['rAlcaldes'],
+    ask: 'Los alcaldes piden información diaria y un plan. ¿Cómo coordinas a los servicios?',
+    opts: [
+      { t: 'Un comité diario con Salud, SAG, SMA, Sernageomin, DGA, la sanitaria, municipios y regantes, con un informe público cada tarde', fx: { coo: 12, con: 6 }, set: ['comite'] },
+      { t: 'Reuniones por separado con cada servicio', fx: { coo: 3 } },
+      { t: 'Dejar que cada ministerio informe por su cuenta', fx: { coo: -6, con: -6 } },
+      { t: 'Una plataforma pública con los datos de la DGA y de Salud, como pidieron los alcaldes', fx: { sab: 6, con: 8, coo: 4 }, set: ['datos_abiertos'] }] },
+  { id: 'iplan', after: 'n7', date: '21 de diciembre', rol: 'Coordinador/a de muestreo del comité de emergencia', escena: 'terreno', real: ['rSalud', 'rOrrego'], tipo: 'plan',
+    ask: 'Tienes tres equipos para esta semana. Arma el plan de muestreo: dónde, qué, quién y cada cuánto.' },
+  { id: 'igore', after: 'n7c', date: '22 de diciembre', rol: 'Gobernador/a regional', escena: 'sala', real: ['rOrrego'],
+    ask: 'Reúnes a 25 expertos y no tienes los datos del Gobierno central. ¿Qué priorizas?',
+    opts: [
+      { t: 'Construir con las universidades una línea base del río para medir el daño', fx: { sab: 8, eco: 3 } },
+      { t: 'Exigir al Gobierno central que publique todas las mediciones', fx: { con: 6, sab: 3, coo: -2 } },
+      { t: 'Financiar con fondos regionales mediciones aguas abajo en suelos, pozos y norias', fx: { sab: 8, per: 4, ani: 3 }, set: ['pozos_riego'] },
+      { t: 'Pedir una auditoría independiente a la empresa sobre su resolución ambiental', fx: { coo: 4, con: 4, eco: 2 } }] },
+  { id: 'imuni', after: 'n7c', date: '22 y 23 de diciembre', rol: 'Alcalde/sa de una comuna junto al río', escena: 'sala', real: ['rMuni', 'rParques'],
+    ask: 'Tu comuna tiene parques y canales junto al río. ¿Qué haces primero?',
+    opts: [
+      { t: 'Cerrar las bajadas al río y los parques junto al cauce, con letreros y guardias', fx: { per: 6, ani: 3, con: 2, agr: -3 } },
+      { t: 'Presentar una denuncia penal junto a otros municipios', fx: { con: 6, coo: 2 } },
+      { t: 'Pedir al Gobierno fechas claras de cada medición y publicarlas para los vecinos', fx: { sab: 5, con: 7 } },
+      { t: 'Organizar camiones aljibe para predios y animales mientras sigan cerradas las bocatomas', fx: { ani: 8, per: 3, coo: 3, agr: 5 }, set: ['aljibe'] }] },
+  { id: 'i5', after: 'n7b', date: '22 de diciembre, en la noche', rol: 'Ministro/a de Minería', escena: 'mina', real: ['rMasCEO', 'rCaut'],
+    ask: 'Te reúnes con el CEO de la empresa y vence el plazo de Sernageomin. ¿Qué haces?',
+    opts: [
+      { t: 'Exigir las medidas pendientes y ordenar la clausura si no se cumplen', fx: { eco: 6, coo: 5, con: 5, per: 2, agr: -4 }, set: ['clausura'] },
+      { t: 'Negociar primero un acuerdo de reparación para los agricultores', fx: { con: 6, eco: -3, agr: 10 } },
+      { t: 'Dar más plazo para que la faena vuelva a producir', fx: { eco: -8, con: -8, agr: 4 } },
+      { t: 'Clausurar y exigir además supervisión técnica independiente en la faena', fx: { eco: 8, sab: 4, con: 5, coo: -2, agr: -4 }, set: ['clausura', 'seguimiento'] }] },
+  { id: 'i6', after: 'n7b', date: '23 de diciembre', rol: 'Ministro/a vocero/a de la emergencia', escena: 'prensa', real: ['rVoc'],
+    ask: 'Conferencia de prensa: Salud y Agricultura dijeron cosas distintas sobre el riego. ¿Qué informas?',
+    opts: [
+      { t: 'Qué se sabe, qué no y cuándo habrá resultados, con los datos de cada punto de medición', fx: { con: 12, sab: 3 } },
+      { t: 'Que todo está bajo control y no hay ningún riesgo', fx: { con: -8, per: -3, agr: 3 } },
+      { t: 'Que el único responsable es la empresa, sin entregar datos', fx: { con: -3, coo: -3 } },
+      { t: 'Recomendaciones concretas y una sola vocería: no acercarse al río, no dar agua de canal a los animales, lavar las hortalizas', fx: { per: 6, ani: 6, con: 8, coo: 4 } }] },
+  { id: 'isag', after: 'n7d', date: '23 y 24 de diciembre', rol: 'Director/a regional del SAG', escena: 'terreno', real: ['rFauna', 'rZoo'],
+    ask: 'Aparecen animales muertos en distintos puntos de la cuenca. ¿Qué ordenas?',
+    opts: [
+      { t: 'Necropsias y análisis toxicológicos de cada animal muerto, con la PDI y cadena de custodia', fx: { sab: 10, ani: 3 }, set: ['necropsia'] },
+      { t: 'Vigilancia en predios: muestrear forraje, agua de bebida y animales de crianceros', fx: { ani: 8, sab: 6 } },
+      { t: 'Avisar a dueños de ganado y mascotas: no dar agua del río ni de canales', fx: { ani: 7, con: 4 } },
+      { t: 'Esperar a que aparezcan más casos antes de actuar', fx: { ani: -8, con: -5 } }] },
+  { id: 'imedidas', after: 'n8a', date: '28 de diciembre', rol: 'Ministro/a de Salud, junto a Agricultura y Medio Ambiente', escena: 'sala', real: ['rSalud', 'rFauna', 'rMonit'], tipo: 'paquete', hipotetico: true,
+    ask: 'Escenario hipotético: arma el paquete de medidas Una Salud. Elige una medida para las personas, una para los animales y una para el ambiente.',
+    grupos: [
+      { k: 'hum', t: 'Salud de las personas', opts: [
+        { t: 'Recomendaciones claras y agua potable garantizada en sectores rurales', fx: { per: 6, con: 3 } },
+        { t: 'Vigilancia de salud: consultas y exámenes en los CESFAM para personas expuestas', fx: { per: 5, sab: 3 } },
+        { t: 'Suspender la venta de hortalizas de la zona hasta tener resultados', fx: { per: 4, con: -3, ani: -1, agr: -8 } },
+        { t: 'Mantener solo la comunicación que ya existe', fx: { per: -2 } }] },
+      { k: 'ani', t: 'Salud de los animales', opts: [
+        { t: 'Agua de bebida y forraje para los predios sin riego', fx: { ani: 7, coo: -1, agr: 4 } },
+        { t: 'Vigilancia veterinaria: leche, sangre y necropsias', fx: { ani: 4, sab: 4 } },
+        { t: 'Rescate y atención de fauna silvestre intoxicada', fx: { ani: 3, eco: 3 } },
+        { t: 'Ninguna medida especial para animales', fx: { ani: -4 } }] },
+      { k: 'amb', t: 'Salud del ambiente', opts: [
+        { t: 'Monitoreo de sedimentos y fauna acuática por tres meses o más', fx: { eco: 4, sab: 3 } },
+        { t: 'Restauración de riberas y retiro selectivo de sedimentos', fx: { eco: 6, coo: -2 } },
+        { t: 'Exigir garantías y supervisión independiente en la faena', fx: { eco: 5, con: 2 } },
+        { t: 'Esperar a que el caudal limpie el río', fx: { eco: -5 } }] }] },
+  { id: 'i7', after: 'n8b', date: '31 de diciembre', rol: 'Ministro/a de Salud en el Consejo de Ministros', escena: 'sala', real: ['rCatast'], hipotetico: true,
+    ask: 'Escenario hipotético: el Consejo de Ministros discute qué hacer en la cuenca. ¿Qué propones?',
+    opts: [
+      { t: 'Declarar estado de catástrofe para coordinar recursos y personal en la cuenca', fx: { coo: 10, per: 5, con: -3, agr: 4 } },
+      { t: 'No declararlo, y reforzar el comité y la vigilancia Una Salud', fx: { coo: 5, sab: 5 }, set: ['vigilancia'] },
+      { t: 'Esperar más información antes de proponer algo', fx: { coo: -4, con: -3 } },
+      { t: 'Decretar escasez hídrica para el riego, como pidieron los alcaldes, y llevar agua a predios y animales', fx: { ani: 6, con: 5, per: 2, agr: 8 }, set: ['agua_alt'] }] }
+];
+/* Los momentos institucionales pesan menos que las decisiones del caso, para no inflar los indicadores. */
+const INST_PESO = 0.5;
+/* Mientras el equipo decide, la crisis sigue: cada momento institucional suma esta presión. */
+const INST_PRESION = { per: -1, ani: -1, eco: -2, agr: -1 };
+const instFx = o => Object.fromEntries(Object.entries(o.fx).map(([k, v]) => [k, Math.round(v * INST_PESO)]).filter(([, v]) => v !== 0));
+const instPendiente = st => st.end ? null : INST.find(x => x.after === st.prevNode && !(st.instHechos || []).includes(x.id)) || null;
+function decidirInst(st, i) {
+  const m = instPendiente(st); if (!m) return null; const o = m.opts[i];
+  st.instHechos = (st.instHechos || []).concat(m.id);
+  const fx = { ...instFx(o) }; Object.entries(INST_PRESION).forEach(([k, v]) => { fx[k] = (fx[k] || 0) + v; });
+  apply(st, fx); (o.set || []).forEach(f => st.flags.push(f));
+  st.path.push({ node: m.id, inst: true, date: m.date, rol: m.rol, ask: m.ask, a: o.t, cargo: st.nivel });
+  st.end = endCheck(st, false);
+  return { m, o, fx };
+}
+
+/* Plan de muestreo: el jugador elige dónde, qué, quién y cada cuánto. Reglas del juego, no datos reales. */
+const PLAN = {
+  puntos: [['descarga', 'Descarga en el estero San Francisco'], ['ermita', 'La Ermita (junta con el río Molina)'], ['bocatomas', 'Bocatomas de riego'], ['elmonte', 'El Monte, río abajo'], ['predios', 'Predios con animales'], ['pozos', 'Pozos y norias'], ['ferias', 'Ferias y hortalizas a la venta']],
+  matrices: [['agua', 'Agua'], ['sedimento', 'Sedimento'], ['suelo', 'Suelo agrícola'], ['forraje', 'Forraje'], ['leche', 'Leche'], ['animales', 'Animales (sangre o necropsia)'], ['hortalizas', 'Hortalizas']],
+  quien: [['sma', 'SMA'], ['dga', 'DGA'], ['sag', 'SAG'], ['salud', 'Seremi de Salud'], ['pdi', 'PDI con cadena de custodia'], ['univ', 'Universidad independiente'], ['empresa', 'La propia empresa']],
+  cada: [['una', 'Una sola vez'], ['diaria', 'Una vez al día'], ['dos', 'Dos veces al día']],
+  maxPuntos: 3, maxMatrices: 3
+};
+function planFx(sel) {
+  const P = sel.puntos || [], M = sel.matrices || [], fx = { sab: 0, eco: 0, ani: 0, per: 0, con: 0, coo: 0 }, notas = [];
+  fx.sab += 2 * P.length + 2 * M.length;
+  if (P.includes('descarga') && (P.includes('elmonte') || P.includes('bocatomas'))) { fx.eco += 3; notas.push('Mides arriba y abajo: ves cómo viaja la contaminación.'); }
+  else notas.push('Sin un punto arriba y otro abajo, no sabes cómo viaja la contaminación.');
+  if (P.includes('predios') || M.some(m => ['forraje', 'leche', 'animales'].includes(m))) { fx.ani += 3; }
+  if (P.includes('pozos') || P.includes('ferias') || M.includes('hortalizas')) { fx.per += 3; }
+  const hum = M.some(m => ['agua', 'hortalizas'].includes(m)), anim = M.some(m => ['forraje', 'leche', 'animales'].includes(m)), amb = M.some(m => ['sedimento', 'suelo'].includes(m));
+  if (hum && anim && amb) { fx.sab += 4; fx.coo += 3; notas.push('Cubres personas, animales y ambiente: un plan Una Salud.'); }
+  else notas.push('El plan deja fuera ' + [!hum && 'a las personas', !anim && 'a los animales', !amb && 'al ambiente'].filter(Boolean).join(' y ') + '.');
+  const q = sel.quien;
+  if (q === 'empresa') { fx.con -= 6; notas.push('Que mida la empresa resta confianza.'); }
+  else if (q === 'univ') { fx.con += 4; notas.push('Una universidad independiente da confianza.'); }
+  else if (q === 'pdi') { fx.con += 3; notas.push('La cadena de custodia sirve como prueba.'); }
+  const afin = { sag: ['forraje', 'leche', 'animales', 'suelo'], salud: ['agua', 'hortalizas'], dga: ['agua', 'sedimento'], sma: ['agua', 'sedimento', 'suelo'], pdi: ['agua', 'sedimento'], univ: ['agua', 'sedimento', 'suelo', 'forraje', 'leche', 'animales', 'hortalizas'] }[q] || [];
+  const fuera = M.filter(m => !afin.includes(m));
+  if (q && q !== 'empresa' && fuera.length === 0) { fx.coo += 3; notas.push('El organismo elegido es el que sabe medir eso.'); }
+  else if (q && q !== 'empresa') { fx.coo -= 2; notas.push('El organismo elegido no suele medir ' + fuera.map(m => (PLAN.matrices.find(x => x[0] === m) || [m, m])[1].toLowerCase()).join(', ') + ': conviene sumar a otro.'); }
+  if (sel.cada === 'una') { fx.sab -= 3; notas.push('Una sola muestra no muestra si mejora o empeora.'); }
+  else if (sel.cada === 'dos') { fx.sab += 3; fx.coo -= 2; notas.push('Dos veces al día da buena serie, pero cansa a los equipos.'); }
+  Object.keys(fx).forEach(k => { if (!fx[k]) delete fx[k]; });
+  return { fx, notas };
+}
+function decidirPlan(st, sel) {
+  const m = instPendiente(st); if (!m || m.tipo !== 'plan') return null;
+  const r = planFx(sel); const fx = { ...r.fx }; Object.entries(INST_PRESION).forEach(([k, v]) => { fx[k] = (fx[k] || 0) + v; });
+  st.instHechos = (st.instHechos || []).concat(m.id);
+  apply(st, fx); st.flags.push('muestreo'); if ((sel.matrices || []).includes('suelo')) st.flags.push('muestreo_suelo'); if ((sel.matrices || []).includes('forraje')) st.flags.push('muestreo_forraje');
+  const nom = (lista, k) => (lista.find(x => x[0] === k) || [k, k])[1];
+  const txt = 'Puntos: ' + (sel.puntos || []).map(k => nom(PLAN.puntos, k)).join(', ') + '. Muestras: ' + (sel.matrices || []).map(k => nom(PLAN.matrices, k)).join(', ') + '. Responsable: ' + nom(PLAN.quien, sel.quien) + '. Frecuencia: ' + nom(PLAN.cada, sel.cada).toLowerCase() + '.';
+  st.path.push({ node: m.id, inst: true, plan: true, date: m.date, rol: m.rol, ask: m.ask, a: txt, cargo: st.nivel });
+  st.end = endCheck(st, false);
+  return { m, o: { t: txt }, fx, notas: r.notas };
+}
+const planAzar = rnd => { const pick = (l, n) => l.map(x => x[0]).sort(() => rnd() - 0.5).slice(0, n); return { puntos: pick(PLAN.puntos, 1 + Math.floor(rnd() * 3)), matrices: pick(PLAN.matrices, 1 + Math.floor(rnd() * 3)), quien: pick(PLAN.quien, 1)[0], cada: pick(PLAN.cada, 1)[0] }; };
+
+function decidirPaquete(st, sel) {
+  const m = instPendiente(st); if (!m || m.tipo !== 'paquete') return null;
+  const fx = {}; const add = o => Object.entries(o).forEach(([k, v]) => { fx[k] = (fx[k] || 0) + v; });
+  const elegidas = m.grupos.map(g => g.opts[sel[g.k] || 0]);
+  elegidas.forEach(o => add(o.fx));
+  const activas = m.grupos.filter(g => (sel[g.k] || 0) !== g.opts.length - 1).length;
+  const notas = [];
+  if (activas === 3) { add({ coo: 3, con: 2 }); notas.push('Las tres salud a la vez: el paquete se coordina mejor (coordinación +3, confianza +2).'); }
+  else notas.push('Una de las tres quedó sin medida: el paquete pierde fuerza.');
+  Object.keys(fx).forEach(k => { fx[k] = Math.round(fx[k] * 0.8); if (!fx[k]) delete fx[k]; });
+  add(INST_PRESION);
+  st.instHechos = (st.instHechos || []).concat(m.id);
+  apply(st, fx);
+  const txt = m.grupos.map((g, i) => g.t + ': ' + elegidas[i].t).join('. ') + '.';
+  st.path.push({ node: m.id, inst: true, date: m.date, rol: m.rol, ask: m.ask, a: txt, cargo: st.nivel });
+  st.end = endCheck(st, false);
+  return { m, o: { t: txt }, fx, notas };
+}
+
 function chooseOpt(st, o) {
   const idx = NODES.findIndex(x => x.id === st.node), n = NODES[idx];
+  st.prevNode = n.id;
   apply(st, fxOf(o, st));
   (o.set || []).forEach(f => st.flags.push(f));
   st.path.push({ node: n.id, date: n.date, ask: n.ask, a: o.t, nivel: o.nivel || '', mesa: !!o.mesa, cargo: st.nivel, tiempo: !!o.tiempo });
