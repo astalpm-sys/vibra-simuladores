@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Árbol /*TIT*/</title>
+<meta name="claude:search" content="Diseño del árbol de decisiones de un simulador educativo de farmacología veterinaria basado en un caso docente ficticio: un gato con cardiomiopatía y tromboembolismo arterial. Muestra las fases, las decisiones, lo que el jugador puede averiguar del paciente, los sucesos, los finales y la distribución de partidas simuladas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#121820,#eef1f4);--mute:light-dark(#566170,#9ba5b3);--line:light-dark(#dde2e8,#2a323d);--card:light-dark(#f4f6f8,#18202a);--river:#12384f;--acc:#c2571f;--ok:#3f8f4f;--warn:#b7791f;--bad:#b83a2b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--river);color:#f2f5f7}
+.hero h1{font:800 clamp(32px,5vw,52px)/1.05 Archivo,sans-serif;margin:0 0 10px}
+.hero p{max-width:68ch;margin:0 0 6px;font-size:17px}
+.hero .sm{color:#b9c9d6;font-size:14px}
+.nums{display:flex;flex-wrap:wrap;gap:18px 40px;margin:22px 0 18px}
+.nums b{display:block;font:800 clamp(30px,4vw,44px)/1 Archivo,sans-serif;color:#ffb07a}
+.nums span{font-size:14px;color:#c9d6e0}
+.dist{display:grid;gap:6px;max-width:760px}
+.dr{display:grid;grid-template-columns:11em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.dr i{display:block;height:14px;border-radius:3px}
+.dr em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+nav.scroll{display:flex;gap:18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{color:var(--ink);font-weight:600;text-decoration:none}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+h2{font:800 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;margin:0 0 12px}
+h3{font:800 18px/1.2 Archivo,sans-serif;margin:0 0 6px}
+.mute{color:var(--mute)}.sm{font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border-radius:12px;padding:14px 16px}
+.inds{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border-radius:20px;padding:4px 12px;font-size:14px}
+.fase{border-top:3px solid var(--ink);padding-top:14px;margin-top:28px}
+.fase>h3{font-size:22px}
+.real{background:light-dark(#eef3f7,#16222c);border-left:4px solid var(--river);border-radius:8px;padding:10px 14px;margin:10px 0}
+.real .d{font-weight:800;font-size:14px;color:var(--mute)}
+.node{background:var(--card);border-radius:12px;padding:14px 16px;margin:12px 0}
+.node .hd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.vista{font-size:13px;padding:2px 10px;border-radius:12px;background:var(--ink);color:var(--bg)}
+.hip{font-size:13px;padding:2px 10px;border-radius:12px;background:var(--warn);color:#fff}
+.lines{margin:8px 0;padding-left:0;list-style:none}
+.lines li{margin:3px 0}.lines .w{font-weight:600}
+.cond{color:var(--mute);font-size:13px}
+.opts{display:grid;gap:6px;margin-top:8px}.opt.nv{border-left:3px solid #7d5bc7}.nvt{font-size:12px;font-weight:700;color:#7d5bc7;background:color-mix(in srgb,#7d5bc7 12%,transparent);border-radius:10px;padding:1px 8px;margin-right:4px}
+.opt{display:grid;grid-template-columns:2em minmax(0,1fr);gap:6px;border-top:1px solid var(--line);padding-top:6px}
+.opt b{color:var(--acc)}
+.fx{font-size:14px;color:var(--mute)}
+.ev{border:2px dashed var(--acc);border-radius:12px;padding:10px 14px;margin:10px 0 10px 24px}
+.ev h4{margin:0 0 4px;font-size:15px;color:var(--acc)}
+.end{display:grid;grid-template-columns:minmax(0,1fr) 5em;gap:12px;border-top:1px solid var(--line);padding:12px 0}
+.end h3 span{font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px;color:#fff;margin-left:8px;vertical-align:middle}
+.pct{font:800 22px Archivo,sans-serif;text-align:right}
+.src{color:var(--acc);font-size:12px}
+.srcs li{margin-bottom:4px}.srcs a{color:var(--ink)}
+.play{background:var(--card);border-radius:14px;padding:16px 18px}
+.play .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.play .bar i{display:block;height:100%;background:var(--river)}
+.pinds{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px;font-size:13px}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pch{display:grid;gap:8px;margin-top:10px}
+.pch button{background:var(--bg);color:var(--ink);border:2px solid var(--ink);text-align:left;padding:10px 14px;font-weight:600}
+.pch button:hover{background:var(--ink);color:var(--bg)}
+.go{background:var(--acc);color:#fff;border:0;padding:10px 18px;font-weight:800}
+.diag{overflow:auto;border:1px solid var(--line);border-radius:12px;background:light-dark(#fbfcfd,#121922);height:min(78vh,720px);touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.diag svg{display:block}
+.zbar{display:flex;gap:8px;margin:8px 0}.zbar button{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:6px 16px;font-weight:800;font-size:18px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:14px}.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}.leg i.dia{background:var(--acc);transform:rotate(45deg);border-radius:2px}
+.etapas{border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;margin-bottom:12px;background:var(--card)}
+.etop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;margin-bottom:10px}.etop span{color:var(--mute)}
+.metro{display:flex;align-items:center;padding:4px 2px}
+.est{position:relative;flex:1;display:flex;align-items:center;min-width:0}.est:last-child{flex:0 0 auto}
+.est .dot{position:relative;z-index:1;flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--c);box-sizing:border-box}
+.est.comb .dot{width:16px;height:16px;border-width:4px}
+.est .tramo{flex:1;height:5px;background:linear-gradient(90deg,var(--c),var(--c2));opacity:.35;margin:0 -1px}
+.est.ok .dot{background:var(--c)}.est.ok .tramo{opacity:1}
+.est.now .dot{width:20px;height:20px;border-width:4px;background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 35%,transparent)}
+.mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-top:8px}.mleg i{display:inline-block;width:14px;height:5px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.ahora{font-size:13px;margin-top:6px}
+.etop .pct{color:var(--ink);font-size:16px}
+.todo li{margin-bottom:8px}
+table.mt{border-collapse:collapse;width:100%;font-size:15px}.mt th,.mt td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}.mt th{font-weight:800}.mt td:nth-child(3),.mt td:nth-child(4){white-space:nowrap}
+@media(max-width:820px){.grid3{grid-template-columns:minmax(0,1fr)}.pinds{grid-template-columns:repeat(3,minmax(0,1fr))}.dr{grid-template-columns:8em minmax(0,1fr) 3.5em}.ev{margin-left:8px}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<h1>Árbol de /*TIT*/</h1>
+<p id="lead"></p>
+<p class="sm"><b style="background:#c2571f;color:#fff;border-radius:6px;padding:2px 8px">Caso docente ficticio</b> Propuesta 1, 24-12-2026. El caso viene del enunciado de la evaluación sumativa 3 del curso. Los recuadros de evidencia llevan su fuente; los personajes, los diálogos, los sucesos y los resultados de cada investigación son inventados. Ningún estudiante aparece en el juego.</p>
+<div class="nums" id="nums"></div>
+<div class="dist" id="dist"></div>
+<p class="sm" style="margin-top:10px">Porcentaje de 20.000 partidas simuladas eligiendo al azar que terminan en cada final.</p>
+</div></header>
+<nav class="scroll"><a href="#esquema">Esquema</a><a href="#probar">Probar</a><a href="#reglas">Cómo funciona</a><a href="#vacios">Lo que no se sabe</a><a href="#arbol">Árbol</a><a href="#finales">Finales</a><a href="#metales">Cifras</a><a href="#fichas">Fichas</a><a href="#revisar">Para revisar</a><a href="#fuentes">Fuentes</a></nav>
+
+<section class="band" id="esquema"><div class="in">
+<h2>Esquema del árbol</h2>
+<p class="mute">Cada columna es una decisión, en orden de fecha. Las ramas son las opciones; las que tienen borde naranjo cambian algo más adelante. Los rombos son sucesos que aparecen solos, y a la derecha están los finales. Usa + y − o pellizca para ampliar, y desliza para recorrerlo.</p>
+<div class="zbar"><button id="zMenos" aria-label="Alejar">−</button><button id="zMas" aria-label="Acercar">+</button><button id="zFit">Ver todo</button></div>
+<div class="diag" id="diag"><div id="diagIn"></div></div>
+<div class="leg"><span><i style="background:var(--river)"></i>Decisión</span><span><i style="background:#fff;border:2px solid var(--acc)"></i>Opción que cambia algo después</span><span><i class="dia"></i>Suceso</span><span><i style="background:#efe9fb;border:2px solid #7d5bc7"></i>Opciones según el cargo</span><span><i style="background:var(--ok)"></i>Final feliz</span><span><i style="background:var(--warn)"></i>Abierto</span><span><i style="background:var(--bad)"></i>Triste</span><span><i style="background:#6b1f16"></i>Colapso</span></div>
+</div></section>
+
+<section class="band" id="probar"><div class="in">
+<h2>Recorre el árbol en texto</h2>
+<p class="mute">Sin dibujos todavía: sirve para revisar el guion y ver adónde lleva cada camino.</p>
+<div class="play" id="play"></div>
+</div></section>
+
+<section class="band" id="reglas"><div class="in">
+<h2>Cómo funciona</h2>
+<div class="grid3">
+<div class="card"><h3>Siete indicadores</h3><p id="indN"> Parten en un valor y suben o bajan con cada decisión y cada suceso.</p><div class="inds" id="inds"></div></div>
+<div class="card"><h3>Lo que el equipo no sabe se averigua</h3><p>Hay cosas de Lucas que el equipo no sabe al empezar. En cada partida el juego sortea en secreto qué era verdad. Investigar cuesta una decisión pero muestra el resultado; actuar sin investigar puede salir bien o mal según lo que era verdad.</p></div>
+<div class="card"><h3>Tres vistas</h3><p id="vistas"></p></div>
+</div>
+<div class="grid3" style="margin-top:16px">
+<div class="card"><h3>Colapso</h3><p>Después de cada decisión, si dos indicadores quedan en 20 o menos, la partida termina antes: la situación se escapa de las manos.</p></div>
+<div class="card"><h3>Repetir</h3><p>El estudiante puede jugar las veces que quiera. Cada partida queda guardada con su camino y su final para el panel docente, sin nota.</p></div>
+<div class="card"><h3>Fichas y datos reales</h3><p>Algunas opciones abren una ficha con datos reales verificados y su fuente (de Chile, no de la comuna ficticia), o el resultado de una investigación.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="vacios"><div class="in">
+<h2>Lo que no se sabe de Lucas</h2>
+<p class="mute">Cada uno es algo de Lucas que el equipo no sabe al empezar. El juego sortea en cada partida cuál de los resultados es verdad. Abajo, qué decisiones lo investigan.</p>
+<div id="vacG"></div>
+</div></section>
+
+<section class="band" id="arbol"><div class="in">
+<h2>El árbol, fase por fase</h2>
+<div id="tree"></div>
+</div></section>
+
+<section class="band" id="finales"><div class="in">
+<h2 id="endsH">Los finales</h2>
+<p class="mute">Se revisan en este orden: gana el primero cuya condición se cumple.</p>
+<div id="ends"></div>
+</div></section>
+
+<section class="band" id="metales"><div class="in">
+<h2>Las cifras del caso</h2>
+<p class="mute">Todas vienen del enunciado docente. El caso es ficticio.</p>
+<div class="scroll"><table class="stack mt"><thead><tr><th>Qué</th><th>Cifra</th><th>Fecha</th><th>Quién informa</th></tr></thead><tbody id="metT"></tbody></table></div>
+
+</div></section>
+
+<section class="band" id="fichas"><div class="in">
+<h2>Fichas técnicas</h2>
+<div class="grid3" id="fichasG"></div>
+</div></section>
+
+<section class="band" id="revisar"><div class="in">
+<h2>Para que revises</h2>
+<ol class="todo" id="todo"></ol>
+</div></section>
+
+<section class="band" id="fuentes"><div class="in">
+<h2>Fuentes</h2>
+<ol class="srcs" id="srcs"></ol>
+<p class="mute sm">Leídas el 24 de diciembre de 2026.</p>
+</div></section>
+
+<script>
+/*SCENARIO*/
+{
+const COL={per:'#d9822b',ani:'#3f9a4a',eco:'#2e6fa3',con:'#c9a227',sab:'#7d5bc7',coo:'#4a6a8a',agr:'#b8643a'};
+const TC={feliz:'var(--ok)',abierto:'var(--warn)',triste:'var(--bad)',colapso:'#6b1f16'};
+const VIS={mapa:'Mapa',escena:'Escena ilustrada',pixel:'Pixel'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SK=Object.keys(SRC);
+const tag=a=>(a||[]).map(k=>'<sup class="src">['+(SK.indexOf(k)+1)+']</sup>').join('');
+const fxs=fx=>IND.filter(i=>fx[i.k]).map(i=>(fx[i.k]>0?'+':'')+fx[i.k]+' '+i.n.toLowerCase()).join(', ');
+const $=i=>document.getElementById(i);
+/* simular partidas al azar */
+const cnt={};const total=20000;let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function instAzar(st,rnd){let m;while(!st.end&&(m=instPendiente(st))){if(m.tipo==='plan')decidirPlan(st,planAzar(rnd));else if(m.tipo==='paquete'){const s={};m.grupos.forEach(g=>s[g.k]=Math.floor(rnd()*g.opts.length));decidirPaquete(st,s);}else decidirInst(st,Math.floor(rnd()*m.opts.length));}}
+const LVS=Object.keys(NIVELES);for(let r=0;r<total;r++){const st=startState(LVS[r%4]);while(!st.end){const n=NODES.find(x=>x.id===st.node);const v=visibles(n,st);choose(st,v[Math.floor(rnd()*v.length)].i);if(mesaPendiente(st))decidirMesa(st,Math.floor(rnd()*MESA_DEC.opts.length));instAzar(st,rnd);}cnt[st.end]=(cnt[st.end]||0)+1;}
+const pct=id=>((cnt[id]||0)*100/total);
+const nreal=new Set(NODES.flatMap(n=>n.real||[])).size;
+$('nums').innerHTML=[[NODES.length,'decisiones'],[Object.keys(VERDADES).length,'cosas que el equipo no sabe de Lucas'],[EVENTS.length,'sucesos'],[ENDINGS.length,'finales'],[nreal,'recuadros de evidencia']].map(a=>'<div><b>'+a[0]+'</b><span>'+a[1]+'</span></div>').join('');
+$('endsH').textContent='Los '+ENDINGS.length+' finales';
+$('dist').innerHTML=ENDINGS.map(e=>'<div class="dr"><span>'+esc(e.t)+'</span><i style="width:'+Math.max(1,pct(e.id))+'%;background:'+(e.tipo==='feliz'?'#7fd18b':e.tipo==='abierto'?'#f2c46b':'#ff9a7a')+'"></i><em>'+pct(e.id).toFixed(1)+' %</em></div>').join('');
+$('inds').innerHTML=IND.map(i=>'<span class="chip">'+i.n+' parte en '+START[i.k]+'</span>').join('');
+/* árbol */
+const FN=FASES;$('lead').textContent=TXT.lead;$('vistas').innerHTML=TXT.vistas;$('todo').innerHTML=TXT.revisar.map(x=>'<li>'+x+'</li>').join('');$('indN').textContent=IND.map(i=>i.n).join(', ')+'.';
+$('vacG').innerHTML=Object.entries(VERDADES).map(([k,v])=>{const ops=NODES.flatMap(n=>n.opts.filter(o=>o.inv===k).map(o=>n.date+': '+o.t)).concat(INST.filter(m=>m.opts).flatMap(m=>m.opts.filter(o=>o.inv===k).map(o=>m.date+' ('+m.rol+'): '+o.t)));const pl=(PLAN.revela||[]).some(r=>r[1]===k);return '<div class="card" style="margin-bottom:12px"><h3>'+esc(v.n)+'</h3><p class="mute">'+esc(v.vacio)+'</p><p><b>Resultados posibles:</b></p><ul>'+v.op.map(([val,p])=>'<li>'+esc(RESULTADOS[k][val].t)+' <span class="mute sm">('+Math.round(p*100)+' % de las partidas)</span></li>').join('')+'</ul><p><b>Se investiga en:</b></p><ul class="sm">'+ops.map(x=>'<li>'+esc(x)+'</li>').join('')+(pl?'<li>El plan de muestreo, si incluye los puntos y muestras adecuados</li>':'')+'</ul></div>';}).join('');
+let h='';[1,2,3,4].forEach(f=>{h+='<div class="fase"><h3>'+FN[f]+'</h3>';NODES.filter(n=>n.fase===f).forEach(n=>{(n.real||[]).forEach(r=>{const R=REAL[r];h+='<div class="real"><span class="d">Evidencia · '+esc(R.date)+'</span><br>'+esc(R.x)+tag(R.s)+(Object.keys(R.fx).length?' <span class="fx">('+fxs(R.fx)+')</span>':'')+'</div>';});
+h+='<div class="node"><div class="hd"><h3>'+esc(n.date)+'</h3><span class="vista">'+VIS[n.vista]+'</span>'+(n.hipotetico?'<span class="hip">Hipotético</span>':'')+'</div>'+(n.entryCd?'<p class="cond">Al entrar: '+esc(n.entryCd)+'</p>':'')+'<ul class="lines">'+n.lines.map(l=>'<li>'+(l.w==='narr'?'':'<span class="w">'+esc(PEOPLE[l.w].n)+':</span> ')+esc(l.x)+(l.if?' <span class="cond">(según lo que hiciste antes)</span>':'')+'</li>').join('')+'</ul><b>'+esc(n.ask)+'</b><div class="opts">'+n.opts.map((o,i)=>'<div class="opt'+(o.nivel?' nv':'')+'"><b>'+(o.nivel?NIVELES[o.nivel][0]:'ABCDEF'[i])+'</b><div>'+(o.nivel?'<span class="nvt">Solo cargo '+NIVELES[o.nivel].toLowerCase()+'</span> ':o.mesa?'<span class="nvt" style="background:#2f6f52">Solo si el equipo presentó el caso en la reunión clínica</span> ':'')+esc(o.t)+'<div class="fx">'+(o.fxd?esc(o.fxd):fxs(o.fx))+(o.inv?' · averigua «'+esc(VERDADES[o.inv].n)+'»':o.ficha?' · abre la ficha «'+esc(FICHAS[o.ficha].t)+'»':'')+'</div></div></div>').join('')+'</div></div>';
+EVENTS.filter(e=>e.after===n.id).forEach(e=>{h+='<div class="ev"><h4>Suceso · si: '+esc(e.cd)+'</h4>'+e.lines.map(l=>(l.w==='narr'?'':'<b>'+esc(PEOPLE[l.w].n)+':</b> ')+esc(l.x)).join('')+'<div class="fx">'+fxs(e.fx)+'</div></div>';});});h+='</div>';});
+h+='<div class="fase"><h3>Reunión clínica (si el equipo presenta el caso)</h3><div class="ev" style="border-color:#2f6f52"><h4>Decisión de la reunión clínica · se toma una vez, cuando el equipo presenta el caso</h4><b>'+esc(MESA_DEC.ask)+'</b><ol>'+MESA_DEC.opts.map(x=>'<li>'+esc(x.t)+' <span class="mute sm">('+fxs(x.fx)+'. '+esc(x.abre)+')</span></li>').join('')+'</ol><p class="mute sm">Escena hipotética del juego. Cada prioridad abre una opción «Acuerdo del equipo» más adelante.</p></div></div>';
+h+='<div class="fase"><h3>Ruta de cargos (tras ciertas decisiones, el jugador toma otro cargo de la clínica)</h3><p class="mute sm">Cada momento suma la presión del problema: '+Object.entries(INST_PRESION).map(([k,v])=>IND.find(i=>i.k===k).n.toLowerCase()+' '+v).join(', ')+'. Sus efectos cuentan a la mitad. Los cargos son parte del juego; las personas son inventadas.</p>'+INST.map(m=>'<div class="ev" style="border-color:#6a4f9a"><h4>'+esc(m.date)+' · '+esc(m.rol)+' · después de '+esc(m.after)+(m.hipotetico?' · hipotético':'')+'</h4><b>'+esc(m.ask)+'</b>'+(m.tipo==='plan'?'<p class="sm">El jugador arma el plan: hasta '+PLAN.maxPuntos+' puntos ('+PLAN.puntos.map(x=>esc(x[1])).join(', ')+'), hasta '+PLAN.maxMatrices+' muestras ('+PLAN.matrices.map(x=>esc(x[1])).join(', ')+'), quién ('+PLAN.quien.map(x=>esc(x[1])).join(', ')+') y cada cuánto. Suma más si mira a la vez la costa y el campo, si cubre personas, animales y ambiente, si secuencia, si el organismo sabe medir eso y si no es la propia industria.</p>':m.tipo==='paquete'?m.grupos.map(g=>'<p class="sm"><b>'+esc(g.t)+':</b></p><ol>'+g.opts.map(x=>'<li>'+esc(x.t)+' <span class="mute sm">('+fxs(x.fx)+')</span></li>').join('')+'</ol>').join('')+'<p class="mute sm">Si las tres salud tienen medida: coordinación +3 y confianza +2.</p>':'<ol>'+m.opts.map(x=>'<li>'+esc(x.t)+' <span class="mute sm">('+fxs(x.fx)+')</span></li>').join('')+'</ol>')+'<p class="mute sm">Hechos reales: '+(m.real||[]).map(k=>esc(REAL[k].date)).join(', ')+'</p></div>').join('')+'</div>';
+$('tree').innerHTML=h;
+$('ends').innerHTML=ENDINGS.map(e=>'<div class="end"><div><h3>'+esc(e.t)+'<span style="background:'+TC[e.tipo]+'">'+e.tipo+'</span></h3><p class="cond">Condición: '+esc(e.cd)+'</p><p>'+esc(e.x)+'</p></div><div class="pct">'+pct(e.id).toFixed(1)+' %</div></div>').join('');
+$('metT').innerHTML=METALES.map(x=>'<tr><td><b>'+esc(x.m)+'</b></td><td>'+esc(x.med)+tag(x.s)+'</td><td>'+esc(x.pot)+'</td><td>'+esc(x.rie)+'</td></tr>').join('');
+$('fichasG').innerHTML=Object.values(FICHAS).map(f=>'<div class="card"><h3>'+esc(f.t)+'</h3><p>'+esc(f.x)+tag(f.s)+'</p></div>').join('');
+$('srcs').innerHTML=SK.map(k=>'<li><a href="'+esc(SRC[k].u)+'" target="_blank" rel="noopener">'+esc(SRC[k].t)+'</a></li>').join('');
+
+/* esquema gráfico */
+{
+const usados=new Set();const grab=f=>{if(typeof f!=='function')return;(String(f).match(/has\(st, '([a-z_]+)'\)/g)||[]).forEach(m=>usados.add(m.match(/'([a-z_]+)'/)[1]));};
+NODES.forEach(n=>{grab(n.entry);n.lines.forEach(l=>grab(l.if));n.opts.forEach(o=>grab(o.fx));});[...EVENTS,...ENDINGS].forEach(e=>(String(e.when).match(/'([a-z_0-9]+)'/g)||[]).forEach(m=>usados.add(m.replace(/'/g,''))));
+String((ENDINGS.find(e=>e.id==='preparados')||{when:''}).when).match(/'([a-z_]+)'/g)?.forEach(m=>usados.add(m.replace(/'/g,'')));
+const wrap=(t,n,max)=>{const w=String(t).split(' ');const L=[];let c='';for(const x of w){if((c+' '+x).trim().length>n){L.push(c.trim());c=x;}else c+=' '+x;}if(c.trim())L.push(c.trim());if(L.length>max){L.length=max;L[max-1]=L[max-1].replace(/.{0,2}$/,'')+'…';}return L;};
+const T=(x,y,lines,cls,anchor)=>'<text x="'+x+'" y="'+y+'" class="'+cls+'"'+(anchor?' text-anchor="'+anchor+'"':'')+'>'+lines.map((l,i)=>'<tspan x="'+x+'" dy="'+(i?'1.2em':'0')+'">'+esc(l)+'</tspan>').join('')+'</text>';
+const CW=250,X0=40,NY=70,NH=112,OY=214,OH=84,OG=10,MO=Math.max(...NODES.map(n=>n.opts.filter(o=>!o.nivel).length+(n.opts.some(o=>o.nivel)?1:0))),EVY=214+MO*(OH+OG)+20;
+const FC={1:'#e7f0f5',2:'#eef3e6',3:'#f7ece3',4:'#efeaf6'},FCd={1:'#16232c',2:'#1b2418',3:'#2a1f17',4:'#211b2b'};
+const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+const nodesX=NODES.map((n,i)=>X0+i*CW);const endX=X0+NODES.length*CW+60;const W=endX+380;const H=Math.max(EVY+300,110+ENDINGS.length*92);
+let s='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Esquema del árbol de decisiones"><style>.nt{font:800 14px Archivo,sans-serif;fill:#fff}.ns{font:600 12px Archivo,sans-serif;fill:#d7e3ec}.ot{font:600 11.5px Archivo,sans-serif;fill:#14181e}.ef{font:600 11px Archivo,sans-serif;fill:#566170}.ft{font:800 16px Archivo,sans-serif}.et{font:800 14px Archivo,sans-serif;fill:#fff}.ec{font:500 11.5px Archivo,sans-serif;fill:#fff}.vt{font:700 12px Archivo,sans-serif;fill:#c2571f}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a96a6"/></marker></defs>';
+/* bandas de fase */
+[1,2,3,4].forEach(f=>{const idx=NODES.map((n,i)=>n.fase===f?i:-1).filter(i=>i>=0);if(!idx.length)return;const x1=nodesX[idx[0]]-14,x2=nodesX[idx[idx.length-1]]+CW-26;s+='<rect x="'+x1+'" y="10" width="'+(x2-x1)+'" height="'+(H-20)+'" rx="14" fill="'+(dark?FCd[f]:FC[f])+'"/>';s+=T(x1+14,36,[FN[f]],'ft');});
+s=s.replace(/class="ft">/g,'class="ft" fill="'+(dark?'#eef1f4':'#14181e')+'">');
+NODES.forEach((n,i)=>{const x=nodesX[i],w=CW-40;
+ s+='<rect x="'+x+'" y="'+NY+'" width="'+w+'" height="'+NH+'" rx="10" fill="#12384f"/>';
+ s+=T(x+12,NY+22,[n.date],'ns');s+=T(x+12,NY+42,wrap(n.ask,24,3),'nt');
+ s+='<text x="'+(x+w-10)+'" y="'+(NY+NH-10)+'" class="ns" text-anchor="end">'+(n.real?n.real.length+' hecho'+(n.real.length>1?'s':'')+' · ':'')+({mapa:'Mapa',escena:'Escena',pixel:'Pixel'}[n.vista]||VIS[n.vista])+(n.hipotetico?' · hipotético':'')+'</text>';
+ const base=n.opts.filter(o=>!o.nivel),porC=n.opts.filter(o=>o.nivel);const filas=porC.length?base.concat([{t:'Según el cargo: '+porC.map(o=>NIVELES[o.nivel][0]+') '+o.t.split(' ').slice(0,3).join(' ')).join(' · '),cargo:1,set:porC.flatMap(o=>o.set||[])}]):base;
+ filas.forEach((o,j)=>{const y=OY+j*(OH+OG),imp=(o.set||[]).some(f=>usados.has(f));
+  s+='<path d="M'+(x+w/2)+' '+(NY+NH)+' C '+(x+w/2)+' '+(y-20)+', '+(x+8)+' '+(y-10)+', '+(x+8)+' '+(y+OH/2)+'" fill="none" stroke="#8a96a6" stroke-width="1.5"/>';
+  s+='<rect x="'+(x+16)+'" y="'+y+'" width="'+(w-16)+'" height="'+OH+'" rx="8" fill="'+(o.cargo?'#efe9fb':'#fff')+'" stroke="'+(o.cargo?'#7d5bc7':imp?'#c2571f':'#c6ced8')+'" stroke-width="'+(o.cargo||imp?2.5:1)+'"/>';
+  s+='<text x="'+(x+26)+'" y="'+(y+18)+'" class="vt">'+(o.cargo?'★':'ABCDEF'[j])+'</text>';
+  s+=T(x+42,y+18,wrap(o.t,o.cargo?30:25,o.cargo?5:4),'ot');
+  if(i<NODES.length-1){const nx=nodesX[i+1];s+='<path d="M'+(x+w)+' '+(y+OH/2)+' C '+(x+w+20)+' '+(y+OH/2)+', '+(nx-30)+' '+(NY+NH/2)+', '+(nx-2)+' '+(NY+NH/2)+'" fill="none" stroke="#8a96a6" stroke-width="1" opacity=".55" marker-end="url(#ar)"/>';}
+  else{s+='<path d="M'+(x+w)+' '+(y+OH/2)+' L '+(endX-8)+' '+(110+40)+'" fill="none" stroke="#8a96a6" stroke-width="1" opacity=".55" marker-end="url(#ar)"/>';}
+ });
+ EVENTS.filter(e=>e.after===n.id).forEach((e,k)=>{const cx=x+w/2,cy=EVY+40+k*110;s+='<path d="M'+cx+' '+(cy-38)+' L'+(cx+38)+' '+cy+' L'+cx+' '+(cy+38)+' L'+(cx-38)+' '+cy+'Z" fill="#c2571f"/>';s+='<text x="'+cx+'" y="'+(cy+4)+'" class="et" text-anchor="middle">Suceso</text>';s+=T(cx+46,cy-14,wrap('Si: '+e.cd,26,4),'ef');});
+});
+/* franja de paralización */
+{const i1=NODES.findIndex(n=>n.id==='n5'),i2=NODES.findIndex(n=>n.id==='n8e');if(i1>=0&&i2>=0){const x1=nodesX[i1]-6,x2=nodesX[i2]+CW-34;const y=H-58;s+='<rect x="'+x1+'" y="'+y+'" width="'+(x2-x1)+'" height="34" rx="8" fill="#2f3a46"/>';s+='<text x="'+(x1+12)+'" y="'+(y+22)+'" class="et">Faena paralizada por el Tribunal Ambiental: 19 al 29 de diciembre (la SMA pidió 30 días)</text>';}}
+/* colapso */
+s+='<path d="M'+(nodesX[0]+10)+' 52 H '+(endX-8)+'" stroke="#6b1f16" stroke-width="2" stroke-dasharray="6 6" fill="none" marker-end="url(#ar)"/>';
+s+='<text x="'+(nodesX[0]+14)+'" y="64" class="ef">El colapso puede cortar la partida después de cualquier decisión</text>';
+/* finales */
+const TCOL={feliz:'#3f8f4f',abierto:'#b7791f',triste:'#b83a2b',colapso:'#6b1f16'};
+s+=T(endX,96,['Finales, en orden de revisión'],'ft');s=s.replace(/class="ft">Finales/,'class="ft" fill="'+(dark?'#eef1f4':'#14181e')+'">Finales');
+ENDINGS.forEach((e,k)=>{const y=110+k*92;s+='<rect x="'+endX+'" y="'+y+'" width="340" height="82" rx="10" fill="'+TCOL[e.tipo]+'"/>';s+=T(endX+12,y+22,[(k+1)+'. '+e.t],'et');s+=T(endX+12,y+42,wrap(e.cd,52,2),'ec');});
+s+='</svg>';
+const box=$('diagIn');box.innerHTML=s;const svg=box.querySelector('svg');const dg=$('diag');
+let z=1;const setZ=v=>{z=Math.max(.2,Math.min(2.5,v));svg.style.width=(W*z)+'px';svg.style.height=(H*z)+'px';};
+const fit=()=>setZ(Math.min((dg.clientWidth-4)/W,(dg.clientHeight-4)/H));
+$('zMas').onclick=()=>setZ(z*1.25);$('zMenos').onclick=()=>setZ(z/1.25);$('zFit').onclick=fit;
+setZ(Math.max(.45,Math.min(1,(dg.clientWidth||700)/1400)));
+const pts=new Map();let d0=0,z0=1;
+dg.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){pts.set(e.pointerId,e);if(pts.size===2){const [a,b]=[...pts.values()];d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);z0=z;}}});
+dg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,e);if(pts.size===2&&d0){const [a,b]=[...pts.values()];setZ(z0*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/d0);}});
+['pointerup','pointercancel','pointerleave'].forEach(t=>dg.addEventListener(t,e=>{pts.delete(e.pointerId);if(pts.size<2)d0=0;}));
+dg.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setZ(z*(e.deltaY<0?1.1:1/1.1));}},{passive:false});
+}
+
+/* jugar en texto */
+let st;
+function etapas(){const idx=NODES.findIndex(x=>x.id===st.node);const done=st.end?st.path.filter(p=>!p.ev).length:idx;const cur=st.end?null:NODES[idx];
+const LC={1:'#e1251b',2:'#f2b300',3:'#0a6ebd',4:'#00964e'};
+let o='<div class="etapas" aria-label="Etapas del juego"><div class="etop"><b>'+(st.end?'Fin del recorrido':esc(FN[cur.fase]))+'</b><span>'+(st.end?'Llegaste a la estación '+done+' de '+NODES.length+' · '+Math.round(100*done/NODES.length)+' %':'Estación '+(idx+1)+' de '+NODES.length+' · faltan '+(NODES.length-idx-1)+' · <b class="pct">'+Math.round(100*idx/NODES.length)+' %</b>')+'</span></div><div class="metro">';
+NODES.forEach((n,i)=>{const c=LC[n.fase],nx=NODES[i+1];const cls=i<done?'ok':(i===idx&&!st.end)?'now':'';const cambio=nx&&nx.fase!==n.fase;
+o+='<div class="est '+cls+(cambio||i===0||!nx?' comb':'')+'" style="--c:'+c+'" title="'+esc(n.date)+'"><span class="dot"></span>'+(nx?'<span class="tramo" style="--c2:'+LC[nx.fase]+'"></span>':'')+'</div>';});
+o+='</div><div class="mleg">'+[1,2,3,4].map(f=>'<span><i style="background:'+LC[f]+'"></i>'+esc(FN[f].replace(/^Fase (\d) · /,'$1 · ').replace(/ \(.*\)$/,''))+'</span>').join('')+'</div>';
+if(cur)o+='<div class="ahora">Estás en: <b>'+esc(cur.date)+'</b> · averiguado: '+Object.keys(VERDADES).filter(k=>sabe(st,k)).length+' de '+Object.keys(VERDADES).length+'</div>';
+return o+'</div>';}
+function draw(evs,invk){const p=$('play');let o='<label class="sm">Cargo del jugador: <select id="lv">'+Object.entries(NIVELES).map(([k,v])=>'<option value="'+k+'"'+(st.nivel===k?' selected':'')+'>'+v+'</option>').join('')+'</select></label> '+etapas()+'<div class="pinds">'+IND.map(i=>'<div>'+i.n+' '+st.ind[i.k]+'<div class="bar"><i style="width:'+st.ind[i.k]+'%;background:'+COL[i.k]+'"></i></div></div>').join('')+'</div>';
+if(invk){const r=RESULTADOS[invk][st.ver[invk]];o+='<div class="real" style="border-color:#c2571f"><span class="d">Resultado de la investigación (inventado; cambia en cada partida)</span><br><b>'+esc(r.t)+'.</b> '+esc(r.x)+'</div>';}
+(evs||[]).forEach(e=>{o+='<div class="ev" style="margin-left:0"><h4>Suceso</h4>'+e.lines.map(l=>(l.w==='narr'?'':'<b>'+esc(PEOPLE[l.w].n)+':</b> ')+esc(l.x)).join('')+'<div class="fx">'+fxs(e.fx)+'</div></div>';});
+if(st.end){const e=ENDINGS.find(x=>x.id===st.end);o+='<h3>'+esc(e.t)+'</h3><p>'+esc(e.x)+'</p><p class="mute sm">Camino: '+st.path.filter(p=>!p.ev).map(p=>p.inst?'I':p.mesaDec?'◆'+'ABCD'[MESA_DEC.opts.findIndex(x=>x.t===p.a)]:(p.nivel?'★':p.mesa?'◆':'ABCDEF'[NODES.find(n=>n.id===p.node).opts.findIndex(x=>x.t===p.a)])).join(' ')+'</p><button class="go" id="re">Jugar otra vez</button>';p.innerHTML=o;$('re').onclick=()=>{st=startState(st.nivel);draw();};$('lv').onchange=e=>{st=startState(e.target.value);draw();};return;}
+if(mesaPendiente(st)){o+='<div class="real" style="border-color:#2f6f52"><b>Reunión clínica del equipo</b><br>'+esc(MESA_DEC.ask)+'</div><div class="pch">'+MESA_DEC.opts.map((x,i)=>'<button data-m="'+i+'">◆ '+esc(x.t)+'</button>').join('')+'</div>';p.innerHTML=o;p.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{decidirMesa(st,+b.dataset.m);draw();});return;}
+if(instPendiente(st)){const m=instPendiente(st);o+='<div class="real" style="border-color:#6a4f9a"><b>Ruta institucional · '+esc(m.date)+' · ahora eres '+esc(m.rol)+'</b><br>'+esc(m.ask)+'</div>';if(m.tipo){o+='<p class="mute sm">En el juego esta decisión se arma eligiendo cada parte.</p><div class="pch"><button data-z="1">Elegir al azar</button></div>';p.innerHTML=o;p.querySelector('[data-z]').onclick=()=>{const st0=st.end;if(m.tipo==='plan')decidirPlan(st,planAzar(Math.random));else{const s={};m.grupos.forEach(g=>s[g.k]=Math.floor(Math.random()*g.opts.length));decidirPaquete(st,s);}draw();};return;}o+='<div class="pch">'+m.opts.map((x,i)=>'<button data-q="'+i+'">'+'ABCD'[i]+'. '+esc(x.t)+'</button>').join('')+'</div>';p.innerHTML=o;p.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{decidirInst(st,+b.dataset.q);draw();});return;}
+const n=NODES.find(x=>x.id===st.node);
+(n.real||[]).forEach(r=>{o+='<div class="real"><span class="d">Evidencia · '+esc(REAL[r].date)+'</span><br>'+esc(REAL[r].x)+tag(REAL[r].s)+'</div>';});
+o+='<h3>'+esc(n.date)+' <span class="vista">'+VIS[n.vista]+'</span></h3><ul class="lines">'+n.lines.filter(l=>!l.if||l.if(st)).map(l=>'<li>'+(l.w==='narr'?'':'<span class="w">'+esc(PEOPLE[l.w].n)+':</span> ')+esc(l.x)+'</li>').join('')+'</ul><b>'+esc(n.ask)+'</b><div class="pch">'+visibles(n,st).map(({o:x,i})=>'<button data-i="'+i+'">'+(x.nivel?'★ ':x.mesa?'◆ ':'')+esc(x.t)+'</button>').join('')+'</div>';
+p.innerHTML=o;$('lv').onchange=e=>{st=startState(e.target.value);draw();};p.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const before=st.seen.length;const ox=n.opts[+b.dataset.i];const ya=ox.inv&&sabe(st,ox.inv);choose(st,+b.dataset.i);draw(EVENTS.filter(e=>st.seen.slice(before).includes(e.id)),ox.inv&&!ya?ox.inv:null);});}
+st=window.claude?.hot?.data?.node?window.claude.hot.data:startState();
+window.claude?.hot?.snapshot?.(()=>st);
+draw();
+}
+</script>
+</body>
+</html>

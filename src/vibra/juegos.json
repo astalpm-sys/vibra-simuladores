@@ -58,5 +58,17 @@
   "color": "#7a6a2f",
   "arte": "valle",
   "categoria": "una-salud"
+ },
+ {
+  "id": "ate",
+  "ruta": "tromboembolismo-felino/",
+  "titulo": "VIBRA: Tromboembolismo felino",
+  "corto": "Tromboembolismo felino",
+  "periodo": "Un año y medio en la vida de Lucas (caso docente ficticio)",
+  "resumen": "Caso ficticio: Lucas, un gato de 8 años, llega a su control con un soplo nuevo. Estudiar su corazón, prevenir un trombo con el fármaco correcto, enseñar a la familia y, si el trombo llega, una noche de urgencia, la hospitalización y la vuelta a casa. Evidencia y dosis de las guías ACVIM y CURATIVE.",
+  "escenario": "../vibra-ate/arbol/scenario.js",
+  "color": "#6a4fa0",
+  "arte": "gato",
+  "categoria": "farmacologia"
  }
 ]
