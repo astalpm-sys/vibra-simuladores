@@ -70,5 +70,17 @@
   "color": "#6a4fa0",
   "arte": "gato",
   "categoria": "farmacologia"
+ },
+ {
+  "id": "erc",
+  "ruta": "enfermedad-renal-cronica-felina/",
+  "titulo": "VIBRA: Enfermedad renal crónica felina",
+  "corto": "Enfermedad renal crónica felina",
+  "periodo": "Un año y medio en la vida de Mora (caso docente ficticio)",
+  "resumen": "Caso ficticio: Mora, una gata mayor, bebe más y adelgaza. Estadificarla bien, elegir cada fármaco según sus riñones, enseñar a la familia a hidratarla y, si llega, enfrentar una crisis urémica. Cada partida sortea su etapa IRIS, su presión y otra enfermedad. Evidencia y dosis de IRIS 2026 y del libro del curso.",
+  "escenario": "../vibra-erc/arbol/scenario.js",
+  "color": "#2f7a6a",
+  "arte": "renal",
+  "categoria": "farmacologia"
  }
 ]
