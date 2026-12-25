@@ -9,7 +9,7 @@
    Los gatos, Valentina, el equipo, los diálogos, los sucesos y los valores de laboratorio de cada partida son inventados.
    Dosis: solo las que están escritas en las fuentes leídas. */
 
-const CASO = { id: 'crf', titulo: 'VIBRA: Complejo respiratorio felino', periodo: 'un año en una casa con cuatro gatos (caso docente)', ficticio: true };
+const CASO = { id: 'crf', titulo: 'VIBRA: CERIF', periodo: 'un año en una casa con cuatro gatos (caso docente)', ficticio: true };
 
 const IND = [
   { k: 'ani', n: 'Salud de los gatos', d: 'Cómo están Tito, Greta, Nube y Pimienta: si respiran bien, si comen, si se recuperan y si los riñones de Tito aguantan.', up: 'Hidratar antes de cualquier AINE, el antibiótico solo cuando corresponde, cuidados de enfermería, separar a los enfermos, controles.', dn: 'Un AINE en un gato deshidratado, el antibiótico equivocado para el agente, corticoides, gatos que pasan días sin comer.' },
@@ -23,6 +23,7 @@ const IND = [
 const IND_REGLA = 'Cada indicador va de 0 a 100. Cambian con cada decisión y con la presión del brote. No hay puntaje: los indicadores deciden cómo termina tu partida. Si dos o más de salud de los gatos, bienestar, confianza, información clínica, trabajo en equipo o economía de Valentina caen a 20 o menos, la situación se escapa de las manos.';
 
 const GLOSARIO = [
+  ['CERIF', 'Complejo de Enfermedades Respiratorias Infecciosas Felinas', 'Nombre de este juego para el conjunto de infecciones de las vías respiratorias altas del gato (nariz, ojos, boca y garganta), causadas por uno o varios agentes: herpesvirus, calicivirus, Chlamydia felis o Mycoplasma felis. En clínica también se le llama complejo respiratorio felino (CRF).'],
   ['CRF', 'Complejo respiratorio felino', 'Nombre de uso clínico para la enfermedad de las vías respiratorias altas del gato (nariz, ojos, boca y garganta) causada por uno o varios agentes infecciosos. También se le dice «gripe felina», aunque no es una influenza.'],
   ['FHV-1', 'Herpesvirus felino tipo 1', 'Virus del complejo respiratorio. Después de la infección queda latente toda la vida y puede reactivarse con estrés o corticoides.'],
   ['FCV', 'Calicivirus felino', 'Virus del complejo respiratorio que causa úlceras en la boca. Muchos gatos lo siguen eliminando por semanas, y algunos por años.'],

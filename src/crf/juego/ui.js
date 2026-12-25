@@ -1,4 +1,4 @@
-/* Textos y ajustes de pantalla de VIBRA: Complejo respiratorio felino */
+/* Textos y ajustes de pantalla de VIBRA: CERIF */
 const UI_X = {
   key: 'vibra-crf-prueba-v1',
   lugarIntro: 'casa',
