@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VIBRA · Simuladores Una Salud</title>
-<meta name="claude:search" content="Portada de VIBRA, una serie de simuladores tipo videojuego de Una Salud para el Magíster en Una Salud. El estudiante elige un juego, cada uno sobre un caso real de Chile, y juega con su cuenta. Tarjetas en pixel art con el nombre, el período y un resumen de cada caso, y espacio para los casos que vienen.">
+<title>VIBRA · Veterinary Interactive Branching Role-play Adventures</title>
+<meta name="claude:search" content="Portada de VIBRA (Veterinary Interactive Branching Role-play Adventures), simuladores tipo videojuego. El estudiante inicia sesión o crea su cuenta y elige un juego dentro de dos categorías desplegables: Una Salud (casos de Chile) y Farmacología (próximamente).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Nunito:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -12,42 +12,117 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1100px;margin:0 auto;padding:16px max(14px,3vw) 48px}
-header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
-h1{font:700 clamp(36px,7vw,60px)/1 'Pixelify Sans',Lexend,sans-serif;margin:0;letter-spacing:.03em;color:var(--acc)}
-h1 small{display:block;font:400 15px Nunito,sans-serif;color:var(--mute);margin-top:8px;letter-spacing:0}
-.lead{max-width:62ch;color:var(--ink);margin:0 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.card canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;display:block;background:#000}
-.card .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h2{font:700 22px/1.15 'Pixelify Sans',Lexend,sans-serif;margin:0}
-.per{font-size:14px;color:var(--mute)}
-.card p{margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:16px max(14px,3vw) 48px}
+.top{display:flex;justify-content:flex-end;min-height:28px}
+.hero{text-align:center;margin:18px auto 22px}
+h1{font:700 clamp(64px,16vw,128px)/1 'Pixelify Sans',Lexend,sans-serif;margin:0;letter-spacing:.06em;color:var(--acc);text-shadow:0 4px 0 #8a4f12}
+.sig{font:500 clamp(15px,2.6vw,20px)/1.35 Lexend,sans-serif;color:var(--ink);margin:14px 0 4px;letter-spacing:.02em}
+.sig b{color:var(--acc);font-weight:700}
+.sub{color:var(--mute);margin:0}
+.lead{max-width:62ch;margin:0 auto 22px;text-align:center;color:var(--ink)}
+.acc{max-width:460px;margin:0 auto 30px}
+.gbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.gbox h2{font:700 24px 'Pixelify Sans',Lexend,sans-serif;margin:0 0 6px;color:var(--acc);text-align:center}
+.gbox p{margin:0 0 6px}
+.gbox label{display:grid;gap:4px;font-weight:700;font-size:14px;margin:10px 0}
+.gbox input{font:inherit;font-weight:400;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.gbox .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.gbox button{font:inherit;font-weight:700;border-radius:10px;min-height:44px;padding:10px 18px;cursor:pointer}
+.gbox .go{background:var(--acc);color:#1b1408;border:0}
+.gbox .ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.gmsg{min-height:1.4em;color:var(--mute);font-size:14px}.gmsg.bad{color:#ff8a7a}
+#cuenta{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}#cuenta a{color:var(--acc)}
+#cuenta .tbtn{font:inherit;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}
+details.cat{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:0 0 14px;overflow:hidden}
+details.cat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px;font:700 24px 'Pixelify Sans',Lexend,sans-serif}
+details>summary::-webkit-details-marker{display:none}
+.chev{margin-left:auto;font:700 18px Lexend,sans-serif;color:var(--mute);transition:transform .2s}
+details[open]>summary .chev{transform:rotate(90deg)}
+.num{font:700 13px Nunito,sans-serif;background:var(--panel2);color:var(--mute);border-radius:999px;padding:2px 10px}
+.cat .body{padding:0 14px 14px;display:grid;gap:10px}
+.catd{color:var(--mute);margin:0 4px 4px;font-size:15px}
+details.juego{background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+details.juego>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:56px}
+.jt{display:grid;gap:2px}.jt b{font:700 18px/1.2 'Pixelify Sans',Lexend,sans-serif}.jt span{font-size:13px;color:var(--mute)}
+.mini{width:64px;height:36px;border-radius:6px;image-rendering:pixelated;flex:none;background:#000}
+.jb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;padding:0 14px 14px}
+.jb canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;border-radius:10px;background:#000}
+.jb .in{display:flex;flex-direction:column;gap:8px}
+.jb p{margin:0}
+@media (max-width:640px){.jb{grid-template-columns:1fr}}
 .meta{font-size:14px;color:var(--mute)}
 .go{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#1b1408;border-radius:10px;min-height:44px;padding:10px 20px;font-weight:700;text-decoration:none;margin-top:auto;align-self:flex-start}
-a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.prox{border-style:dashed;background:transparent}
-.prox .in{justify-content:center;min-height:220px}
-.foot{margin-top:28px;font-size:14px;color:var(--mute)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.vacio{border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--mute)}
+.foot{margin-top:28px;font-size:14px;color:var(--mute);text-align:center}
 .foot a{color:var(--acc)}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel2);color:var(--mute);align-self:flex-start}
+#gate[hidden]{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>VIBRA<small>Simuladores Una Salud · Magíster en Una Salud</small></h1><span id="cuenta" class="meta"></span></header>
-<p class="lead">Elige un juego. Cada uno es un caso de Chile, real, hipotético o de docencia ficticio, con personajes inventados; los hechos reales llevan su fuente. No hay puntaje: tus decisiones cambian lo que pasa con las personas, los animales y el ambiente, y cada partida termina distinta. Usas la misma cuenta en todos.</p>
-<div class="grid" id="grid"></div>
+<div class="top"><span id="cuenta"></span></div>
+<header class="hero"><h1>VIBRA</h1>
+<p class="sig"><b>V</b>eterinary <b>I</b>nteractive <b>B</b>ranching <b>R</b>ole-play <b>A</b>dventures</p>
+<p class="sub">Simuladores tipo videojuego: cada decisión cambia lo que pasa</p></header>
+<section class="acc" aria-label="Tu cuenta"><div id="gate" hidden></div>
+<script type="module">
+/* VIBRA · cuentas de estudiantes (Supabase, proyecto del laboratorio, tablas vibra_*) */
+(function(){
+const URL_SB='https://ftbpwebfduylulqxdbcp.supabase.co';
+const KEY_SB='sb_publishable_z5_UG7jZcRCEfYV87aaqIw_MxtluwyJ'; /* clave pública: los permisos los controlan las reglas RLS */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let sb=null,perfil=null,offline=false;
+const gate=$('gate');
+function show(html){gate.hidden=false;document.body.classList.add('gated');gate.innerHTML='<div class="gbox"><h2>Tu cuenta</h2>'+html+'</div>';}
+function hide(){gate.hidden=true;document.body.classList.remove('gated');}
+function msg(t,bad){const m=$('gMsg');if(m){m.textContent=t;m.className='gmsg'+(bad?' bad':'');}}
+function cuentaBar(){const c=$('cuenta');if(!c)return;c.innerHTML=offline?'<span class="note">Sin conexión: esta partida no se guardará</span>':perfil?'<span class="note">'+esc(perfil.nombre)+(perfil.rol==='docente'?' · <a href="docente.html">Panel docente</a>':'')+'</span> <button class="tbtn" id="bSalir">Salir</button>':'';const s=$('bSalir');if(s)s.onclick=async()=>{await sb.auth.signOut();perfil=null;cuentaBar();login();};}
+function login(){show('<p>Inicia sesión para jugar. Tus partidas quedan guardadas para tu profesor.</p><label>Correo<input id="gE" type="email" autocomplete="email"></label><label>Contraseña<input id="gP" type="password" autocomplete="current-password"></label><div class="row"><button class="go" id="gIn">Entrar</button><button class="ghost" id="gReg">Crear cuenta</button></div><p class="gmsg" id="gMsg"></p>');
+ $('gIn').onclick=async()=>{msg('Entrando…');const {error}=await sb.auth.signInWithPassword({email:$('gE').value.trim(),password:$('gP').value});if(error){msg(error.message==='Invalid login credentials'?'Correo o contraseña incorrectos.':error.message==='Email not confirmed'?'Falta confirmar tu correo: revisa tu bandeja de entrada.':error.message,true);return;}await despues();};
+ $('gReg').onclick=registro;}
+function registro(){show('<p>Crea tu cuenta. Tu profesor debe aprobarla antes de que puedas jugar.</p><label>Nombre y apellido<input id="gN" autocomplete="name" maxlength="120"></label><label>Curso o cohorte<input id="gC" maxlength="120" placeholder="Por ejemplo, Magíster en Una Salud 2027"></label><label>Correo<input id="gE" type="email" autocomplete="email"></label><label>Contraseña (mínimo 8 caracteres)<input id="gP" type="password" autocomplete="new-password" minlength="8"></label><div class="row"><button class="go" id="gOk">Crear cuenta</button><button class="ghost" id="gVol">Ya tengo cuenta</button></div><p class="gmsg" id="gMsg"></p>');
+ $('gVol').onclick=login;
+ $('gOk').onclick=async()=>{const nombre=$('gN').value.trim(),curso=$('gC').value.trim(),email=$('gE').value.trim(),password=$('gP').value;
+  if(nombre.length<3){msg('Escribe tu nombre y apellido.',true);return;}if(password.length<8){msg('La contraseña debe tener al menos 8 caracteres.',true);return;}
+  msg('Creando la cuenta…');const {data,error}=await sb.auth.signUp({email,password,options:{data:{app:'vibra',full_name:nombre,curso}}});
+  if(error){msg(error.message,true);return;}
+  if(!data.session){show('<p>Te enviamos un correo para confirmar tu cuenta. Después de confirmarla, vuelve aquí e inicia sesión.</p><div class="row"><button class="go" id="gVol">Iniciar sesión</button></div>');$('gVol').onclick=login;return;}
+  await despues();};}
+async function cargarPerfil(){const {data:{user}}=await sb.auth.getUser();if(!user)return null;
+ let {data}=await sb.from('vibra_perfiles').select('*').eq('id',user.id).maybeSingle();
+ if(!data){const md=user.user_metadata||{};await sb.rpc('vibra_registrar',{p_nombre:md.full_name||user.email,p_curso:md.curso||''});({data}=await sb.from('vibra_perfiles').select('*').eq('id',user.id).maybeSingle());}
+ return data;}
+async function despues(){perfil=await cargarPerfil();cuentaBar();
+ if(!perfil){login();return;}
+ if(perfil.estado==='aprobado'){hide();if(window.VIBRA_PJ_NOMBRE)window.VIBRA_PJ_NOMBRE(perfil.nombre);return;}
+ if(perfil.estado==='rechazado'){show('<p>Tu cuenta no fue aprobada. Si crees que es un error, escribe a tu profesor.</p><div class="row"><button class="ghost" id="gOut">Salir</button></div>');$('gOut').onclick=async()=>{await sb.auth.signOut();login();};return;}
+ show('<p>Hola, '+esc(perfil.nombre)+'. Tu cuenta está esperando la aprobación de tu profesor.</p><div class="row"><button class="go" id="gRe">Ya me aprobaron</button><button class="ghost" id="gOut">Salir</button></div><p class="gmsg" id="gMsg"></p>');
+ $('gRe').onclick=async()=>{msg('Revisando…');await despues();if(perfil&&perfil.estado==='pendiente')msg('Todavía está pendiente.');};
+ $('gOut').onclick=async()=>{await sb.auth.signOut();perfil=null;cuentaBar();login();};}
+window.VIBRA_GUARDAR=async payload=>{if(!sb||!perfil||perfil.estado!=='aprobado')return {ok:false,motivo:offline?'sin conexión':'sin sesión'};
+ const {error}=await sb.from('vibra_partidas').insert({...payload,usuario:perfil.id});return error?{ok:false,motivo:error.message}:{ok:true};};
+async function init(){show('<p>Cargando…</p>');
+ try{const m=await import('https://esm.sh/@supabase/supabase-js@2.49.4');sb=m.createClient(URL_SB,KEY_SB,{auth:{persistSession:true,storageKey:'vibra-sesion'}});}
+ catch(e){offline=true;cuentaBar();show('<p>No se pudo conectar con el servidor de cuentas. Puedes jugar igual, pero esta partida no quedará guardada para tu profesor.</p><div class="row"><button class="go" id="gOff">Jugar sin guardar</button></div>');$('gOff').onclick=hide;return;}
+ const {data:{session}}=await sb.auth.getSession();if(session)await despues();else login();}
+init();
+})();
+
+</script></section>
+<p class="lead">Elige una categoría y luego un juego. Cada juego es un caso de Chile, real, hipotético o de docencia ficticio, con personajes inventados; los hechos reales llevan su fuente. No hay puntaje: cada partida termina distinta. Usas la misma cuenta en todos los juegos.</p>
+<div id="cats"></div>
 <p class="foot" id="foot">Usas la misma cuenta en todos los juegos. Si eres docente: <a href="docente.html">panel docente</a>.</p>
 </div>
 <script>
-const JUEGOS=[{"id": "mapocho", "ruta": "anglo-american-2026-2027/", "titulo": "VIBRA: Anglo American 2026-2027", "corto": "Anglo American 2026-2027", "periodo": "Noviembre de 2026 a junio de 2027", "resumen": "Las descargas de la mina Los Bronces al estero San Francisco y al río Mapocho: agua potable, riego, crianceros, fauna del río y la costa.", "arte": "rio", "decisiones": 21, "nfinales": 11}, {"id": "h5n1", "ruta": "influenza-aviar-2022-2026/", "titulo": "VIBRA: Influenza aviar 2022-2026", "corto": "Influenza aviar 2022-2026", "periodo": "Diciembre de 2022 a junio de 2026", "resumen": "El brote de influenza aviar H5N1 en Chile: pelícanos y lobos marinos, planteles y traspatios, el primer caso humano, los cisnes del río Cruces y la ola de 2026.", "arte": "costa", "decisiones": 21, "nfinales": 12}, {"id": "ahxn25", "ruta": "ahxn-25-maule-2025/", "titulo": "VIBRA: AHXN-25 Maule 2025", "corto": "AHXN-25 Maule 2025", "periodo": "20 semanas de seguimiento (caso hipotético)", "resumen": "Caso hipotético: un virus influenza nuevo en una laguna de riego llega a 20 predios con cerdos y a sus trabajadores. La base de datos trae errores que puedes detectar y corregir.", "arte": "laguna", "decisiones": 21, "nfinales": 13}, {"id": "bahia", "ruta": "bahia-del-sol/", "titulo": "VIBRA: Bahía del Sol", "corto": "Bahía del Sol", "periodo": "12 semanas de una marea roja (caso docente ficticio)", "resumen": "Caso ficticio de la evaluación 3: una floración de Alexandrium catenella en una comuna costera del Biobío, con intoxicaciones, una niña grave, 300 familias de pesca artesanal y una planta salmonera bajo sospecha. Lo que el caso no dice se investiga.", "arte": "bahia", "decisiones": 14, "nfinales": 11}, {"id": "alto", "ruta": "alto-nevado/", "titulo": "VIBRA: Alto Nevado", "corto": "Alto Nevado", "periodo": "12 semanas después de las lluvias (caso docente ficticio)", "resumen": "Caso ficticio de la evaluación 3: leptospirosis tras lluvias extremas, perros y bovinos enfermos, un estero con E. coli y antibióticos, un plantel porcino bajo sospecha y un niño grave. Lo que el caso no dice se investiga.", "arte": "valle", "decisiones": 14, "nfinales": 11}];
+const JUEGOS=[{"id": "mapocho", "categoria": "una-salud", "ruta": "anglo-american-2026-2027/", "titulo": "VIBRA: Anglo American 2026-2027", "corto": "Anglo American 2026-2027", "periodo": "Noviembre de 2026 a junio de 2027", "resumen": "Las descargas de la mina Los Bronces al estero San Francisco y al río Mapocho: agua potable, riego, crianceros, fauna del río y la costa.", "arte": "rio", "decisiones": 21, "nfinales": 11}, {"id": "h5n1", "categoria": "una-salud", "ruta": "influenza-aviar-2022-2026/", "titulo": "VIBRA: Influenza aviar 2022-2026", "corto": "Influenza aviar 2022-2026", "periodo": "Diciembre de 2022 a junio de 2026", "resumen": "El brote de influenza aviar H5N1 en Chile: pelícanos y lobos marinos, planteles y traspatios, el primer caso humano, los cisnes del río Cruces y la ola de 2026.", "arte": "costa", "decisiones": 21, "nfinales": 12}, {"id": "ahxn25", "categoria": "una-salud", "ruta": "ahxn-25-maule-2025/", "titulo": "VIBRA: AHXN-25 Maule 2025", "corto": "AHXN-25 Maule 2025", "periodo": "20 semanas de seguimiento (caso hipotético)", "resumen": "Caso hipotético: un virus influenza nuevo en una laguna de riego llega a 20 predios con cerdos y a sus trabajadores. La base de datos trae errores que puedes detectar y corregir.", "arte": "laguna", "decisiones": 21, "nfinales": 13}, {"id": "bahia", "categoria": "una-salud", "ruta": "bahia-del-sol/", "titulo": "VIBRA: Bahía del Sol", "corto": "Bahía del Sol", "periodo": "12 semanas de una marea roja (caso docente ficticio)", "resumen": "Caso ficticio de la evaluación 3: una floración de Alexandrium catenella en una comuna costera del Biobío, con intoxicaciones, una niña grave, 300 familias de pesca artesanal y una planta salmonera bajo sospecha. Lo que el caso no dice se investiga.", "arte": "bahia", "decisiones": 14, "nfinales": 11}, {"id": "alto", "categoria": "una-salud", "ruta": "alto-nevado/", "titulo": "VIBRA: Alto Nevado", "corto": "Alto Nevado", "periodo": "12 semanas después de las lluvias (caso docente ficticio)", "resumen": "Caso ficticio de la evaluación 3: leptospirosis tras lluvias extremas, perros y bovinos enfermos, un estero con E. coli y antibióticos, un plantel porcino bajo sospecha y un niño grave. Lo que el caso no dice se investiga.", "arte": "valle", "decisiones": 14, "nfinales": 11}];
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const g=document.getElementById('grid');
-g.innerHTML=JUEGOS.map(j=>'<article class="card"><canvas width="192" height="108" data-arte="'+esc(j.arte)+'" role="img" aria-label="'+esc(j.titulo)+'"></canvas><div class="in"><h2>'+esc(j.titulo)+'</h2><span class="per">'+esc(j.periodo)+'</span><p>'+esc(j.resumen)+'</p><span class="meta">'+j.decisiones+' decisiones · '+j.nfinales+' finales posibles</span><a class="go" href="'+esc(j.ruta)+'index.html">Jugar</a></div></article>').join('')
- +'<article class="card prox"><div class="in"><span class="tag">Próximamente</span><h2>Nuevos casos</h2><p class="meta">Aquí aparecerán los próximos simuladores de la serie.</p></div></article>';
+const CATS=[{id:'una-salud',t:'Una Salud',d:'Casos donde la salud de las personas, los animales y el ambiente se cruzan.'},{id:'farmacologia',t:'Farmacología',d:'Casos de farmacología veterinaria.'}];
+const jHTML=j=>'<details class="juego"><summary><canvas class="mini" width="192" height="108" data-arte="'+esc(j.arte)+'" aria-hidden="true"></canvas><span class="jt"><b>'+esc(j.titulo)+'</b><span>'+esc(j.periodo)+'</span></span><span class="chev" aria-hidden="true">›</span></summary><div class="jb"><canvas width="192" height="108" data-arte="'+esc(j.arte)+'" role="img" aria-label="'+esc(j.titulo)+'"></canvas><div class="in"><p>'+esc(j.resumen)+'</p><span class="meta">'+j.decisiones+' decisiones · '+j.nfinales+' finales posibles</span><a class="go" href="'+esc(j.ruta)+'index.html">Jugar</a></div></div></details>';
+document.getElementById('cats').innerHTML=CATS.map((c,i)=>{const js=JUEGOS.filter(j=>(j.categoria||'una-salud')===c.id);
+ return '<details class="cat"'+(i===0?' open':'')+'><summary>'+esc(c.t)+' <span class="num">'+(js.length?js.length+(js.length===1?' juego':' juegos'):'Próximamente')+'</span><span class="chev" aria-hidden="true">›</span></summary><div class="body"><p class="catd">'+esc(c.d)+'</p>'+(js.length?js.map(jHTML).join(''):'<div class="vacio">Todavía no hay simuladores en esta categoría. Aquí aparecerán los próximos.</div>')+'</div></details>';}).join('');
 /* miniaturas en pixel art */
 const ARTE={
  rio:(R,t)=>{R(0,40,192,30,'#f2d9b2');for(let i=0;i<6;i++)R(0,i*8,192,8,['#5f9fd8','#78b0e0','#93c1e6','#b4d2e8','#d8dfdf','#f2d9b2'][i]);for(let i=0;i<192;i++){const h=Math.abs(((i+20)%64)-32);R(i,30+(18+h)*.6|0,1,70,'#9aa8c4');}for(let i=0;i<192;i++){const h=Math.abs(((i+5)%48)-24);R(i,44+h*.7|0,1,60,'#71809e');}R(0,62,192,46,'#8fae54');for(let i=0;i<192;i++){const y=86+Math.round(Math.sin((i+t*1.5)/14)*2);R(i,y,1,6,'#a5562a');if(((i+t*3)*7)%23===0)R(i,y+1,2,1,'#c9783e');}R(140,44,30,18,'#e9dcc2');R(138,40,34,4,'#b0472c');for(let k=0;k<3;k++){const a=40+k*24;R(a,74,10,4,'#f2efe8');R(a-3,71,3,3,'#f2efe8');R(a+1,78,1,3,'#5a4a3a');R(a+7,78,1,3,'#5a4a3a');}},

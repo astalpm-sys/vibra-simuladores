@@ -8,7 +8,8 @@
   "resumen": "Las descargas de la mina Los Bronces al estero San Francisco y al río Mapocho: agua potable, riego, crianceros, fauna del río y la costa.",
   "escenario": "../vibra-mapocho/arbol/scenario.js",
   "color": "#c0582c",
-  "arte": "rio"
+  "arte": "rio",
+  "categoria": "una-salud"
  },
  {
   "id": "h5n1",
@@ -19,7 +20,8 @@
   "resumen": "El brote de influenza aviar H5N1 en Chile: pelícanos y lobos marinos, planteles y traspatios, el primer caso humano, los cisnes del río Cruces y la ola de 2026.",
   "escenario": "../vibra-h5n1/arbol/scenario.js",
   "color": "#2f6f9f",
-  "arte": "costa"
+  "arte": "costa",
+  "categoria": "una-salud"
  },
  {
   "id": "ahxn25",
@@ -30,7 +32,8 @@
   "resumen": "Caso hipotético: un virus influenza nuevo en una laguna de riego llega a 20 predios con cerdos y a sus trabajadores. La base de datos trae errores que puedes detectar y corregir.",
   "escenario": "../vibra-ahxn25/arbol/scenario.js",
   "color": "#6b8f3a",
-  "arte": "laguna"
+  "arte": "laguna",
+  "categoria": "una-salud"
  },
  {
   "id": "bahia",
@@ -41,7 +44,8 @@
   "resumen": "Caso ficticio de la evaluación 3: una floración de Alexandrium catenella en una comuna costera del Biobío, con intoxicaciones, una niña grave, 300 familias de pesca artesanal y una planta salmonera bajo sospecha. Lo que el caso no dice se investiga.",
   "escenario": "../vibra-eva3/bahia/arbol/scenario.js",
   "color": "#b4432e",
-  "arte": "bahia"
+  "arte": "bahia",
+  "categoria": "una-salud"
  },
  {
   "id": "alto",
@@ -52,6 +56,7 @@
   "resumen": "Caso ficticio de la evaluación 3: leptospirosis tras lluvias extremas, perros y bovinos enfermos, un estero con E. coli y antibióticos, un plantel porcino bajo sospecha y un niño grave. Lo que el caso no dice se investiga.",
   "escenario": "../vibra-eva3/alto/arbol/scenario.js",
   "color": "#7a6a2f",
-  "arte": "valle"
+  "arte": "valle",
+  "categoria": "una-salud"
  }
 ]

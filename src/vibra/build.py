@@ -11,7 +11,7 @@ def wr(p, s):
     os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf-8').write(s)
 J = json.loads(subprocess.check_output(['node', P('datos.js')]))
 JS = 'const JUEGOS=' + json.dumps(J, ensure_ascii=False) + ';'
-LISTA = [{k: j[k] for k in ('id', 'ruta', 'titulo', 'corto', 'periodo', 'resumen', 'arte', 'decisiones', 'nfinales')} for j in J]
+LISTA = [{k: j[k] for k in ('id', 'categoria', 'ruta', 'titulo', 'corto', 'periodo', 'resumen', 'arte', 'decisiones', 'nfinales')} for j in J]
 JSL = 'const JUEGOS=' + json.dumps(LISTA, ensure_ascii=False) + ';'
 VOLVER = '<div class="tools"><a class="tbtn" href="../index.html" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">Elegir otro juego</a>'
 JUEGO = {'mapocho': '../vibra-mapocho/juego', 'h5n1': '../vibra-h5n1/juego', 'ahxn25': '../vibra-ahxn25/juego', 'bahia': '../vibra-eva3/bahia/juego', 'alto': '../vibra-eva3/alto/juego'}
@@ -33,6 +33,11 @@ JF = [j for j in J if j['id'] in EN_FINAL]
 inicioF = rd(P('inicio_src.html')).replace('/*JUEGOS*/', 'const JUEGOS=' + json.dumps([l for l in LISTA if l['id'] in EN_FINAL], ensure_ascii=False) + ';')
 docF = rd(P('docente_src.html')).replace('/*JUEGOS*/', 'const JUEGOS=' + json.dumps(JF, ensure_ascii=False) + ';')
 doc = rd(P('docente_src.html')).replace('/*JUEGOS*/', JS)
+DEMO_CUENTA = """<div class="gbox"><h2>Tu cuenta</h2><p>Inicia sesión para jugar. Tus partidas quedan guardadas para tu profesor.</p><label>Correo<input type="email" disabled placeholder="tu correo"></label><label>Contraseña<input type="password" disabled></label><div class="row"><button class="go" type="button" disabled>Entrar</button><button class="ghost" type="button" disabled>Crear cuenta</button></div><p class="gmsg">Versión de prueba: aquí no se crean cuentas. En la versión publicada, este panel sirve para entrar o crear la cuenta, que tu profesor aprueba.</p></div>"""
+CUENTA_RAW = rd(P('..', 'vibra-mapocho', 'juego', 'cuentas.js')).replace('<div class="gbox"><h2>VIBRA</h2>', '<div class="gbox"><h2>Tu cuenta</h2>')
+FINAL_CUENTA = '<div id="gate" hidden></div>\n<script type="module">\n' + CUENTA_RAW + '\n</script>'
+inicio = inicio.replace('<!--CUENTA-->', DEMO_CUENTA)
+inicioF = inicioF.replace('<!--CUENTA-->', FINAL_CUENTA).replace('</style>', '#gate[hidden]{display:none}\n</style>', 1)
 # ---------- prueba ----------
 wr(P('prueba', 'index.html'), inicio.replace('<!--FOOT-->', 'Versión de prueba privada: las partidas se guardan solo en este navegador. <a href="docente.html">Ver el panel docente con datos de ejemplo</a>.'))
 for j in J:
