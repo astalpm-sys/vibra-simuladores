@@ -2413,6 +2413,192 @@ if(ON&&typeof RETRATOS!=='undefined'){const _svg=RETRATOS.svg;RETRATOS.svg=(p,c,
 return {on:ON,html,toPixel,norm,svg:svgJ,O};
 })();
 
+/* VIBRA · manejo inicial ABCDE en las urgencias de los juegos de Farmacología, con acciones animadas.
+   ON se apaga en la versión publicada (vibra/build.py cambia la marca ABCDE) hasta que el profesor diga que sí.
+   En Fácil el juego guía A, B, C, D, E en orden; en Medio y Difícil el jugador elige el orden y carga con las consecuencias. */
+const ABCDE=(()=>{
+const ON=/*ABCDE*/true;
+const {rect,px,ellipse,line,glow,sh,mix,lit}=VX;
+const UT=PX3.util;
+/* ---------- fuentes verificadas ---------- */
+const SRC={
+ msd:{t:'Linklater A. Initial Triage and Resuscitation of Small Animal Emergency Patients. Manual Veterinario MSD (revisión dic. 2025)',u:'https://www.merckvetmanual.com/emergency-medicine-and-critical-care/evaluation-and-initial-treatment-of-small-animal-emergency-patients/initial-triage-and-resuscitation-of-small-animal-emergency-patients'},
+ temp:{t:'Manual Veterinario MSD. Normal Rectal Temperature Ranges (gato: 38,1 a 39,2 °C)',u:'https://www.msdvetmanual.com/multimedia/table/normal-rectal-temperature-ranges'},
+ lynch:{t:'Lynch A. Providing Supplemental Oxygen to Patients. Today\'s Veterinary Practice, 2018 (act. 2024)',u:'https://todaysveterinarypractice.com/respiratory-medicine/providing-supplemental-oxygen-to-patients/'},
+ waddell:{t:'Waddell LS. Oxygen Therapy in Dogs & Cats. Clinician\'s Brief, 2016',u:'https://www.cliniciansbrief.com/article/oxygen-therapy'},
+ aherne:{t:'Aherne M. Feline Arterial Thromboembolism. Today\'s Veterinary Practice, ene-feb 2021',u:'https://todaysveterinarypractice.com/wp-content/uploads/sites/4/2020/12/TVP-2021-0102_Feline_Arterial_Thromboembolism.pdf'},
+ rishniw:{t:'Rishniw M. An Overview of Feline Aortic Thromboembolism. Clinician\'s Brief, 2006',u:'https://www.cliniciansbrief.com/article/feline-aortic-thromboembolism'},
+ uq:{t:'UQ VETS. SOP FEL_002 Intravenous Catheterisation in Cats. Universidad de Queensland, 2022',u:'https://research-support.uq.edu.au/files/76490/FEL_002%20-%20Intravenous%20Catheterisation%20in%20Cats.pdf'}
+};
+const LET={A:['Vía aérea','Airway'],B:['Respiración','Breathing'],C:['Circulación','Circulation'],D:['Estado neurológico','Disability'],E:['Exposición y temperatura','Exposure']};
+const ORDEN=['A','B','C','D','E'];
+/* ---------- arte: escena de urgencia con el gato en la camilla y tu personaje detrás ---------- */
+let X={gato:{pelo:'#8d929c',raya:'#5c616b',panza:'#d9d4cc',ojo:'#c9d65a'},temp:'38,5',tllc:2,muc:'#e8a0a8',crep:false,fr:40,dolor:false};
+const ST0={flags:[],ind:{ani:60,eco:60}};
+const DIG={'0':['111','101','101','101','111'],'1':['010','110','010','010','111'],'2':['111','001','111','100','111'],'3':['111','001','111','001','111'],'4':['101','101','111','001','001'],'5':['111','100','111','001','111'],'6':['111','100','111','101','111'],'7':['111','001','010','010','010'],'8':['111','101','111','101','111'],'9':['111','101','111','001','111'],',':['000','000','000','010','100']};
+function num(s,x,y,c,k){k=k||2;for(const ch of String(s)){const g=DIG[ch];if(!g){x+=2*k;continue;}g.forEach((row,j)=>[...row].forEach((v,i)=>{if(v==='1')rect(x+i*k,y+j*k,k,k,c);}));x+=(ch===','?2:4)*k;}}
+function base(T,pxX,brazos){const F=PX3.FONDOS.urgencia;F(T,ST0,0);
+ const v=VX.vida(T,1,false);const h=UT.quien('tu',pxX,132,{...v,brazoD:brazos||'frente',brazoI:brazos==='abajo'?'abajo':'frente'});
+ rect(120,126,100,7,'#c9ced3');rect(120,126,100,1,'#eef1f3');rect(120,132,100,1,'#9aa3ae');
+ UT.gatoV(X.gato,176,126,T,'echado');return h;}
+function panel(T,f){rect(5,15,98,66,'#1c2240');rect(7,17,94,62,'#f4f6f8');f(8,18);}
+const NARIZ=[188,119],PECHO=[175,117],ANCA=[163,119],PATA=[186,124],OJO=[185,115];
+function manguera(x0,y0,x1,y1,c){const mx=(x0+x1)/2,my=Math.max(y0,y1)+8;for(let i=0;i<=20;i++){const t=i/20;const x=(1-t)*(1-t)*x0+2*(1-t)*t*mx+t*t*x1,y=(1-t)*(1-t)*y0+2*(1-t)*t*my+t*t*y1;px(x,y,c||'#c9b48a');}}
+function balon(){rect(222,96,9,44,'#2f8f4f');rect(223,96,2,44,sh('#2f8f4f',1.25));rect(222,92,9,4,'#9aa3ae');rect(224,86,5,6,'#d8dde4');rect(228,88,3,2,'#3a5578');}
+function niebla(x,y,T,dir,n){for(let i=0;i<(n||6);i++){const ph=((T*1.4+i/(n||6))%1);px(x+dir*ph*12+Math.sin(T*3+i)*1.5,y-ph*3+Math.cos(T*2+i),'#dff3ff',1-ph);}}
+function atril(){rect(206,62,2,64,'#8a93a3');rect(200,62,14,2,'#8a93a3');rect(201,64,10,16,'#eef3f8');rect(202,66,8,10,'#bfe0f2');rect(205,80,2,4,'#d8dde4');}
+function gota(T,rapido){const ph=(T*(rapido?4:1.6))%1;rect(205,84,2,6,'#d8f0ff');if(ph<.8)px(206,85+Math.floor(ph*5),'#5aa8e0');}
+/* evaluaciones */
+const EV={
+ A:T=>{const h=base(T,196);if(h.R)line(h.R[0],h.R[1],NARIZ[0]-1,NARIZ[1],'#e0b08a');niebla(NARIZ[0]+1,NARIZ[1],T,1,5);
+  panel(T,(x,y)=>{ellipse(x+46,y+30,30,20,'#d86a7a');ellipse(x+46,y+32,22,13,'#8a2a3a');ellipse(x+46,y+34,9,6,'#2a0e16');rect(x+20,y+12,52,4,'#f4f1ee');rect(x+20,y+46,52,4,'#f4f1ee');ellipse(x+46,y+44,10,4,'#e88a9a');
+   for(let i=0;i<4;i++){const ph=(T*.9+i/4)%1;px(x+46,y+34-ph*14,'#7fd0ff');px(x+47,y+34-ph*14,'#7fd0ff');}});},
+ B:T=>{const h=base(T,174);line(174,(h.top||110)+12,PECHO[0],PECHO[1],'#2b2f38');rect(PECHO[0]-1,PECHO[1]-1,3,3,'#c3c9d2');
+  panel(T,(x,y)=>{rect(x+2,y+2,86,40,'#0d1a22');const rapido=X.fr>45;for(let i=0;i<84;i++){const v=Math.sin((i+T*30)*(rapido?.32:.16));px(x+3+i,y+22-Math.round(v*(rapido?6:9)),'#3fd38a');}
+   num(X.fr,x+4,y+46,'#1c2240',2);if(X.crep&&Math.floor(T*3)%2===0){for(let k=0;k<5;k++)px(x+40+k*8,y+48+(k%2)*4,'#c8412f');}});},
+ C:T=>{const h=base(T,170);if(h.R)line(h.R[0],h.R[1],ANCA[0],ANCA[1]+4,'#e0b08a');
+  panel(T,(x,y)=>{rect(x+6,y+8,76,26,X.muc);rect(x+6,y+4,76,4,'#f4f1ee');for(let i=0;i<6;i++)rect(x+10+i*12,y+4,8,6,'#f4f1ee');
+   const ciclo=3+X.tllc;const t=T%ciclo;const k=t<1?1:Math.max(0,1-(t-1)/X.tllc);if(t<1)rect(x+36,y+30,12,10,'#e0b08a');ellipse(x+42,y+22,7,6,mix(X.muc,'#ffffff',k*.85));
+   num(String(X.tllc).replace('.',','),x+6,y+44,'#1c2240',2);});},
+ D:T=>{const h=base(T,194);if(h.R){line(h.R[0],h.R[1],OJO[0],OJO[1],'#f2e48a');glow(OJO[0],OJO[1],6,'#fff2a0',.35);}
+  panel(T,(x,y)=>{ellipse(x+46,y+30,34,20,X.gato.ojo);const luz=(T%3)<1.6;const r=luz?3:9;ellipse(x+46,y+30,r,16,'#120c16');px(x+38,y+22,'#ffffff');px(x+39,y+22,'#ffffff');if(X.dolor)for(let i=0;i<3;i++){rect(x+70+i*6,y+4,2,6,'#c8412f');}});},
+ E:T=>{const h=base(T,156);if(h.R)line(h.R[0],h.R[1],ANCA[0],ANCA[1],'#eef1f4');rect(ANCA[0]-1,ANCA[1]-1,3,2,'#3b6fb0');
+  panel(T,(x,y)=>{rect(x+8,y+8,76,40,'#3a5578');rect(x+12,y+12,68,32,'#cfe3c8');const lis=T%4>1.2;if(lis)num(X.temp,x+16,y+18,'#1c2a1c',4);else if(Math.floor(T*4)%2)rect(x+16,y+26,6,4,'#1c2a1c');});}
+};
+/* acciones */
+const ACC={
+ o2flow:T=>{const h=base(T,196);balon();manguera(226,92,NARIZ[0]+4,NARIZ[1],'#9fd0e8');niebla(NARIZ[0]+3,NARIZ[1],T,-1,7);
+  panel(T,(x,y)=>{rect(x+34,y+4,20,48,'#e9eef2');rect(x+38,y+8,12,40,'#d8f0ff');const b=y+30+Math.round(Math.sin(T*2));ellipse(x+44,b,3,3,'#2f8f4f');for(let i=0;i<5;i++)rect(x+52,y+12+i*8,4,1,'#1c2240');num('2',x+60,y+26,'#1c2240',2);num('3',x+60,y+18,'#1c2240',2);
+   for(let i=0;i<5;i++){const ph=(T*.8+i/5)%1;px(x+20,y+54-ph*20,'#7fd0ff');}});},
+ o2jaula:T=>{base(T,206);balon();manguera(226,92,198,108,'#9fd0e8');lit(()=>{rect(156,98,44,28,'#bfe6f4',.22);});rect(156,98,44,1,'#e9f6fb');rect(156,98,1,28,'#e9f6fb');rect(199,98,1,28,'#e9f6fb');
+  for(let i=0;i<10;i++){const ph=(T*.5+i/10)%1;px(160+((i*13)%36),124-ph*24,'#ffffff',.5*(1-ph));}},
+ o2mask:T=>{const h=base(T,196);balon();manguera(226,92,NARIZ[0]+5,NARIZ[1],'#9fd0e8');rect(NARIZ[0]-1,NARIZ[1]-3,6,6,'#e9eef2');rect(NARIZ[0],NARIZ[1]-2,4,4,'#c3d6e2');
+  if(Math.floor(T*5)%2){rect(176,104,2,4,'#c8412f');rect(180,102,2,4,'#c8412f');}},
+ via:T=>{const h=base(T,192);atril();const t=T%10;if(t>6){manguera(206,90,PATA[0],PATA[1],'#d8f0ff');gota(T,false);}
+  panel(T,(x,y)=>{const P=X.gato.pelo;rect(x+2,y+18,88,22,P);for(let i=0;i<88;i+=6)rect(x+2+i,y+18,2,22,sh(P,.85));
+   if(t>1)rect(x+30,y+18,30,22,'#f0c4b0');if(t<1.6)for(let i=0;i<6;i++){const ph=(T*2+i/6)%1;px(x+30+i*5,y+16-ph*10,P);}
+   rect(x+32,y+27,26,3,'#6a7fd0');
+   if(t>1.6&&t<3.2){const k=(t-1.6)/1.6;rect(x+30+Math.round(k*24),y+20,6,6,'#6fb3e0');}
+   if(t>3.2){const k=Math.min(1,(t-3.2)/1.4);rect(x+66-Math.round(k*16),y+27,22,3,'#e9e4dc');rect(x+84-Math.round(k*16),y+25,8,7,'#f2c230');if(t>4.4&&t<5.4)rect(x+60,y+27,4,3,'#c8412f');}
+   if(t>5.6)rect(x+44,y+17,22,24,'#f4f1ee',.85);if(t>6)rect(x+66,y+27,22,3,'#d8f0ff');});},
+ bolo:T=>{base(T,192);atril();manguera(206,90,PATA[0],PATA[1],'#d8f0ff');gota(T,true);if(Math.floor(T*4)%2)for(let i=0;i<3;i++)rect(156+i*6,104,2,4,'#c8412f');},
+ manta:T=>{base(T,170);const M='#5a7fb0';rect(160,112,26,14,M);for(let i=0;i<26;i+=4)rect(160+i,112,2,14,sh(M,1.15));rect(160,112,26,1,sh(M,1.3));},
+ guatero:T=>{base(T,160);rect(158,116,10,8,'#c8412f');rect(160,114,4,2,'#8a2a20');if(Math.floor(T*5)%2){rect(160,104,2,4,'#c8412f');rect(166,102,2,4,'#c8412f');}},
+ limpia:T=>{const h=base(T,196);const ph=Math.sin(T*3);const x=NARIZ[0]+Math.round(ph*2),y=NARIZ[1]-3;if(h.R)line(h.R[0],h.R[1],x,y,'#e0b08a');ellipse(x,y,2,2,'#ffffff');},
+ nebu:T=>{base(T,200);rect(196,112,10,12,'#e9eef2');rect(198,110,6,2,'#9aa3ae');for(let i=0;i<14;i++){const ph=(T*.7+i/14)%1;px(196-ph*10+Math.sin(T+i)*2,112-ph*8,'#ffffff',.8*(1-ph));}},
+ dolor:T=>{const h=base(T,190);if(h.L){rect(h.L[0]-3,h.L[1]-4,6,8,'#8a5a34');rect(h.L[0]-2,h.L[1]-3,4,6,'#f4f1ee');}for(let i=0;i<3;i++)if(Math.floor(T*3+i)%2)rect(170+i*6,104,2,4,'#c8412f');},
+ intuba:T=>{const h=base(T,198);line(NARIZ[0],NARIZ[1]+1,NARIZ[0]+12,NARIZ[1]-6,'#e9f6fb');rect(NARIZ[0]+11,NARIZ[1]-8,3,3,'#3b6fb0');if(Math.floor(T*5)%2){rect(172,104,2,4,'#c8412f');rect(178,102,2,4,'#c8412f');}},
+ nada:T=>{base(T,194,'abajo');}
+};
+if(typeof PX3!=='undefined'&&PX3.CINE){Object.entries(EV).forEach(([k,f])=>PX3.CINE['abc_'+k]={modo:()=>'dia',fn:f});Object.entries(ACC).forEach(([k,f])=>PX3.CINE['abc_'+k]={modo:()=>'dia',fn:f});}
+const PASOS={via:[[0,'Rasurar la piel sobre la vena cefálica'],[1.6,'Limpiar con clorhexidina e insertar el catéter'],[3.2,'Lavar el catéter para confirmar que está en la vena'],[4.4,'Fijar con tela adhesiva'],[6,'Conectar la línea: vía venosa permeable']],
+ A:[[0,'Miras, palpas y escuchas: ¿pasa el aire?']],B:[[0,'Cuentas la respiración y auscultas el tórax']],C:[[0,'Pulso, color de mucosas y tiempo de llenado capilar']],D:[[0,'Estado mental, respuesta y pupilas']],E:[[0,'Temperatura rectal y revisión de todo el cuerpo']],
+ o2flow:[[0,'Oxígeno a flujo libre frente a la nariz, sin sujetarlo']],o2jaula:[[0,'Jaula de oxígeno: menos manipulación']],o2mask:[[0,'Mascarilla sujeta a la fuerza']],bolo:[[0,'Bolo de cristaloide a goteo rápido']],manta:[[0,'Manta, sin calor directo']],guatero:[[0,'Guatero caliente sobre las patas']],limpia:[[0,'Limpiar ojos y nariz con suero tibio']],nebu:[[0,'Nebulización con suero fisiológico']],dolor:[[0,'Escala de dolor en la ficha']],intuba:[[0,'Tubo endotraqueal en un gato despierto']],nada:[[0,'Sigues con la próxima letra']]};
+/* ---------- casos: hallazgos y acciones por urgencia ---------- */
+const has=(st,f)=>st.flags.includes(f);
+const O2FLOW={t:'Oxígeno a flujo libre, 2 a 3 L/min frente a la nariz, sin sujetarlo',anim:'o2flow',set:['abc_o2'],nota:'Con 2 a 3 L/min el flujo libre da cerca de 25 a 40 % de oxígeno inspirado, y suele estresar poco, aunque no todos lo toleran.',s:['lynch','waddell']};
+const O2JAULA={t:'Jaula de oxígeno, y examinarlo cuando respire mejor',anim:'o2jaula',set:['abc_o2'],nota:'La jaula da cerca de 50 a 70 % de oxígeno y deja que el paciente se estabilice con poco estrés, pero al abrir la puerta la concentración cae casi de inmediato.',s:['msd','waddell']};
+const O2MASK={t:'Mascarilla apretada, aunque se resista',anim:'o2mask',nota:'La mascarilla se evita en pacientes angustiados, y el manejo estresante puede descompensar a un paciente con dificultad respiratoria.',s:['waddell','lynch']};
+const VIA={t:'Canular la vena cefálica de una pata delantera: rasurar, limpiar, insertar, lavar y fijar',anim:'via',set:['abc_via'],nota:'Son los pasos del protocolo de catéter intravenoso en gatos de la Universidad de Queensland. Con la vía permeable se puede dar la analgesia y los fármacos por vena.',s:['uq']};
+const MANTA={t:'Abrigar con una manta, sin calor directo',anim:'manta',set:['abc_manta']};
+const NADA_A={t:'La vía aérea está permeable: sigues con la respiración',anim:'nada',fx:{}};
+const INTUBA={t:'Intubarlo por si acaso',anim:'intuba',fx:{per:-6,eco:-3},nota:'La intubación es para la obstrucción completa de la vía aérea. Este paciente respira y vocaliza: la vía aérea está permeable.',s:['msd']};
+const tN=(st,a,b)=>a;
+const CFG={
+ ate:{
+  gato:()=>({pelo:'#8d929c',raya:'#5c616b',panza:'#d9d4cc',ojo:'#c9d65a'}),
+  u1:{critico:'B',X:st=>({temp:has(st,'llega_tarde')?'36,1':'37,6',tllc:2,muc:'#e8b0b4',crep:st.ver.icc==='si',fr:64,dolor:true}),
+   A:{h:()=>'Lucas grita y maúlla: el aire pasa. No hay ruidos de obstrucción ni nada en la boca.',acc:[NADA_A,INTUBA]},
+   B:{h:()=>'Respira 64 veces por minuto con la boca abierta. Puede ser por el dolor o por líquido en los pulmones: a simple vista no se distingue.',
+    acc:[{...O2FLOW,fx:st=>st.ver.icc==='si'?{ani:5,per:2}:{ani:1,per:2},nota:'Todo gato con dificultad respiratoria necesita oxígeno. '+O2FLOW.nota,s:['aherne','lynch','waddell']},{...O2JAULA,fx:st=>st.ver.icc==='si'?{ani:6,per:3,sab:-1}:{per:2,sab:-1}},{...O2MASK,fx:st=>({per:-5,ani:st.ver.icc==='si'?-2:-3})}]},
+   C:{h:()=>'El corazón late a 220 por minuto, con galope. Al menos una pata trasera está fría, sin pulso femoral y con la almohadilla pálida; las delanteras tienen pulso. Mucosas rosado pálido, llenado capilar de 2 segundos.',
+    acc:[{...VIA,fx:{coo:2,eco:2}},{t:'Bolo de cristaloide de 20 mL/kg para que vuelva el pulso de las patas',anim:'bolo',set:['abc_bolo'],fx:st=>st.ver.icc==='si'?{ani:-8,eco:-6}:{ani:-2,eco:-4},nota:'Los fluidos intravenosos se dan con mucho cuidado en un gato con cardiopatía, y la mayoría de los gatos con trombo tiene una cardiopatía importante. La pata no tiene pulso por el trombo.',s:['aherne','rishniw']},{t:'Todavía no: la analgesia va primero',anim:'nada',fx:{per:1}}]},
+   D:{h:()=>'Consciente y alerta, con dolor intenso al tocarlo. No mueve bien las patas traseras. Dolor, parálisis, falta de pulso, palidez y frío en la pata son los cinco signos del trombo.',
+    acc:[{t:'Anotar el dolor con una escala compuesta y avisar que la analgesia va primero',anim:'dolor',set:['abc_dolor'],fx:{sab:2,per:2},nota:'La analgesia con un opioide agonista mu se da lo antes posible. El MSD recomienda medir el dolor con una escala compuesta.',s:['aherne','msd']},{t:'Revisar pupilas y reflejos uno por uno antes de la analgesia',anim:'nada',fx:{per:-4,sab:2}}]},
+   E:{h:st=>'Temperatura rectal '+(has(st,'llega_tarde')?'36,1':'37,6')+' °C. En el gato la normal es de 38,1 a 39,2 °C.',ref:['temp','aherne'],
+    acc:[{...MANTA,fx:{per:2},nota:'El calentamiento activo se evita hasta corregir la perfusión. Una temperatura rectal bajo 37 °C se asocia a no sobrevivir.',s:['aherne']},{t:'Guatero caliente sobre las patas traseras',anim:'guatero',fx:{per:-3,ani:-3},nota:'El calentamiento activo se evita hasta corregir la perfusión.',s:['aherne']},{t:'No abrigar por ahora',anim:'nada',fx:{}}]}},
+  c2:{critico:'B',X:()=>({temp:'37,4',tllc:2,muc:'#e8b0b4',crep:true,fr:56}),
+   A:{h:()=>'Respira con la boca abierta, pero el aire pasa sin ruidos de obstrucción.',acc:[NADA_A,INTUBA]},
+   B:{h:()=>'Respira 56 veces por minuto, con esfuerzo y la boca abierta. Se oyen crepitaciones en los pulmones.',
+    acc:[{...O2FLOW,fx:{ani:5,per:2},nota:'Todo gato con dificultad respiratoria necesita oxígeno. '+O2FLOW.nota,s:['aherne','lynch','waddell']},{...O2JAULA,fx:{ani:7,per:3}},{...O2MASK,fx:{per:-6,ani:-4}},{t:'Sin oxígeno: primero la radiografía',anim:'nada',fx:{ani:-6,per:-3},nota:'Todo gato con dificultad respiratoria necesita oxígeno, y la estabilidad del paciente no se sacrifica para hacer exámenes.',s:['aherne']}]},
+   C:{h:()=>'Corazón a 240 por minuto, con galope. Las patas están tibias y con pulso. Mucosas algo pálidas, llenado capilar de 2 segundos.',
+    acc:[{t:'Esperar a que el oxígeno lo calme y canular la vena cefálica después',anim:'via',set:['abc_via'],fx:{coo:2,per:2},nota:'Un paciente con dificultad respiratoria puede descompensarse con el manejo estresante. Los pasos del catéter son los del protocolo de la Universidad de Queensland.',s:['lynch','uq']},{t:'Canular ya, sujetándolo fuerte',anim:'via',set:['abc_via'],fx:{per:-4,ani:-3},nota:'Un paciente con dificultad respiratoria puede descompensarse con el manejo estresante.',s:['lynch']},{t:'Bolo de cristaloide de 20 mL/kg',anim:'bolo',fx:{ani:-9,eco:-6},nota:'Los fluidos intravenosos se dan con mucho cuidado en un gato con cardiopatía.',s:['aherne','rishniw']}]},
+   D:{h:()=>'Alerta y ansioso. No se quiere acostar.',acc:[{t:'Manejo suave: luz baja, poco ruido y pocas personas',anim:'nada',fx:{per:3}},{t:'Examen neurológico completo ahora',anim:'nada',fx:{per:-3,sab:1}}]},
+   E:{h:()=>'Temperatura rectal 37,4 °C (en el gato la normal es de 38,1 a 39,2 °C). El edema pulmonar cardiogénico suele venir con una hipotermia leve.',ref:['temp','msd'],acc:[{...MANTA,fx:{per:2}},{t:'No abrigar por ahora',anim:'nada',fx:{}}]}}},
+ erc:{
+  gato:()=>({pelo:'#d8873a',raya:'#a85a24',panza:'#f4e2c8',ojo:'#7ac84a'}),
+  k0:{critico:'C',X:st=>{const g=!(has(st,'alarma')||has(st,'seguimiento'));return {temp:g?'36,8':'37,9',tllc:g?3:2,muc:g?'#e8c8c8':'#e8a0a8',fr:36};},
+   A:{h:()=>'Respira por la nariz sin ruidos. Tiene úlceras en la boca y aliento a orina, pero la vía aérea está libre.',acc:[{...NADA_A},INTUBA]},
+   B:{h:()=>'Respira 36 veces por minuto, sin esfuerzo, con los pulmones limpios.',acc:[{t:'Sin oxígeno: respira bien',anim:'nada',fx:{}},{t:'Oxígeno con mascarilla por si acaso',anim:'o2mask',fx:{per:-3,agr:-1},nota:'La mascarilla puede no tolerarse en pacientes ansiosos.',s:['lynch']}]},
+   C:{h:st=>(has(st,'alarma')||has(st,'seguimiento'))?'Mucosas pegajosas, llenado capilar de 2 segundos y pulso firme: deshidratada, sin signos de shock.':'Pulso débil y rápido, mucosas secas y pálidas, llenado capilar de 3 segundos: muy deshidratada y con poca perfusión.',
+    acc:[{...VIA,t:'Canular la vena cefálica y sacar la muestra de sangre antes de los fluidos',set:['abc_via','abc_muestra'],fx:{sab:3,coo:2}},{...VIA,t:'Canular y conectar los fluidos sin sacar muestra',fx:{sab:-2,coo:1}}]},
+   D:{h:()=>'Deprimida y débil. Responde cuando la llamas.',acc:[{t:'Anotar el estado mental para compararlo después',anim:'dolor',fx:{sab:1}},{t:'Seguir sin anotar',anim:'nada',fx:{}}]},
+   E:{h:st=>'Temperatura rectal '+((has(st,'alarma')||has(st,'seguimiento'))?'37,9':'36,8')+' °C. En el gato la normal es de 38,1 a 39,2 °C.',ref:['temp'],acc:[{...MANTA,t:'Abrigar con una manta y un ambiente tibio mientras se rehidrata',fx:{per:3}},{t:'No abrigar por ahora',anim:'nada',fx:{}}]}}},
+ vif:{
+  gato:()=>({pelo:'#6a6a6a',raya:'#3a3a3a',panza:'#b8b0a8',ojo:'#e8d040'}),
+  n0:{critico:'C',X:()=>({temp:'37,8',tllc:2,muc:'#f0dcdc',fr:44}),
+   A:{h:()=>'La vía aérea está libre. Tiene secreción en los ojos y algo en la nariz.',acc:[NADA_A,INTUBA]},
+   B:{h:()=>'Respira 44 veces por minuto, algo rápido, sin crepitaciones.',acc:[{...O2FLOW,t:'Oxígeno a flujo libre mientras lo examinas',fx:{per:1}},{t:'Sin oxígeno por ahora',anim:'nada',fx:{}}]},
+   C:{h:()=>'Mucosas muy pálidas, casi blancas. El corazón late a 210 por minuto, con un soplo. Pulso rápido y débil.',
+    acc:[{...VIA,t:'Canular la vena cefálica y guardar sangre para el hemograma y la tipificación antes de los fluidos',set:['abc_via','abc_muestra'],fx:{sab:3,coo:2}},{t:'Bolo rápido de cristaloide para levantarlo',anim:'bolo',fx:st=>st.ver.soplo==='cardio'?{ani:-8,eco:-4}:{ani:-3,eco:-3},nota:'Ramón tiene un soplo que nadie ha caracterizado; si es cardíaco, los fluidos rápidos lo sobrecargan.'}]},
+   D:{h:()=>'Decaído, pero responde y camina un poco.',acc:[{t:'Anotar el estado mental para compararlo después',anim:'dolor',fx:{sab:1}},{t:'Seguir sin anotar',anim:'nada',fx:{}}]},
+   E:{h:()=>'Temperatura rectal 37,8 °C. En el gato la normal es de 38,1 a 39,2 °C.',ref:['temp'],acc:[{...MANTA,fx:{per:3}},{t:'No abrigar por ahora',anim:'nada',fx:{}}]}},
+  k0:{critico:'C',X:()=>({temp:'39,9',tllc:2,muc:'#f0d0d0',fr:40}),
+   A:{h:()=>'Babea y tiene la boca roja por la estomatitis, pero el aire pasa.',acc:[NADA_A,INTUBA]},
+   B:{h:()=>'Respira 40 veces por minuto, sin esfuerzo.',acc:[{t:'Sin oxígeno: respira bien',anim:'nada',fx:{}},{...O2FLOW,t:'Oxígeno a flujo libre mientras lo examinas',fx:{per:1}}]},
+   C:{h:()=>'Mucosas pálidas y corazón rápido.',acc:[{...VIA,t:'Canular la vena cefálica y guardar sangre para el hemograma antes de tratar',set:['abc_via','abc_muestra'],fx:{sab:3,coo:2}},{t:'Sin vía por ahora',anim:'nada',fx:{}}]},
+   D:{h:()=>'Muy decaído.',acc:[{t:'Anotar el estado mental para compararlo después',anim:'dolor',fx:{sab:1}},{t:'Seguir sin anotar',anim:'nada',fx:{}}]},
+   E:{h:()=>'Temperatura rectal 39,9 °C: tiene fiebre. En el gato la normal es de 38,1 a 39,2 °C.',ref:['temp'],acc:[{t:'No abrigar y buscar la causa de la fiebre',anim:'nada',fx:{sab:2}},{...MANTA,fx:{per:-2}}]}}},
+ crf:{
+  gato:st=>st.ver.agente==='fcv'?{pelo:'#2a2624',raya:'#1a1614',panza:'#4a4440',ojo:'#e8d040'}:{pelo:'#8d929c',raya:'#5c616b',panza:'#d9d4cc',ojo:'#c9d65a'},
+  k0:{critico:'B',X:st=>({temp:'40,1',tllc:2.5,muc:'#e8a0a8',fr:40}),
+   A:{h:st=>st.ver.agente==='fcv'?'Pimienta tiene úlceras en la lengua y babea, pero el aire pasa.':'Greta tiene la nariz tapada con secreción espesa y respira por la boca.',
+    acc:[{t:'Limpiar con suavidad ojos y nariz con suero tibio',anim:'limpia',set:['abc_limpia'],fx:{per:3},nota:'Limpiar ojos y nariz es parte del cuidado de enfermería que recomiendan las guías ABCD que cita el juego.'},{...NADA_A,t:'La vía aérea está permeable: sigues con la respiración'}]},
+   B:{h:()=>'Respira 40 veces por minuto, con algo de esfuerzo.',acc:[{...O2FLOW,fx:{per:2,ani:1}},{t:'Nebulizar con suero fisiológico',anim:'nebu',set:['abc_nebu'],fx:{per:3},nota:'Nebulizar con suero fisiológico hidrata la vía aérea y suelta las secreciones (guías ABCD que cita el juego).'},{...O2MASK,fx:{per:-4}}]},
+   C:{h:()=>'Mucosas secas y llenado capilar de 2,5 segundos: está deshidratada.',acc:[{...VIA,t:'Canular la vena cefálica para dar fluidos',fx:{ani:2,coo:1}},{t:'Sin vía por ahora',anim:'nada',fx:{}}]},
+   D:{h:()=>'Decaída, pero alerta.',acc:[{t:'Anotar el estado mental para compararlo después',anim:'dolor',fx:{sab:1}},{t:'Seguir sin anotar',anim:'nada',fx:{}}]},
+   E:{h:()=>'Temperatura rectal 40,1 °C: tiene fiebre. En el gato la normal es de 38,1 a 39,2 °C.',ref:['temp'],acc:[{t:'No abrigar',anim:'nada',fx:{}},{...MANTA,fx:{per:-2}}]}}}
+};
+/* ---------- pantalla ---------- */
+const fxDe=(a,st)=>typeof a.fx==='function'?a.fx(st):(a.fx||{});
+function activo(caso,nodo,st){return ON&&!!(CFG[caso]&&CFG[caso][nodo])&&!(st.abcde&&st.abcde[nodo]&&st.abcde[nodo].fin);}
+function srcs(ks,esc){return (ks||[]).map(k=>SRC[k]?'<a href="'+esc(SRC[k].u)+'" target="_blank" rel="noopener">'+esc(SRC[k].t)+'</a>':'').filter(Boolean).join(' · ');}
+function efecto(fx,esc){const ks=Object.keys(fx||{}).filter(k=>fx[k]);if(!ks.length)return '';const nom=k=>{const i=(typeof IND!=='undefined'?IND:[]).find(x=>x.k===k);return i?i.n:k;};
+ return '<div class="note">Efecto: '+ks.map(k=>esc(nom(k))+' '+(fx[k]>0?'+':'')+fx[k]).join(' · ')+'</div>';}
+function escena(el,kind,titulo,pasos){el.innerHTML='<canvas width="192" height="108" role="img" aria-label="'+titulo+'"></canvas><span class="when">'+titulo+'</span><div class="cap" id="abCap"></div>';
+ const cap=el.querySelector('#abCap');let last=-1;const P=pasos||[[0,'']];PX.cinePx(el.querySelector('canvas'),kind,T=>{const t=kind==='abc_via'?T%10:T;let ci=0;P.forEach((p,i)=>{if(t>=p[0])ci=i;});if(ci!==last){last=ci;cap.textContent=P[ci][1];}});}
+function pantalla(h){const {b,el,st,n,esc}=h;const caso=h.caso;const C=CFG[caso][n.id];
+ st.abcde=st.abcde||{};const S=st.abcde[n.id]=st.abcde[n.id]||{orden:[],acc:{},fase:'intro'};
+ X=Object.assign({},X,{gato:CFG[caso].gato(st)},C.X?C.X(st):{});
+ const guiado=(st.modo||'facil')==='facil';const quedan=ORDEN.filter(l=>!S.orden.includes(l));
+ const tit=l=>l+' · '+LET[l][0]+' ('+LET[l][1]+')';
+ const ir=()=>{h.save();pantalla(h);};
+ if(S.fase==='intro'){escena(el,'abc_nada','Manejo inicial ABCDE',[[0,'Llega a la urgencia. Antes de decidir, lo examinas en orden.']]);
+  b.innerHTML='<div class="who">Manejo inicial ABCDE</div><p class="txt">Antes de decidir el tratamiento, examinas al paciente con el ABCDE: <b>A</b> vía aérea (<i>airway</i>), <b>B</b> respiración (<i>breathing</i>), <b>C</b> circulación, <b>D</b> estado neurológico (<i>disability</i>) y <b>E</b> exposición y temperatura. El orden importa: primero lo que mata más rápido.</p><p class="note">'+(guiado?'En Fácil el juego te lleva letra por letra.':'En '+(st.modo==='dificil'?'Difícil':'Medio')+' eliges tú el orden. Revisar tarde lo urgente, o saltarte una letra, tiene consecuencias.')+' El Manual Veterinario MSD agrega una X al comienzo (XABCDE) por las hemorragias que hay que controlar antes que todo.</p><p class="note">Fuente: '+srcs(['msd'],esc)+'</p><div class="row"><button class="go" id="abGo">Empezar el ABCDE</button></div>';
+  b.querySelector('#abGo').onclick=()=>{if(guiado){S.cur='A';S.orden.push('A');S.fase='eval';}else S.fase='elige';ir();};return;}
+ if(S.fase==='elige'){escena(el,'abc_nada','Manejo inicial ABCDE',[[0,'¿Qué revisas ahora?']]);
+  b.innerHTML='<div class="who">¿Qué revisas ahora?</div><p class="note">Ya revisaste: '+(S.orden.length?S.orden.map(l=>esc(LET[l][0])).join(', '):'nada todavía')+'.</p><div class="ch">'+quedan.map(l=>'<button data-l="'+l+'"><span class="l">'+l+'</span><span>'+esc(LET[l][0])+' <span class="note">('+LET[l][1]+')</span></span></button>').join('')+'</div>'+(S.orden.length?'<div class="row" style="margin-top:10px"><button class="ghost" id="abSalta">Pasar a decidir sin revisar lo que falta</button></div>':'');
+  b.querySelectorAll('[data-l]').forEach(x=>x.onclick=()=>{S.cur=x.dataset.l;S.orden.push(S.cur);S.fase='eval';ir();});
+  const sa=b.querySelector('#abSalta');if(sa)sa.onclick=()=>{S.fase='resumen';ir();};return;}
+ if(S.fase==='eval'){const l=S.cur,L=C[l];escena(el,'abc_'+l,tit(l),PASOS[l]);
+  b.innerHTML='<div class="who">'+esc(tit(l))+'</div><p class="txt">'+esc(L.h(st))+'</p>'+(L.ref?'<p class="note">Fuente: '+srcs(L.ref,esc)+'</p>':'')+'<div class="ask">¿Qué haces?</div><div class="ch">'+L.acc.map((a,i)=>'<button data-i="'+i+'"><span class="l">'+(i+1)+'</span><span>'+esc(a.t)+'</span></button>').join('')+'</div>';
+  b.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{const a=L.acc[+x.dataset.i];const fx=fxDe(a,st);h.apply(st,fx);(a.set||[]).forEach(f=>st.flags.push(f));S.acc[l]=+x.dataset.i;S.fx=fx;S.fase='accion';ir();});return;}
+ if(S.fase==='accion'){const l=S.cur,a=C[l].acc[S.acc[l]];escena(el,'abc_'+(a.anim||l),esc(a.t),PASOS[a.anim]||[[0,a.t]]);
+  const sig=guiado?ORDEN.find(x=>!S.orden.includes(x)):null;
+  b.innerHTML='<div class="who">'+esc(tit(l))+'</div><p class="txt">'+esc(a.t)+'.</p>'+(a.nota?'<div class="real"><div class="k">Evidencia</div><div class="txt" style="margin:6px 0 0">'+esc(a.nota)+'</div>'+(a.s?'<div class="srcs">Fuente: '+srcs(a.s,esc)+'</div>':'')+'</div>':'')+efecto(S.fx,esc)+'<div class="row"><button class="go" id="abSig">'+(quedan.length?(guiado?'Seguir con '+sig+' · '+esc(LET[sig][0]):'Elegir lo que revisas ahora'):'Ver el resumen del ABCDE')+'</button><button class="ghost" id="abRep">Ver de nuevo</button></div>';
+  b.querySelector('#abRep').onclick=()=>escena(el,'abc_'+(a.anim||l),esc(a.t),PASOS[a.anim]||[[0,a.t]]);
+  b.querySelector('#abSig').onclick=()=>{if(!quedan.length)S.fase='resumen';else if(guiado){S.cur=sig;S.orden.push(sig);S.fase='eval';}else S.fase='elige';ir();};return;}
+ if(S.fase==='resumen'){escena(el,'abc_nada','Resumen del ABCDE',[[0,'Con esto decides el tratamiento.']]);
+  let msg=[];if(!S.pen){S.pen=true;let pf={};const pos=S.orden.indexOf(C.critico);
+   if(!guiado&&C.critico&&(pos<0||pos>ORDEN.indexOf(C.critico))){const f=C.critico==='B'?{ani:-4,per:-2}:{ani:-3};Object.keys(f).forEach(k=>pf[k]=(pf[k]||0)+f[k]);S.msgOrden=pos<0?'No revisaste '+LET[C.critico][0].toLowerCase()+', que en este paciente era lo urgente.':'Revisaste '+LET[C.critico][0].toLowerCase()+' en el lugar '+(pos+1)+', y en este paciente era lo urgente.';}
+   const falt=ORDEN.filter(x=>!S.orden.includes(x));if(falt.length){pf.sab=(pf.sab||0)-2*falt.length;S.msgFalta='Te saltaste: '+falt.map(x=>LET[x][0].toLowerCase()).join(', ')+'.';}
+   if(Object.keys(pf).length){h.apply(st,pf);S.pfx=pf;}st.flags.push(falt.length?'abcde_incompleto':'abcde_completo');}
+  const filas=S.orden.map(l=>'<li><b>'+l+' · '+esc(LET[l][0])+':</b> '+esc(C[l].acc[S.acc[l]]?C[l].acc[S.acc[l]].t:'sin acción')+'</li>').join('');
+  b.innerHTML='<div class="who">Resumen del ABCDE</div><ul>'+filas+'</ul>'+(S.msgOrden?'<p class="txt">'+esc(S.msgOrden)+'</p>':'')+(S.msgFalta?'<p class="txt">'+esc(S.msgFalta)+'</p>':'')+(S.pfx?efecto(S.pfx,esc):'')+'<div class="row"><button class="go" id="abFin">Seguir con la decisión</button></div>';
+  b.querySelector('#abFin').onclick=()=>{S.fin=true;h.save();h.sigue();};return;}}
+return {on:ON,activo,pantalla,CFG,SRC};
+})();
+
 const PX=(/*ARTE_V2*/true&&typeof PX3!=='undefined')?PX3.crear(PXV1,ARTE_V2['erc']):PXV1;
 
 
@@ -2554,6 +2740,7 @@ function render(){exBtn();etapas();inds(ui.prevInd);const b=$('box');
  if(ui.stage==='linea'){const L=lines();if(!L.length){ui.stage='decidir';render();return;}const l=L[ui.li];stage(l.w);const p=PEOPLE[l.w]||{n:'',r:''};
   b.innerHTML='<div class="dlgw">'+retrato(l.w)+'<div>'+(l.w==='narr'?'':'<div class="who">'+esc(p.n)+'<span class="role">'+esc(p.r)+'</span></div>')+'<div class="txt"'+(l.w==='narr'?' style="font-style:italic;color:var(--mute)"':'')+'>'+esc(l.x)+'</div><div class="row"><button class="go" id="bNext">'+(ui.li<L.length-1?'Seguir':'Decidir')+'</button></div>';
   $('bNext').onclick=()=>{ui.li++;if(ui.li>=L.length)ui.stage='decidir';save();render();};$('bNext').focus();return;}
+ if(ui.stage==='decidir'&&typeof ABCDE!=='undefined'&&ABCDE.activo(CASO.id,n.id,st)){ABCDE.pantalla({caso:CASO.id,b,el:$('stage'),st,n,esc,apply,save,sigue:()=>{save();render();}});return;}
  if(ui.stage==='decidir'){stage('tu');clearInterval(window._vt);const vis=visibles(n,st);let L=0;
   b.innerHTML=(st.modo==='dificil'?'<div class="timer"><span id="tTxt"></span><div class="bar"><i id="tBar"></i></div></div>':'')+'<div class="ask">'+esc(n.ask)+'</div><div class="ch">'+vis.map(({o,i})=>'<button data-i="'+i+'"'+(o.nivel?' class="nv"':o.mesa?' class="ms"':'')+'><span class="l">'+(o.nivel?'★':o.mesa?'◆':'ABCDEF'[L++])+'</span><span>'+(o.nivel?'<span class="nvb">Por tu cargo</span> ':o.mesa?'<span class="msb">Acuerdo del equipo</span> ':'')+esc(o.t)+'</span></button>').join('')+'</div>';
   b.querySelectorAll('[data-i]').forEach(btn=>btn.onclick=()=>{clearInterval(window._vt);pick(+btn.dataset.i);});
