@@ -5,8 +5,10 @@ Serie de simuladores tipo RPG para el Magíster en Una Salud (UST). Sin puntaje:
 - `index.html`: portada de VIBRA, donde el estudiante elige el juego.
 - `anglo-american-2026-2027/`: **VIBRA: Anglo American 2026-2027** (antes «VIBRA: Mapocho»; descargas de Los Bronces al río Mapocho, nov. 2026 a jun. 2027).
 - `influenza-aviar-2022-2026/`: **VIBRA: Influenza aviar 2022-2026** (brote de H5N1 en Chile, dic. 2022 a jun. 2026).
+- `bahia-del-sol/`: **VIBRA: Bahía del Sol** (caso docente ficticio de la evaluación 3: floración algal nociva en una comuna costera del Biobío). Lo que el caso no informa se investiga dentro del juego y cambia en cada partida.
+- `alto-nevado/`: **VIBRA: Alto Nevado** (caso docente ficticio de la evaluación 3: leptospirosis tras lluvias extremas, estero y plantel porcino). Lo que el caso no informa, como el serovar, se investiga dentro del juego.
 - `docente.html`: panel docente (aprobar cuentas, ver el juego, el camino y el final de cada partida, exportar CSV).
 - `arbol/`: árbol de decisiones de Anglo American 2026-2027.
-- `src/`: fuentes. `src/mapocho/` y `src/h5n1/` tienen cada juego (`scenario.js` con los hechos reales con fuente, decisiones, sucesos y finales); `src/vibra/` arma la portada y el panel docente (`juegos.json` lista los juegos).
+- `src/`: fuentes. `src/mapocho/` y `src/h5n1/` tienen cada juego (`scenario.js` con los hechos reales con fuente, decisiones, sucesos y finales); `src/eva3/` tiene los dos casos de la evaluación 3 (`motor.js` compartido, `comun/build_juego.py` arma cada juego); `src/vibra/` arma la portada y el panel docente (`juegos.json` lista los juegos).
 
-Cuentas y partidas: tablas `vibra_*` del proyecto Supabase del laboratorio, protegidas con RLS; cada juego está en `vibra_simuladores` (`mapocho`, `h5n1`). La clave que aparece en el código es la clave pública del proyecto.
+Cuentas y partidas: tablas `vibra_*` del proyecto Supabase del laboratorio, protegidas con RLS; cada juego está en `vibra_simuladores` (`mapocho`, `h5n1`, `ahxn25`, `bahia`, `alto`). La clave que aparece en el código es la clave pública del proyecto.

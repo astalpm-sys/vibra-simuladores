@@ -14,7 +14,7 @@ JS = 'const JUEGOS=' + json.dumps(J, ensure_ascii=False) + ';'
 LISTA = [{k: j[k] for k in ('id', 'ruta', 'titulo', 'corto', 'periodo', 'resumen', 'arte', 'decisiones', 'nfinales')} for j in J]
 JSL = 'const JUEGOS=' + json.dumps(LISTA, ensure_ascii=False) + ';'
 VOLVER = '<div class="tools"><a class="tbtn" href="../index.html" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">Elegir otro juego</a>'
-JUEGO = {'mapocho': '../vibra-mapocho/juego', 'h5n1': '../vibra-h5n1/juego', 'ahxn25': '../vibra-ahxn25/juego'}
+JUEGO = {'mapocho': '../vibra-mapocho/juego', 'h5n1': '../vibra-h5n1/juego', 'ahxn25': '../vibra-ahxn25/juego', 'bahia': '../vibra-eva3/bahia/juego', 'alto': '../vibra-eva3/alto/juego'}
 CSS = """<style>
 body.gated .wrap{filter:blur(3px);pointer-events:none;user-select:none}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(10,14,22,.72);padding:16px}
@@ -43,7 +43,7 @@ wr(P('prueba', 'docente.html'), doc.replace('/*DEMO*/', 'window.VIBRA_DEMO=' + d
 # ---------- final ----------
 cuentas = rd(P('..', 'vibra-mapocho', 'juego', 'cuentas.js')).replace("href=\"docente.html\"", "href=\"../docente.html\"")
 wr(P('final', 'index.html'), inicioF.replace('<!--FOOT-->', 'Usas la misma cuenta en todos los juegos. Si eres docente: <a href="docente.html">panel docente</a>.'))
-NOTA = {'mapocho': None, 'h5n1': 'Los hechos marcados como reales llevan su fuente; los personajes, los diálogos y los sucesos son inventados, y lo hipotético va rotulado.', 'ahxn25': 'Caso hipotético de docencia: el virus, los predios, las cifras y los personajes son inventados. Solo los estudios y la ley citados como hechos reales llevan fuente.'}
+NOTA = {'mapocho': None, 'h5n1': 'Los hechos marcados como reales llevan su fuente; los personajes, los diálogos y los sucesos son inventados, y lo hipotético va rotulado.', 'ahxn25': 'Caso hipotético de docencia: el virus, los predios, las cifras y los personajes son inventados. Solo los estudios y la ley citados como hechos reales llevan fuente.', 'bahia': 'Caso docente ficticio de la evaluación 3: la comuna, las personas y los sucesos son inventados. Los datos reales de contexto llevan su fuente.', 'alto': 'Caso docente ficticio de la evaluación 3: la comuna, las personas y los sucesos son inventados. Los datos reales de contexto llevan su fuente.'}
 for j in JF:
     if j['id'] == 'mapocho':
         g = rd(P(JUEGO['mapocho'], 'final', 'index.html')).replace('href="docente.html"', 'href="../docente.html"')
