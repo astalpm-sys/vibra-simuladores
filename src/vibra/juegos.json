@@ -94,5 +94,17 @@
   "color": "#8a5a2b",
   "arte": "vif",
   "categoria": "farmacologia"
+ },
+ {
+  "id": "crf",
+  "ruta": "complejo-respiratorio-felino/",
+  "titulo": "VIBRA: Complejo respiratorio felino",
+  "corto": "Complejo respiratorio felino",
+  "periodo": "Un año en una casa con cuatro gatos (caso docente)",
+  "resumen": "Caso docente basado en dos consultas reales: un gato de la calle entra por la ventana y los cuatro gatos de la casa estornudan. Revisar la receta de una colega, dar antibiótico solo cuando corresponde, cuidar los riñones de Tito antes de un AINE y vivir con portadores. Cada partida sortea el agente y los retrovirus. Evidencia y dosis de las guías ISCAID y ABCD.",
+  "escenario": "../vibra-crf/arbol/scenario.js",
+  "color": "#3f7a9a",
+  "arte": "crf",
+  "categoria": "farmacologia"
  }
 ]
