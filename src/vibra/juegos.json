@@ -106,5 +106,17 @@
   "color": "#3f7a9a",
   "arte": "crf",
   "categoria": "farmacologia"
+ },
+ {
+  "arte": "asma",
+  "categoria": "farmacologia",
+  "color": "#5a7a3a",
+  "corto": "Asma felina",
+  "escenario": "../vibra-asma/arbol/scenario.js",
+  "id": "asma",
+  "periodo": "Un año en la vida de Canela, una gata con tos (caso docente)",
+  "resumen": "Caso docente ficticio: Canela llega en crisis a la urgencia en una casa con humo de cigarro, estufa a leña y un niño con asma. Manejar la crisis con el ABCDE, buscar la causa de la tos, dejar el corticoide como base y el broncodilatador de rescate, reducir de a poco y limpiar el aire de la casa. Cada partida sortea la causa, el corazón y la glucosa. Evidencia y dosis del capítulo 22, el Manual MSD y la guía CAPC.",
+  "ruta": "asma-felina/",
+  "titulo": "VIBRA: Asma felina"
  }
 ]

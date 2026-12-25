@@ -2,7 +2,7 @@
 """Arma VIBRA con portada para elegir el juego.
 prueba/: versión de prueba (sin cuentas; panel docente con datos de ejemplo).
 final/: lo que iría al repo vibra-simuladores (con cuentas y panel docente real). Publicar espera el sí del profesor.
-Antes: python3 ../vibra-mapocho/juego/build.py, python3 ../vibra-h5n1/juego/build.py, python3 ../vibra-ahxn25/juego/build.py, python3 ../vibra-eva3/comun/build_juego.py python3 ../vibra-ate/build_juego.py, python3 ../vibra-erc/build_juego.py python3 ../vibra-vif/build_juego.py y python3 ../vibra-crf/build_juego.py"""
+Antes: python3 ../vibra-mapocho/juego/build.py, python3 ../vibra-h5n1/juego/build.py, python3 ../vibra-ahxn25/juego/build.py, python3 ../vibra-eva3/comun/build_juego.py python3 ../vibra-ate/build_juego.py, python3 ../vibra-erc/build_juego.py python3 ../vibra-vif/build_juego.py python3 ../vibra-crf/build_juego.py y python3 ../vibra-asma/build_juego.py"""
 import os, json, subprocess, re
 D = os.path.dirname(os.path.abspath(__file__))
 P = lambda *a: os.path.join(D, *a)
@@ -14,7 +14,9 @@ JS = 'const JUEGOS=' + json.dumps(J, ensure_ascii=False) + ';'
 LISTA = [{k: j[k] for k in ('id', 'categoria', 'ruta', 'titulo', 'corto', 'periodo', 'resumen', 'arte', 'decisiones', 'nfinales')} for j in J]
 JSL = 'const JUEGOS=' + json.dumps(LISTA, ensure_ascii=False) + ';'
 VOLVER = '<div class="tools"><a class="tbtn" href="../index.html" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">Elegir otro juego</a>'
-JUEGO = {'mapocho': '../vibra-mapocho/juego', 'h5n1': '../vibra-h5n1/juego', 'ahxn25': '../vibra-ahxn25/juego', 'bahia': '../vibra-eva3/bahia/juego', 'alto': '../vibra-eva3/alto/juego', 'ate': '../vibra-ate/juego', 'erc': '../vibra-erc/juego', 'vif': '../vibra-vif/juego', 'crf': '../vibra-crf/juego'}
+ABCDE_FINAL = True  # publicado el 25-12 con su sí
+EDITOR2_FINAL = True  # publicado el 25-12 con su sí
+JUEGO = {'mapocho': '../vibra-mapocho/juego', 'h5n1': '../vibra-h5n1/juego', 'ahxn25': '../vibra-ahxn25/juego', 'bahia': '../vibra-eva3/bahia/juego', 'alto': '../vibra-eva3/alto/juego', 'ate': '../vibra-ate/juego', 'erc': '../vibra-erc/juego', 'vif': '../vibra-vif/juego', 'crf': '../vibra-crf/juego', 'asma': '../vibra-asma/juego'}
 CSS = """<style>
 body.gated .wrap{filter:blur(3px);pointer-events:none;user-select:none}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(10,14,22,.72);padding:16px}
@@ -48,7 +50,7 @@ wr(P('prueba', 'docente.html'), doc.replace('/*DEMO*/', 'window.VIBRA_DEMO=' + d
 # ---------- final ----------
 cuentas = rd(P('..', 'vibra-mapocho', 'juego', 'cuentas.js')).replace("href=\"docente.html\"", "href=\"../docente.html\"")
 wr(P('final', 'index.html'), inicioF.replace('<!--FOOT-->', 'Usas la misma cuenta en todos los juegos. Si eres docente: <a href="docente.html">panel docente</a>.'))
-NOTA = {'mapocho': None, 'h5n1': 'Los hechos marcados como reales llevan su fuente; los personajes, los diálogos y los sucesos son inventados, y lo hipotético va rotulado.', 'ahxn25': 'Caso hipotético de docencia: el virus, los predios, las cifras y los personajes son inventados. Solo los estudios y la ley citados como hechos reales llevan fuente.', 'bahia': 'Caso docente ficticio de la evaluación 3: la comuna, las personas y los sucesos son inventados. Los datos reales de contexto llevan su fuente.', 'alto': 'Caso docente ficticio de la evaluación 3: la comuna, las personas y los sucesos son inventados. Los datos reales de contexto llevan su fuente.', 'ate': 'Caso docente ficticio de farmacología: Lucas, su familia y el equipo son inventados. La evidencia y las dosis llevan su fuente.', 'erc': 'Caso docente ficticio de farmacología: Mora, su familia, el equipo y los valores de laboratorio son inventados. La evidencia y las dosis llevan su fuente.', 'vif': 'Caso docente de farmacología basado en un caso clínico real, con sus datos cambiados: Ramón, su tutora, el equipo y los valores de cada partida son inventados. La evidencia y las dosis llevan su fuente.', 'crf': 'Caso docente de farmacología basado en dos consultas clínicas reales, con sus datos cambiados: los gatos, su tutora, el equipo y los valores de cada partida son inventados. La evidencia y las dosis llevan su fuente.'}
+NOTA = {'mapocho': None, 'h5n1': 'Los hechos marcados como reales llevan su fuente; los personajes, los diálogos y los sucesos son inventados, y lo hipotético va rotulado.', 'ahxn25': 'Caso hipotético de docencia: el virus, los predios, las cifras y los personajes son inventados. Solo los estudios y la ley citados como hechos reales llevan fuente.', 'bahia': 'Caso docente ficticio de la evaluación 3: la comuna, las personas y los sucesos son inventados. Los datos reales de contexto llevan su fuente.', 'alto': 'Caso docente ficticio de la evaluación 3: la comuna, las personas y los sucesos son inventados. Los datos reales de contexto llevan su fuente.', 'ate': 'Caso docente ficticio de farmacología: Lucas, su familia y el equipo son inventados. La evidencia y las dosis llevan su fuente.', 'erc': 'Caso docente ficticio de farmacología: Mora, su familia, el equipo y los valores de laboratorio son inventados. La evidencia y las dosis llevan su fuente.', 'vif': 'Caso docente de farmacología basado en un caso clínico real, con sus datos cambiados: Ramón, su tutora, el equipo y los valores de cada partida son inventados. La evidencia y las dosis llevan su fuente.', 'crf': 'Caso docente de farmacología basado en dos consultas clínicas reales, con sus datos cambiados: los gatos, su tutora, el equipo y los valores de cada partida son inventados. La evidencia y las dosis llevan su fuente.', 'asma': 'Caso docente ficticio de farmacología: Canela, su familia, el equipo y los valores de laboratorio son inventados. La evidencia y las dosis llevan su fuente.'}
 for j in JF:
     if j['id'] == 'mapocho':
         g = rd(P(JUEGO['mapocho'], 'final', 'index.html')).replace('href="docente.html"', 'href="../docente.html"')
@@ -66,6 +68,10 @@ for j in JF:
               .replace('<div class="tools">', VOLVER, 1))
         g = g.replace('<div id="gate" hidden></div>', '')
         g = g.replace('<dialog id="dlg">', '<div id="gate" hidden></div>\n<script type="module">\n' + cuentas + '\n</script>\n<dialog id="dlg">', 1)
+    # El editor de personaje ampliado queda apagado en lo publicado hasta el sí del profesor (cambiar a True para publicarlo).
+    if not EDITOR2_FINAL: g = g.replace('/*EDITOR2*/true', '/*EDITOR2*/false')
+    # El ABCDE de las urgencias queda apagado en lo publicado hasta el sí del profesor (cambiar a True para publicarlo).
+    if not ABCDE_FINAL: g = g.replace('/*ABCDE*/true', '/*ABCDE*/false')
     wr(P('final', j['ruta'], 'index.html'), g)
 wr(P('final', 'docente.html'), docF.replace('/*DEMO*/', ''))
 print('ok', [j['titulo'] for j in J])

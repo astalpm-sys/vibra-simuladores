@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Árbol VIBRA: Asma felina</title>
+<meta name="claude:search" content="Diseño del árbol de decisiones de un simulador educativo de farmacología veterinaria basado en un caso docente ficticio: Canela, una gata con asma felina, en una casa con humo de cigarro, leña y un niño con asma. Muestra las fases, las decisiones, lo que el jugador puede averiguar del paciente, los sucesos, los finales y la distribución de partidas simuladas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#121820,#eef1f4);--mute:light-dark(#566170,#9ba5b3);--line:light-dark(#dde2e8,#2a323d);--card:light-dark(#f4f6f8,#18202a);--river:#12384f;--acc:#c2571f;--ok:#3f8f4f;--warn:#b7791f;--bad:#b83a2b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--river);color:#f2f5f7}
+.hero h1{font:800 clamp(32px,5vw,52px)/1.05 Archivo,sans-serif;margin:0 0 10px}
+.hero p{max-width:68ch;margin:0 0 6px;font-size:17px}
+.hero .sm{color:#b9c9d6;font-size:14px}
+.nums{display:flex;flex-wrap:wrap;gap:18px 40px;margin:22px 0 18px}
+.nums b{display:block;font:800 clamp(30px,4vw,44px)/1 Archivo,sans-serif;color:#ffb07a}
+.nums span{font-size:14px;color:#c9d6e0}
+.dist{display:grid;gap:6px;max-width:760px}
+.dr{display:grid;grid-template-columns:11em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.dr i{display:block;height:14px;border-radius:3px}
+.dr em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+nav.scroll{display:flex;gap:18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{color:var(--ink);font-weight:600;text-decoration:none}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+h2{font:800 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;margin:0 0 12px}
+h3{font:800 18px/1.2 Archivo,sans-serif;margin:0 0 6px}
+.mute{color:var(--mute)}.sm{font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border-radius:12px;padding:14px 16px}
+.inds{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border-radius:20px;padding:4px 12px;font-size:14px}
+.fase{border-top:3px solid var(--ink);padding-top:14px;margin-top:28px}
+.fase>h3{font-size:22px}
+.real{background:light-dark(#eef3f7,#16222c);border-left:4px solid var(--river);border-radius:8px;padding:10px 14px;margin:10px 0}
+.real .d{font-weight:800;font-size:14px;color:var(--mute)}
+.node{background:var(--card);border-radius:12px;padding:14px 16px;margin:12px 0}
+.node .hd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.vista{font-size:13px;padding:2px 10px;border-radius:12px;background:var(--ink);color:var(--bg)}
+.hip{font-size:13px;padding:2px 10px;border-radius:12px;background:var(--warn);color:#fff}
+.lines{margin:8px 0;padding-left:0;list-style:none}
+.lines li{margin:3px 0}.lines .w{font-weight:600}
+.cond{color:var(--mute);font-size:13px}
+.opts{display:grid;gap:6px;margin-top:8px}.opt.nv{border-left:3px solid #7d5bc7}.nvt{font-size:12px;font-weight:700;color:#7d5bc7;background:color-mix(in srgb,#7d5bc7 12%,transparent);border-radius:10px;padding:1px 8px;margin-right:4px}
+.opt{display:grid;grid-template-columns:2em minmax(0,1fr);gap:6px;border-top:1px solid var(--line);padding-top:6px}
+.opt b{color:var(--acc)}
+.fx{font-size:14px;color:var(--mute)}
+.ev{border:2px dashed var(--acc);border-radius:12px;padding:10px 14px;margin:10px 0 10px 24px}
+.ev h4{margin:0 0 4px;font-size:15px;color:var(--acc)}
+.end{display:grid;grid-template-columns:minmax(0,1fr) 5em;gap:12px;border-top:1px solid var(--line);padding:12px 0}
+.end h3 span{font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px;color:#fff;margin-left:8px;vertical-align:middle}
+.pct{font:800 22px Archivo,sans-serif;text-align:right}
+.src{color:var(--acc);font-size:12px}
+.srcs li{margin-bottom:4px}.srcs a{color:var(--ink)}
+.play{background:var(--card);border-radius:14px;padding:16px 18px}
+.play .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.play .bar i{display:block;height:100%;background:var(--river)}
+.pinds{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px;font-size:13px}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pch{display:grid;gap:8px;margin-top:10px}
+.pch button{background:var(--bg);color:var(--ink);border:2px solid var(--ink);text-align:left;padding:10px 14px;font-weight:600}
+.pch button:hover{background:var(--ink);color:var(--bg)}
+.go{background:var(--acc);color:#fff;border:0;padding:10px 18px;font-weight:800}
+.diag{overflow:auto;border:1px solid var(--line);border-radius:12px;background:light-dark(#fbfcfd,#121922);height:min(78vh,720px);touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.diag svg{display:block}
+.zbar{display:flex;gap:8px;margin:8px 0}.zbar button{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:6px 16px;font-weight:800;font-size:18px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:14px}.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}.leg i.dia{background:var(--acc);transform:rotate(45deg);border-radius:2px}
+.etapas{border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;margin-bottom:12px;background:var(--card)}
+.etop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;margin-bottom:10px}.etop span{color:var(--mute)}
+.metro{display:flex;align-items:center;padding:4px 2px}
+.est{position:relative;flex:1;display:flex;align-items:center;min-width:0}.est:last-child{flex:0 0 auto}
+.est .dot{position:relative;z-index:1;flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--c);box-sizing:border-box}
+.est.comb .dot{width:16px;height:16px;border-width:4px}
+.est .tramo{flex:1;height:5px;background:linear-gradient(90deg,var(--c),var(--c2));opacity:.35;margin:0 -1px}
+.est.ok .dot{background:var(--c)}.est.ok .tramo{opacity:1}
+.est.now .dot{width:20px;height:20px;border-width:4px;background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 35%,transparent)}
+.mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-top:8px}.mleg i{display:inline-block;width:14px;height:5px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.ahora{font-size:13px;margin-top:6px}
+.etop .pct{color:var(--ink);font-size:16px}
+.todo li{margin-bottom:8px}
+table.mt{border-collapse:collapse;width:100%;font-size:15px}.mt th,.mt td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}.mt th{font-weight:800}.mt td:nth-child(3),.mt td:nth-child(4){white-space:nowrap}
+@media(max-width:820px){.grid3{grid-template-columns:minmax(0,1fr)}.pinds{grid-template-columns:repeat(3,minmax(0,1fr))}.dr{grid-template-columns:8em minmax(0,1fr) 3.5em}.ev{margin-left:8px}}
+.h1s{font:600 18px/1.3 Lexend,sans-serif;margin:4px 0 10px;opacity:.85}</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<h1>Árbol de VIBRA: Asma felina</h1><p class="h1s">Un año en la vida de Canela</p>
+<p id="lead"></p>
+<p class="sm"><b style="background:#5a7a3a;color:#fff;border-radius:6px;padding:2px 8px">Caso docente ficticio</b> 25-12-2026. Canela, Rodrigo, Benja y el equipo son inventados. Los recuadros de evidencia y las dosis llevan su fuente (capítulo 22 del libro, Manual Veterinario MSD, Venema y Patterson 2010, guía CAPC, OMS y otras); los diálogos, los sucesos y los resultados de cada investigación son inventados. Ningún estudiante aparece en el juego.</p>
+<div class="nums" id="nums"></div>
+<div class="dist" id="dist"></div>
+<p class="sm" style="margin-top:10px">Porcentaje de 20.000 partidas simuladas eligiendo al azar que terminan en cada final.</p>
+</div></header>
+<nav class="scroll"><a href="#esquema">Esquema</a><a href="#probar">Probar</a><a href="#reglas">Cómo funciona</a><a href="#vacios">Lo que no se sabe</a><a href="#arbol">Árbol</a><a href="#finales">Finales</a><a href="#metales">Cifras</a><a href="#fichas">Fichas</a><a href="#revisar">Para revisar</a><a href="#fuentes">Fuentes</a></nav>
+
+<section class="band" id="esquema"><div class="in">
+<h2>Esquema del árbol</h2>
+<p class="mute">Cada columna es una decisión, en orden de fecha. Las ramas son las opciones; las que tienen borde naranjo cambian algo más adelante. Los rombos son sucesos que aparecen solos, y a la derecha están los finales. Usa + y − o pellizca para ampliar, y desliza para recorrerlo.</p>
+<div class="zbar"><button id="zMenos" aria-label="Alejar">−</button><button id="zMas" aria-label="Acercar">+</button><button id="zFit">Ver todo</button></div>
+<div class="diag" id="diag"><div id="diagIn"></div></div>
+<div class="leg"><span><i style="background:var(--river)"></i>Decisión</span><span><i style="background:#fff;border:2px solid var(--acc)"></i>Opción que cambia algo después</span><span><i class="dia"></i>Suceso</span><span><i style="background:#efe9fb;border:2px solid #7d5bc7"></i>Opciones según el cargo</span><span><i style="background:var(--ok)"></i>Final feliz</span><span><i style="background:var(--warn)"></i>Abierto</span><span><i style="background:var(--bad)"></i>Triste</span><span><i style="background:#6b1f16"></i>Colapso</span></div>
+</div></section>
+
+<section class="band" id="probar"><div class="in">
+<h2>Recorre el árbol en texto</h2>
+<p class="mute">Sin dibujos todavía: sirve para revisar el guion y ver adónde lleva cada camino.</p>
+<div class="play" id="play"></div>
+</div></section>
+
+<section class="band" id="reglas"><div class="in">
+<h2>Cómo funciona</h2>
+<div class="grid3">
+<div class="card"><h3>Siete indicadores</h3><p id="indN"> Parten en un valor y suben o bajan con cada decisión y cada suceso.</p><div class="inds" id="inds"></div></div>
+<div class="card"><h3>Lo que el equipo no sabe se averigua</h3><p>Hay cosas de Canela que el equipo no sabe al empezar. En cada partida el juego sortea en secreto qué era verdad. Investigar cuesta una decisión pero muestra el resultado; actuar sin investigar puede salir bien o mal según lo que era verdad.</p></div>
+<div class="card"><h3>Tres vistas</h3><p id="vistas"></p></div>
+</div>
+<div class="grid3" style="margin-top:16px">
+<div class="card"><h3>Colapso</h3><p>Después de cada decisión, si dos indicadores quedan en 20 o menos, la partida termina antes: la situación se escapa de las manos.</p></div>
+<div class="card"><h3>Repetir</h3><p>El estudiante puede jugar las veces que quiera. Cada partida queda guardada con su camino y su final para el panel docente, sin nota.</p></div>
+<div class="card"><h3>Fichas y datos reales</h3><p>Algunas opciones abren una ficha con datos reales verificados y su fuente, o el resultado de una investigación.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="vacios"><div class="in">
+<h2>Lo que no se sabe de Canela</h2>
+<p class="mute">Cada uno es algo de Canela o de su casa que el equipo no sabe al empezar. El juego sortea en cada partida cuál de los resultados es verdad. Abajo, qué decisiones lo investigan.</p>
+<div id="vacG"></div>
+</div></section>
+
+<section class="band" id="arbol"><div class="in">
+<h2>El árbol, fase por fase</h2>
+<div id="tree"></div>
+</div></section>
+
+<section class="band" id="finales"><div class="in">
+<h2 id="endsH">Los finales</h2>
+<p class="mute">Se revisan en este orden: gana el primero cuya condición se cumple.</p>
+<div id="ends"></div>
+</div></section>
+
+<section class="band" id="metales"><div class="in">
+<h2>Las cifras del caso</h2>
+<p class="mute">Todas vienen del enunciado docente. El caso es ficticio.</p>
+<div class="scroll"><table class="stack mt"><thead><tr><th>Qué</th><th>Cifra</th><th>Fecha</th><th>Quién informa</th></tr></thead><tbody id="metT"></tbody></table></div>
+
+</div></section>
+
+<section class="band" id="fichas"><div class="in">
+<h2>Fichas técnicas</h2>
+<div class="grid3" id="fichasG"></div>
+</div></section>
+
+<section class="band" id="revisar"><div class="in">
+<h2>Para que revises</h2>
+<ol class="todo" id="todo"></ol>
+</div></section>
+
+<section class="band" id="fuentes"><div class="in">
+<h2>Fuentes</h2>
+<ol class="srcs" id="srcs"></ol>
+<p class="mute sm">Leídas el 24 de diciembre de 2026.</p>
+</div></section>
+
+<script>
+/* VIBRA: Asma felina — guion y árbol de decisiones, propuesta 1
+   Caso docente ficticio: Canela, una gata de 5 años, llega a la urgencia una noche de mayo respirando con la boca abierta.
+   Historia de un año: la crisis, el diagnóstico, la mantención con corticoide, la casa (humo, leña y polvo) donde también vive
+   Benja, un niño con asma, la reducción del corticoide y las recaídas, en las que el jugador revisa la receta de un colega.
+   En cada partida el juego sortea la causa real de la tos (asma, parásito pulmonar o bronquitis con Mycoplasma),
+   si Canela tiene una cardiopatía oculta o una diabetes oculta, si acepta el inhalador y cómo está el asma de Benja.
+   Solo es real lo que va en los recuadros «Evidencia» y en las fichas, siempre con su fuente (SRC).
+   Canela, su familia, el equipo, los diálogos, los sucesos y los valores de laboratorio de cada partida son inventados.
+   Dosis: solo las que están escritas en las fuentes leídas. */
+
+const CASO = { id: 'asma', titulo: 'VIBRA: Asma felina', periodo: 'un año en la vida de Canela, una gata con tos (caso docente)', ficticio: true };
+
+const IND = [
+  { k: 'ani', n: 'Salud de Canela', d: 'Cómo respira Canela, si tiene crisis, si come y si los fármacos le hacen daño.', up: 'Oxígeno y broncodilatador en la crisis, corticoide como base, tratar la causa real, controles.', dn: 'Un broncodilatador solo, cortar el corticoide de golpe, terbutalina con el corazón enfermo, un parásito sin tratar.' },
+  { k: 'per', n: 'Bienestar de Canela', d: 'Cuánto estrés, ahogo y manipulación vive Canela en la casa y en la clínica.', up: 'Manejo suave, oxígeno sin sujetarla, enseñar el inhalador de a poco, menos visitas innecesarias.', dn: 'Sujetarla a la fuerza con ahogo, exámenes con la gata inestable, forzar la mascarilla.' },
+  { k: 'eco', n: 'Uso racional de fármacos', d: 'Si cada fármaco tiene indicación, dosis, vía y duración correctas para Canela. Es el color del mapa.', up: 'Corticoide de base y broncodilatador solo de rescate, dosis por kilo, reducir de a poco, antibiótico solo con cultivo positivo.', dn: 'Salbutamol para todo, antibióticos sin indicación, interacciones sin revisar, ciproheptadina como si fuera la base, el inhalador de un niño.' },
+  { k: 'con', n: 'Confianza de Rodrigo', d: 'Cuánto confía Rodrigo en el equipo y cuánto cuenta de lo que pasa en la casa.', up: 'Explicar qué es el asma, un plan escrito, enseñarle el inhalador, no culparlo por fumar.', dn: 'Retarlo, recetas confusas, cambiar el plan sin explicar, cobrar sin avisar.' },
+  { k: 'sab', n: 'Información clínica', d: 'Cuánto sabe el equipo de verdad: la causa de la tos, el corazón de Canela, su glucosa, si acepta el inhalador.', up: 'Radiografía cuando está estable, Baermann, lavado broncoalveolar, ecocardiograma, glucosa antes de un corticoide largo.', dn: 'Tratar sin estudiar, exámenes con la gata ahogada, adivinar.' },
+  { k: 'coo', n: 'Trabajo en equipo', d: 'Qué tan bien se coordinan la urgencia, la consulta, el laboratorio, el colega de turno y Rodrigo.', up: 'Revisar la receta con el colega, un plan escrito, un responsable, controles agendados.', dn: 'Cada uno receta por su cuenta, nadie revisa interacciones, resultados que nadie mira.' },
+  { k: 'agr', n: 'Aire de la casa', d: 'Cuánto humo, polvo y partículas respiran Canela y Benja en la casa. Es el indicador Una Salud del juego.', up: 'Fumar fuera de la casa o dejarlo, arena sin polvo ni perfume, mejorar la estufa, ventilar.', dn: 'Cigarro dentro, estufa que humea, arena perfumada con polvo, aromatizantes.' }
+];
+const IND_REGLA = 'Cada indicador va de 0 a 100. Cambian con cada decisión y con la presión del caso. No hay puntaje: los indicadores deciden cómo termina tu partida. Si dos o más de salud de Canela, bienestar, confianza, información clínica, trabajo en equipo o aire de la casa caen a 20 o menos, la situación se escapa de las manos.';
+
+const GLOSARIO = [
+  ['Asma felina', 'Bronquitis alérgica del gato', 'Inflamación crónica de los bronquios, sobre todo con eosinófilos, que los estrecha y los vuelve reactivos. Da tos, sibilancias y crisis de ahogo. Los signos pueden desaparecer aunque la inflamación siga.'],
+  ['β2', 'Receptor beta 2 adrenérgico', 'Receptor del músculo de los bronquios. Al estimularlo, el músculo se relaja y el bronquio se abre. La terbutalina y el salbutamol son agonistas β2.'],
+  ['Salbutamol', 'Albuterol', 'Broncodilatador agonista β2 de acción corta. En el gato se usa inhalado y solo para las crisis. Es el mismo fármaco de muchos inhaladores de personas.'],
+  ['Terbutalina', 'Agonista β2', 'Broncodilatador que se puede inyectar bajo la piel en una crisis. Se evita en gatos con cardiomiopatía hipertrófica o glaucoma.'],
+  ['Fluticasona', 'Corticoide inhalado', 'Corticoide que se da con un inhalador, una cámara espaciadora y una mascarilla. Llega directo a los bronquios, con menos efecto en el resto del cuerpo.'],
+  ['Cámara espaciadora', 'Aerocámara', 'Tubo que se pone entre el inhalador y la mascarilla. El inhalador se descarga dentro y el gato respira el fármaco de 7 a 10 veces. Hay cámaras diseñadas para gatos.'],
+  ['BAL', 'Lavado broncoalveolar', 'Se lava una parte del pulmón con suero estéril y se recupera el líquido para ver qué células hay y cultivarlo. En el asma suelen predominar los eosinófilos.'],
+  ['Baermann', 'Técnica de Baermann', 'Examen de heces frescas para buscar larvas de parásitos pulmonares, como Aelurostrongylus abstrusus.'],
+  ['A. abstrusus', 'Aelurostrongylus abstrusus', 'Parásito pulmonar del gato. El gato se infecta al comer caracoles, babosas o animales que los comieron, como lagartijas, pájaros o roedores. Puede imitar el asma.'],
+  ['Mycoplasma', 'Mycoplasma felis y otros micoplasmas', 'Bacterias sin pared celular. No se encuentran en gatos sanos, así que un cultivo positivo de la vía aérea indica tratarlo, por ejemplo con doxiciclina.'],
+  ['CMH', 'Cardiomiopatía hipertrófica', 'Engrosamiento del músculo del corazón, la cardiopatía más común del gato. Puede no dar signos hasta que se descompensa.'],
+  ['ICC', 'Insuficiencia cardíaca congestiva', 'El corazón no alcanza a mover la sangre y se acumula líquido, por ejemplo en los pulmones.'],
+  ['Eje HHS', 'Eje hipotálamo-hipófisis-suprarrenal', 'El sistema que regula el cortisol propio. Un corticoide largo lo frena, y por eso no se corta de golpe.'],
+  ['MP2,5', 'Material particulado fino', 'Partículas de 2,5 micrómetros o menos, como las del humo de leña o de cigarro, que llegan hasta el fondo del pulmón.'],
+  ['Eosinófilos', 'Glóbulos blancos eosinófilos', 'Células de la inflamación alérgica y parasitaria. En la vía aérea del gato con asma suelen estar altos, pero un gato sano puede tener bastantes.'],
+  ['OMS', 'Organización Mundial de la Salud', 'Agencia de salud de las Naciones Unidas. En 2024 publicó un resumen sobre tabaco y asma.'],
+  ['TENS', 'Técnico/a en enfermería de nivel superior', 'En una clínica veterinaria, técnico/a que apoya la hospitalización y los procedimientos.'],
+  ['VO', 'Vía oral', 'Por la boca.'],
+  ['SC', 'Subcutánea', 'Inyección bajo la piel.'],
+  ['IV', 'Intravenosa', 'Por la vena.'],
+  ['IM', 'Intramuscular', 'Inyección en el músculo.'],
+  ['c/12 h', 'Cada 12 horas', 'Dos veces al día.'],
+  ['FR', 'Frecuencia respiratoria', 'Cuántas veces respira por minuto.'],
+  ['CC', 'Condición corporal', 'Escala de 1 a 9: 5 es ideal.']
+];
+
+const START = { ani: 50, per: 50, eco: 55, con: 58, sab: 20, coo: 45, agr: 38 };
+
+const SRC = {
+  libro22: { t: 'Torres Arévalo Á. S. Capítulo 22: Farmacoterapéutica del sistema respiratorio. Libro de farmacología veterinaria del curso, 2027 (en preparación)', u: '' },
+  msddow: { t: 'Dowling P. M. Systemic treatment of inflammatory airway disease in animals. Manual Veterinario MSD, 2022 (modificado en septiembre de 2024)', u: 'https://www.msdvetmanual.com/pharmacology/systemic-pharmacotherapeutics-of-the-respiratory-system/systemic-treatment-of-inflammatory-airway-disease-in-animals' },
+  msdasma: { t: 'Tonozzi C. C. Feline bronchial asthma (allergic bronchitis). Manual Veterinario MSD, 2022 (modificado en septiembre de 2024)', u: 'https://www.msdvetmanual.com/respiratory-system/respiratory-diseases-of-small-animals/feline-bronchial-asthma' },
+  leefowler: { t: 'Lee-Fowler T. Asthma in cats: acute and long-term management guidelines. Today\u2019s Veterinary Practice, mayo-junio de 2018 (actualizado en agosto de 2022)', u: 'https://todaysveterinarypractice.com/respiratory-medicine/the-asthmatic-cat-management-guidelines/' },
+  venema: { t: 'Venema C. M., Patterson C. C., 2010. Feline asthma: what\u2019s new and where might clinical practice be heading? J Feline Med Surg 12(9):681-692. doi:10.1016/j.jfms.2010.07.012', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11148999/' },
+  vaneeden: { t: 'van Eeden M. E., Vientós-Plotts A. I., Cohn L. A., Reinero C. R., 2020. Serum allergen-specific IgE reactivity: is there an association with clinical severity and airway eosinophilia in asthmatic cats? J Feline Med Surg 22(12):1129-1136. doi:10.1177/1098612X20907178', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10814376' },
+  verschoor: { t: 'Verschoor-Kirss M. y col., 2021. Treatment of naturally occurring asthma with inhaled fluticasone or oral prednisolone: a randomized pilot trial. Can J Vet Res 85(1):61-67 (resumido en el capítulo 22)', u: '' },
+  msdpulm: { t: 'Tonozzi C. C. Lungworm infection in small animals (nematodos pulmonares). Manual Veterinario MSD, 2022 (modificado en septiembre de 2024)', u: 'https://www.msdvetmanual.com/es/aparato-respiratorio/enfermedades-respiratorias-de-pequeños-animales/nematodos-pulmonares-en-pequeños-animales' },
+  capcael: { t: 'Companion Animal Parasite Council (CAPC). Aelurostrongylus abstrusus: guía (actualizada en julio de 2018)', u: 'https://capcvet.org/guidelines/aelurostrongylus-abstrusus/' },
+  barrios: { t: 'Barrios N. y col., 2021. A molecular survey on neglected Gurltia paralysans and Aelurostrongylus abstrusus infections in domestic cats (Felis catus) from southern Chile. Pathogens 10(9):1195. doi:10.3390/pathogens10091195', u: 'https://mdpi.com/2076-0817/10/9/1195' },
+  iscaid: { t: 'Lappin M. R. y col., 2017. Antimicrobial use guidelines for treatment of respiratory tract disease in dogs and cats: Antimicrobial Guidelines Working Group of the ISCAID. J Vet Intern Med 31(2):279-294. doi:10.1111/jvim.14627', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5354050' },
+  who2024: { t: 'Organización Mundial de la Salud, 30 de julio de 2024. WHO publishes new tobacco and asthma knowledge summary', u: 'https://www.who.int/news/item/30-07-2024-who-publishes-new-tobacco-and-asthma-knowledge-summary' },
+  lin2018: { t: 'Lin C. H. y col., 2018. Association between indoor air pollution and respiratory disease in companion dogs and cats. J Vet Intern Med 32(3):1259-1267. doi:10.1111/jvim.15143', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5980393' },
+  barria2016: { t: 'Barría R. M., Calvo M., Pino P., 2016. Contaminación intradomiciliaria por material particulado fino (MP2,5) en hogares de recién nacidos. Rev Chil Pediatr 87(5):343-350', u: 'https://revistaschilenas.uchile.cl/handle/2250/170438' },
+  libro32: { t: 'Torres Arévalo Á. S. Capítulo 32: Antiinflamatorios no esteroidales y glucocorticoides. Libro de farmacología veterinaria del curso, 2027 (en preparación)', u: '' },
+  caso: { t: 'Caso docente ficticio de VIBRA: Canela, su familia, el equipo y los valores de laboratorio de cada partida son inventados', u: '' }
+};
+
+/* Recuadros «Evidencia»: solo lo que dicen las fuentes leídas */
+const REAL = {
+  rCrisis: { date: 'Lee-Fowler 2018, Manual MSD y capítulo 22', x: 'En la crisis, el gato se estabiliza con oxígeno y una sedación suave, y se le pone una vía venosa si se puede. Se trata la broncoconstricción con un broncodilatador de rescate: terbutalina 0,01 mg/kg SC, IM o IV, que suele actuar en unos 15 minutos por vía SC o IM, o salbutamol inhalado. El corticoide de acción rápida va enseguida: fosfato sódico de dexametasona 1 a 2 mg/kg IV, o succinato sódico de prednisolona 5 a 10 mg/kg IV. Dificultad para espirar, sibilancias y empuje abdominal apoyan el diagnóstico de asma.', s: ['leefowler', 'msddow', 'libro22'], fx: {} },
+  rOxigeno: { date: 'Lee-Fowler 2018', x: 'El oxígeno a flujo libre, de 2 a 3 L/min frente a la nariz, da cerca de 25 a 40 % de oxígeno inspirado. Una mascarilla suelta se prefiere a una ajustada, por la reinhalación de CO2. En la jaula de oxígeno se busca 40 a 50 %, vigilando la temperatura y la humedad.', s: ['leefowler'], fx: {} },
+  rBase: { date: 'Manual MSD y capítulo 22', x: 'La base del tratamiento del asma felina son los corticoides, orales (prednisolona, dexametasona) o inhalados (fluticasona, budesonida). Los broncodilatadores como el salbutamol y la terbutalina son un complemento y nunca el tratamiento único, porque alivian la obstrucción pero no tratan la inflamación. En el gato se prefiere la prednisolona a la prednisona, porque la prednisona se absorbe mal por vía oral.', s: ['msdasma', 'msddow', 'libro22'], fx: {} },
+  rPred: { date: 'Venema y Patterson 2010 y Manual MSD', x: 'Una pauta descrita: prednisolona 1 a 2 mg/kg VO cada 12 horas por 5 a 7 días y, si el gato mejora, reducir de a poco en 2 a 3 meses. Los signos suelen desaparecer aunque la inflamación de la vía aérea siga, así que la dosis se reduce con mucho cuidado. Si el gato no acepta medicación oral, el Manual MSD da como alternativa el acetato de metilprednisolona, 20 mg IM cada 3 semanas.', s: ['venema', 'msddow'], fx: {} },
+  rInhalado: { date: 'Venema y Patterson 2010 y capítulo 22', x: 'La fluticasona inhalada se da con un inhalador de dosis medida, una cámara espaciadora y una mascarilla facial, sosteniendo la mascarilla por 7 a 10 respiraciones. En modelos experimentales, 44, 110 y 220 µg cada 12 horas fueron igual de eficaces. Como tarda en llegar a su efecto máximo, en el asma moderada se da además prednisolona oral los primeros 10 a 14 días. Algunos gatos necesitan entrenamiento y otros no toleran el dispositivo (Lee-Fowler 2018).', s: ['venema', 'libro22', 'leefowler'], fx: {} },
+  rEnsayo: { date: 'Verschoor-Kirss 2021, en el capítulo 22', x: 'En un ensayo piloto de 9 gatos con asma natural, la fluticasona inhalada (110 µg cada 12 horas, con prednisolona solo la primera semana) y la prednisolona oral dejaron a los gatos clínicamente normales y bajaron los eosinófilos del lavado de una mediana de 51 % a 9 %. Pero cuatro gatos siguieron con eosinófilos altos aunque no tenían signos.', s: ['verschoor', 'libro22'], fx: {} },
+  rSalbu: { date: 'Lee-Fowler 2018 y Venema y Patterson 2010', x: 'El salbutamol habitual es racémico: una mezcla de dos formas. La forma S, que se creía inactiva, aumentó la inflamación y la reactividad de la vía aérea en un modelo experimental. Por eso el salbutamol inhalado se limita a las crisis, y se advierte al tutor que no lo use de más. Venema lo acepta a demanda en gatos con signos menos de dos veces por semana. Sus efectos adversos son taquicardia, temblores e hipopotasemia, con precaución en cardiopatía, diabetes, hipertiroidismo e hipertensión.', s: ['leefowler', 'venema'], fx: {} },
+  rTerbuCor: { date: 'Manual MSD', x: 'La terbutalina se evita en los gatos con cardiomiopatía hipertrófica o glaucoma, porque estimular los receptores β2 los perjudica. En casa se puede enseñar a dar 0,01 mg/kg SC en una crisis; un efecto positivo es una frecuencia cardíaca cercana a 240 por minuto con una baja de 50 % en la frecuencia respiratoria. Por vía oral, 0,625 mg por gato cada 12 horas (un cuarto de comprimido de 2,5 mg).', s: ['msddow'], fx: {} },
+  rDiag: { date: 'Venema y Patterson 2010 y van Eeden 2020', x: 'No hay una prueba de oro para el asma felina: se juntan el examen, la radiografía de tórax y el lavado broncoalveolar. La radiografía es inespecífica y puede salir normal. En el lavado predominan los eosinófilos, pero un gato sano puede tener hasta 25 % de eosinófilos, y los parásitos pulmonares también los suben. En un estudio, la eosinofilia en sangre no apareció en ninguno de 15 gatos con asma que tenían hemograma.', s: ['venema', 'vaneeden'], fx: {} },
+  rParasito: { date: 'CAPC, Manual MSD y Barrios 2021', x: 'Aelurostrongylus abstrusus puede imitar el asma: tos crónica, dificultad para respirar y sibilancias, aunque muchas veces no da signos. El gato se infecta al comer caracoles o babosas, o animales que los comieron, como lagartijas, pájaros y roedores, y es más común en gatos que cazan. Se diagnostica buscando larvas en heces frescas con Baermann. En el sur de Chile se encontró por PCR en sangre en 34 de 171 gatos sanos (19,9 %), con 32,4 % en Temuco.', s: ['capcael', 'msdpulm', 'barrios'], fx: {} },
+  rFbz: { date: 'CAPC y Manual MSD', x: 'Para Aelurostrongylus, la CAPC cita fenbendazol 50 mg/kg VO cada 24 horas por 3 días, o por 14 días junto a prednisolona, y la combinación tópica de imidacloprid 10 % con moxidectina 1 %, con recuperación clínica en 11 de 12 gatos a las 2 semanas. En un estudio se dio prednisolona 0,5 mg/kg VO cada 24 horas por 10 días por la inflamación de los nematodos que mueren. El Manual MSD da además selamectina 6 mg/kg tópica una vez. Prevenir que cace reduce el riesgo.', s: ['capcael', 'msdpulm'], fx: {} },
+  rMyco: { date: 'Manual MSD e ISCAID 2017', x: 'Los antibióticos se indican en el gato con bronquitis cuando el cultivo de la vía aérea muestra una infección bacteriana real o un Mycoplasma positivo, porque Mycoplasma no se encuentra en gatos sanos. Sirven la doxiciclina, la azitromicina y las fluoroquinolonas. La guía ISCAID da doxiciclina 5 mg/kg VO cada 12 horas o 10 mg/kg cada 24 horas, y en la bronquitis bacteriana seguir hasta una semana después de que desaparezcan los signos. El enrofloxacino no debe pasar de 5 mg/kg al día en el gato.', s: ['msddow', 'iscaid', 'libro22'], fx: {} },
+  rEfectos: { date: 'Venema y Patterson 2010 y Lee-Fowler 2018', x: 'Los corticoides sistémicos pueden dar sed y orina abundantes, más apetito, obesidad e infecciones, y empeoran una diabetes o una insuficiencia cardíaca congestiva que ya existían. En el gato con diabetes se prefiere el corticoide inhalado. La budesonida inhalada a 400 µg cada 12 horas frenó el eje HHS en algunos gatos sin signos clínicos.', s: ['venema', 'leefowler'], fx: {} },
+  rOtros: { date: 'Venema y Patterson 2010 y capítulo 22', x: 'La ciproheptadina (2 a 8 mg por gato VO cada 12 horas) no fue distinta del placebo en las medidas de inflamación y de función de la vía aérea, y abre el apetito. La ciclosporina y la inmunoterapia con alérgenos se han estudiado sobre todo en modelos experimentales. Un antitusivo no trata la causa: un gato que tose por asma necesita tratar la inflamación, no solo calmar la tos.', s: ['venema', 'libro22'], fx: {} },
+  rTeo: { date: 'Manual MSD', x: 'Teofilina en el gato: 3 mg/kg VO cada 12 horas, o 25 mg/kg al día en la forma de liberación prolongada. Tiene un margen estrecho: puede dar arritmias, excitación, temblores y convulsiones. El enrofloxacino, el marbofloxacino, la eritromicina y la cimetidina suben sus niveles, y los comprimidos pueden quedar atrapados en las bolas de pelo y seguir absorbiéndose.', s: ['msddow'], fx: {} },
+  rAmbiente: { date: 'Manual MSD, Lin 2018 y van Eeden 2020', x: 'En el asma felina conviene evitar los irritantes del aire: humo de cigarro, perfumes, polen, hongos y polvo. En un estudio en Taiwán, un MP2,5 de la casa sobre 35 µg/m³ se asoció a enfermedad respiratoria en gatos (OR 4,13), aunque fue pequeño y no prueba causa; el humo de tabaco fue más común en los gatos enfermos, sin diferencia significativa. Contra los ácaros del polvo se proponen fundas impermeables, lavar con agua caliente cada semana y aspiradora con filtro HEPA.', s: ['msdasma', 'lin2018', 'vaneeden'], fx: {} },
+  rUnaSalud: { date: 'OMS 2024 y Barría 2016', x: 'Según la OMS, los niños expuestos al humo de tabaco de otros tienen más riesgo de desarrollar asma, y el humo de segunda mano aumenta las crisis y complica el manejo del asma. En hogares del sur de Chile con recién nacidos, el uso de leña fue casi universal y el MP2,5 dentro de la casa tuvo medianas de 98 a 141 µg/m³ según la estufa, frente a 59 µg/m³ en casas sin calefacción. Lo que limpia el aire de la casa ayuda a Benja y a Canela a la vez.', s: ['who2024', 'barria2016'], fx: {} }
+};
+
+/* Lo que el equipo no sabe: el juego sortea en cada partida qué era verdad */
+const VERDADES = {
+  causa: { n: 'Qué causa la tos de Canela', vacio: 'Tos seca, crisis de ahogo y sibilancias. Así se ven el asma, un parásito pulmonar y una bronquitis con infección. Canela sale al patio y caza lagartijas y pájaros. Nadie la ha estudiado.', op: [['asma', 0.55], ['parasito', 0.25], ['bronquitis', 0.2]] },
+  corazon: { n: 'Cómo está el corazón de Canela', vacio: 'Nadie le ha hecho un ecocardiograma. Una cardiopatía puede no dar signos, y cambia qué broncodilatador sirve.', op: [['normal', 0.75], ['cmh', 0.25]] },
+  diabetes: { n: 'Si Canela tiene una diabetes oculta', vacio: 'Canela tiene buen apetito y nadie le ha medido la glucosa. Un corticoide largo empeora una diabetes que ya existía.', op: [['no', 0.8], ['oculta', 0.2]] },
+  inhalador: { n: 'Si Canela acepta el inhalador', vacio: 'Nadie ha probado si Canela tolera una mascarilla y una cámara espaciadora. Algunos gatos no la aceptan.', op: [['tolera', 0.6], ['no', 0.4]] },
+  benja: { n: 'Cómo está el asma de Benja', vacio: 'Benja, el hijo de Rodrigo, tiene asma y usa un inhalador. Nadie del equipo ha preguntado cómo está.', op: [['controlada', 0.5], ['mal', 0.5]] }
+};
+const NOMBRE_CAUSA = { asma: 'asma felina', parasito: 'Aelurostrongylus abstrusus', bronquitis: 'bronquitis con Mycoplasma' };
+const RESULTADOS = {
+  causa: {
+    asma: { t: 'Es asma felina', x: 'El lavado broncoalveolar tiene 46 % de eosinófilos y un cultivo negativo, y el Baermann de tres muestras de heces frescas sale negativo. Con la radiografía y los signos, el cuadro es asma felina.', fx: { sab: 10 }, s: ['venema', 'vaneeden'] },
+    parasito: { t: 'Es un parásito pulmonar', x: 'El Baermann de heces frescas muestra larvas de Aelurostrongylus abstrusus, con la cola ondulada y una espina. El lavado tiene eosinófilos altos, igual que en el asma: por eso el lavado solo no los distingue.', fx: { sab: 10 }, s: ['capcael', 'msdpulm', 'venema'] },
+    bronquitis: { t: 'Es una bronquitis con Mycoplasma', x: 'El lavado broncoalveolar tiene sobre todo neutrófilos y el cultivo crece Mycoplasma. El Baermann sale negativo. Es una bronquitis con infección por Mycoplasma, que se trata con antibiótico.', fx: { sab: 10 }, s: ['msddow', 'leefowler'] }
+  },
+  corazon: {
+    normal: { t: 'El corazón de Canela está sano', x: 'El ecocardiograma muestra paredes y cavidades normales. La terbutalina no tiene una contraindicación cardíaca en Canela.', fx: { sab: 6 }, s: ['msddow'] },
+    cmh: { t: 'Canela tiene cardiomiopatía hipertrófica', x: 'El ecocardiograma muestra el ventrículo izquierdo engrosado, sin líquido en los pulmones por ahora. La terbutalina se evita, y un corticoide largo puede empeorar una insuficiencia cardíaca si llega.', fx: { sab: 7 }, set: ['sabe_cmh'], s: ['msddow', 'venema'] }
+  },
+  diabetes: {
+    no: { t: 'La glucosa de Canela está normal', x: 'Glucosa de 112 mg/dL y fructosamina normal. Por ahora, un corticoide oral no choca con una diabetes.', fx: { sab: 5 }, s: ['venema'] },
+    oculta: { t: 'Canela tiene una diabetes que no daba signos', x: 'Glucosa de 268 mg/dL y fructosamina alta, sin cetonas. Un corticoide sistémico largo empeoraría la diabetes: se prefiere el inhalado.', fx: { sab: 7 }, set: ['sabe_dm'], s: ['venema', 'leefowler'] }
+  },
+  inhalador: {
+    tolera: { t: 'Canela acepta el inhalador', x: 'Después de una semana de práctica con la mascarilla y premios, Canela deja que le pongan la mascarilla y respira tranquila dentro de la cámara.', fx: { sab: 4, per: 3 } },
+    no: { t: 'Canela no acepta la mascarilla', x: 'Aunque practican de a poco, Canela se resiste, escupe y se esconde. Con ella, el inhalado no se puede dar bien todos los días.', fx: { sab: 4 } }
+  },
+  benja: {
+    controlada: { t: 'El asma de Benja está controlada', x: 'Rodrigo cuenta que Benja usa su inhalador de vez en cuando y que su control en el consultorio fue bueno. Pero este invierno, con la estufa prendida, tose más de noche.', fx: { con: 3 } },
+    mal: { t: 'A Benja le cuesta controlar su asma', x: 'Rodrigo cuenta que Benja tuvo dos crisis este otoño, una con visita a la urgencia, y que usa el inhalador casi todos los días desde que prendieron la estufa.', fx: { con: 3 } }
+  }
+};
+
+/* Fichas: se abren desde las opciones */
+const FICHAS = {
+  crisis: { t: 'La crisis de Canela', x: 'Canela pesa 4,0 kg. Terbutalina 0,01 mg/kg SC: 0,04 mg, es decir 0,04 mL de una solución de 1 mg/mL, medidos con una jeringa de insulina o diluidos (confirmar la concentración en la etiqueta). Fosfato sódico de dexametasona a 1 mg/kg IV, el extremo bajo de 1 a 2 mg/kg: 4 mg. Antes que todo, oxígeno y poca manipulación.', s: ['libro22', 'msddow', 'leefowler'] },
+  terbu: { t: 'Terbutalina', x: '0,01 mg/kg SC, IM o IV en la crisis (0,04 mg en Canela). Oral: 0,625 mg por gato cada 12 horas. Se evita con cardiomiopatía hipertrófica o glaucoma. Es un complemento: nunca el único tratamiento del asma.', s: ['msddow', 'leefowler', 'libro22'] },
+  salbu: { t: 'Salbutamol inhalado', x: 'Rescate en la crisis, con cámara espaciadora felina y mascarilla. El racémico puede aumentar la inflamación con el uso repetido: se limita a las crisis. No reemplaza al corticoide.', s: ['leefowler', 'venema'] },
+  pred: { t: 'Prednisolona oral', x: '1 a 2 mg/kg VO cada 12 horas por 5 a 7 días: en Canela, 4 a 8 mg cada 12 horas. Luego reducir de a poco en 2 a 3 meses hasta la dosis más baja que la mantenga sin signos. No se corta de golpe: los signos se van antes que la inflamación.', s: ['venema', 'msddow'] },
+  fluti: { t: 'Fluticasona inhalada', x: '44 a 220 µg cada 12 horas con cámara espaciadora felina y mascarilla, 7 a 10 respiraciones. Con prednisolona oral los primeros 10 a 14 días, porque tarda en llegar a su efecto máximo. Hay que entrenar al gato de a poco.', s: ['venema', 'libro22', 'leefowler'] },
+  mpa: { t: 'Acetato de metilprednisolona', x: '20 mg IM cada 3 semanas, como alternativa si el gato no acepta medicación oral. Es un corticoide sistémico de depósito: no se puede retirar si da un efecto adverso.', s: ['msddow', 'libro22'] },
+  fbz: { t: 'Fenbendazol para el parásito pulmonar', x: '50 mg/kg VO cada 24 horas por 3 días (200 mg al día en Canela), o por 14 días junto a prednisolona 0,5 mg/kg (2 mg al día) por 10 días. Alternativas: imidacloprid 10 % con moxidectina 1 % tópica, o selamectina 6 mg/kg tópica. Y evitar que cace.', s: ['capcael', 'msdpulm'] },
+  doxi: { t: 'Doxiciclina para Mycoplasma', x: '5 mg/kg VO cada 12 horas o 10 mg/kg cada 24 horas: en Canela, 20 mg cada 12 horas o 40 mg al día. Con comida o seguida de agua, por el riesgo de esofagitis, y hasta una semana después de que se vayan los signos.', s: ['iscaid', 'msddow'] },
+  cipro: { t: 'Ciproheptadina', x: '2 a 8 mg por gato VO cada 12 horas. En los estudios no fue distinta del placebo, y abre el apetito. No es la base del tratamiento.', s: ['venema', 'libro22'] },
+  bal: { t: 'Lavado broncoalveolar y Baermann', x: 'El lavado muestra qué células hay en la vía aérea y permite cultivar; requiere anestesia y un gato estable. El Baermann busca larvas en heces frescas. El lavado solo no distingue el asma de un parásito pulmonar, porque los dos suben los eosinófilos.', s: ['venema', 'capcael'] },
+  eco: { t: 'Ecocardiograma', x: 'Muestra si el corazón tiene las paredes engrosadas. Si Canela tiene una cardiomiopatía hipertrófica, la terbutalina se evita.', s: ['msddow'] },
+  gluc: { t: 'Glucosa y fructosamina', x: 'Antes de un corticoide sistémico largo conviene saber si el gato tiene diabetes, porque el corticoide la empeora. Con diabetes se prefiere el inhalado.', s: ['venema', 'leefowler'] },
+  ambiente: { t: 'El aire de la casa', x: 'Humo de cigarro, perfumes, polen, hongos y polvo irritan la vía aérea del gato con asma. Un MP2,5 alto en la casa se asoció a enfermedad respiratoria en gatos, y el humo de segunda mano aumenta las crisis de asma de las personas.', s: ['msdasma', 'lin2018', 'who2024'] },
+  receta: { t: 'La receta del Dr. Lagos', x: 'Para Canela (4,0 kg): salbutamol inhalado, el de Benja, 2 puffs cada vez que tosa; enrofloxacino 40 mg al día (10 mg/kg) por 7 días «por si hay infección»; teofilina 3 mg/kg cada 12 horas; butorfanol para la tos; y suspender la prednisolona «porque ya tomó mucho».', s: ['caso'] },
+  teo: { t: 'Teofilina con enrofloxacino', x: 'El enrofloxacino sube los niveles de teofilina, que tiene un margen estrecho y puede dar arritmias, temblores y convulsiones. En el gato, el enrofloxacino no debe pasar de 5 mg/kg al día. Y el antibiótico se indica con un cultivo positivo, no por si acaso.', s: ['msddow', 'libro22'] },
+  inhBenja: { t: 'El inhalador de Benja', x: 'Es el medicamento de un niño, con una aerocámara para personas. El salbutamol solo es de rescate y no trata la inflamación; Canela necesita una cámara y una mascarilla felinas, y su propio inhalador recetado.', s: ['leefowler', 'libro22'] }
+};
+
+/* Exámenes realizados: la ficha clínica que el jugador abre con el botón «Exámenes».
+   Todos los valores son del juego; los rangos y la interpretación vienen de las fuentes citadas. */
+const paso = (st, id) => st.path.some(p => p.node === id);
+const MES = { a0: 'Mayo', a1: 'Mayo', a2: 'Mayo', m0: 'Junio', m1: 'Junio', m2: 'Julio', r0: 'Septiembre', k0: 'Octubre', k1: 'Octubre', s0: 'Noviembre', f0: 'Mayo siguiente' };
+const mesInv = (st, k, def) => { const p = st.path.find(x => x.inv === k); return (p && MES[p.node]) || def; };
+const EXAMENES = [
+  { id: 'xUrg', t: 'Examen de Canela en la urgencia', fecha: 'Mayo · urgencia', origen: 'valores del juego', s: ['leefowler'],
+    si: st => paso(st, 'a1'),
+    filas: st => [['Peso', '4,0', 'kg', ''], ['Condición corporal', '5', 'de 9', '5 es ideal'], ['Frecuencia respiratoria', '64', 'rpm', '', 'hi'], ['Patrón', 'boca abierta, espiración forzada y empuje abdominal', '', '', 'hi'], ['Auscultación', 'sibilancias espiratorias en ambos lados', '', '', 'hi'], ['Frecuencia cardíaca', '210', 'lpm', ''], ['Ritmo', st.ver.corazon === 'cmh' ? 'ritmo de galope suave' : 'regular, sin soplos', '', '', st.ver.corazon === 'cmh' ? 'hi' : ''], ['Temperatura', '38,6', '°C', '38,1–39,2']],
+    concl: () => 'Dificultad para espirar, sibilancias y empuje abdominal: un cuadro compatible con asma, que no descarta un parásito pulmonar ni una bronquitis.' },
+  { id: 'xRx', t: 'Radiografía de tórax', fecha: 'Mayo · ya estable', origen: 'informe del juego', s: ['venema', 'msdpulm'],
+    si: st => has(st, 'rx'),
+    informe: st => st.ver.causa === 'parasito' ? 'Patrón bronquial difuso con algunos nódulos intersticiales pequeños en los lóbulos caudales.\nSin líquido pleural. Silueta cardíaca normal.' : st.ver.causa === 'bronquitis' ? 'Patrón bronquial difuso, con paredes bronquiales engrosadas.\nSin líquido pleural. Silueta cardíaca normal.' : 'Patrón bronquial difuso y pulmones algo hiperinsuflados.\nSin líquido pleural. Silueta cardíaca normal.',
+    concl: () => 'Un patrón bronquial es compatible con asma, pero es inespecífico: no distingue la causa.' },
+  { id: 'xHemo', t: 'Hemograma', fecha: 'Mayo', origen: 'valores del juego', s: ['vaneeden'],
+    si: st => has(st, 'hemo'),
+    filas: st => [['Hematocrito', '36', '%', '30–45'], ['Leucocitos', '11,8', 'mil/µL', '5,5–19,5'], ['Eosinófilos', st.ver.causa === 'parasito' ? '1,9' : '0,6', 'mil/µL', '0–1,5', st.ver.causa === 'parasito' ? 'hi' : ''], ['Neutrófilos', st.ver.causa === 'bronquitis' ? '10,9' : '7,4', 'mil/µL', '2,5–12,5']],
+    concl: st => st.ver.causa === 'parasito' ? 'Eosinofilia leve: puede ser asma o un parásito.' : 'Sin eosinofilia. Un hemograma normal no descarta el asma: la eosinofilia en sangre es poco frecuente.' },
+  { id: 'xBaer', t: 'Baermann de heces frescas (tres muestras)', fecha: 'Mayo', origen: 'resultado del juego', s: ['capcael'],
+    si: st => has(st, 'baermann'),
+    filas: st => [['Larvas de primer estadio de Aelurostrongylus abstrusus', st.ver.causa === 'parasito' ? 'Presentes' : 'No se observan', '', 'No se observan', st.ver.causa === 'parasito' ? 'hi' : '']],
+    concl: st => st.ver.causa === 'parasito' ? 'Parásito pulmonar: Aelurostrongylus abstrusus.' : 'Sin larvas en las muestras.' },
+  { id: 'xBal', t: 'Lavado broncoalveolar: citología y cultivo', fecha: 'Mayo', origen: 'resultado del juego', s: ['venema', 'msddow'],
+    si: st => has(st, 'bal'),
+    filas: st => { const b = st.ver.causa === 'bronquitis'; return [['Eosinófilos', b ? '8' : st.ver.causa === 'parasito' ? '41' : '46', '% de las células', 'un gato sano puede tener hasta 25 %', b ? '' : 'hi'], ['Neutrófilos', b ? '62' : '9', '% de las células', '', b ? 'hi' : ''], ['Cultivo bacteriano', 'sin crecimiento', '', ''], ['Cultivo de Mycoplasma', b ? 'positivo' : 'negativo', '', 'negativo', b ? 'hi' : '']]; },
+    concl: st => st.ver.causa === 'bronquitis' ? 'Inflamación neutrofílica con Mycoplasma: hay indicación de antibiótico.' : 'Inflamación eosinofílica. Compatible con asma, pero un parásito pulmonar da lo mismo: hace falta el Baermann.' },
+  { id: 'xEco', t: 'Ecocardiograma', fecha: st => mesInv(st, 'corazon', 'Mayo'), origen: 'resultado del juego', s: ['msddow'],
+    si: st => sabe(st, 'corazon'),
+    filas: st => [['Pared libre del ventrículo izquierdo en diástole', st.ver.corazon === 'cmh' ? '7,1' : '4,6', 'mm', 'rango del laboratorio: bajo 6', st.ver.corazon === 'cmh' ? 'hi' : ''], ['Aurícula izquierda / aorta', st.ver.corazon === 'cmh' ? '1,5' : '1,3', '', 'rango del laboratorio: bajo 1,5'], ['Líquido pleural o pericárdico', 'no', '', '']],
+    concl: st => st.ver.corazon === 'cmh' ? 'Cardiomiopatía hipertrófica sin insuficiencia cardíaca por ahora: evitar la terbutalina.' : 'Corazón normal.' },
+  { id: 'xGluc', t: 'Glucosa, fructosamina y orina', fecha: st => mesInv(st, 'diabetes', 'Junio'), origen: 'resultado del juego', s: ['venema'],
+    si: st => sabe(st, 'diabetes'),
+    filas: st => { const d = st.ver.diabetes === 'oculta'; return [['Glucosa', d ? '268' : '112', 'mg/dL', 'rango del laboratorio', d ? 'hi' : ''], ['Fructosamina', d ? '480' : '260', 'µmol/L', 'rango del laboratorio: bajo 340', d ? 'hi' : ''], ['Glucosa en orina', d ? 'positiva' : 'negativa', '', 'negativa', d ? 'hi' : ''], ['Cetonas', 'negativas', '', 'negativas']]; },
+    concl: st => st.ver.diabetes === 'oculta' ? 'Diabetes que no daba signos: un corticoide sistémico largo la empeoraría.' : 'Sin diabetes.' },
+  { id: 'xDm', t: 'Control por sed y orina abundantes', fecha: 'Julio', origen: 'valores del juego', s: ['venema'],
+    si: st => has(st, 'diabetes'),
+    filas: () => [['Peso', '3,7', 'kg', '', 'hi'], ['Glucosa', '412', 'mg/dL', 'rango del laboratorio', 'hi'], ['Glucosa en orina', 'positiva', '', 'negativa', 'hi']],
+    concl: () => 'La diabetes se hizo evidente con el corticoide sistémico.' },
+  { id: 'xRec', t: 'Examen de la recaída', fecha: 'Octubre · urgencia', origen: 'valores del juego', s: ['leefowler'],
+    si: st => paso(st, 'k0'),
+    filas: () => [['Frecuencia respiratoria', '58', 'rpm', '', 'hi'], ['Auscultación', 'sibilancias espiratorias', '', '', 'hi'], ['Temperatura', '38,4', '°C', '38,1–39,2']],
+    concl: st => st.ver.causa === 'parasito' && !has(st, 'antiparasit') ? 'Otra crisis: el parásito pulmonar nunca se trató.' : 'Otra crisis: la inflamación volvió.' },
+  { id: 'xCtrl', t: 'Control de los seis meses', fecha: 'Noviembre · control', origen: 'valores del juego', s: [],
+    si: st => paso(st, 's0'),
+    filas: st => [['Peso', has(st, 'pred_oral') && !has(st, 'paso_inh') ? '4,4' : '4,1', 'kg', ''], ['Frecuencia respiratoria en reposo', '28', 'rpm', ''], ['Crisis en los últimos 3 meses', '0', '', '']],
+    concl: () => 'Canela está sin crisis.' }
+];
+
+/* Cifras de la evidencia, en una tabla */
+const METALES = [
+  { m: 'Eosinófilos en el lavado de un gato sano', med: 'Hasta 25 %', pot: 'Revisión', rie: 'Venema 2010', s: ['venema'] },
+  { m: 'Eosinófilos del lavado antes y después del tratamiento', med: '51 % → 9 % (mediana)', pot: 'Ensayo piloto, 9 gatos', rie: 'Verschoor-Kirss 2021', s: ['verschoor', 'libro22'] },
+  { m: 'Gatos que siguieron con eosinófilos altos sin signos', med: '4 de 9', pot: 'Ensayo piloto', rie: 'Verschoor-Kirss 2021', s: ['verschoor', 'libro22'] },
+  { m: 'Gatos sanos del sur de Chile con A. abstrusus por PCR en sangre', med: '34 de 171 (19,9 %)', pot: 'PCR por validar', rie: 'Barrios 2021', s: ['barrios'] },
+  { m: 'Recuperación con imidacloprid y moxidectina a las 2 semanas', med: '11 de 12 gatos', pot: 'Un estudio', rie: 'CAPC', s: ['capcael'] },
+  { m: 'Enfermedad respiratoria en gatos con MP2,5 de la casa sobre 35 µg/m³', med: 'OR 4,13', pot: 'Estudio pequeño, no prueba causa', rie: 'Lin 2018', s: ['lin2018'] },
+  { m: 'MP2,5 dentro de casas con leña frente a sin calefacción', med: '98 a 141 frente a 59 µg/m³', pot: 'Hogares de recién nacidos, sur de Chile', rie: 'Barría 2016', s: ['barria2016'] }
+];
+
+const PEOPLE = {
+  narr: { n: 'Narrador', r: '' },
+  tu: { n: 'Tú', r: 'Médico/a veterinario/a de la clínica (cargo que elige el jugador)' },
+  rod: { n: 'Rodrigo', r: 'Tutor de Canela y papá de Benja' },
+  ben: { n: 'Benja', r: 'Hijo de Rodrigo, 9 años, con asma' },
+  iso: { n: 'Dra. Isidora Fuentes', r: 'Médica veterinaria de urgencia' },
+  dav: { n: 'Dr. David Lagos', r: 'Médico veterinario de turno; atendió a Canela en la recaída y dejó la receta' },
+  fer: { n: 'Fernanda Rivas', r: 'Técnica en enfermería veterinaria (TENS)' },
+  eli: { n: 'Dra. Elisa Contreras', r: 'Directora médica de la clínica' }
+};
+
+/* Ayudas de lectura del caso */
+const S_ = () => { try { return typeof st !== 'undefined' ? st : null; } catch (e) { return null; } };
+const vivo = st => !has(st, 'muerte');
+const causaTratada = st => ({ asma: has(st, 'mant_ok'), parasito: has(st, 'antiparasit'), bronquitis: has(st, 'doxi_myco') })[st.ver.causa];
+const terbuSeEvita = st => st.ver.corazon === 'cmh';
+/* Riesgo de recaída en la fase 3 (regla del juego, inspirada en las fuentes) */
+function puntosRecaida(st) {
+  let p = 0;
+  if (st.ver.causa === 'parasito' && !has(st, 'antiparasit')) p += 3;
+  if (st.ver.causa === 'bronquitis' && !has(st, 'doxi_myco')) p += 2;
+  if (st.ver.causa === 'asma' && !has(st, 'mant_ok')) p += 2;
+  if (has(st, 'suspende')) p += 2;
+  if (has(st, 'solo_b2')) p += 2;
+  if (!has(st, 'sin_humo')) p += 1;
+  if (!has(st, 'arena_ok')) p += 1;
+  if (st.ver.inhalador === 'no' && has(st, 'inhalado') && !has(st, 'paso_oral')) p += 1;
+  if (has(st, 'reduce_lento')) p -= 1;
+  if (has(st, 'diario')) p -= 1;
+  return p;
+}
+const recaida = st => puntosRecaida(st) >= 3;
+/* Saber la causa: con Baermann y lavado juntos, o con un resultado que la deja clara */
+function revisaCausa(st) {
+  if (!st.ver || sabe(st, 'causa')) return [];
+  const c = st.ver.causa;
+  const claro = (c === 'parasito' && has(st, 'baermann')) || (c === 'bronquitis' && has(st, 'bal')) || (c === 'asma' && has(st, 'bal') && has(st, 'baermann'));
+  if (!claro) return [];
+  investigar(st, 'causa');
+  return [];
+}
+
+/* fase 1: la crisis · fase 2: la mantención · fase 3: reducir y vivir con asma */
+const NODES = [
+  /* ---------- Fase 1 · La crisis ---------- */
+  { id: 'a0', fase: 1, date: 'Mayo · la llamada', place: 'casa', vista: 'pixel', real: ['rOxigeno', 'rUnaSalud'],
+    lines: [
+      { w: 'rod', x: 'Son las once de la noche. Canela respira con la boca abierta y empuja con la barriga. Hace semanas que tose como si quisiera vomitar una bola de pelo.' },
+      { w: 'narr', x: 'Canela es una gata castrada de 5 años y 4,0 kilos. Sale al patio y caza lagartijas y pájaros. En la casa viven Rodrigo, que fuma en el living, y su hijo Benja, de 9 años, que tiene asma. Hace una semana prendieron la estufa a leña.' },
+      { w: 'ben', x: 'Papá, ¿le damos mi inhalador? A mí me sirve cuando me ahogo.' }
+    ],
+    ask: 'Rodrigo llama a la urgencia. ¿Qué le dice el equipo?',
+    opts: [
+      { t: 'Traerla ahora mismo en su transportadora, sin sujetarla ni forzarla, con el auto ventilado', fx: { ani: 6, per: 3, con: 3 }, set: ['trae_ya'], ficha: 'crisis' },
+      { t: 'Darle dos puffs del inhalador de Benja directo en la nariz, y venir mañana si sigue', fx: { eco: -8, ani: -5, per: -4 }, set: ['inh_benja', 'tarde'], ficha: 'inhBenja' },
+      { t: 'Esperar a mañana: puede ser una bola de pelo', fx: { ani: -10, per: -5 }, set: ['tarde'] },
+      { t: 'Traerla ya, y pedirle a Rodrigo que no fume ni prenda la estufa mientras tanto', fx: { ani: 5, agr: 4, con: 1 }, set: ['trae_ya'], ficha: 'ambiente' },
+      { t: 'Sacarla al patio para que tome aire frío', fx: { ani: -4, per: -3 }, set: ['tarde'] },
+      { nivel: 'terreno', t: 'Pedirle a tu supervisor/a que tome la llamada contigo para decidir', fx: { coo: 5, ani: 3 }, set: ['trae_ya'] },
+      { nivel: 'fisc', t: 'Que la traiga ya, y preguntar cuánto tiempo lleva tosiendo y si Benja también está peor', fx: { sab: 4, ani: 4, con: 2 }, set: ['trae_ya'], inv: 'benja' },
+      { nivel: 'reg', t: 'Que la traiga ya y avisar a la urgencia: oxígeno, terbutalina y dexametasona listos al llegar', fx: { ani: 7, coo: 4 }, set: ['trae_ya', 'prepara'], ficha: 'crisis' },
+      { nivel: 'nac', t: 'Activar el protocolo de dificultad respiratoria de la clínica y que la reciban sin pasar por recepción', fx: { ani: 6, coo: 5 }, set: ['trae_ya', 'prepara'] }
+    ] },
+
+  { id: 'a1', fase: 1, date: 'Mayo · la urgencia', place: 'urgencia', vista: 'escena', real: ['rCrisis', 'rTerbuCor'],
+    lines: [
+      { w: 'iso', get x() { const s = S_(); return s && has(s, 'tarde') ? 'Llegó en la mañana, agotada y con las encías algo moradas. Respira 64 veces por minuto con la boca abierta.' : 'Llegó a la media noche. Respira 64 veces por minuto con la boca abierta, empujando con la barriga.'; } },
+      { w: 'fer', x: 'Tengo el oxígeno, la terbutalina y la dexametasona. ¿Le tomo una radiografía primero?' }
+    ],
+    ask: 'Canela está en crisis. ¿Cuál es el tratamiento?',
+    opts: [
+      { t: 'Oxígeno sin sujetarla, terbutalina 0,04 mg SC (0,01 mg/kg) y dexametasona 4 mg IV (1 mg/kg); la radiografía cuando esté estable', fx: st => ({ ani: terbuSeEvita(st) ? 4 : 10, per: 4, eco: 6 }), set: ['terbu', 'corti_urg', 'estable'], ficha: 'crisis' },
+      { t: 'Radiografía de tórax ahora, para saber qué tratar', fx: { ani: -8, per: -6, sab: 3 }, set: ['rx', 'rx_inestable'] },
+      { t: 'Solo salbutamol inhalado y alta en una hora si mejora', fx: { ani: 2, eco: -6 }, set: ['solo_b2_urg'], ficha: 'salbu' },
+      { t: 'Oxígeno y dexametasona 4 mg IV, sin broncodilatador', fx: { ani: 5, per: 3, eco: 2 }, set: ['corti_urg', 'estable'], ficha: 'crisis' },
+      { t: 'Epinefrina 0,1 mg IV de inmediato', fx: st => ({ ani: terbuSeEvita(st) ? -8 : -3, eco: -6 }), set: ['epi'], ficha: 'terbu' },
+      { t: 'Antibiótico inyectable por si tiene neumonía', fx: { eco: -6 }, set: ['atb_urg'] },
+      { nivel: 'terreno', t: 'Pedirle a la Dra. Fuentes que dirija el tratamiento y ayudar con el oxígeno', fx: { coo: 6, ani: 6 }, set: ['terbu', 'corti_urg', 'estable'] },
+      { nivel: 'reg', t: 'Oxígeno, dexametasona IV y salbutamol con cámara en vez de terbutalina hasta descartar una cardiopatía', fx: { ani: 9, eco: 7, per: 3 }, set: ['corti_urg', 'estable', 'salbu_crisis'], ficha: 'terbu' }
+    ] },
+
+  { id: 'a2', fase: 1, date: 'Mayo · qué tiene Canela', place: 'laboratorio', vista: 'escena', real: ['rDiag', 'rParasito'],
+    lines: [
+      { w: 'iso', get x() { const s = S_(); return s && has(s, 'muerte') ? '' : 'Ya respira tranquila. Ahora podemos estudiarla.'; } },
+      { w: 'rod', x: 'La tos empezó en otoño. Siempre caza lagartijas en el patio. ¿Es asma, como Benja?' }
+    ],
+    ask: '¿Cómo busca el equipo la causa de la tos?',
+    opts: [
+      { t: 'Radiografía de tórax, Baermann de tres muestras de heces frescas y lavado broncoalveolar con citología y cultivo', fx: { sab: 8, per: -2, con: -1 }, set: ['rx', 'baermann', 'bal'], inv: 'causa', ficha: 'bal' },
+      { t: 'Solo radiografía y hemograma', fx: { sab: 2 }, set: ['rx', 'hemo'] },
+      { t: 'Baermann de tres muestras de heces frescas', fx: { sab: 3 }, set: ['baermann'], ficha: 'bal' },
+      { t: 'Tratar como asma sin más estudios: es lo más común', fx: { sab: -4 }, set: ['sin_estudio'] },
+      { t: 'Fenbendazol empírico por si es un parásito, y corticoide', fx: { eco: 1 }, set: ['antiparasit', 'fbz'], ficha: 'fbz' },
+      { t: 'Ecocardiograma antes de dejar un broncodilatador', fx: { sab: 4, con: -1 }, inv: 'corazon', ficha: 'eco' },
+      { t: 'Glucosa y fructosamina antes de un corticoide largo', fx: { sab: 3 }, inv: 'diabetes', ficha: 'gluc' },
+      { nivel: 'reg', t: 'Radiografía, Baermann, lavado con cultivo y ecocardiograma, en una sola anestesia y un solo presupuesto', fx: { sab: 11, con: -2, coo: 3 }, set: ['rx', 'baermann', 'bal'], inv: 'causa', ficha: 'bal' },
+      { nivel: 'nac', t: 'Explicarle a Rodrigo para qué sirve cada examen y el presupuesto por etapas, y empezar por el Baermann y la radiografía', fx: { con: 6, sab: 4 }, set: ['rx', 'baermann'] }
+    ] },
+
+  /* ---------- Fase 2 · La mantención ---------- */
+  { id: 'm0', fase: 2, date: 'Junio · el tratamiento de base', place: 'consulta', vista: 'escena', real: ['rBase', 'rPred', 'rInhalado', 'rFbz', 'rMyco'],
+    lines: [
+      { w: 'fer', get x() { const s = S_(); if (!s) return ''; if (sabe(s, 'causa')) return 'Ya sabemos la causa: ' + NOMBRE_CAUSA[s.ver.causa] + '.'; if (has(s, 'baermann') && s.ver.causa === 'parasito') return 'El Baermann salió con larvas de Aelurostrongylus.'; return 'No sabemos bien qué causa la tos. Tenemos lo que vimos en la urgencia.'; } },
+      { w: 'rod', x: 'Canela no se deja dar pastillas. Y Benja tiene un inhalador con una aerocámara, si eso sirve.' }
+    ],
+    ask: '¿Cuál es el tratamiento de base de Canela?',
+    opts: [
+      { t: 'Prednisolona 4 mg VO cada 12 horas (1 mg/kg) por 5 a 7 días y luego reducir de a poco en 2 a 3 meses, con salbutamol solo para las crisis', fx: st => ({ ani: st.ver.causa === 'asma' ? 9 : 3, eco: 7, per: -1 }), set: st => ['pred_oral', 'rescate', ...(st.ver.causa === 'asma' ? ['mant_ok'] : [])], ficha: 'pred' },
+      { t: 'Fluticasona 110 µg inhalada cada 12 horas con cámara y mascarilla felinas, más prednisolona los primeros 10 a 14 días', fx: st => ({ ani: st.ver.causa === 'asma' ? 9 : 3, eco: 8, per: 1, con: -1 }), set: st => ['inhalado', 'pred_corta', 'rescate', ...(st.ver.causa === 'asma' ? ['mant_ok'] : [])], ficha: 'fluti' },
+      { t: 'Terbutalina oral 0,625 mg cada 12 horas, sin corticoide', fx: st => ({ ani: terbuSeEvita(st) ? -7 : -3, eco: -8 }), set: ['solo_b2', 'terbu'], ficha: 'terbu' },
+      { t: 'Acetato de metilprednisolona 20 mg IM cada 3 semanas, para no darle pastillas', fx: st => ({ ani: st.ver.causa === 'asma' ? 5 : 1, eco: 1, per: 3 }), set: st => ['mpa', ...(st.ver.causa === 'asma' ? ['mant_ok'] : [])], ficha: 'mpa' },
+      { t: 'Ciproheptadina 2 mg cada 12 horas, que es más suave', fx: { eco: -6, ani: -2 }, set: ['cipro'], ficha: 'cipro' },
+      { si: st => (sabe(st, 'causa') || has(st, 'baermann')) && st.ver.causa === 'parasito', t: 'Fenbendazol 200 mg VO al día (50 mg/kg) por 3 días, prednisolona 2 mg al día por 10 días y que no cace', fx: { ani: 10, eco: 8, agr: 0 }, set: ['antiparasit', 'fbz', 'no_caza'], ficha: 'fbz' },
+      { si: st => sabe(st, 'causa') && st.ver.causa === 'bronquitis', t: 'Doxiciclina 40 mg VO al día (10 mg/kg) con comida, hasta una semana después de que se vayan los signos, y prednisolona para la inflamación', fx: { ani: 10, eco: 8 }, set: ['doxi_myco', 'pred_oral', 'reduce_lento'], ficha: 'doxi' },
+      { t: 'Usar la aerocámara de Benja para ahorrar', fx: { eco: -5, agr: -2, con: 1 }, set: ['inh_benja'], ficha: 'inhBenja' },
+      { nivel: 'reg', si: st => sabe(st, 'diabetes') && st.ver.diabetes === 'oculta', t: 'Por la diabetes, fluticasona inhalada como base, con el mínimo de prednisolona al inicio, y control de glucosa', fx: { ani: 9, eco: 9 }, set: st => ['inhalado', 'paso_inh', 'pred_corta', ...(st.ver.causa === 'asma' ? ['mant_ok'] : [])], ficha: 'fluti' }
+    ] },
+
+  { id: 'm1', fase: 2, date: 'Junio · el aire de la casa', place: 'casa', vista: 'pixel', real: ['rAmbiente', 'rUnaSalud'],
+    lines: [
+      { w: 'rod', x: 'Fumo en el living porque afuera hace frío. La estufa humea cuando la abro. Y la arena de Canela es la perfumada, la que levanta polvo.' },
+      { w: 'ben', get x() { const s = S_(); return s && s.ver.benja === 'mal' ? 'Yo también toso en la noche desde que prendimos la estufa.' : 'Canela duerme en mi pieza. A veces tose y me despierta.'; } }
+    ],
+    ask: '¿Qué hace el equipo con el aire de la casa?',
+    opts: [
+      { t: 'Hablar con Rodrigo sin retarlo: fumar fuera de la casa o dejarlo, por Canela y por Benja, y ofrecerle averiguar apoyo para dejarlo', fx: { agr: 12, con: 3, ani: 3 }, set: ['sin_humo'], ficha: 'ambiente' },
+      { t: 'Cambiar la arena por una sin polvo ni perfume, y sacar los aromatizantes', fx: { agr: 5, ani: 3, per: 2 }, set: ['arena_ok'], ficha: 'ambiente' },
+      { t: 'Revisar la estufa: que no humee al abrirla, leña seca y ventilar la casa un rato cada día', fx: { agr: 7, ani: 2 }, set: ['estufa_ok'] },
+      { t: 'Decirle que si sigue fumando, Canela se va a morir', fx: { con: -10, agr: 2 }, set: ['reto'] },
+      { t: 'No meterse: es su casa', fx: { agr: -4, sab: -1 } },
+      { t: 'Preguntar por el asma de Benja y sugerir que lo comente en su control del consultorio', fx: { sab: 3, con: 4, agr: 2 }, inv: 'benja', set: ['una_salud'] },
+      { nivel: 'reg', t: 'Un plan escrito de la casa: sin humo dentro, arena sin polvo, estufa revisada, y anotar las crisis de Canela y de Benja', fx: { agr: 14, con: 4, coo: 4, ani: 4 }, set: ['sin_humo', 'arena_ok', 'estufa_ok', 'una_salud', 'diario'], ficha: 'ambiente' },
+      { nivel: 'nac', t: 'Proponer a la clínica una charla abierta con el consultorio del barrio sobre humo, leña y asma en personas y mascotas', fx: { coo: 6, agr: 4, con: 2 }, set: ['una_salud', 'charla'] }
+    ] },
+
+  { id: 'm2', fase: 2, date: 'Julio · el inhalador', place: 'consulta', vista: 'escena', real: ['rInhalado', 'rSalbu'],
+    lines: [
+      { w: 'fer', x: 'Traje una cámara espaciadora felina con mascarilla. Hay que enseñarle a Canela de a poco.' },
+      { w: 'rod', get x() { const s = S_(); return s && has(s, 'inhalado') ? 'Con la fluticasona le pongo la mascarilla dos veces al día, pero se arranca.' : 'Si con las pastillas está bien, ¿para qué el inhalador?'; } }
+    ],
+    ask: '¿Qué hace el equipo con el inhalador?',
+    opts: [
+      { t: 'Entrenarla de a poco: primero la mascarilla sola con premios, después la cámara, y contar 7 a 10 respiraciones', fx: { per: 5, con: 4, sab: 2 }, set: ['entrena'], inv: 'inhalador', ficha: 'fluti' },
+      { t: 'Sujetarla entre dos hasta que respire dentro de la mascarilla', fx: { per: -8, con: -3 }, set: ['fuerza'] },
+      { t: 'Dejar el salbutamol a mano para cada vez que tosa', fx: { eco: -6 }, set: ['salbu_libre'], ficha: 'salbu' },
+      { si: st => has(st, 'inhalado') && sabe(st, 'inhalador') && st.ver.inhalador === 'no', t: 'Como no acepta la mascarilla, volver a la prednisolona oral en la dosis más baja que la mantenga, con control de glucosa', fx: { ani: 5, per: 4, eco: 3 }, set: ['paso_oral', 'pred_oral', 'reduce_lento'], ficha: 'pred' },
+      { t: 'Explicarle a Rodrigo que el inhalador de Benja es de Benja, y recetarle a Canela el suyo', fx: { eco: 5, con: 3, agr: 1 }, set: ['inh_propio'], ficha: 'inhBenja' },
+      { nivel: 'fisc', t: 'Hacer la primera sesión en la consulta con Rodrigo y grabarle un video corto para la casa', fx: { per: 4, con: 6 }, set: ['entrena'], inv: 'inhalador' },
+      { nivel: 'reg', t: 'Plan de rescate escrito: qué hacer en una crisis, cuándo dar el salbutamol, cuándo venir, y anotar cada crisis', fx: { ani: 4, eco: 5, coo: 3 }, set: ['diario', 'plan_rescate'], ficha: 'salbu' }
+    ] },
+
+  /* ---------- Fase 3 · Reducir y vivir con asma ---------- */
+  { id: 'r0', fase: 3, date: 'Septiembre · ya no tose', place: 'consulta', vista: 'escena', real: ['rEnsayo', 'rPred', 'rEfectos'],
+    lines: [
+      { w: 'rod', get x() { const s = S_(); return s && has(s, 'diabetes') && !has(s, 'paso_inh') ? 'Ya no tose, pero sigue tomando mucha agua por la diabetes. ¿Qué hacemos con la prednisolona?' : 'Hace un mes que no tose. ¿Le puedo sacar todos los remedios?'; } }
+    ],
+    ask: 'Canela lleva un mes sin signos. ¿Qué hace el equipo?',
+    opts: [
+      { t: 'Suspender todo: ya está sana', fx: { eco: -6 }, set: ['suspende'], ficha: 'pred' },
+      { t: 'Reducir la prednisolona de a poco, de semana en semana, hasta la dosis más baja que la mantenga sin signos', fx: { eco: 7, ani: 4 }, set: ['reduce_lento'], ficha: 'pred' },
+      { t: 'Seguir con la misma dosis alta para siempre, por si acaso', fx: { eco: -5, ani: -2 }, set: ['pred_alta_larga'] },
+      { t: 'Lavado broncoalveolar de control antes de bajar más la dosis', fx: { sab: 6, per: -3, con: -2 }, set: ['bal_ctrl'], ficha: 'bal' },
+      { si: st => !sabe(st, 'diabetes'), t: 'Medir glucosa y fructosamina antes de seguir con el corticoide', fx: { sab: 4 }, inv: 'diabetes', ficha: 'gluc' },
+      { si: st => has(st, 'diabetes') || (sabe(st, 'diabetes') && st.ver.diabetes === 'oculta'), t: 'Pasar a fluticasona inhalada, bajar la prednisolona y derivar el control de la diabetes', fx: { ani: 7, eco: 7 }, set: ['paso_inh', 'inhalado', 'reduce_lento'], ficha: 'fluti' },
+      { nivel: 'reg', t: 'Reducir de a poco con un diario de tos y respiración en casa, y control cada mes', fx: { eco: 8, ani: 4, coo: 3 }, set: ['reduce_lento', 'diario'] }
+    ] },
+
+  { id: 'k0', fase: 3, date: 'Octubre · otra crisis', place: 'urgencia', vista: 'escena', real: ['rCrisis'], solo: st => has(st, 'recaida') && vivo(st),
+    lines: [
+      { w: 'dav', x: 'Canela llegó con otra crisis anoche. La estabilicé con oxígeno. Ya le dejé una receta para la casa.' }
+    ],
+    ask: 'Canela recae. ¿Qué hace el equipo en la urgencia?',
+    opts: [
+      { t: 'Oxígeno sin sujetarla, broncodilatador según su corazón y corticoide IV, y revisar por qué recayó', fx: { ani: 8, eco: 5, sab: 2 }, set: ['recaida_bien'], ficha: 'crisis' },
+      { t: 'Repetir lo de mayo sin preguntar qué cambió', fx: { ani: 4, sab: -2 } },
+      { t: 'Darle el alta con la receta del Dr. Lagos sin revisarla', fx: { coo: 1, eco: -4 }, set: ['receta_tal_cual'] },
+      { si: st => !sabe(st, 'causa'), t: 'Ahora sí, Baermann y lavado broncoalveolar cuando esté estable', fx: { sab: 8, per: -2 }, set: ['baermann', 'bal'], inv: 'causa', ficha: 'bal' }
+    ] },
+
+  { id: 'k1', fase: 3, date: 'Octubre · la receta del colega', place: 'consulta', vista: 'escena', real: ['rSalbu', 'rTeo', 'rMyco', 'rOtros'], solo: st => has(st, 'recaida') && vivo(st),
+    lines: [
+      { w: 'dav', x: 'Le dejé el salbutamol de Benja, dos puffs cada vez que tosa, enrofloxacino 40 mg al día por si hay infección, teofilina, butorfanol para la tos, y le saqué la prednisolona porque ya tomó mucho.' },
+      { w: 'rod', x: '¿Le doy todo eso? Son muchos remedios.' }
+    ],
+    ask: 'Revisas la receta del Dr. Lagos. ¿Qué haces?',
+    opts: [
+      { t: 'Mantenerla tal cual: el colega la vio en la crisis', fx: { eco: -10, ani: -5, coo: 2 }, set: ['receta_tal_cual', 'solo_b2', 'suspende', 'teo_enro'], ficha: 'receta' },
+      { t: 'Volver al corticoide como base y reducirlo de a poco, salbutamol propio solo para crisis, sin enrofloxacino ni teofilina sin indicación, y sin el antitusivo', fx: { eco: 10, ani: 6, per: 2, coo: -1 }, set: ['receta_ok', 'reduce_lento', 'inh_propio'], ficha: 'teo' },
+      { t: 'Quitar solo el enrofloxacino', fx: { eco: 2, ani: -2 }, set: ['solo_b2', 'suspende'], ficha: 'teo' },
+      { t: 'Dejar todo y sumar ciproheptadina', fx: { eco: -8, ani: -3 }, set: ['solo_b2', 'teo_enro', 'cipro'], ficha: 'cipro' },
+      { t: 'Hablar con el Dr. Lagos para revisar la receta juntos antes de cambiarla', fx: { coo: 7, eco: 4 }, set: ['revisa_colega'] },
+      { si: st => sabe(st, 'causa') && st.ver.causa === 'parasito' && !has(st, 'antiparasit'), t: 'Tratar por fin el parásito: fenbendazol 50 mg/kg por 3 días y que no cace', fx: { ani: 10, eco: 8 }, set: ['antiparasit', 'fbz', 'no_caza'], ficha: 'fbz' },
+      { si: st => sabe(st, 'causa') && st.ver.causa === 'bronquitis' && !has(st, 'doxi_myco'), t: 'Doxiciclina por el Mycoplasma, en vez del enrofloxacino a dosis alta', fx: { ani: 9, eco: 8 }, set: ['doxi_myco'], ficha: 'doxi' },
+      { nivel: 'nac', t: 'Pedir que las recetas de la clínica para gatos con asma pasen por una revisión de dosis e interacciones', fx: { coo: 6, eco: 4 }, set: ['revisa_colega', 'pauta'] }
+    ] },
+
+  { id: 's0', fase: 3, date: 'Noviembre · seis meses después', place: 'consulta', vista: 'pixel', real: ['rEnsayo', 'rEfectos'], solo: st => !has(st, 'recaida') && vivo(st),
+    lines: [
+      { w: 'rod', x: 'No ha tenido crisis. Duerme en la pieza de Benja otra vez.' },
+      { w: 'fer', x: 'Es el control de los seis meses. ¿Qué revisamos?' }
+    ],
+    ask: '¿Qué hace el equipo en el control?',
+    opts: [
+      { t: 'Peso, glucosa y la dosis más baja que la mantenga, y repasar el plan de rescate', fx: { ani: 4, sab: 3, eco: 4 }, set: ['control6'] },
+      { t: 'Alta: ya no tiene asma', fx: { sab: -3, eco: -3 }, set: ['suspende'] },
+      { si: st => !has(st, 'sin_humo'), t: 'Volver a conversar con Rodrigo sobre el humo dentro de la casa', fx: { agr: 6, con: 1 }, set: ['sin_humo'] },
+      { t: 'Recordarle que no cace y revisar el antiparasitario de la casa', fx: { ani: 2, sab: 1 }, set: ['no_caza'] }
+    ] },
+
+  { id: 'f0', fase: 3, date: 'Mayo siguiente · un año después', place: 'casa', vista: 'pixel', real: ['rUnaSalud'], solo: st => vivo(st),
+    lines: [
+      { w: 'rod', get x() { const s = S_(); if (!s) return ''; return has(s, 'sin_humo') ? 'Prendimos la estufa otra vez. Ahora fumo afuera, y Canela casi no tose.' : 'Prendimos la estufa otra vez. Canela volvió a toser un poco.'; } },
+      { w: 'ben', get x() { const s = S_(); return s && has(s, 'sin_humo') ? 'Yo tampoco uso tanto mi inhalador.' : 'Yo también toso en la noche.'; } }
+    ],
+    ask: 'Empieza otro invierno. ¿Qué hace el equipo?',
+    opts: [
+      { t: 'Control de Canela antes del invierno, ajustar la dosis y repasar el plan de rescate con Rodrigo y Benja', fx: { ani: 4, con: 5, sab: 3 }, set: ['control6'] },
+      { t: 'Nada: ya pasó un año', fx: { sab: -3 } },
+      { t: 'Escribir el caso para la reunión clínica: qué funcionó y qué no', fx: { coo: 6, eco: 3 } },
+      { t: 'Darle a Rodrigo una hoja sobre humo, leña y polvo en casas con asma, para la familia y el consultorio', fx: { agr: 5, con: 3 }, set: ['una_salud'], ficha: 'ambiente' }
+    ] },
+
+  { id: 'f1', fase: 3, date: 'Cierre del año', place: 'sala', vista: 'mapa', real: [],
+    lines: [
+      { w: 'eli', x: 'Este año vimos varios gatos con tos y crisis respiratorias. ¿Qué aprendemos como clínica?' }
+    ],
+    ask: '¿Qué deja el caso de Canela en la clínica?',
+    opts: [
+      { t: 'Una pauta: corticoide de base, broncodilatador solo de rescate, reducir de a poco y descartar un parásito pulmonar', fx: { eco: 6, coo: 5 }, set: ['pauta'] },
+      { t: 'Preguntar por el humo y la leña en cada consulta respiratoria', fx: { agr: 4, coo: 3 }, set: ['una_salud'] },
+      { t: 'Nada nuevo: cada caso es distinto', fx: { coo: -4 } },
+      { t: 'Revisar las interacciones de cada receta respiratoria antes de entregarla', fx: { eco: 5, coo: 4 } }
+    ] }
+];
+
+/* Sucesos: se disparan solos según lo que hiciste o dejaste de hacer. Todos son inventados. */
+const EVENTS = [
+  { id: 'e_noche', after: 'a0', vista: 'escena', cd: 'Canela pasó la noche en crisis sin llegar a la urgencia',
+    when: st => has(st, 'tarde'), fx: { ani: -6, per: -4 }, set: [],
+    lines: [{ w: 'rod', x: 'No durmió en toda la noche. Ahora casi no se mueve y tiene las encías moradas.' }, { w: 'narr', x: 'Este suceso es inventado para el juego.' }] },
+  { id: 'e_taqui', after: 'a1', vista: 'escena', cd: 'Canela recibió terbutalina o epinefrina con una cardiomiopatía hipertrófica sin diagnosticar',
+    when: st => st.ver.corazon === 'cmh' && (has(st, 'terbu') || has(st, 'epi')), fx: { ani: -6 }, set: ['taqui'],
+    lines: [{ w: 'iso', x: 'Le subió el corazón a 280 y se le oye un galope. Hay que vigilarla.' }, { w: 'narr', x: 'Este suceso es inventado para el juego. Que la terbutalina se evita en la cardiomiopatía hipertrófica sí está en el Manual MSD.' }] },
+  { id: 'e_rx', after: 'a1', vista: 'escena', cd: 'Le tomaron la radiografía con la gata en crisis',
+    when: st => has(st, 'rx_inestable'), fx: { ani: -4, per: -3 }, set: [],
+    lines: [{ w: 'fer', x: 'Se ahogó más en la mesa de rayos. Tuvimos que volver al oxígeno a medio examen.' }, { w: 'narr', x: 'Este suceso es inventado para el juego.' }] },
+  { id: 'e_muere1', after: 'a1', vista: 'escena', cd: 'La salud de Canela cayó a 20 o menos en la crisis',
+    when: st => st.ind.ani <= 20, fx: { con: -4 }, set: ['muerte'],
+    lines: [{ w: 'iso', x: 'Hicimos todo lo que pudimos. No salió de la crisis.' }, { w: 'narr', x: 'Este suceso es del juego.' }] },
+  { id: 'e_b2', after: 'm0', vista: 'escena', cd: 'Canela quedó con un broncodilatador o ciproheptadina sin corticoide de base',
+    when: st => has(st, 'solo_b2') || (has(st, 'cipro') && !has(st, 'pred_oral') && !has(st, 'inhalado') && !has(st, 'mpa')), fx: { ani: -6 }, set: [],
+    lines: [{ w: 'rod', x: 'Tose igual que antes, y anoche tuvo otra crisis chica.' }, { w: 'narr', x: 'Este suceso es inventado para el juego. Que un broncodilatador solo no trata la inflamación sí está en el capítulo 22.' }] },
+  { id: 'e_parasito', after: 'm2', vista: 'escena', cd: 'Era un parásito pulmonar y nadie lo trató',
+    when: st => st.ver.causa === 'parasito' && !has(st, 'antiparasit'), fx: { ani: -6 }, set: [],
+    lines: [{ w: 'rod', x: 'Con el remedio mejoró un poco, pero sigue tosiendo y está más flaca.' }, { w: 'narr', x: 'Este suceso es inventado para el juego.' }] },
+  { id: 'e_myco', after: 'm2', vista: 'escena', cd: 'Era una bronquitis con Mycoplasma y no recibió antibiótico',
+    when: st => st.ver.causa === 'bronquitis' && !has(st, 'doxi_myco'), fx: { ani: -4 }, set: [],
+    lines: [{ w: 'rod', x: 'Tose con flema y a veces le sube la temperatura.' }, { w: 'narr', x: 'Este suceso es inventado para el juego.' }] },
+  { id: 'e_fuerza', after: 'm2', vista: 'escena', cd: 'La sujetaron a la fuerza para el inhalador',
+    when: st => has(st, 'fuerza'), fx: { per: -4, con: -2 }, set: [],
+    lines: [{ w: 'ben', x: 'Canela ya no quiere estar con nosotros. Se esconde cuando ve la mascarilla.' }, { w: 'narr', x: 'Este suceso es inventado para el juego.' }] },
+  { id: 'e_benja', after: 'm1', vista: 'escena', cd: 'El humo siguió dentro de la casa y el asma de Benja estaba mal controlada',
+    when: st => st.ver.benja === 'mal' && !has(st, 'sin_humo'), fx: { agr: -6, con: -2 }, set: ['benja_crisis'],
+    lines: [{ w: 'rod', x: 'Benja tuvo una crisis el fin de semana. Lo llevé a la urgencia del hospital.' }, { w: 'narr', x: 'Este suceso es inventado para el juego. Que el humo de segunda mano aumenta las crisis de asma sí lo dice la OMS.' }] },
+  { id: 'e_humo', after: 'm1', vista: 'escena', cd: 'Rodrigo dejó de fumar dentro de la casa',
+    when: st => has(st, 'sin_humo'), fx: { ani: 3, agr: 3 }, set: [],
+    lines: [{ w: 'rod', x: 'Ahora fumo en la vereda. Benja me hizo un cartel para la puerta.' }, { w: 'narr', x: 'Este suceso es inventado para el juego.' }] },
+  { id: 'e_dm', after: 'm2', vista: 'escena', cd: 'Canela tenía una diabetes oculta y siguió con un corticoide sistémico',
+    when: st => st.ver.diabetes === 'oculta' && (has(st, 'pred_oral') || has(st, 'mpa') || has(st, 'pred_alta_larga')) && !has(st, 'paso_inh') && !has(st, 'diabetes'), fx: { ani: -6 }, set: ['diabetes'],
+    lines: [{ w: 'rod', x: 'Toma muchísima agua y orina un montón. Bajó de peso aunque come mucho.' }, { w: 'narr', x: 'Este suceso es inventado para el juego. Que un corticoide sistémico empeora una diabetes que ya existía sí está en Venema y Patterson 2010.' }] },
+  { id: 'e_recaida', after: 'r0', vista: 'escena', cd: 'La causa sin tratar, cortar el corticoide, el broncodilatador solo, el humo, el polvo o el inhalador se sumaron',
+    when: st => recaida(st) && vivo(st), fx: {}, set: ['recaida'],
+    lines: [{ w: 'narr', x: 'Pasan unas semanas. Una noche de octubre, Canela vuelve a respirar con la boca abierta. Este suceso es del juego.' }] },
+  { id: 'e_estable', after: 'r0', vista: 'escena', cd: 'Canela se mantuvo sin crisis',
+    when: st => !recaida(st) && vivo(st), fx: { ani: 5 }, set: ['estable'],
+    lines: [{ w: 'narr', x: 'Pasan los meses. Canela duerme al sol de la ventana y no ha vuelto a tener crisis. Este suceso es del juego.' }] },
+  { id: 'e_teo', after: 'k1', vista: 'escena', cd: 'Canela recibió teofilina con enrofloxacino',
+    when: st => has(st, 'teo_enro'), fx: { ani: -6, per: -3 }, set: ['teo_tox'],
+    lines: [{ w: 'rod', x: 'Está temblando y no se queda quieta. Vomitó dos veces.' }, { w: 'narr', x: 'Este suceso es inventado para el juego. Que el enrofloxacino sube los niveles de teofilina sí está en el Manual MSD.' }] },
+  { id: 'e_muere2', after: 'k0', vista: 'escena', cd: 'La salud de Canela cayó a 20 o menos en la recaída',
+    when: st => st.ind.ani <= 20 && !has(st, 'muerte'), fx: { con: -4 }, set: ['muerte'],
+    lines: [{ w: 'dav', x: 'Esta vez no respondió al tratamiento. Lo siento mucho.' }, { w: 'narr', x: 'Este suceso es del juego.' }] },
+  { id: 'e_muere3', after: 'k1', vista: 'escena', cd: 'La salud de Canela cayó a 20 o menos después de la recaída',
+    when: st => st.ind.ani <= 20 && !has(st, 'muerte'), fx: { con: -4 }, set: ['muerte'],
+    lines: [{ w: 'rod', x: 'Canela murió anoche en la casa. Tuvo otra crisis y no alcanzamos a llegar.' }, { w: 'narr', x: 'Este suceso es del juego.' }] }
+];
+
+/* Finales: se revisan en este orden. Los marcados «pronto» pueden ocurrir antes de terminar. */
+const ENDINGS = [
+  { id: 'colapso', tipo: 'colapso', pronto: true, t: 'Se nos fue de las manos', cd: 'Dos o más de salud de Canela, bienestar, confianza, información clínica, trabajo en equipo y aire de la casa en 20 o menos (se revisa después de cada decisión)',
+    when: st => ['ani', 'per', 'con', 'sab', 'coo', 'agr'].filter(k => st.ind[k] <= 20).length >= 2,
+    x: 'Cada decisión pendiente se sumó a la siguiente. Crisis sin plan, recetas que nadie revisó, una casa llena de humo y una familia que dejó de confiar terminaron decidiendo por todos.' },
+  { id: 'murio', tipo: 'triste', pronto: true, t: 'Canela murió', cd: 'Canela murió en una crisis',
+    when: st => has(st, 'muerte'),
+    x: 'Canela no sobrevivió. Algunas cosas no se podían cambiar: la inflamación de sus bronquios, el invierno, la causa que le tocó. Otras sí: el tiempo hasta llegar a la urgencia, el broncodilatador solo, el corticoide cortado de golpe.' },
+  { id: 'sin_volver', tipo: 'abierto', t: 'Rodrigo no volvió', cd: 'Confianza de Rodrigo en 25 o menos',
+    when: st => st.ind.con <= 25,
+    x: 'Rodrigo no volvió a la clínica. Nadie sabe si Canela sigue con su tratamiento ni si la casa sigue con humo.' },
+  { id: 'parasito', tipo: 'abierto', t: 'El parásito que nadie buscó', cd: 'Era Aelurostrongylus y nunca se trató',
+    when: st => st.ver.causa === 'parasito' && !has(st, 'antiparasit'),
+    x: 'Canela recibió tratamiento para el asma, pero la tos venía de un parásito pulmonar que cazó en el patio. Un Baermann de heces frescas lo habría mostrado.' },
+  { id: 'diabetes', tipo: 'abierto', t: 'Asma y diabetes', cd: 'La diabetes oculta se hizo evidente con el corticoide sistémico',
+    when: st => has(st, 'diabetes'),
+    x: 'Canela respira mejor, pero ahora tiene diabetes y necesita insulina. Una glucosa antes del corticoide largo habría llevado al inhalado desde el principio.' },
+  { id: 'volvio', tipo: 'feliz', t: 'Volvió de la recaída', cd: 'Hubo recaída, se manejó bien y la salud de Canela quedó en 45 o más',
+    when: st => has(st, 'recaida') && has(st, 'recaida_bien') && (has(st, 'receta_ok') || has(st, 'revisa_colega')) && st.ind.ani >= 45,
+    x: 'Canela recayó, como pasa con el asma. Esta vez el equipo revisó la receta, volvió al corticoide de base y buscó por qué. En dos semanas dormía otra vez en la pieza de Benja.' },
+  { id: 'dos', tipo: 'feliz', t: 'Dos que respiran mejor', cd: 'Sin recaída, la causa tratada, sin humo dentro de la casa, salud de Canela en 55 o más y aire de la casa en 55 o más',
+    when: st => !has(st, 'recaida') && causaTratada(st) && has(st, 'sin_humo') && st.ind.ani >= 55 && st.ind.agr >= 55,
+    x: 'Canela pasó el año sin crisis y con la dosis más baja que la mantiene. Rodrigo fuma afuera, la arena ya no levanta polvo y la estufa no humea. Benja usa menos su inhalador. Lo que se hizo por Canela le sirvió a Benja.' },
+  { id: 'controlada', tipo: 'feliz', t: 'Un asma controlada', cd: 'Sin recaída, la causa tratada, salud de Canela en 55 o más y uso racional de fármacos en 55 o más',
+    when: st => !has(st, 'recaida') && causaTratada(st) && st.ind.ani >= 55 && st.ind.eco >= 55,
+    x: 'Canela pasó el año sin crisis. La casa sigue con algo de humo y polvo, y cada invierno será una prueba. Pero el tratamiento de base, reducido de a poco, la mantiene respirando bien.' },
+  { id: 'sin_saber', tipo: 'abierto', t: 'Sin saber qué tenía', cd: 'El equipo nunca supo la causa de la tos',
+    when: st => !sabe(st, 'causa'),
+    x: 'Canela mejoró a ratos, pero nadie sabe si era asma, un parásito o una infección. Si vuelve a toser, el equipo empezará de cero.' },
+  { id: 'abierto', tipo: 'abierto', t: 'Sigue en control', cd: 'Ninguno de los anteriores',
+    when: () => true,
+    x: 'Hubo aciertos y hubo costos. Canela sigue en casa, con días buenos y días con tos, y lo que no se resolvió esta vez volverá en el próximo invierno.' }
+];
+
+/* Reunión clínica: se toma una vez, cuando el equipo presenta el caso */
+const MESA_DEC = {
+  ask: 'Reunión clínica del equipo: ¿qué acuerdan para los gatos con tos y crisis respiratorias?',
+  opts: [
+    { t: 'Corticoide de base y broncodilatador solo de rescate, nunca un broncodilatador solo', fx: { eco: 6, ani: 2 }, set: ['pauta'], abre: 'Canela no quedará con un broncodilatador solo.' },
+    { t: 'Baermann en todo gato con tos que caza, antes de decir que es asma', fx: { sab: 5, coo: 2 }, set: ['baermann'], abre: 'A Canela se le buscarán larvas en las heces.' },
+    { t: 'Ecocardiograma o auscultación cuidadosa antes de la terbutalina', fx: { sab: 3, ani: 2 }, set: ['pauta_corazon'], abre: 'El equipo revisará el corazón antes de la terbutalina.' },
+    { t: 'Preguntar por el humo, la leña y la arena en cada consulta respiratoria', fx: { agr: 5, con: 2 }, set: ['una_salud'], abre: 'Rodrigo sabrá qué cambiar en la casa.' }
+  ]
+};
+
+/* Ruta de cargos: en ciertos momentos el jugador asume otro cargo de la clínica. Todo es del juego. */
+const INST_PRESION = { ani: -1, per: -1, agr: -1 };
+const INST = [
+  { id: 'iDir', after: 'a1', date: 'Mayo', rol: 'Director/a médico/a de la clínica', escena: 'sala', hipotetico: true,
+    ask: 'En una semana llegan tres gatos con crisis respiratorias de noche. ¿Qué cambias en la clínica?',
+    opts: [
+      { t: 'Un carro de urgencia respiratoria con oxígeno, jaula de oxígeno, terbutalina, dexametasona y una tabla de dosis por kilo', fx: { coo: 6, ani: 3 } },
+      { t: 'Que la recepción deje pasar directo a todo gato que respira con la boca abierta', fx: { ani: 3, coo: 3 } },
+      { t: 'Nada: que cada turno lo resuelva', fx: { coo: -4 } },
+      { t: 'Radiografía de tórax obligatoria al llegar', fx: { per: -4, ani: -2 } }] },
+  { id: 'iplan', after: 'a2', date: 'Mayo · primeras semanas', rol: 'Médico/a a cargo del seguimiento de Canela', escena: 'hosp', tipo: 'plan', hipotetico: true,
+    ask: 'Arma el plan de seguimiento de Canela para las primeras semanas: qué observar, qué exámenes, quién y cada cuánto.' },
+  { id: 'iInt', after: 'm0', date: 'Junio', rol: 'Internista de interconsulta', escena: 'laboratorio', hipotetico: true,
+    ask: 'Te piden revisar todos los fármacos de Canela. ¿Qué haces?',
+    opts: [
+      { t: 'Revisar uno por uno: indicación, dosis por kilo, interacciones, el corazón y la glucosa', fx: { eco: 7, coo: 3 }, set: ['revisa_farmacos'] },
+      { t: 'Quitar lo que no tenga evidencia, como la ciproheptadina', fx: st => (has(st, 'cipro') ? { eco: 5 } : { eco: 2 }) },
+      { t: 'Sumar un antibiótico por si acaso', fx: { eco: -4 } },
+      { t: 'Decir que no es urgente y verlo en un mes', fx: { coo: -4, sab: -2 } }] },
+  { id: 'iTel', after: 'm1', date: 'Junio', rol: 'Recepcionista de la clínica', escena: 'consulta', hipotetico: true,
+    ask: 'Llama una vecina de Rodrigo: «mi gata tose de noche, ¿le puedo dar el inhalador de mi hija?». ¿Qué haces?',
+    opts: [
+      { t: 'Darle hora pronto y explicarle que si respira con la boca abierta venga de inmediato', fx: { ani: 3, coo: 4 } },
+      { t: 'Decirle que sí, que es lo mismo', fx: { eco: -5 } },
+      { t: 'Darle hora para dentro de un mes', fx: { coo: -3 } },
+      { t: 'Explicarle que el inhalador es de su hija y que la gata necesita su propio tratamiento recetado', fx: { eco: 4, con: 2 } }] },
+  { id: 'imedidas', after: 'f0', date: 'Fin de año', rol: 'Director/a médico/a, junto al equipo', escena: 'sala', tipo: 'paquete', hipotetico: true,
+    ask: 'Arma el plan de la clínica para el próximo año. Elige una medida para los gatos, una para las familias y una para el uso de fármacos.',
+    grupos: [
+      { k: 'gat', t: 'Los gatos', opts: [
+        { t: 'Baermann y radiografía en todo gato con tos crónica, y lavado cuando corresponda', fx: { sab: 5, ani: 2 } },
+        { t: 'Controles antes de cada invierno para los gatos con asma', fx: { ani: 4, sab: 2 } },
+        { t: 'Corticoide de depósito a todo gato que tose', fx: { eco: -5 } },
+        { t: 'Ninguna medida nueva para los gatos', fx: { ani: -3 } }] },
+      { k: 'fam', t: 'Las familias', opts: [
+        { t: 'Guía de casa sin humo, leña bien usada y arena sin polvo, junto al consultorio', fx: { agr: 6, con: 3 } },
+        { t: 'Taller para enseñar el inhalador felino', fx: { per: 3, con: 4 } },
+        { t: 'Retar a los tutores que fuman', fx: { con: -5 } },
+        { t: 'Ninguna medida nueva para las familias', fx: { con: -3 } }] },
+      { k: 'far', t: 'El uso de fármacos', opts: [
+        { t: 'Pauta: corticoide de base, broncodilatador solo de rescate y reducir de a poco', fx: { eco: 6, coo: 3 }, set: ['pauta'] },
+        { t: 'Revisión de interacciones y dosis por kilo en cada receta respiratoria', fx: { eco: 5, ani: 1 } },
+        { t: 'Salbutamol para todo gato que tose', fx: { eco: -5 } },
+        { t: 'Ninguna medida nueva para los fármacos', fx: { eco: -3 } }] }] }
+];
+
+/* Plan de seguimiento de Canela. Reglas del juego, inspiradas en las fuentes. */
+const PLAN = {
+  puntos: [['fr', 'Respiración en reposo: frecuencia y si abre la boca', 'a'], ['tos', 'Diario de tos y crisis', 'a'], ['agua', 'Cuánto toma y orina', 'a'], ['peso', 'Peso', 'a'], ['inh', 'Si acepta la mascarilla', 'p']],
+  matrices: [['gluc', 'Glucosa y fructosamina', 'a'], ['rx', 'Radiografía de control', 'a'], ['bal', 'Lavado broncoalveolar de control', 'a'], ['hemo', 'Hemograma', 'a'], ['nada', 'Ningún examen: solo observar', 'a']],
+  quien: [['tutor', 'Rodrigo, con una hoja de registro', []], ['tens', 'Técnica en enfermería (TENS)', ['gluc', 'hemo']], ['turno', 'Médico/a de la clínica', ['gluc', 'rx', 'bal', 'hemo']], ['interno', 'Interno/a sin supervisión', []]],
+  cada: [['una', 'Una sola vez'], ['c24', 'Cada día en casa, y exámenes en el control'], ['c1', 'Cada hora']],
+  maxPuntos: 3, maxMatrices: 3
+};
+
+/* Lugares del mapa (todos ficticios) y nodo en que aparecen */
+const MAPA = { titulo: 'La casa de Canela', sub: 'Una ciudad ficticia del sur', lugares: [['La casa de Rodrigo', 'a0'], ['La urgencia 24 horas', 'a1'], ['El laboratorio', 'a2'], ['La clínica', 'm0'], ['El consultorio de Benja', 'm1'], ['La farmacia', 'k1']], mide: ['baermann', 'vigilancia', 'sabe_causa', 'sin_humo', 'diario', 'control6'] };
+
+const FASES = { 1: 'Fase 1 · La crisis', 2: 'Fase 2 · La mantención', 3: 'Fase 3 · Reducir y vivir con asma' };
+const TXT = {
+  lead: 'El quinto simulador de Farmacología sigue a Canela, una gata de 5 años, durante un año: llega una noche de mayo a la urgencia respirando con la boca abierta, en una casa donde Rodrigo fuma, la estufa a leña humea y Benja, de 9 años, también tiene asma. El jugador maneja la crisis con el ABCDE, busca la causa de la tos, elige el tratamiento de base, enseña el inhalador, reduce el corticoide y, si Canela recae, revisa la receta de un colega. En cada partida el juego sortea la causa (asma, parásito pulmonar o bronquitis con Mycoplasma), si Canela tiene una cardiopatía o una diabetes ocultas, si acepta el inhalador y cómo está el asma de Benja. Corticoide de base y broncodilatador de rescate, terbutalina solo si el corazón lo permite, reducir de a poco y un aire más limpio para el gato y el niño.',
+  vistas: '<b>Mapa:</b> la casa de Rodrigo, la urgencia, el laboratorio, la clínica, el consultorio de Benja y la farmacia. <b>Escena:</b> conversaciones en la urgencia, el laboratorio y la consulta. <b>Pixel:</b> la casa y la consulta.',
+  revisar: [
+    '<b>Caso docente ficticio:</b> Canela, Rodrigo, Benja, el equipo y los resultados de cada partida son inventados. Ningún dato viene de un paciente real.',
+    '<b>Una Salud:</b> el humo de cigarro, la estufa a leña y el polvo de la arena afectan a Canela y a Benja. La OMS (2024), Lin 2018 y Barría 2016 respaldan lo que dice el juego; no se dan cifras de salud de niños que las fuentes no tengan.',
+    '<b>La receta para corregir:</b> la deja un colega inventado en la recaída. Lo que se discute: el salbutamol de un niño como único tratamiento y sin límite, el enrofloxacino «por si acaso» a 10 mg/kg cuando el capítulo 22 pide no pasar de 5 mg/kg al día, la teofilina junto al enrofloxacino (interacción del Manual MSD), el antitusivo y cortar la prednisolona de golpe.',
+    '<b>Dosis:</b> solo van las de las fuentes leídas: terbutalina, dexametasona, prednisolona, metilprednisolona, teofilina y ciproheptadina (Manual MSD y capítulo 22), fluticasona (Venema 2010 y capítulo 22), fenbendazol y prednisolona para el parásito (CAPC), selamectina (Manual MSD), doxiciclina (ISCAID 2017) y oxígeno (Lee-Fowler 2018).',
+    '<b>Bronquitis con Mycoplasma:</b> la tercera causa sorteada es una bronquitis con Mycoplasma en el cultivo del lavado, porque el Manual MSD da para ella un tratamiento con fuente (antibiótico solo con cultivo positivo).',
+    '<b>La recaída llega o no:</b> depende de si la causa se trató, de cortar el corticoide de golpe, del broncodilatador solo, del humo, de la arena y de si Canela acepta el inhalador. Es una regla del juego inspirada en las fuentes, no un cálculo de riesgo real.',
+    '<b>Sucesos inventados:</b> la noche en crisis, la taquicardia por terbutalina con el corazón enfermo, la diabetes que aparece, la crisis de Benja, la intoxicación por teofilina y las muertes son del juego. Los mecanismos detrás sí están descritos en las fuentes.',
+    '<b>Equilibrio:</b> los valores de cada efecto y los umbrales de los finales son una primera propuesta y se ajustan fácil.'
+  ]
+};
+
+/* ---------- motor VIBRA (copia del motor de los casos de la evaluación 3, adaptada a una clínica) ----------
+   Copia del motor de VIBRA: Tromboembolismo felino. Cambios para el juego de asma felina: plan de seguimiento de Canela (respiración, crisis y efectos del corticoide) y la causa que se aclara al juntar Baermann y lavado (revisaCausa). Del juego de complejo respiratorio felino: plan de seguimiento de Tito. Del juego de VIF: empieza en el primer nodo del caso. Del juego de ERC felina: cargo de internista. Cambios del juego del tromboembolismo: cargos de la clínica, nodos que solo aparecen en un camino (solo),
+   finales que pueden llegar antes (pronto), momentos de cargo después de varios nodos y plan de monitoreo clínico.
+   Mismo motor que VIBRA: Anglo American e Influenza aviar, más una pieza nueva:
+   VACÍOS DEL CASO. El enunciado deja datos sin informar (los informes de los estudiantes los señalan).
+   En cada partida el juego sortea en secreto qué es verdad (VERDADES). Las opciones con «inv» investigan
+   ese vacío y muestran el resultado de esa partida. Actuar sin investigar puede salir bien o mal según
+   lo que era verdad. Todo resultado es inventado para el juego y va rotulado. */
+function clamp(v) { return Math.max(0, Math.min(100, v)); }
+function apply(st, fx) { for (const k in fx) st.ind[k] = clamp(st.ind[k] + fx[k]); }
+const has = (st, f) => st.flags.includes(f);
+let VER_ACT = {};
+const AGR_SET = { rumor: -3, miedo: -3 };
+function agrDe(o) { return (Array.isArray(o.set) ? o.set : []).reduce((a, f) => a + (AGR_SET[f] || 0), 0); }
+function fxOf(o, st) { if (st && st.ver) VER_ACT = st.ver; const b = typeof o.fx === 'function' ? o.fx(st) : (o.fx || {}); if (b.agr !== undefined) return b; const a = agrDe(o); return a ? { ...b, agr: a } : b; }
+const NIVELES = { terreno: 'Interno/a', fisc: 'Médico/a general', reg: 'Medicina interna', nac: 'Dirección' };
+const visibles = (n, st) => n.opts.map((o, i) => ({ o, i })).filter(x => (!x.o.nivel || x.o.nivel === st.nivel) && (!x.o.mesa || has(st, x.o.mesa)) && (!x.o.si || x.o.si(st)));
+const ROTACION = { 1: 'terreno', 2: 'fisc', 3: 'reg', 4: 'nac' };
+
+/* Verdad secreta de la partida */
+function sortear(rnd) {
+  rnd = rnd || Math.random; const v = {};
+  Object.entries(VERDADES).forEach(([k, d]) => { let r = rnd(), acc = 0; v[k] = d.op[d.op.length - 1][0]; for (const [val, p] of d.op) { acc += p; if (r < acc) { v[k] = val; break; } } });
+  return v;
+}
+const sabe = (st, k) => has(st, 'sabe_' + k);
+const es = (st, k, val) => st.ver && st.ver[k] === val;
+/* Fichas de resultado: una por vacío y valor posible */
+Object.entries(RESULTADOS).forEach(([k, vals]) => Object.entries(vals).forEach(([val, r]) => {
+  FICHAS['v_' + k + '_' + val] = { t: 'Resultado · ' + r.t, x: r.x + ' Resultado inventado para el juego: en otra partida puede salir distinto.', s: r.s || [], res: true };
+}));
+/* Las opciones con inv abren la ficha del resultado de esta partida */
+NODES.forEach(n => n.opts.forEach(o => { if (o.inv) Object.defineProperty(o, 'ficha', { get() { return 'v_' + o.inv + '_' + (VER_ACT[o.inv] || Object.keys(RESULTADOS[o.inv])[0]); }, enumerable: true }); }));
+
+const setsOf = (o, st) => (typeof o.set === 'function' ? o.set(st) : (o.set || []));
+function newState(nivel, modo, rnd) { const ver = sortear(rnd); VER_ACT = ver; return { ind: { ...START }, flags: [], node: NODES[0].id, path: [], seen: [], end: null, nivel: nivel || 'terreno', modo: modo || 'facil', ver }; }
+
+function enterNode(st) {
+  if (st.ver) VER_ACT = st.ver;
+  const n = NODES.find(x => x.id === st.node);
+  if (st.modo && st.modo !== 'facil') st.nivel = ROTACION[n.fase];
+  (n.real || []).forEach(r => apply(st, REAL[r].fx));
+  if (n.entry) apply(st, n.entry(st));
+  (n.setOnEntry || []).forEach(f => st.flags.push(f));
+}
+
+function endCheck(st, final) {
+  const order = final ? ENDINGS : ENDINGS.filter(e => e.pronto);
+  const e = order.find(e => e.when(st));
+  return e ? e.id : null;
+}
+
+function investigar(st, k) {
+  if (!k || sabe(st, k)) return;
+  const val = st.ver[k], r = RESULTADOS[k][val];
+  st.flags.push('sabe_' + k, k + '_' + val);
+  if (r.fx) apply(st, r.fx);
+  (r.set || []).forEach(f => st.flags.push(f));
+}
+
+function choose(st, i) { const n = NODES.find(x => x.id === st.node); return chooseOpt(st, n.opts[i]); }
+const SIN_DECIDIR = { t: 'Se acabó el tiempo: el equipo no alcanzó a decidir', fx: { con: -5, coo: -5 }, set: ['sin_decidir'], tiempo: true };
+function noDecidir(st) { return chooseOpt(st, SIN_DECIDIR); }
+
+function chooseOpt(st, o) {
+  const idx = NODES.findIndex(x => x.id === st.node), n = NODES[idx];
+  st.prevNode = n.id;
+  apply(st, fxOf(o, st));
+  setsOf(o, st).forEach(f => st.flags.push(f));
+  if (o.inv) investigar(st, o.inv);
+  if (typeof revisaCausa === 'function') revisaCausa(st);
+  const res = o.inv ? RESULTADOS[o.inv][st.ver[o.inv]].t : '';
+  st.path.push({ node: n.id, date: n.date, ask: n.ask, a: o.t + (res ? ' → ' + res : ''), nivel: o.nivel || '', mesa: !!o.mesa, cargo: st.nivel, tiempo: !!o.tiempo, inv: o.inv || '' });
+  /* los sucesos se revisan en orden: cada uno ve lo que hizo el anterior */
+  const evs = [];
+  EVENTS.filter(e => e.after === n.id).forEach(e => { if (!e.when(st)) return; evs.push(e); apply(st, e.fx); (e.set || []).forEach(f => st.flags.push(f)); st.seen.push(e.id); st.path.push({ node: e.id, ev: true, a: e.lines[0].x }); });
+  st.end = endCheck(st, false);
+  if (!st.end) {
+    let k = idx + 1; while (NODES[k] && NODES[k].solo && !NODES[k].solo(st)) k++;
+    const nx = NODES[k];
+    if (nx) { st.node = nx.id; enterNode(st); st.end = endCheck(st, false); }
+    else st.end = endCheck(st, true);
+  }
+  return evs;
+}
+
+/* Primera sesión de la mesa Una Salud */
+const mesaPendiente = st => !st.end && has(st, 'mesa') && !st.mesaHecha;
+function decidirMesa(st, i) {
+  const o = MESA_DEC.opts[i]; st.mesaHecha = true;
+  apply(st, o.fx); setsOf(o, st).forEach(f => st.flags.push(f));
+  if (typeof revisaCausa === 'function') revisaCausa(st);
+  const prev = st.path.filter(p => !p.ev).slice(-1)[0];
+  st.path.push({ node: 'mesa', date: prev ? prev.date : '', ask: MESA_DEC.ask, a: o.t, mesaDec: true, cargo: st.nivel });
+  return o;
+}
+
+/* Ruta institucional */
+const INST_PESO = 0.5;
+const instFx = o => Object.fromEntries(Object.entries(o.fx).map(([k, v]) => [k, Math.round(v * INST_PESO)]).filter(([, v]) => v !== 0));
+const instPendiente = st => st.end ? null : INST.find(x => [].concat(x.after).includes(st.prevNode) && !(st.instHechos || []).includes(x.id)) || null;
+function decidirInst(st, i) {
+  const m = instPendiente(st); if (!m) return null; const o = m.opts[i];
+  st.instHechos = (st.instHechos || []).concat(m.id);
+  const fx = { ...instFx(o) }; Object.entries(INST_PRESION).forEach(([k, v]) => { fx[k] = (fx[k] || 0) + v; });
+  apply(st, fx); setsOf(o, st).forEach(f => st.flags.push(f));
+  if (o.inv) investigar(st, o.inv);
+  st.path.push({ node: m.id, inst: true, date: m.date, rol: m.rol, ask: m.ask, a: o.t + (o.inv ? ' → ' + RESULTADOS[o.inv][st.ver[o.inv]].t : ''), cargo: st.nivel });
+  st.end = endCheck(st, false);
+  return { m, o, fx };
+}
+
+/* Plan de seguimiento de Canela (respiración, crisis y efectos del corticoide): qué observar, qué exámenes, quién y cada cuánto. Reglas del juego. */
+function planFx(sel) {
+  const P = sel.puntos || [], M = (sel.matrices || []).filter(m => m !== 'nada'), fx = { sab: 0, per: 0, ani: 0, coo: 0, con: 0 }, notas = [];
+  fx.sab += 2 * P.length + 2 * M.length; fx.con -= M.length;
+  if (P.includes('fr')) { fx.ani += 3; notas.push('Mirar la respiración en reposo en casa ayuda a ver una crisis antes de que Canela llegue con la boca abierta.'); } else notas.push('Sin mirar la respiración en casa, una crisis puede pasar inadvertida hasta que es grave.');
+  if (P.includes('tos')) { fx.ani += 2; notas.push('Un diario de tos y crisis muestra si el tratamiento de base alcanza o si hay que ajustarlo.'); }
+  if (P.includes('agua')) { fx.ani += 2; notas.push('El corticoide da sed y orina abundantes, y empeora una diabetes que ya existía (Venema 2010): conviene anotarlo.'); }
+  if (P.includes('inh')) { fx.per += 3; notas.push('Saber si Canela acepta la mascarilla decide si el inhalado sirve en su casa.'); }
+  if (P.includes('peso')) fx.ani += 1;
+  if (M.includes('gluc')) { fx.ani += 3; notas.push('La glucosa y la fructosamina antes de un corticoide largo dicen si Canela tiene una diabetes oculta.'); }
+  if (M.includes('bal')) { fx.per -= 3; notas.push('Un lavado de control requiere anestesia: tiene sentido antes de bajar mucho la dosis, no cada semana.'); }
+  if (M.includes('rx')) notas.push('La radiografía es inespecífica en el asma y puede salir normal (Venema 2010).');
+  if (!M.length) { fx.sab -= 4; notas.push('Sin ningún examen, el equipo decide a ciegas sobre los efectos del corticoide.'); }
+  const q = (PLAN.quien.find(x => x[0] === sel.quien) || []);
+  const fuera = M.filter(m => !(q[2] || []).includes(m));
+  if (sel.quien === 'interno') { fx.coo -= 4; fx.sab -= 2; notas.push('Un interno/a sin supervisión no debería quedar solo con el seguimiento de una gata que acaba de salir de una crisis.'); }
+  else if (sel.quien === 'tutor') { fx.per += 2; fx.coo += 1; notas.push('Rodrigo puede registrar en casa la respiración, la tos y el agua que toma, pero los exámenes se toman en la clínica.' + (M.length ? ' Hace falta sumar a alguien de la clínica para ' + M.map(m => (PLAN.matrices.find(x => x[0] === m) || [m, m])[1].toLowerCase()).join(', ') + '.' : '')); }
+  else if (q.length && M.length && fuera.length === 0) { fx.coo += 3; notas.push('Quien queda a cargo sabe hacer esos exámenes.'); }
+  else if (q.length && fuera.length) { fx.coo -= 2; notas.push('Quien queda a cargo no suele hacer ' + fuera.map(m => (PLAN.matrices.find(x => x[0] === m) || [m, m])[1].toLowerCase()).join(', ') + ': conviene sumar a alguien más.'); }
+  if (sel.cada === 'una') { fx.sab -= 3; notas.push('Una sola vez no muestra si Canela mejora o empeora.'); }
+  else if (sel.cada === 'c1') { fx.per -= 4; fx.coo -= 2; notas.push('Cada hora no tiene sentido en casa y estresa a una gata con asma.'); }
+  else notas.push('Una vez al día en casa y exámenes en el control permiten ajustar sin estresar a Canela.');
+  Object.keys(fx).forEach(k => { if (!fx[k]) delete fx[k]; });
+  return { fx, notas };
+}
+PLAN.revela = [[s => (s.matrices || []).includes('gluc') && s.cada !== 'una', 'diabetes']];
+function decidirPlan(st, sel) {
+  const m = instPendiente(st); if (!m || m.tipo !== 'plan') return null;
+  const r = planFx(sel); const fx = { ...r.fx }; Object.entries(INST_PRESION).forEach(([k, v]) => { fx[k] = (fx[k] || 0) + v; });
+  st.instHechos = (st.instHechos || []).concat(m.id);
+  apply(st, fx); st.flags.push('vigilancia');
+  (PLAN.revela || []).forEach(([cond, k]) => { if (cond(sel)) { investigar(st, k); r.notas.push('Con este plan el equipo descubre algo de Canela: ' + RESULTADOS[k][st.ver[k]].t + '.'); } });
+  const nom = (lista, k) => (lista.find(x => x[0] === k) || [k, k])[1];
+  const txt = 'Puntos: ' + (sel.puntos || []).map(k => nom(PLAN.puntos, k)).join(', ') + '. Muestras: ' + (sel.matrices || []).map(k => nom(PLAN.matrices, k)).join(', ') + '. Responsable: ' + nom(PLAN.quien, sel.quien) + '. Frecuencia: ' + nom(PLAN.cada, sel.cada).toLowerCase() + '.';
+  st.path.push({ node: m.id, inst: true, plan: true, date: m.date, rol: m.rol, ask: m.ask, a: txt, cargo: st.nivel });
+  st.end = endCheck(st, false);
+  return { m, o: { t: txt }, fx, notas: r.notas };
+}
+const planAzar = rnd => { const pick = (l, n) => l.map(x => x[0]).sort(() => rnd() - 0.5).slice(0, n); return { puntos: pick(PLAN.puntos, 1 + Math.floor(rnd() * 3)), matrices: pick(PLAN.matrices, 1 + Math.floor(rnd() * 3)), quien: pick(PLAN.quien, 1)[0], cada: pick(PLAN.cada, 1)[0] }; };
+
+function decidirPaquete(st, sel) {
+  const m = instPendiente(st); if (!m || m.tipo !== 'paquete') return null;
+  const fx = {}; const add = o => Object.entries(o).forEach(([k, v]) => { fx[k] = (fx[k] || 0) + v; });
+  const elegidas = m.grupos.map(g => g.opts[sel[g.k] || 0]);
+  elegidas.forEach(o => add(o.fx));
+  const activas = m.grupos.filter(g => (sel[g.k] || 0) !== g.opts.length - 1).length;
+  const notas = [];
+  if (activas === 3) { add({ coo: 3, con: 2 }); notas.push('Los tres frentes a la vez: el plan se coordina mejor (trabajo en equipo +3, confianza +2).'); }
+  else notas.push('Uno de los tres frentes quedó sin medida: el plan pierde fuerza.');
+  Object.keys(fx).forEach(k => { fx[k] = Math.round(fx[k] * 0.8); if (!fx[k]) delete fx[k]; });
+  add(INST_PRESION);
+  st.instHechos = (st.instHechos || []).concat(m.id);
+  apply(st, fx);
+  elegidas.forEach(o => (o.set || []).forEach(f => st.flags.push(f)));
+  const txt = m.grupos.map((g, i) => g.t + ': ' + elegidas[i].t).join('. ') + '.';
+  st.path.push({ node: m.id, inst: true, date: m.date, rol: m.rol, ask: m.ask, a: txt, cargo: st.nivel });
+  st.end = endCheck(st, false);
+  return { m, o: { t: txt }, fx, notas };
+}
+
+const vaciosAbiertos = st => Object.keys(VERDADES).filter(k => !sabe(st, k));
+function startState(nivel, modo) { const st = newState(nivel, modo); enterNode(st); return st; }
+
+{
+const COL={per:'#d9822b',ani:'#3f9a4a',eco:'#2e6fa3',con:'#c9a227',sab:'#7d5bc7',coo:'#4a6a8a',agr:'#b8643a'};
+const TC={feliz:'var(--ok)',abierto:'var(--warn)',triste:'var(--bad)',colapso:'#6b1f16'};
+const VIS={mapa:'Mapa',escena:'Escena ilustrada',pixel:'Pixel'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SK=Object.keys(SRC);
+const tag=a=>(a||[]).map(k=>'<sup class="src">['+(SK.indexOf(k)+1)+']</sup>').join('');
+const fxs=fx=>IND.filter(i=>fx[i.k]).map(i=>(fx[i.k]>0?'+':'')+fx[i.k]+' '+(i.n.charAt(0).toLowerCase()+i.n.slice(1))).join(', ');
+const $=i=>document.getElementById(i);
+/* simular partidas al azar */
+const cnt={};const total=20000;let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function instAzar(st,rnd){let m;while(!st.end&&(m=instPendiente(st))){if(m.tipo==='plan')decidirPlan(st,planAzar(rnd));else if(m.tipo==='paquete'){const s={};m.grupos.forEach(g=>s[g.k]=Math.floor(rnd()*g.opts.length));decidirPaquete(st,s);}else decidirInst(st,Math.floor(rnd()*m.opts.length));}}
+const LVS=Object.keys(NIVELES);for(let r=0;r<total;r++){const st=startState(LVS[r%4]);while(!st.end){const n=NODES.find(x=>x.id===st.node);const v=visibles(n,st);choose(st,v[Math.floor(rnd()*v.length)].i);if(mesaPendiente(st))decidirMesa(st,Math.floor(rnd()*MESA_DEC.opts.length));instAzar(st,rnd);}cnt[st.end]=(cnt[st.end]||0)+1;}
+const pct=id=>((cnt[id]||0)*100/total);
+const nreal=new Set(NODES.flatMap(n=>n.real||[])).size;
+$('nums').innerHTML=[[NODES.length,'decisiones'],[Object.keys(VERDADES).length,'cosas que el equipo no sabe de Canela'],[EVENTS.length,'sucesos'],[ENDINGS.length,'finales'],[nreal,'recuadros de evidencia']].map(a=>'<div><b>'+a[0]+'</b><span>'+a[1]+'</span></div>').join('');
+$('endsH').textContent='Los '+ENDINGS.length+' finales';
+$('dist').innerHTML=ENDINGS.map(e=>'<div class="dr"><span>'+esc(e.t)+'</span><i style="width:'+Math.max(1,pct(e.id))+'%;background:'+(e.tipo==='feliz'?'#7fd18b':e.tipo==='abierto'?'#f2c46b':'#ff9a7a')+'"></i><em>'+pct(e.id).toFixed(1)+' %</em></div>').join('');
+$('inds').innerHTML=IND.map(i=>'<span class="chip">'+i.n+' parte en '+START[i.k]+'</span>').join('');
+/* árbol */
+const FN=FASES;$('lead').textContent=TXT.lead;$('vistas').innerHTML=TXT.vistas;$('todo').innerHTML=TXT.revisar.map(x=>'<li>'+x+'</li>').join('');$('indN').textContent=IND.map(i=>i.n).join(', ')+'.';
+$('vacG').innerHTML=Object.entries(VERDADES).map(([k,v])=>{const ops=NODES.flatMap(n=>n.opts.filter(o=>o.inv===k).map(o=>n.date+': '+o.t)).concat(INST.filter(m=>m.opts).flatMap(m=>m.opts.filter(o=>o.inv===k).map(o=>m.date+' ('+m.rol+'): '+o.t)));const pl=(PLAN.revela||[]).some(r=>r[1]===k);return '<div class="card" style="margin-bottom:12px"><h3>'+esc(v.n)+'</h3><p class="mute">'+esc(v.vacio)+'</p><p><b>Resultados posibles:</b></p><ul>'+v.op.map(([val,p])=>'<li>'+esc(RESULTADOS[k][val].t)+' <span class="mute sm">('+Math.round(p*100)+' % de las partidas)</span></li>').join('')+'</ul><p><b>Se investiga en:</b></p><ul class="sm">'+ops.map(x=>'<li>'+esc(x)+'</li>').join('')+(pl?'<li>El plan de muestreo, si incluye los puntos y muestras adecuados</li>':'')+'</ul></div>';}).join('');
+let h='';Object.keys(FN).map(Number).forEach(f=>{h+='<div class="fase"><h3>'+FN[f]+'</h3>';NODES.filter(n=>n.fase===f).forEach(n=>{(n.real||[]).forEach(r=>{const R=REAL[r];h+='<div class="real"><span class="d">Evidencia · '+esc(R.date)+'</span><br>'+esc(R.x)+tag(R.s)+(Object.keys(R.fx).length?' <span class="fx">('+fxs(R.fx)+')</span>':'')+'</div>';});
+h+='<div class="node"><div class="hd"><h3>'+esc(n.date)+'</h3><span class="vista">'+VIS[n.vista]+'</span>'+(n.hipotetico?'<span class="hip">Hipotético</span>':'')+'</div>'+(n.entryCd?'<p class="cond">Al entrar: '+esc(n.entryCd)+'</p>':'')+'<ul class="lines">'+n.lines.map(l=>'<li>'+(l.w==='narr'?'':'<span class="w">'+esc(PEOPLE[l.w].n)+':</span> ')+esc(l.x)+(l.if?' <span class="cond">(según lo que hiciste antes)</span>':'')+'</li>').join('')+'</ul><b>'+esc(n.ask)+'</b><div class="opts">'+n.opts.map((o,i)=>'<div class="opt'+(o.nivel?' nv':'')+'"><b>'+(o.nivel?NIVELES[o.nivel][0]:'ABCDEFGHIJKL'[i])+'</b><div>'+(o.nivel?'<span class="nvt">Solo cargo '+NIVELES[o.nivel].toLowerCase()+'</span> ':o.mesa?'<span class="nvt" style="background:#2f6f52">Solo si el equipo presentó el caso en la reunión clínica</span> ':'')+esc(o.t)+'<div class="fx">'+(o.fxd?esc(o.fxd):fxs(o.fx))+(o.inv?' · averigua «'+esc(VERDADES[o.inv].n)+'»':o.ficha?' · abre la ficha «'+esc(FICHAS[o.ficha].t)+'»':'')+'</div></div></div>').join('')+'</div></div>';
+EVENTS.filter(e=>e.after===n.id).forEach(e=>{h+='<div class="ev"><h4>Suceso · si: '+esc(e.cd)+'</h4>'+e.lines.map(l=>(l.w==='narr'?'':'<b>'+esc(PEOPLE[l.w].n)+':</b> ')+esc(l.x)).join('')+'<div class="fx">'+fxs(e.fx)+'</div></div>';});});h+='</div>';});
+h+='<div class="fase"><h3>Reunión clínica (si el equipo presenta el caso)</h3><div class="ev" style="border-color:#2f6f52"><h4>Decisión de la reunión clínica · se toma una vez, cuando el equipo presenta el caso</h4><b>'+esc(MESA_DEC.ask)+'</b><ol>'+MESA_DEC.opts.map(x=>'<li>'+esc(x.t)+' <span class="mute sm">('+fxs(x.fx)+'. '+esc(x.abre)+')</span></li>').join('')+'</ol><p class="mute sm">Escena hipotética del juego. Cada prioridad abre una opción «Acuerdo del equipo» más adelante.</p></div></div>';
+h+='<div class="fase"><h3>Ruta de cargos (tras ciertas decisiones, el jugador toma otro cargo de la clínica)</h3><p class="mute sm">Cada momento suma la presión del problema: '+Object.entries(INST_PRESION).map(([k,v])=>(n=>n.charAt(0).toLowerCase()+n.slice(1))(IND.find(i=>i.k===k).n)+' '+v).join(', ')+'. Sus efectos cuentan a la mitad. Los cargos son parte del juego; las personas son inventadas.</p>'+INST.map(m=>'<div class="ev" style="border-color:#6a4f9a"><h4>'+esc(m.date)+' · '+esc(m.rol)+' · después de '+esc(m.after)+(m.hipotetico?' · hipotético':'')+'</h4><b>'+esc(m.ask)+'</b>'+(m.tipo==='plan'?'<p class="sm">El jugador arma el plan: hasta '+PLAN.maxPuntos+' puntos ('+PLAN.puntos.map(x=>esc(x[1])).join(', ')+'), hasta '+PLAN.maxMatrices+' muestras ('+PLAN.matrices.map(x=>esc(x[1])).join(', ')+'), quién ('+PLAN.quien.map(x=>esc(x[1])).join(', ')+') y cada cuánto. Suma más si mira a la vez la costa y el campo, si cubre personas, animales y ambiente, si secuencia, si el organismo sabe medir eso y si no es la propia industria.</p>':m.tipo==='paquete'?m.grupos.map(g=>'<p class="sm"><b>'+esc(g.t)+':</b></p><ol>'+g.opts.map(x=>'<li>'+esc(x.t)+' <span class="mute sm">('+fxs(x.fx)+')</span></li>').join('')+'</ol>').join('')+'<p class="mute sm">Si las tres salud tienen medida: coordinación +3 y confianza +2.</p>':'<ol>'+m.opts.map(x=>'<li>'+esc(x.t)+' <span class="mute sm">('+fxs(x.fx)+')</span></li>').join('')+'</ol>')+'<p class="mute sm">Hechos reales: '+(m.real||[]).map(k=>esc(REAL[k].date)).join(', ')+'</p></div>').join('')+'</div>';
+$('tree').innerHTML=h;
+$('ends').innerHTML=ENDINGS.map(e=>'<div class="end"><div><h3>'+esc(e.t)+'<span style="background:'+TC[e.tipo]+'">'+e.tipo+'</span></h3><p class="cond">Condición: '+esc(e.cd)+'</p><p>'+esc(e.x)+'</p></div><div class="pct">'+pct(e.id).toFixed(1)+' %</div></div>').join('');
+$('metT').innerHTML=METALES.map(x=>'<tr><td><b>'+esc(x.m)+'</b></td><td>'+esc(x.med)+tag(x.s)+'</td><td>'+esc(x.pot)+'</td><td>'+esc(x.rie)+'</td></tr>').join('');
+$('fichasG').innerHTML=Object.values(FICHAS).map(f=>'<div class="card"><h3>'+esc(f.t)+'</h3><p>'+esc(f.x)+tag(f.s)+'</p></div>').join('');
+$('srcs').innerHTML=SK.map(k=>'<li><a href="'+esc(SRC[k].u)+'" target="_blank" rel="noopener">'+esc(SRC[k].t)+'</a></li>').join('');
+
+/* esquema gráfico */
+{
+const usados=new Set();const grab=f=>{if(typeof f!=='function')return;(String(f).match(/has\(st, '([a-z_]+)'\)/g)||[]).forEach(m=>usados.add(m.match(/'([a-z_]+)'/)[1]));};
+NODES.forEach(n=>{grab(n.entry);n.lines.forEach(l=>grab(l.if));n.opts.forEach(o=>grab(o.fx));});[...EVENTS,...ENDINGS].forEach(e=>(String(e.when).match(/'([a-z_0-9]+)'/g)||[]).forEach(m=>usados.add(m.replace(/'/g,''))));
+String((ENDINGS.find(e=>e.id==='preparados')||{when:''}).when).match(/'([a-z_]+)'/g)?.forEach(m=>usados.add(m.replace(/'/g,'')));
+const wrap=(t,n,max)=>{const w=String(t).split(' ');const L=[];let c='';for(const x of w){if((c+' '+x).trim().length>n){L.push(c.trim());c=x;}else c+=' '+x;}if(c.trim())L.push(c.trim());if(L.length>max){L.length=max;L[max-1]=L[max-1].replace(/.{0,2}$/,'')+'…';}return L;};
+const T=(x,y,lines,cls,anchor)=>'<text x="'+x+'" y="'+y+'" class="'+cls+'"'+(anchor?' text-anchor="'+anchor+'"':'')+'>'+lines.map((l,i)=>'<tspan x="'+x+'" dy="'+(i?'1.2em':'0')+'">'+esc(l)+'</tspan>').join('')+'</text>';
+const CW=250,X0=40,NY=70,NH=112,OY=214,OH=84,OG=10,MO=Math.max(...NODES.map(n=>n.opts.filter(o=>!o.nivel).length+(n.opts.some(o=>o.nivel)?1:0))),EVY=214+MO*(OH+OG)+20;
+const FC={1:'#e7f0f5',2:'#eef3e6',3:'#f7ece3',4:'#efeaf6'},FCd={1:'#16232c',2:'#1b2418',3:'#2a1f17',4:'#211b2b'};
+const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+const nodesX=NODES.map((n,i)=>X0+i*CW);const endX=X0+NODES.length*CW+60;const W=endX+380;const H=Math.max(EVY+300,110+ENDINGS.length*92);
+let s='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Esquema del árbol de decisiones"><style>.nt{font:800 14px Archivo,sans-serif;fill:#fff}.ns{font:600 12px Archivo,sans-serif;fill:#d7e3ec}.ot{font:600 11.5px Archivo,sans-serif;fill:#14181e}.ef{font:600 11px Archivo,sans-serif;fill:#566170}.ft{font:800 16px Archivo,sans-serif}.et{font:800 14px Archivo,sans-serif;fill:#fff}.ec{font:500 11.5px Archivo,sans-serif;fill:#fff}.vt{font:700 12px Archivo,sans-serif;fill:#c2571f}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a96a6"/></marker></defs>';
+/* bandas de fase */
+Object.keys(FN).map(Number).forEach(f=>{const idx=NODES.map((n,i)=>n.fase===f?i:-1).filter(i=>i>=0);if(!idx.length)return;const x1=nodesX[idx[0]]-14,x2=nodesX[idx[idx.length-1]]+CW-26;s+='<rect x="'+x1+'" y="10" width="'+(x2-x1)+'" height="'+(H-20)+'" rx="14" fill="'+(dark?FCd[f]:FC[f])+'"/>';s+=T(x1+14,36,[FN[f]],'ft');});
+s=s.replace(/class="ft">/g,'class="ft" fill="'+(dark?'#eef1f4':'#14181e')+'">');
+NODES.forEach((n,i)=>{const x=nodesX[i],w=CW-40;
+ s+='<rect x="'+x+'" y="'+NY+'" width="'+w+'" height="'+NH+'" rx="10" fill="#12384f"/>';
+ s+=T(x+12,NY+22,[n.date],'ns');s+=T(x+12,NY+42,wrap(n.ask,24,3),'nt');
+ s+='<text x="'+(x+w-10)+'" y="'+(NY+NH-10)+'" class="ns" text-anchor="end">'+(n.real?n.real.length+' hecho'+(n.real.length>1?'s':'')+' · ':'')+({mapa:'Mapa',escena:'Escena',pixel:'Pixel'}[n.vista]||VIS[n.vista])+(n.hipotetico?' · hipotético':'')+'</text>';
+ const base=n.opts.filter(o=>!o.nivel),porC=n.opts.filter(o=>o.nivel);const filas=porC.length?base.concat([{t:'Según el cargo: '+porC.map(o=>NIVELES[o.nivel][0]+') '+o.t.split(' ').slice(0,3).join(' ')).join(' · '),cargo:1,set:porC.flatMap(o=>o.set||[])}]):base;
+ filas.forEach((o,j)=>{const y=OY+j*(OH+OG),imp=(Array.isArray(o.set)?o.set:[]).some(f=>usados.has(f));
+  s+='<path d="M'+(x+w/2)+' '+(NY+NH)+' C '+(x+w/2)+' '+(y-20)+', '+(x+8)+' '+(y-10)+', '+(x+8)+' '+(y+OH/2)+'" fill="none" stroke="#8a96a6" stroke-width="1.5"/>';
+  s+='<rect x="'+(x+16)+'" y="'+y+'" width="'+(w-16)+'" height="'+OH+'" rx="8" fill="'+(o.cargo?'#efe9fb':'#fff')+'" stroke="'+(o.cargo?'#7d5bc7':imp?'#c2571f':'#c6ced8')+'" stroke-width="'+(o.cargo||imp?2.5:1)+'"/>';
+  s+='<text x="'+(x+26)+'" y="'+(y+18)+'" class="vt">'+(o.cargo?'★':'ABCDEFGHIJKL'[j])+'</text>';
+  s+=T(x+42,y+18,wrap(o.t,o.cargo?30:25,o.cargo?5:4),'ot');
+  if(i<NODES.length-1){const nx=nodesX[i+1];s+='<path d="M'+(x+w)+' '+(y+OH/2)+' C '+(x+w+20)+' '+(y+OH/2)+', '+(nx-30)+' '+(NY+NH/2)+', '+(nx-2)+' '+(NY+NH/2)+'" fill="none" stroke="#8a96a6" stroke-width="1" opacity=".55" marker-end="url(#ar)"/>';}
+  else{s+='<path d="M'+(x+w)+' '+(y+OH/2)+' L '+(endX-8)+' '+(110+40)+'" fill="none" stroke="#8a96a6" stroke-width="1" opacity=".55" marker-end="url(#ar)"/>';}
+ });
+ EVENTS.filter(e=>e.after===n.id).forEach((e,k)=>{const cx=x+w/2,cy=EVY+40+k*110;s+='<path d="M'+cx+' '+(cy-38)+' L'+(cx+38)+' '+cy+' L'+cx+' '+(cy+38)+' L'+(cx-38)+' '+cy+'Z" fill="#c2571f"/>';s+='<text x="'+cx+'" y="'+(cy+4)+'" class="et" text-anchor="middle">Suceso</text>';s+=T(cx+46,cy-14,wrap('Si: '+e.cd,26,4),'ef');});
+});
+/* franja de paralización */
+{const i1=NODES.findIndex(n=>n.id==='n5'),i2=NODES.findIndex(n=>n.id==='n8e');if(i1>=0&&i2>=0){const x1=nodesX[i1]-6,x2=nodesX[i2]+CW-34;const y=H-58;s+='<rect x="'+x1+'" y="'+y+'" width="'+(x2-x1)+'" height="34" rx="8" fill="#2f3a46"/>';s+='<text x="'+(x1+12)+'" y="'+(y+22)+'" class="et">Faena paralizada por el Tribunal Ambiental: 19 al 29 de diciembre (la SMA pidió 30 días)</text>';}}
+/* colapso */
+s+='<path d="M'+(nodesX[0]+10)+' 52 H '+(endX-8)+'" stroke="#6b1f16" stroke-width="2" stroke-dasharray="6 6" fill="none" marker-end="url(#ar)"/>';
+s+='<text x="'+(nodesX[0]+14)+'" y="64" class="ef">El colapso puede cortar la partida después de cualquier decisión</text>';
+/* finales */
+const TCOL={feliz:'#3f8f4f',abierto:'#b7791f',triste:'#b83a2b',colapso:'#6b1f16'};
+s+=T(endX,96,['Finales, en orden de revisión'],'ft');s=s.replace(/class="ft">Finales/,'class="ft" fill="'+(dark?'#eef1f4':'#14181e')+'">Finales');
+ENDINGS.forEach((e,k)=>{const y=110+k*92;s+='<rect x="'+endX+'" y="'+y+'" width="340" height="82" rx="10" fill="'+TCOL[e.tipo]+'"/>';s+=T(endX+12,y+22,[(k+1)+'. '+e.t],'et');s+=T(endX+12,y+42,wrap(e.cd,52,2),'ec');});
+s+='</svg>';
+const box=$('diagIn');box.innerHTML=s;const svg=box.querySelector('svg');const dg=$('diag');
+let z=1;const setZ=v=>{z=Math.max(.2,Math.min(2.5,v));svg.style.width=(W*z)+'px';svg.style.height=(H*z)+'px';};
+const fit=()=>setZ(Math.min((dg.clientWidth-4)/W,(dg.clientHeight-4)/H));
+$('zMas').onclick=()=>setZ(z*1.25);$('zMenos').onclick=()=>setZ(z/1.25);$('zFit').onclick=fit;
+setZ(Math.max(.45,Math.min(1,(dg.clientWidth||700)/1400)));
+const pts=new Map();let d0=0,z0=1;
+dg.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){pts.set(e.pointerId,e);if(pts.size===2){const [a,b]=[...pts.values()];d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);z0=z;}}});
+dg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,e);if(pts.size===2&&d0){const [a,b]=[...pts.values()];setZ(z0*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/d0);}});
+['pointerup','pointercancel','pointerleave'].forEach(t=>dg.addEventListener(t,e=>{pts.delete(e.pointerId);if(pts.size<2)d0=0;}));
+dg.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setZ(z*(e.deltaY<0?1.1:1/1.1));}},{passive:false});
+}
+
+/* jugar en texto */
+let st;
+function etapas(){const idx=NODES.findIndex(x=>x.id===st.node);const done=st.end?st.path.filter(p=>!p.ev).length:idx;const cur=st.end?null:NODES[idx];
+const LC={1:'#e1251b',2:'#f2b300',3:'#0a6ebd',4:'#00964e'};
+let o='<div class="etapas" aria-label="Etapas del juego"><div class="etop"><b>'+(st.end?'Fin del recorrido':esc(FN[cur.fase]))+'</b><span>'+(st.end?'Llegaste a la estación '+done+' de '+NODES.length+' · '+Math.round(100*done/NODES.length)+' %':'Estación '+(idx+1)+' de '+NODES.length+' · faltan '+(NODES.length-idx-1)+' · <b class="pct">'+Math.round(100*idx/NODES.length)+' %</b>')+'</span></div><div class="metro">';
+NODES.forEach((n,i)=>{const c=LC[n.fase],nx=NODES[i+1];const cls=i<done?'ok':(i===idx&&!st.end)?'now':'';const cambio=nx&&nx.fase!==n.fase;
+o+='<div class="est '+cls+(cambio||i===0||!nx?' comb':'')+'" style="--c:'+c+'" title="'+esc(n.date)+'"><span class="dot"></span>'+(nx?'<span class="tramo" style="--c2:'+LC[nx.fase]+'"></span>':'')+'</div>';});
+o+='</div><div class="mleg">'+Object.keys(FN).map(Number).map(f=>'<span><i style="background:'+LC[f]+'"></i>'+esc(FN[f].replace(/^Fase (\d) · /,'$1 · ').replace(/ \(.*\)$/,''))+'</span>').join('')+'</div>';
+if(cur)o+='<div class="ahora">Estás en: <b>'+esc(cur.date)+'</b> · averiguado: '+Object.keys(VERDADES).filter(k=>sabe(st,k)).length+' de '+Object.keys(VERDADES).length+'</div>';
+return o+'</div>';}
+function draw(evs,invk){const p=$('play');let o='<label class="sm">Cargo del jugador: <select id="lv">'+Object.entries(NIVELES).map(([k,v])=>'<option value="'+k+'"'+(st.nivel===k?' selected':'')+'>'+v+'</option>').join('')+'</select></label> '+etapas()+'<div class="pinds">'+IND.map(i=>'<div>'+i.n+' '+st.ind[i.k]+'<div class="bar"><i style="width:'+st.ind[i.k]+'%;background:'+COL[i.k]+'"></i></div></div>').join('')+'</div>';
+if(invk){const r=RESULTADOS[invk][st.ver[invk]];o+='<div class="real" style="border-color:#c2571f"><span class="d">Resultado de la investigación (inventado; cambia en cada partida)</span><br><b>'+esc(r.t)+'.</b> '+esc(r.x)+'</div>';}
+(evs||[]).forEach(e=>{o+='<div class="ev" style="margin-left:0"><h4>Suceso</h4>'+e.lines.map(l=>(l.w==='narr'?'':'<b>'+esc(PEOPLE[l.w].n)+':</b> ')+esc(l.x)).join('')+'<div class="fx">'+fxs(e.fx)+'</div></div>';});
+if(st.end){const e=ENDINGS.find(x=>x.id===st.end);o+='<h3>'+esc(e.t)+'</h3><p>'+esc(e.x)+'</p><p class="mute sm">Camino: '+st.path.filter(p=>!p.ev).map(p=>p.inst?'I':p.mesaDec?'◆'+'ABCD'[MESA_DEC.opts.findIndex(x=>x.t===p.a)]:(p.nivel?'★':p.mesa?'◆':'ABCDEFGHIJKL'[NODES.find(n=>n.id===p.node).opts.findIndex(x=>x.t===p.a)])).join(' ')+'</p><button class="go" id="re">Jugar otra vez</button>';p.innerHTML=o;$('re').onclick=()=>{st=startState(st.nivel);draw();};$('lv').onchange=e=>{st=startState(e.target.value);draw();};return;}
+if(mesaPendiente(st)){o+='<div class="real" style="border-color:#2f6f52"><b>Reunión clínica del equipo</b><br>'+esc(MESA_DEC.ask)+'</div><div class="pch">'+MESA_DEC.opts.map((x,i)=>'<button data-m="'+i+'">◆ '+esc(x.t)+'</button>').join('')+'</div>';p.innerHTML=o;p.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{decidirMesa(st,+b.dataset.m);draw();});return;}
+if(instPendiente(st)){const m=instPendiente(st);o+='<div class="real" style="border-color:#6a4f9a"><b>Ruta institucional · '+esc(m.date)+' · ahora eres '+esc(m.rol)+'</b><br>'+esc(m.ask)+'</div>';if(m.tipo){o+='<p class="mute sm">En el juego esta decisión se arma eligiendo cada parte.</p><div class="pch"><button data-z="1">Elegir al azar</button></div>';p.innerHTML=o;p.querySelector('[data-z]').onclick=()=>{const st0=st.end;if(m.tipo==='plan')decidirPlan(st,planAzar(Math.random));else{const s={};m.grupos.forEach(g=>s[g.k]=Math.floor(Math.random()*g.opts.length));decidirPaquete(st,s);}draw();};return;}o+='<div class="pch">'+m.opts.map((x,i)=>'<button data-q="'+i+'">'+'ABCD'[i]+'. '+esc(x.t)+'</button>').join('')+'</div>';p.innerHTML=o;p.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{decidirInst(st,+b.dataset.q);draw();});return;}
+const n=NODES.find(x=>x.id===st.node);
+(n.real||[]).forEach(r=>{o+='<div class="real"><span class="d">Evidencia · '+esc(REAL[r].date)+'</span><br>'+esc(REAL[r].x)+tag(REAL[r].s)+'</div>';});
+o+='<h3>'+esc(n.date)+' <span class="vista">'+VIS[n.vista]+'</span></h3><ul class="lines">'+n.lines.filter(l=>!l.if||l.if(st)).map(l=>'<li>'+(l.w==='narr'?'':'<span class="w">'+esc(PEOPLE[l.w].n)+':</span> ')+esc(l.x)+'</li>').join('')+'</ul><b>'+esc(n.ask)+'</b><div class="pch">'+visibles(n,st).map(({o:x,i})=>'<button data-i="'+i+'">'+(x.nivel?'★ ':x.mesa?'◆ ':'')+esc(x.t)+'</button>').join('')+'</div>';
+p.innerHTML=o;$('lv').onchange=e=>{st=startState(e.target.value);draw();};p.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const before=st.seen.length;const ox=n.opts[+b.dataset.i];const ya=ox.inv&&sabe(st,ox.inv);choose(st,+b.dataset.i);draw(EVENTS.filter(e=>st.seen.slice(before).includes(e.id)),ox.inv&&!ya?ox.inv:null);});}
+st=window.claude?.hot?.data?.node?window.claude.hot.data:startState();
+window.claude?.hot?.snapshot?.(()=>st);
+draw();
+}
+</script>
+</body>
+</html>
