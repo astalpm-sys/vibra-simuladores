@@ -64,6 +64,8 @@ const SRC = {
   gowan2012: { t: 'Gowan R. A. y col., 2012. A retrospective analysis of the effects of meloxicam on the longevity of aged cats with and without overt chronic kidney disease. J Feline Med Surg 14(12). doi:10.1177/1098612X12454418', u: 'https://pubmed.ncbi.nlm.nih.gov/22821331/' },
   vaske: { t: 'Vaske H. H., Schermerhorn T., Grauer G. F., 2016. Effects of feline hyperthyroidism on kidney function: a review. J Feline Med Surg 18(2):55-59. doi:10.1177/1098612X15575385', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11149009' },
   merck: { t: 'Hovda T., 2024. Analgesics toxicity (acetaminophen y aspirina). MSD/Merck Veterinary Manual, revisión julio de 2024', u: 'https://www.merckvetmanual.com/en-ca/toxicology/toxicities-from-human-drugs/analgesics-toxicity' },
+  msdhem: { t: 'MSD Veterinary Manual. Hematology (complete blood count) reference ranges: columna del gato (adaptada de Latimer 2011 y Weiss y Wardrop 2010)', u: 'https://www.msdvetmanual.com/multimedia/table/hematology-complete-blood-count-reference-ranges' },
+  msdbio: { t: 'MSD Veterinary Manual. Serum biochemical analysis reference ranges: columna del gato (adaptada de Latimer 2011 y Kaneko 2008)', u: 'https://www.msdvetmanual.com/multimedia/table/serum-biochemical-analysis-reference-ranges' },
   caso: { t: 'Caso docente ficticio de VIBRA (Mora, su familia, el equipo y los valores de laboratorio son inventados)', u: '' }
 };
 
@@ -174,6 +176,56 @@ const FICHAS = {
   paracetamol: { t: 'Paracetamol: tóxico para gatos', x: 'Los gatos tienen poca capacidad de glucuronidación y el paracetamol les produce metahemoglobinemia en pocas horas: mucosas café, dificultad para respirar, hinchazón de la cara y las patas. Hay signos desde 10 mg/kg.', s: ['merck'] },
   probio: { t: 'Probióticos y células madre', x: 'Tienen fundamento biológico para investigarse, pero en gatos con ERC no han demostrado retrasar la progresión ni prolongar la vida.', s: ['libro21'] }
 };
+
+/* Exámenes realizados: la ficha clínica que el jugador abre con el botón «Exámenes». Valores e informes del juego.
+   Rangos: tablas del gato del Manual MSD; SDMA, UPC y presión arterial según IRIS. */
+const paso = (st, id) => st.path.some(p => p.node === id);
+const MES = { n0: 'Mayo', n1: 'Mayo', n2: 'Junio', n3: 'Junio', m0: 'Julio', m2a: 'Septiembre', m2c: 'Septiembre', m2h: 'Septiembre', m1: 'Noviembre', k0: 'Diciembre', k1: 'Diciembre', k2: 'Diciembre', s0: 'Mayo siguiente', f0: 'Meses después' };
+const mesInv = (st, k, def) => { const p = [...st.path].reverse().find(x => x.inv === k); return (p && MES[p.node]) || def; };
+const RV = { e2: { cr: '2,3', sdma: '22', bun: '42', du: '1,018' }, e3: { cr: '3,6', sdma: '30', bun: '68', du: '1,014' }, e4: { cr: '5,8', sdma: '44', bun: '118', du: '1,012' } };
+const EXAMENES = [
+  { id: 'xCrea', t: 'Creatinina', fecha: 'Mayo · primera consulta', origen: 'valor del juego', s: ['msdbio'],
+    si: st => has(st, 'solo_crea'),
+    filas: st => { const d = st.ver.hidratacion === 'deshidratada'; const c = { e2: d ? '2,9' : '2,3', e3: d ? '4,3' : '3,6', e4: d ? '6,6' : '5,8' }[st.ver.estadio]; return [['Creatinina', c, 'mg/dL', '0,9–2,2']]; },
+    concl: st => 'Creatinina alta. Sola, sin SDMA, orina ni hidratación evaluada, no permite poner una etapa.' },
+  { id: 'xRenal', t: 'Perfil renal', fecha: st => mesInv(st, 'estadio', 'Mayo') + (has(st, 'estadio_desh') ? ' · con Mora deshidratada' : ' · con Mora hidratada'), origen: 'valores del juego', s: ['msdbio', 'irisstage'],
+    si: st => has(st, 'sabe_estadio'),
+    filas: st => { const r = RV[st.ver.estadio]; return [['Creatinina', r.cr, 'mg/dL', '0,9–2,2'], ['SDMA', r.sdma, 'µg/dL', '≤ 14'], ['Urea (BUN)', r.bun, 'mg/dL', '19–34'], ['Densidad urinaria', r.du, '', '']]; },
+    concl: st => ({ e2: 'Etapa 2 de IRIS.', e3: 'Etapa 3 de IRIS.', e4: 'Etapa 4 de IRIS.' })[st.ver.estadio] + ' Orina poco concentrada.' + (has(st, 'estadio_desh') ? ' Ojo: se tomó deshidratada y puede sobrestimar la etapa.' : '') },
+  { id: 'xUpc', t: 'Relación proteína/creatinina en orina (UPC)', fecha: st => mesInv(st, 'proteinuria', 'Mayo'), origen: 'valor del juego', s: ['irisstage'],
+    si: st => has(st, 'sabe_proteinuria'),
+    filas: st => [['UPC', { no: '0,1', limite: '0,3', si: '0,8' }[st.ver.proteinuria], '', '< 0,2']],
+    concl: st => ({ no: 'No proteinúrica.', limite: 'En el límite (0,2 a 0,4): repetir.', si: 'Proteinúrica (sobre 0,4).' })[st.ver.proteinuria] },
+  { id: 'xPa', t: 'Presión arterial sistólica (Doppler, promedio de cinco lecturas)', fecha: st => mesInv(st, 'presion', 'Mayo'), origen: 'valor del juego', s: ['irisstage'],
+    si: st => has(st, 'sabe_presion'),
+    filas: st => [['Presión sistólica', { normo: '135', hta: '170', grave: '195' }[st.ver.presion], 'mm Hg', '< 140']],
+    concl: st => ({ normo: 'Normotensa.', hta: 'Hipertensa (160 a 179 mm Hg).', grave: 'Hipertensión grave (180 mm Hg o más): riesgo de daño en ojo, cerebro, corazón y riñón.' })[st.ver.presion] },
+  { id: 'xP', t: 'Fósforo y calcio', fecha: st => mesInv(st, 'fosforo', 'Julio'), origen: 'valores del juego', s: ['msdbio', 'iris2026'],
+    si: st => has(st, 'sabe_fosforo'),
+    filas: st => [['Fósforo', st.ver.fosforo === 'alto' ? '6,4' : '4,2', 'mg/dL', '3,0–6,1'], ['Calcio', '9,6', 'mg/dL', '8,7–11,7']],
+    concl: st => st.ver.fosforo === 'alto' ? 'Fósforo sobre la meta de IRIS para su etapa: se indica quelante con la dieta renal.' : 'Fósforo dentro de la meta de IRIS para su etapa.' },
+  { id: 'xK', t: 'Potasio', fecha: st => mesInv(st, 'potasio', 'Julio'), origen: 'valor del juego', s: ['msdbio'],
+    si: st => has(st, 'sabe_potasio'),
+    filas: st => [['Potasio', st.ver.potasio === 'bajo' ? '3,2' : '4,4', 'mEq/L', '3,7–6,1']],
+    concl: st => st.ver.potasio === 'bajo' ? 'Hipopotasemia: se suplementa potasio oral.' : 'Potasio normal.' },
+  { id: 'xHto', t: 'Hemograma', fecha: st => mesInv(st, 'hto', 'Meses después'), origen: 'valores del juego', s: ['msdhem'],
+    si: st => has(st, 'sabe_hto'),
+    filas: st => { const v = { bajo: ['22', '7,1', '0,1'], limite: ['27', '8,7', '0,2'], normal: ['34', '11,2', '0,3'] }[st.ver.hto]; return [['Hematocrito', v[0], '%', '30–45'], ['Hemoglobina', v[1], 'g/dL', '9,8–15,4'], ['Reticulocitos', v[2], '%', '0–0,6'], ['VCM', '44', 'fL', '39–55']]; },
+    concl: st => ({ bajo: 'Anemia no regenerativa bajo 25 %: IRIS propone tratarla.', limite: 'Anemia leve, entre 25 y 28 %: se trata si se mantiene.', normal: 'Sin anemia.' })[st.ver.hto] },
+  { id: 'xComorb', t: 'Hormona tiroidea (T4 total) y ecocardiograma', fecha: st => mesInv(st, 'comorb', 'Mayo'), origen: 'resultado del juego', s: [],
+    si: st => has(st, 'sabe_comorb'),
+    filas: st => [['T4 total', st.ver.comorb === 'hiper' ? 'alta' : 'normal', '', 'rango del laboratorio', st.ver.comorb === 'hiper' ? 'hi' : '']],
+    informe: st => st.ver.comorb === 'cardio' ? 'Ecocardiograma: pared del ventrículo izquierdo engrosada, aurícula izquierda levemente agrandada, sin contraste espontáneo ni derrames.' : 'Ecocardiograma: estructura y función cardíacas dentro de lo normal.',
+    concl: st => ({ hiper: 'Hipertiroidismo: al tratarlo, puede aparecer o empeorar la azotemia.', cardio: 'Cardiomiopatía oculta: cuidado con los fluidos.', artrosis: 'Tiroides y corazón normales. En el examen ortopédico, dolor en codos y caderas: artrosis.' })[st.ver.comorb] },
+  { id: 'xCrisis', t: 'Bioquímica de urgencia', fecha: 'Diciembre · urgencia', origen: 'valores del juego', s: ['msdbio'],
+    si: st => paso(st, 'k0'),
+    filas: st => [['Creatinina', st.ver.estadio === 'e4' ? '9,8' : '7,4', 'mg/dL', '0,9–2,2'], ['Urea (BUN)', st.ver.estadio === 'e4' ? '210' : '160', 'mg/dL', '19–34'], ['Fósforo', '11,2', 'mg/dL', '3,0–6,1'], ['Potasio', st.ver.potasio === 'bajo' ? '2,9' : '5,6', 'mEq/L', '3,7–6,1'], ['Bicarbonato', '12', 'mEq/L', '17–24']],
+    concl: () => 'Azotemia grave con fósforo alto y acidosis: crisis urémica sobre la enfermedad renal crónica.' },
+  { id: 'xControl', t: 'Control de un año', fecha: 'Mayo siguiente', origen: 'valores del juego', s: ['msdbio', 'irisstage'],
+    si: st => paso(st, 's0') && has(st, 'sabe_estadio'),
+    filas: st => { const r = RV[st.ver.estadio]; const ok = st.ind.ani >= 55; const up = s => String((parseFloat(s.replace(',', '.')) * (ok ? 1.05 : 1.25)).toFixed(1)).replace('.', ','); return [['Creatinina', up(r.cr), 'mg/dL', '0,9–2,2'], ['SDMA', String(Math.round(+r.sdma * (ok ? 1.05 : 1.25))), 'µg/dL', '≤ 14'], ['Fósforo', ok ? '4,4' : '6,0', 'mg/dL', '3,0–6,1']]; },
+    concl: st => st.ind.ani >= 55 ? 'Valores casi iguales a hace un año: la enfermedad avanza lento.' : 'La creatinina y la SDMA subieron: la enfermedad avanzó.' }
+];
 
 /* Cifras de la evidencia (tabla de apoyo) */
 const METALES = [

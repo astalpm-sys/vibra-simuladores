@@ -120,6 +120,8 @@ dialog h3{margin:0 0 10px;font:700 18px Lexend,sans-serif}
 .timer{margin:0 0 10px;font-size:14px}.timer .bar{height:10px}
 @media(max-width:640px){.inds{grid-template-columns:repeat(4,minmax(0,1fr))}.stage{aspect-ratio:4/3}.txt{font-size:16.5px}.por{height:80%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.exs{margin:10px 0 16px;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 12px}.exs h4{margin:0 0 2px;font-size:16px}.exs .exm{font-size:12px;opacity:.8;margin-bottom:6px}.exs table{width:100%;border-collapse:collapse;font-size:14px}.exs th,.exs td{text-align:left;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}.exs th{font-size:12px;opacity:.8;font-weight:600}.exs .hi{color:#ff8a7a;font-weight:700}.exs .lo{color:#8fc7ff;font-weight:700}.exs .inf{white-space:pre-line;font-size:14px;line-height:1.5}.exs .exc{margin-top:6px;font-size:14px}.exs .exo{font-size:12px;opacity:.75;margin-top:6px}
+@media(max-width:600px){.exs table{font-size:13px}.exs th:nth-child(4),.exs td:nth-child(4){font-size:12px}}
 </style>
 <style>
 body.gated .wrap{filter:blur(3px);pointer-events:none;user-select:none}
@@ -136,7 +138,7 @@ body.gated .wrap{filter:blur(3px);pointer-events:none;user-select:none}
 <body>
 <div class="wrap">
 <header><h1>VIBRA: Enfermedad renal crónica felina<small>Simulador de farmacología veterinaria</small></h1>
-<div class="tools"><a class="tbtn" href="../index.html" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">Elegir otro juego</a><span id="cuenta"></span><button class="tbtn" id="bGlos">Glosario</button><button class="tbtn" id="bFichas">Fichas</button><button class="tbtn" id="bFuentes">Fuentes</button><button class="tbtn" id="bReset">Empezar de nuevo</button></div></header>
+<div class="tools"><a class="tbtn" href="../index.html" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">Elegir otro juego</a><span id="cuenta"></span><button class="tbtn" id="bEx">Exámenes</button><button class="tbtn" id="bGlos">Glosario</button><button class="tbtn" id="bFichas">Fichas</button><button class="tbtn" id="bFuentes">Fuentes</button><button class="tbtn" id="bReset">Empezar de nuevo</button></div></header>
 <div class="etapas" id="etapas"></div>
 <div class="inds" id="inds"></div><button class="lnk" id="bInd">¿Qué mide cada indicador?</button>
 <div class="stage" id="stage"></div>
@@ -258,6 +260,8 @@ const SRC = {
   gowan2012: { t: 'Gowan R. A. y col., 2012. A retrospective analysis of the effects of meloxicam on the longevity of aged cats with and without overt chronic kidney disease. J Feline Med Surg 14(12). doi:10.1177/1098612X12454418', u: 'https://pubmed.ncbi.nlm.nih.gov/22821331/' },
   vaske: { t: 'Vaske H. H., Schermerhorn T., Grauer G. F., 2016. Effects of feline hyperthyroidism on kidney function: a review. J Feline Med Surg 18(2):55-59. doi:10.1177/1098612X15575385', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11149009' },
   merck: { t: 'Hovda T., 2024. Analgesics toxicity (acetaminophen y aspirina). MSD/Merck Veterinary Manual, revisión julio de 2024', u: 'https://www.merckvetmanual.com/en-ca/toxicology/toxicities-from-human-drugs/analgesics-toxicity' },
+  msdhem: { t: 'MSD Veterinary Manual. Hematology (complete blood count) reference ranges: columna del gato (adaptada de Latimer 2011 y Weiss y Wardrop 2010)', u: 'https://www.msdvetmanual.com/multimedia/table/hematology-complete-blood-count-reference-ranges' },
+  msdbio: { t: 'MSD Veterinary Manual. Serum biochemical analysis reference ranges: columna del gato (adaptada de Latimer 2011 y Kaneko 2008)', u: 'https://www.msdvetmanual.com/multimedia/table/serum-biochemical-analysis-reference-ranges' },
   caso: { t: 'Caso docente ficticio de VIBRA (Mora, su familia, el equipo y los valores de laboratorio son inventados)', u: '' }
 };
 
@@ -368,6 +372,56 @@ const FICHAS = {
   paracetamol: { t: 'Paracetamol: tóxico para gatos', x: 'Los gatos tienen poca capacidad de glucuronidación y el paracetamol les produce metahemoglobinemia en pocas horas: mucosas café, dificultad para respirar, hinchazón de la cara y las patas. Hay signos desde 10 mg/kg.', s: ['merck'] },
   probio: { t: 'Probióticos y células madre', x: 'Tienen fundamento biológico para investigarse, pero en gatos con ERC no han demostrado retrasar la progresión ni prolongar la vida.', s: ['libro21'] }
 };
+
+/* Exámenes realizados: la ficha clínica que el jugador abre con el botón «Exámenes». Valores e informes del juego.
+   Rangos: tablas del gato del Manual MSD; SDMA, UPC y presión arterial según IRIS. */
+const paso = (st, id) => st.path.some(p => p.node === id);
+const MES = { n0: 'Mayo', n1: 'Mayo', n2: 'Junio', n3: 'Junio', m0: 'Julio', m2a: 'Septiembre', m2c: 'Septiembre', m2h: 'Septiembre', m1: 'Noviembre', k0: 'Diciembre', k1: 'Diciembre', k2: 'Diciembre', s0: 'Mayo siguiente', f0: 'Meses después' };
+const mesInv = (st, k, def) => { const p = [...st.path].reverse().find(x => x.inv === k); return (p && MES[p.node]) || def; };
+const RV = { e2: { cr: '2,3', sdma: '22', bun: '42', du: '1,018' }, e3: { cr: '3,6', sdma: '30', bun: '68', du: '1,014' }, e4: { cr: '5,8', sdma: '44', bun: '118', du: '1,012' } };
+const EXAMENES = [
+  { id: 'xCrea', t: 'Creatinina', fecha: 'Mayo · primera consulta', origen: 'valor del juego', s: ['msdbio'],
+    si: st => has(st, 'solo_crea'),
+    filas: st => { const d = st.ver.hidratacion === 'deshidratada'; const c = { e2: d ? '2,9' : '2,3', e3: d ? '4,3' : '3,6', e4: d ? '6,6' : '5,8' }[st.ver.estadio]; return [['Creatinina', c, 'mg/dL', '0,9–2,2']]; },
+    concl: st => 'Creatinina alta. Sola, sin SDMA, orina ni hidratación evaluada, no permite poner una etapa.' },
+  { id: 'xRenal', t: 'Perfil renal', fecha: st => mesInv(st, 'estadio', 'Mayo') + (has(st, 'estadio_desh') ? ' · con Mora deshidratada' : ' · con Mora hidratada'), origen: 'valores del juego', s: ['msdbio', 'irisstage'],
+    si: st => has(st, 'sabe_estadio'),
+    filas: st => { const r = RV[st.ver.estadio]; return [['Creatinina', r.cr, 'mg/dL', '0,9–2,2'], ['SDMA', r.sdma, 'µg/dL', '≤ 14'], ['Urea (BUN)', r.bun, 'mg/dL', '19–34'], ['Densidad urinaria', r.du, '', '']]; },
+    concl: st => ({ e2: 'Etapa 2 de IRIS.', e3: 'Etapa 3 de IRIS.', e4: 'Etapa 4 de IRIS.' })[st.ver.estadio] + ' Orina poco concentrada.' + (has(st, 'estadio_desh') ? ' Ojo: se tomó deshidratada y puede sobrestimar la etapa.' : '') },
+  { id: 'xUpc', t: 'Relación proteína/creatinina en orina (UPC)', fecha: st => mesInv(st, 'proteinuria', 'Mayo'), origen: 'valor del juego', s: ['irisstage'],
+    si: st => has(st, 'sabe_proteinuria'),
+    filas: st => [['UPC', { no: '0,1', limite: '0,3', si: '0,8' }[st.ver.proteinuria], '', '< 0,2']],
+    concl: st => ({ no: 'No proteinúrica.', limite: 'En el límite (0,2 a 0,4): repetir.', si: 'Proteinúrica (sobre 0,4).' })[st.ver.proteinuria] },
+  { id: 'xPa', t: 'Presión arterial sistólica (Doppler, promedio de cinco lecturas)', fecha: st => mesInv(st, 'presion', 'Mayo'), origen: 'valor del juego', s: ['irisstage'],
+    si: st => has(st, 'sabe_presion'),
+    filas: st => [['Presión sistólica', { normo: '135', hta: '170', grave: '195' }[st.ver.presion], 'mm Hg', '< 140']],
+    concl: st => ({ normo: 'Normotensa.', hta: 'Hipertensa (160 a 179 mm Hg).', grave: 'Hipertensión grave (180 mm Hg o más): riesgo de daño en ojo, cerebro, corazón y riñón.' })[st.ver.presion] },
+  { id: 'xP', t: 'Fósforo y calcio', fecha: st => mesInv(st, 'fosforo', 'Julio'), origen: 'valores del juego', s: ['msdbio', 'iris2026'],
+    si: st => has(st, 'sabe_fosforo'),
+    filas: st => [['Fósforo', st.ver.fosforo === 'alto' ? '6,4' : '4,2', 'mg/dL', '3,0–6,1'], ['Calcio', '9,6', 'mg/dL', '8,7–11,7']],
+    concl: st => st.ver.fosforo === 'alto' ? 'Fósforo sobre la meta de IRIS para su etapa: se indica quelante con la dieta renal.' : 'Fósforo dentro de la meta de IRIS para su etapa.' },
+  { id: 'xK', t: 'Potasio', fecha: st => mesInv(st, 'potasio', 'Julio'), origen: 'valor del juego', s: ['msdbio'],
+    si: st => has(st, 'sabe_potasio'),
+    filas: st => [['Potasio', st.ver.potasio === 'bajo' ? '3,2' : '4,4', 'mEq/L', '3,7–6,1']],
+    concl: st => st.ver.potasio === 'bajo' ? 'Hipopotasemia: se suplementa potasio oral.' : 'Potasio normal.' },
+  { id: 'xHto', t: 'Hemograma', fecha: st => mesInv(st, 'hto', 'Meses después'), origen: 'valores del juego', s: ['msdhem'],
+    si: st => has(st, 'sabe_hto'),
+    filas: st => { const v = { bajo: ['22', '7,1', '0,1'], limite: ['27', '8,7', '0,2'], normal: ['34', '11,2', '0,3'] }[st.ver.hto]; return [['Hematocrito', v[0], '%', '30–45'], ['Hemoglobina', v[1], 'g/dL', '9,8–15,4'], ['Reticulocitos', v[2], '%', '0–0,6'], ['VCM', '44', 'fL', '39–55']]; },
+    concl: st => ({ bajo: 'Anemia no regenerativa bajo 25 %: IRIS propone tratarla.', limite: 'Anemia leve, entre 25 y 28 %: se trata si se mantiene.', normal: 'Sin anemia.' })[st.ver.hto] },
+  { id: 'xComorb', t: 'Hormona tiroidea (T4 total) y ecocardiograma', fecha: st => mesInv(st, 'comorb', 'Mayo'), origen: 'resultado del juego', s: [],
+    si: st => has(st, 'sabe_comorb'),
+    filas: st => [['T4 total', st.ver.comorb === 'hiper' ? 'alta' : 'normal', '', 'rango del laboratorio', st.ver.comorb === 'hiper' ? 'hi' : '']],
+    informe: st => st.ver.comorb === 'cardio' ? 'Ecocardiograma: pared del ventrículo izquierdo engrosada, aurícula izquierda levemente agrandada, sin contraste espontáneo ni derrames.' : 'Ecocardiograma: estructura y función cardíacas dentro de lo normal.',
+    concl: st => ({ hiper: 'Hipertiroidismo: al tratarlo, puede aparecer o empeorar la azotemia.', cardio: 'Cardiomiopatía oculta: cuidado con los fluidos.', artrosis: 'Tiroides y corazón normales. En el examen ortopédico, dolor en codos y caderas: artrosis.' })[st.ver.comorb] },
+  { id: 'xCrisis', t: 'Bioquímica de urgencia', fecha: 'Diciembre · urgencia', origen: 'valores del juego', s: ['msdbio'],
+    si: st => paso(st, 'k0'),
+    filas: st => [['Creatinina', st.ver.estadio === 'e4' ? '9,8' : '7,4', 'mg/dL', '0,9–2,2'], ['Urea (BUN)', st.ver.estadio === 'e4' ? '210' : '160', 'mg/dL', '19–34'], ['Fósforo', '11,2', 'mg/dL', '3,0–6,1'], ['Potasio', st.ver.potasio === 'bajo' ? '2,9' : '5,6', 'mEq/L', '3,7–6,1'], ['Bicarbonato', '12', 'mEq/L', '17–24']],
+    concl: () => 'Azotemia grave con fósforo alto y acidosis: crisis urémica sobre la enfermedad renal crónica.' },
+  { id: 'xControl', t: 'Control de un año', fecha: 'Mayo siguiente', origen: 'valores del juego', s: ['msdbio', 'irisstage'],
+    si: st => paso(st, 's0') && has(st, 'sabe_estadio'),
+    filas: st => { const r = RV[st.ver.estadio]; const ok = st.ind.ani >= 55; const up = s => String((parseFloat(s.replace(',', '.')) * (ok ? 1.05 : 1.25)).toFixed(1)).replace('.', ','); return [['Creatinina', up(r.cr), 'mg/dL', '0,9–2,2'], ['SDMA', String(Math.round(+r.sdma * (ok ? 1.05 : 1.25))), 'µg/dL', '≤ 14'], ['Fósforo', ok ? '4,4' : '6,0', 'mg/dL', '3,0–6,1']]; },
+    concl: st => st.ind.ani >= 55 ? 'Valores casi iguales a hace un año: la enfermedad avanza lento.' : 'La creatinina y la SDMA subieron: la enfermedad avanzó.' }
+];
 
 /* Cifras de la evidencia (tabla de apoyo) */
 const METALES = [
@@ -1685,7 +1739,7 @@ function pxScene(place,w,cap){const el=$('stage');el.innerHTML='<canvas width="1
 const retrato=w=>{if(!w||w==='narr')return '';const p=w==='tu'?RETRATOS.deJugador(ui.pj||PJ0):RETRATOS.PJ[w];return p?'<div class="retr habla">'+RETRATOS.svg(p,'',(PEOPLE[w]||{}).n)+'</div>':'';};
 
 /* ---------- pantallas ---------- */
-function render(){etapas();inds(ui.prevInd);const b=$('box');
+function render(){exBtn();etapas();inds(ui.prevInd);const b=$('box');
  if(ui.stage==='intro'||ui.stage==='intro2'){ui.pj=ui.pj||{...PJ0};applyPJ();pxScene(UI_X.lugarIntro,'tu','<span class="when">'+esc(CASO.titulo)+'</span>');
   const sw=(k,arr)=>'<div class="sw" role="radiogroup" aria-label="'+k+'">'+arr.map(c=>Array.isArray(c)?'<button class="opt'+(ui.pj[k]===c[0]?' on':'')+'" data-k="'+k+'" data-v="'+c[0]+'">'+c[1]+'</button>':'<button class="dotc'+(ui.pj[k]===c?' on':'')+'" style="background:'+c+'" data-k="'+k+'" data-v="'+c+'" aria-label="'+k+' '+c+'"></button>').join('')+'</div>';
   b.innerHTML='<div class="intro"><div class="who">Bienvenida al equipo</div><p class="txt">'+UI_X.equipo+'</p>'+
@@ -1793,6 +1847,19 @@ glObs.observe($('box'),{childList:true,subtree:true});glObs.observe($('dlgBody')
 $('bGlos').onclick=()=>{dlg('<h3>Glosario</h3><p class="note">Siglas y términos del caso. En el juego puedes tocar cualquier sigla subrayada para ver qué significa.</p><dl class="glos">'+GL.map(e=>'<dt>'+esc(e.k)+(e.n.toLowerCase()!==e.k.toLowerCase()?' · '+esc(e.n):'')+'</dt><dd>'+esc(e.d)+'</dd>').join('')+'</dl>');};
 $('bInd').onclick=()=>{dlg('<h3>¿Qué mide cada indicador?</h3><p>'+esc(IND_REGLA)+'</p>'+IND.map(i=>'<div class="indx" style="border-color:'+COL[i.k]+'"><b>'+esc(i.n)+'</b><p>'+esc(i.d)+'</p><p><span class="delta up">Sube</span> '+esc(i.up)+'</p><p><span class="delta dn">Baja</span> '+esc(i.dn)+'</p></div>').join('')+'<p class="note">'+esc(UI_X.notaMapa)+'</p>');};
 
+/* Exámenes realizados: cada examen pedido queda en una ficha clínica (valores, rango de referencia y fecha) */
+const EXLIST=typeof EXAMENES!=='undefined'?EXAMENES:[];
+function exHechos(){if(!st)return[];return EXLIST.filter(e=>{try{return !!e.si(st);}catch(_){return false;}});}
+function exNum(v){const n=parseFloat(String(v).replace(/\./g,'').replace(',','.'));return isNaN(n)?null:n;}
+function exFlag(v,ref){const n=exNum(v);if(n===null||!ref)return '';const r=String(ref);let m=/^\s*([\d.,]+)\s*[–-]\s*([\d.,]+)/.exec(r);if(m){const a=exNum(m[1]),b=exNum(m[2]);return n<a?'lo':n>b?'hi':'';}m=/^\s*(?:<|≤|menos de)\s*([\d.,]+)/.exec(r);if(m)return n>exNum(m[1])?'hi':'';m=/^\s*(?:>|≥|más de)\s*([\d.,]+)/.exec(r);if(m)return n<exNum(m[1])?'lo':'';return '';}
+function exHTML(e){let h='<div class="exs"><h4>'+esc(e.t)+'</h4><div class="exm">'+esc(typeof e.fecha==='function'?e.fecha(st):e.fecha)+(e.origen?' · '+esc(typeof e.origen==='function'?e.origen(st):e.origen):'')+'</div>';
+ if(e.filas){const F=e.filas(st)||[];h+='<table><thead><tr><th>Examen</th><th>Resultado</th><th>Unidad</th><th>Referencia</th></tr></thead><tbody>'+F.map(f=>{const fl=f[4]||exFlag(f[1],f[3]);return '<tr><td>'+esc(f[0])+'</td><td'+(fl?' class="'+(fl==='lo'?'lo':'hi')+'"':'')+'>'+esc(String(f[1]))+(fl==='lo'?' ↓':fl==='hi'?' ↑':'')+'</td><td>'+esc(f[2]||'')+'</td><td>'+esc(f[3]||'')+'</td></tr>';}).join('')+'</tbody></table>';}
+ if(e.informe)h+='<div class="inf">'+esc(e.informe(st))+'</div>';
+ if(e.concl)h+='<div class="exc"><b>Conclusión:</b> '+esc(e.concl(st))+'</div>';
+ if(e.s&&e.s.length)h+='<div class="exo">Rangos de referencia: '+srcs(e.s)+'</div>';
+ return h+'</div>';}
+function exBtn(){const b=$('bEx');if(!b)return;if(!EXLIST.length){b.style.display='none';return;}b.textContent='Exámenes ('+exHechos().length+')';}
+$('bEx').onclick=()=>{const L=exHechos();dlg('<h3>Exámenes realizados</h3><p class="note">La ficha clínica del paciente: cada examen que el equipo pidió, con su fecha, sus valores y el rango de referencia. Los valores son del juego y cambian en cada partida; las flechas marcan lo que está fuera del rango. Los rangos de referencia vienen de la fuente indicada, y cada laboratorio tiene los suyos.</p>'+(L.length?L.slice().reverse().map(exHTML).join(''):'<p class="note">Todavía no se ha pedido ningún examen en esta partida.</p>'));};
 $('bFichas').onclick=()=>{const fs=ui.fichas||[];dlg('<h3>Fichas que has abierto</h3>'+(fs.length?fs.map(fichaHTML).join(''):'<p class="note">Todavía ninguna. Algunas decisiones abren una ficha técnica con fuentes.</p>')+'<p class="note">Las fichas se guardan aunque empieces de nuevo.</p>');};
 $('bFuentes').onclick=()=>{dlg('<h3>Fuentes</h3><p class="note">Mora, su familia y los valores de laboratorio son inventados. Estas fuentes respaldan cada recuadro de evidencia, cada ficha y cada dosis del juego.</p><ul>'+Object.values(SRC).map(s=>'<li>'+(s.u?'<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.t)+'</a>':esc(s.t))+'</li>').join('')+'</ul>');};
 $('bReset').onclick=()=>{if(confirm('¿Empezar una partida nueva? Se pierde la partida actual.')){const f=ui.fichas;fresh();ui.fichas=f;ui.stage='intro';save();render();}};

@@ -120,12 +120,14 @@ dialog h3{margin:0 0 10px;font:700 18px Lexend,sans-serif}
 .timer{margin:0 0 10px;font-size:14px}.timer .bar{height:10px}
 @media(max-width:640px){.inds{grid-template-columns:repeat(4,minmax(0,1fr))}.stage{aspect-ratio:4/3}.txt{font-size:16.5px}.por{height:80%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.exs{margin:10px 0 16px;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 12px}.exs h4{margin:0 0 2px;font-size:16px}.exs .exm{font-size:12px;opacity:.8;margin-bottom:6px}.exs table{width:100%;border-collapse:collapse;font-size:14px}.exs th,.exs td{text-align:left;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}.exs th{font-size:12px;opacity:.8;font-weight:600}.exs .hi{color:#ff8a7a;font-weight:700}.exs .lo{color:#8fc7ff;font-weight:700}.exs .inf{white-space:pre-line;font-size:14px;line-height:1.5}.exs .exc{margin-top:6px;font-size:14px}.exs .exo{font-size:12px;opacity:.75;margin-top:6px}
+@media(max-width:600px){.exs table{font-size:13px}.exs th:nth-child(4),.exs td:nth-child(4){font-size:12px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><h1>/*TITULO*/<small>Versión de prueba · Farmacología</small></h1>
-<div class="tools"><span id="cuenta"></span><button class="tbtn" id="bGlos">Glosario</button><button class="tbtn" id="bFichas">Fichas</button><button class="tbtn" id="bFuentes">Fuentes</button><button class="tbtn" id="bReset">Empezar de nuevo</button></div></header>
+<div class="tools"><span id="cuenta"></span><button class="tbtn" id="bEx">Exámenes</button><button class="tbtn" id="bGlos">Glosario</button><button class="tbtn" id="bFichas">Fichas</button><button class="tbtn" id="bFuentes">Fuentes</button><button class="tbtn" id="bReset">Empezar de nuevo</button></div></header>
 <div class="etapas" id="etapas"></div>
 <div class="inds" id="inds"></div><button class="lnk" id="bInd">¿Qué mide cada indicador?</button>
 <div class="stage" id="stage"></div>
@@ -280,7 +282,7 @@ function pxScene(place,w,cap){const el=$('stage');el.innerHTML='<canvas width="1
 const retrato=w=>{if(!w||w==='narr')return '';const p=w==='tu'?RETRATOS.deJugador(ui.pj||PJ0):RETRATOS.PJ[w];return p?'<div class="retr habla">'+RETRATOS.svg(p,'',(PEOPLE[w]||{}).n)+'</div>':'';};
 
 /* ---------- pantallas ---------- */
-function render(){etapas();inds(ui.prevInd);const b=$('box');
+function render(){exBtn();etapas();inds(ui.prevInd);const b=$('box');
  if(ui.stage==='intro'||ui.stage==='intro2'){ui.pj=ui.pj||{...PJ0};applyPJ();pxScene(UI_X.lugarIntro,'tu','<span class="when">'+esc(CASO.titulo)+'</span>');
   const sw=(k,arr)=>'<div class="sw" role="radiogroup" aria-label="'+k+'">'+arr.map(c=>Array.isArray(c)?'<button class="opt'+(ui.pj[k]===c[0]?' on':'')+'" data-k="'+k+'" data-v="'+c[0]+'">'+c[1]+'</button>':'<button class="dotc'+(ui.pj[k]===c?' on':'')+'" style="background:'+c+'" data-k="'+k+'" data-v="'+c+'" aria-label="'+k+' '+c+'"></button>').join('')+'</div>';
   b.innerHTML='<div class="intro"><div class="who">Bienvenida al equipo</div><p class="txt">'+UI_X.equipo+'</p>'+
@@ -388,6 +390,19 @@ glObs.observe($('box'),{childList:true,subtree:true});glObs.observe($('dlgBody')
 $('bGlos').onclick=()=>{dlg('<h3>Glosario</h3><p class="note">Siglas y términos del caso. En el juego puedes tocar cualquier sigla subrayada para ver qué significa.</p><dl class="glos">'+GL.map(e=>'<dt>'+esc(e.k)+(e.n.toLowerCase()!==e.k.toLowerCase()?' · '+esc(e.n):'')+'</dt><dd>'+esc(e.d)+'</dd>').join('')+'</dl>');};
 $('bInd').onclick=()=>{dlg('<h3>¿Qué mide cada indicador?</h3><p>'+esc(IND_REGLA)+'</p>'+IND.map(i=>'<div class="indx" style="border-color:'+COL[i.k]+'"><b>'+esc(i.n)+'</b><p>'+esc(i.d)+'</p><p><span class="delta up">Sube</span> '+esc(i.up)+'</p><p><span class="delta dn">Baja</span> '+esc(i.dn)+'</p></div>').join('')+'<p class="note">'+esc(UI_X.notaMapa)+'</p>');};
 
+/* Exámenes realizados: cada examen pedido queda en una ficha clínica (valores, rango de referencia y fecha) */
+const EXLIST=typeof EXAMENES!=='undefined'?EXAMENES:[];
+function exHechos(){if(!st)return[];return EXLIST.filter(e=>{try{return !!e.si(st);}catch(_){return false;}});}
+function exNum(v){const n=parseFloat(String(v).replace(/\./g,'').replace(',','.'));return isNaN(n)?null:n;}
+function exFlag(v,ref){const n=exNum(v);if(n===null||!ref)return '';const r=String(ref);let m=/^\s*([\d.,]+)\s*[–-]\s*([\d.,]+)/.exec(r);if(m){const a=exNum(m[1]),b=exNum(m[2]);return n<a?'lo':n>b?'hi':'';}m=/^\s*(?:<|≤|menos de)\s*([\d.,]+)/.exec(r);if(m)return n>exNum(m[1])?'hi':'';m=/^\s*(?:>|≥|más de)\s*([\d.,]+)/.exec(r);if(m)return n<exNum(m[1])?'lo':'';return '';}
+function exHTML(e){let h='<div class="exs"><h4>'+esc(e.t)+'</h4><div class="exm">'+esc(typeof e.fecha==='function'?e.fecha(st):e.fecha)+(e.origen?' · '+esc(typeof e.origen==='function'?e.origen(st):e.origen):'')+'</div>';
+ if(e.filas){const F=e.filas(st)||[];h+='<table><thead><tr><th>Examen</th><th>Resultado</th><th>Unidad</th><th>Referencia</th></tr></thead><tbody>'+F.map(f=>{const fl=f[4]||exFlag(f[1],f[3]);return '<tr><td>'+esc(f[0])+'</td><td'+(fl?' class="'+(fl==='lo'?'lo':'hi')+'"':'')+'>'+esc(String(f[1]))+(fl==='lo'?' ↓':fl==='hi'?' ↑':'')+'</td><td>'+esc(f[2]||'')+'</td><td>'+esc(f[3]||'')+'</td></tr>';}).join('')+'</tbody></table>';}
+ if(e.informe)h+='<div class="inf">'+esc(e.informe(st))+'</div>';
+ if(e.concl)h+='<div class="exc"><b>Conclusión:</b> '+esc(e.concl(st))+'</div>';
+ if(e.s&&e.s.length)h+='<div class="exo">Rangos de referencia: '+srcs(e.s)+'</div>';
+ return h+'</div>';}
+function exBtn(){const b=$('bEx');if(!b)return;if(!EXLIST.length){b.style.display='none';return;}b.textContent='Exámenes ('+exHechos().length+')';}
+$('bEx').onclick=()=>{const L=exHechos();dlg('<h3>Exámenes realizados</h3><p class="note">La ficha clínica del paciente: cada examen que el equipo pidió, con su fecha, sus valores y el rango de referencia. Los valores son del juego y cambian en cada partida; las flechas marcan lo que está fuera del rango. Los rangos de referencia vienen de la fuente indicada, y cada laboratorio tiene los suyos.</p>'+(L.length?L.slice().reverse().map(exHTML).join(''):'<p class="note">Todavía no se ha pedido ningún examen en esta partida.</p>'));};
 $('bFichas').onclick=()=>{const fs=ui.fichas||[];dlg('<h3>Fichas que has abierto</h3>'+(fs.length?fs.map(fichaHTML).join(''):'<p class="note">Todavía ninguna. Algunas decisiones abren una ficha técnica con fuentes.</p>')+'<p class="note">Las fichas se guardan aunque empieces de nuevo.</p>');};
 $('bFuentes').onclick=()=>{dlg('<h3>Fuentes</h3><p class="note">Lucas y su familia son inventados. Estas fuentes respaldan cada recuadro de evidencia, cada ficha y cada dosis del juego.</p><ul>'+Object.values(SRC).map(s=>'<li>'+(s.u?'<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.t)+'</a>':esc(s.t))+'</li>').join('')+'</ul>');};
 $('bReset').onclick=()=>{if(confirm('¿Empezar una partida nueva? Se pierde la partida actual.')){const f=ui.fichas;fresh();ui.fichas=f;ui.stage='intro';save();render();}};

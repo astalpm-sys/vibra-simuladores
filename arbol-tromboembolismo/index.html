@@ -230,6 +230,8 @@ const SRC = {
   riva: { t: 'Dual therapy with clopidogrel and rivaroxaban in cats with thromboembolic disease, 2022. J Feline Med Surg 24(4):277-283. doi:10.1177/1098612X211013736', u: 'https://pubmed.ncbi.nlm.nih.gov/33966532/' },
   cirugia: { t: 'Li J. y col., 2025. Surgical treatment and outcomes in feline aortic thromboembolism: a retrospective study of 13 cats. Front Vet Sci 12:1618435. doi:10.3389/fvets.2025.1618435', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12568360/' },
   merck: { t: 'Hovda T., 2024. Analgesics toxicity (acetaminophen y aspirina). MSD/Merck Veterinary Manual, revisión julio de 2024', u: 'https://www.merckvetmanual.com/en-ca/toxicology/toxicities-from-human-drugs/analgesics-toxicity' },
+  msdhem: { t: 'MSD Veterinary Manual. Hematology (complete blood count) reference ranges: columna del gato (adaptada de Latimer 2011 y Weiss y Wardrop 2010)', u: 'https://www.msdvetmanual.com/multimedia/table/hematology-complete-blood-count-reference-ranges' },
+  msdbio: { t: 'MSD Veterinary Manual. Serum biochemical analysis reference ranges: columna del gato (adaptada de Latimer 2011 y Kaneko 2008)', u: 'https://www.msdvetmanual.com/multimedia/table/serum-biochemical-analysis-reference-ranges' },
   caso: { t: 'Caso docente ficticio de VIBRA (Lucas y su familia son inventados)', u: '' }
 };
 
@@ -310,6 +312,51 @@ const FICHAS = {
   dual: { t: 'Clopidogrel más rivaroxabán', x: 'En un estudio de 32 gatos se usó clopidogrel 18,75 mg más rivaroxabán 2,5 mg por gato cada 24 horas. Hubo 5 sangrados leves y ninguno grave. La guía ACVIM acepta sumar un segundo antitrombótico en gatos con riesgo muy alto.', s: ['riva', 'acvim'] },
   cirugia: { t: 'Cirugía para retirar el trombo', x: 'Hay pocos datos: en una serie de 13 gatos operados, el 53,8 % llegó al alta. Los gatos operados se eligieron por estar estables, así que el resultado no se puede comparar con el de todos los gatos con trombo.', s: ['cirugia'] }
 };
+
+/* Exámenes realizados: la ficha clínica que el jugador abre con el botón «Exámenes». Valores e informes del juego;
+   rangos de referencia de las tablas del gato del Manual MSD. Los ecocardiogramas van descritos, sin cifras de corte. */
+const paso = (st, id) => st.path.some(p => p.node === id);
+const MES = { n0: 'Marzo', n1: 'Marzo', n2: 'Marzo', n3: 'Abril', c0: 'Septiembre', u1: 'Domingo · urgencia', u3: 'Hospitalización', c1: 'Marzo siguiente', c2: 'Junio · urgencia' };
+const mesInv = (st, k, def) => { const p = [...st.path].reverse().find(x => x.inv === k); return (p && MES[p.node]) || def; };
+const porRx = st => st.path.some(p => p.inv === 'icc' && /^Radiografía/.test(p.a));
+const EXAMENES = [
+  { id: 'xNtpro', t: 'NT-proBNP, prueba rápida en la consulta', fecha: 'Marzo · control anual', origen: 'resultado del juego', s: ['acvim'],
+    si: st => has(st, 'ntpro'),
+    filas: () => [['NT-proBNP (prueba rápida)', 'Positivo', '', 'Negativo', 'hi']],
+    concl: () => 'Positivo: el corazón está sobrecargado. No dice cuánto: hay que confirmar con ecocardiograma.' },
+  { id: 'xEcg', t: 'Electrocardiograma', fecha: 'Marzo', origen: 'informe del juego', s: [],
+    si: st => has(st, 'ecg'),
+    informe: () => 'Ritmo sinusal regular. Sin arritmias durante el registro. Ondas y complejos sin alteraciones evidentes.',
+    concl: () => 'Electrocardiograma sin hallazgos. Un trazado normal no descarta una cardiomiopatía.' },
+  { id: 'xEcoParcial', t: 'Ecocardiograma rápido', fecha: 'Marzo', origen: 'informe del juego', s: [],
+    si: st => has(st, 'eco_parcial') && !has(st, 'sabe_estadio'),
+    informe: () => 'Ventrículo izquierdo: pared engrosada.\nAurícula izquierda: no evaluada.\nBúsqueda de contraste espontáneo o trombo: no realizada.',
+    concl: () => 'Confirma el engrosamiento, pero sin la aurícula no se puede saber la etapa ni el riesgo de trombo.' },
+  { id: 'xEco', t: 'Ecocardiograma completo', fecha: st => mesInv(st, 'estadio', 'Marzo'), origen: 'informe del juego', s: ['acvim'],
+    si: st => has(st, 'sabe_estadio'),
+    informe: st => ({ b1: 'Ventrículo izquierdo: pared engrosada, con buena función sistólica.\nAurícula izquierda: tamaño normal, con buena contracción.\nSin contraste espontáneo ni trombos.\nSin derrame pericárdico ni pleural.', b2: 'Ventrículo izquierdo: pared engrosada.\nAurícula izquierda: moderadamente agrandada, con contracción conservada.\nSin contraste espontáneo ni trombos.\nSin derrame pericárdico ni pleural.', b2sec: 'Ventrículo izquierdo: pared engrosada.\nAurícula izquierda: muy agrandada, con contracción disminuida.\nContraste ecocardiográfico espontáneo («humo») en la aurícula y la orejuela. Sin trombo visible.\nSin derrame pericárdico ni pleural.' })[st.ver.estadio],
+    concl: st => ({ b1: 'Cardiomiopatía hipertrófica, etapa B1 de la guía ACVIM: bajo riesgo por ahora.', b2: 'Cardiomiopatía hipertrófica, etapa B2: mayor riesgo de insuficiencia cardíaca y de trombo.', b2sec: 'Cardiomiopatía hipertrófica, etapa B2 con contraste espontáneo: riesgo muy alto de trombo.' })[st.ver.estadio] },
+  { id: 'xRxU', t: 'Radiografía de tórax', fecha: st => mesInv(st, 'icc', 'Domingo · urgencia'), origen: 'informe del juego', s: [],
+    si: st => has(st, 'sabe_icc') && porRx(st),
+    informe: st => st.ver.icc === 'si' ? 'Silueta cardíaca agrandada, sobre todo la aurícula izquierda.\nPatrón intersticial a alveolar en los campos pulmonares, compatible con edema.\nLeve derrame pleural.' : 'Silueta cardíaca levemente agrandada.\nCampos pulmonares sin edema.\nSin derrame pleural.',
+    concl: st => st.ver.icc === 'si' ? 'Insuficiencia cardíaca congestiva: edema pulmonar y derrame pleural.' : 'Sin signos de insuficiencia cardíaca.' },
+  { id: 'xBioU', t: 'Bioquímica básica de urgencia', fecha: 'Domingo · urgencia', origen: 'valores del juego', s: ['msdbio'],
+    si: st => has(st, 'sabe_icc') && porRx(st),
+    filas: () => [['Urea (BUN)', '41', 'mg/dL', '19–34'], ['Creatinina', '2,0', 'mg/dL', '0,9–2,2'], ['Glucosa', '214', 'mg/dL', '60–120'], ['Potasio', '4,6', 'mEq/L', '3,7–6,1'], ['Sodio', '151', 'mEq/L', '146–156']],
+    concl: () => 'Glucosa alta y urea levemente alta; potasio normal al ingreso.' },
+  { id: 'xPocus', t: 'Ecografía rápida del tórax', fecha: st => mesInv(st, 'icc', 'Domingo · urgencia'), origen: 'informe del juego', s: [],
+    si: st => has(st, 'sabe_icc') && !porRx(st),
+    informe: st => st.ver.icc === 'si' ? 'Líneas B múltiples en ambos hemitórax.\nDerrame pleural leve.\nAurícula izquierda agrandada a la vista rápida.' : 'Pulmón con deslizamiento normal y sin líneas B.\nSin derrame pleural ni pericárdico.',
+    concl: st => st.ver.icc === 'si' ? 'Hay líquido en los pulmones y alrededor: insuficiencia cardíaca.' : 'Sin líquido: respira rápido por el dolor y el estrés.' },
+  { id: 'xRxC2', t: 'Radiografía de tórax', fecha: 'Junio · urgencia', origen: 'informe del juego', s: [],
+    si: st => st.path.some(p => p.node === 'c2' && /^Radiografía/.test(p.a)),
+    informe: () => 'Silueta cardíaca agrandada, sobre todo la aurícula izquierda.\nPatrón intersticial a alveolar compatible con edema pulmonar.\nDerrame pleural leve.\nLucas se agitó y le costó más respirar durante la toma.',
+    concl: () => 'Insuficiencia cardíaca congestiva. La radiografía confirmó el diagnóstico, pero lo estresó antes de tratar.' },
+  { id: 'xK', t: 'Potasio seriado en hospitalización', fecha: 'Hospitalización · cada 6 a 8 horas', origen: 'valores del juego', s: ['msdbio'],
+    si: st => has(st, 'sabe_potasio'),
+    filas: st => st.ver.potasio === 'sube' ? [['Potasio, ingreso', '4,6', 'mEq/L', '3,7–6,1'], ['Potasio, 8 horas', '5,8', 'mEq/L', '3,7–6,1'], ['Potasio, 16 horas', '6,7', 'mEq/L', '3,7–6,1'], ['Potasio, 24 horas', '5,9', 'mEq/L', '3,7–6,1']] : [['Potasio, ingreso', '4,5', 'mEq/L', '3,7–6,1'], ['Potasio, 8 horas', '4,4', 'mEq/L', '3,7–6,1'], ['Potasio, 16 horas', '4,6', 'mEq/L', '3,7–6,1'], ['Potasio, 24 horas', '4,3', 'mEq/L', '3,7–6,1']],
+    concl: st => st.ver.potasio === 'sube' ? 'El potasio subió al volver la sangre a las patas y se corrigió a tiempo.' : 'Potasio estable.' }
+];
 
 /* Cifras de la evidencia (tabla de apoyo) */
 const METALES = [

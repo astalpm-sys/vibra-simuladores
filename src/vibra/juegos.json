@@ -82,5 +82,17 @@
   "color": "#2f7a6a",
   "arte": "renal",
   "categoria": "farmacologia"
+ },
+ {
+  "id": "vif",
+  "ruta": "vif-y-anemia-felina/",
+  "titulo": "VIBRA: VIF y anemia felina",
+  "corto": "VIF y anemia felina",
+  "periodo": "Un año y medio en la vida de Ramón (caso docente)",
+  "resumen": "Caso docente basado en un caso clínico real: Ramón, un gato rescatado con VIF, mejora y vuelve a caer hasta llegar desnutrido y con una anemia no regenerativa. Transfundir con seguridad, tomar las muestras antes de los fármacos, realimentarlo con cuidado y encontrar la causa, que cada partida sortea. Evidencia y dosis de las guías AAFP, ABCD e ISFM.",
+  "escenario": "../vibra-vif/arbol/scenario.js",
+  "color": "#8a5a2b",
+  "arte": "vif",
+  "categoria": "farmacologia"
  }
 ]
