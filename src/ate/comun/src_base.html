@@ -234,12 +234,12 @@ const PROF=['Medicina veterinaria'];
 const ROL={'Medicina veterinaria':'Médico/a veterinario/a','Enfermería':'Enfermero/a','Medicina':'Médico/a','Nutrición y dietética':'Nutricionista','Tecnología médica':'Tecnólogo/a médico/a','Obstetricia':'Matrón/a','Kinesiología':'Kinesiólogo/a','Química y farmacia':'Químico/a farmacéutico/a','Odontología':'Cirujano/a dentista','Psicología':'Psicólogo/a','Trabajo social':'Trabajador/a social','Ingeniería ambiental':'Ingeniero/a ambiental','Ingeniería en otra área':'Ingeniero/a','Agronomía':'Ingeniero/a agrónomo/a','Biología':'Biólogo/a','Salud pública':'Salubrista'};
 const CARGOS=['Interno/a de medicina veterinaria','Médico/a veterinario/a general','Cardiólogo/a veterinario/a','Director/a médico/a de la clínica'];
 const NIVEL_CARGO={'Interno/a de medicina veterinaria':'terreno','Médico/a veterinario/a general':'fisc','Cardiólogo/a veterinario/a':'reg','Director/a médico/a de la clínica':'nac'};
-const nivelPJ=pj=>pj.cargo==='Otro'?(pj.nivelOtro||'terreno'):(NIVEL_CARGO[pj.cargo]||'terreno');
+const nivelPJ=pj=>NIVEL_CARGO[pj.cargo||CARGO0]||'fisc';
 const ROLN={terreno:'Interno/a (aprendes con supervisión)',fisc:'Médico/a veterinario/a general (atiendes y decides)',reg:'Cardiología (estudias el corazón y aconsejas al equipo)',nac:'Dirección médica (decides cómo trabaja la clínica)'};
 const ROLC={terreno:'Interno/a',fisc:'Médico/a general',reg:'Cardiólogo/a',nac:'Director/a médico/a'};
 const MODOS={facil:['Fácil','Eliges un cargo y juegas todo el caso con él.'],medio:['Medio','Tu cargo rota en cada fase: interno/a, médico/a general, cardiólogo/a y director/a médico/a.'],dificil:['Difícil','Como el medio, pero con 60 segundos para cada decisión. Si se acaba el tiempo, el equipo no decide.']};
 const TIEMPO=60;
-const cargoPJ=pj=>pj.cargo==='Otro'?(pj.cargoOtro||''):(pj.cargo&&pj.cargo!=='Sin cargo directivo'?pj.cargo:'');
+const CARGO0='Médico/a veterinario/a general';const cargoPJ=pj=>pj.cargo||CARGO0;
 const rolPJ=pj=>{const pr=pj.prof==='Otra'?(pj.otra||''):(ROL[pj.prof]||'');const c=(pj.modo&&pj.modo!=='facil'&&st)?ROLC[st.nivel]:cargoPJ(pj);return [pr,c].filter(Boolean).join(' · ')||'Integrante del equipo';};
 const PJ0={nombre:'',prof:'',otra:'',cargo:'',cargoOtro:'',nivelOtro:'terreno',modo:'facil',piel:'#e0b08a',pelo:'#5a3b26',ropa:'#2f6f8f',peinado:'corto'};
 function applyPJ(){const pj=ui.pj||PJ0;VN.setTu(pj);PX.setTu(pj);PEOPLE.tu.n=pj.nombre?pj.nombre+' (tú)':'Tú';PEOPLE.tu.r=rolPJ(pj)+', equipo de la clínica';}
