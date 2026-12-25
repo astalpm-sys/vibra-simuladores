@@ -401,7 +401,7 @@ $('dlgClose').onclick=()=>{const d=$('dlg');d.close?d.close():d.removeAttribute(
 /* ---------- Siglas y glosario ---------- */
 const GL=GLOSARIO.map(([k,n,d])=>({k,n,d}));
 const GL_RE=new RegExp('(^|[^A-Za-zÁÉÍÓÚáéíóúñÑ])('+GL.map(x=>x.k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|')+')(?:es|s)?(?![A-Za-zÁÉÍÓÚáéíóúñÑ])','g');
-const GL_EXP=new Set(['Sernapesca','PUCV','ACHIPIA','SMA','SAG','PDI','CDE','Seremi','CESFAM','DGA','Sernageomin','SBAP','SISS','APR','RCA','PLS','NTU','OMS','SNA','RM','PEIN','CEO','Amuch']);
+const GL_EXP=new Set(['Sernapesca','PUCV','ACHIPIA','PNUMA','PNUD','FAO','SMA','SAG','PDI','CDE','Seremi','CESFAM','DGA','Sernageomin','SBAP','SISS','APR','RCA','PLS','NTU','OMS','SNA','RM','PEIN','CEO','Amuch']);
 function glosar(root){if(!root)return;ui.glVistas=ui.glVistas||[];const vistas=new Set(ui.glVistas);
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||p.closest('abbr,script,style,textarea,select,option,a,legend.nogl,.srcs'))return NodeFilter.FILTER_REJECT;GL_RE.lastIndex=0;return GL_RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
