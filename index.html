@@ -158,11 +158,20 @@ laguna:(R,t)=>{for(let i=0;i<6;i++)R(0,i*8,192,8,['#5f9fd8','#78b0e0','#93c1e6',
   const pel=(a,b,d)=>{if(d){R(a,b+4,10,3,'#8f8c86');R(a+10,b+5,5,1,'#e0b03a');return;}R(a,b,9,5,'#8f8c86');R(a+7,b-4,3,4,'#e9e4dc');R(a+10,b-3,6,2,'#e0b03a');R(a+1,b+5,1,2,'#5b5145');R(a+6,b+5,1,2,'#5b5145');};
   pel(40,86,0);pel(70,92,1);pel(150,88,0);R(100,88,22,5,'#6b4a30');R(118,86,6,4,'#6b4a30');for(let k=0;k<4;k++){const gx=(k*53+t*2)%220-14,gy=14+k*7;R(gx,gy,9,3,'#8f8c86');R(gx+8,gy+1,4,1,'#e0b03a');}}
 };
-const cvs=[...document.querySelectorAll('canvas[data-arte]')];
+const cvs=[];
 const quiet=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function draw(t){cvs.forEach(cv=>{const x=cv.getContext&&cv.getContext('2d');if(!x)return;x.imageSmoothingEnabled=false;const R=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};(ARTE[cv.dataset.arte]||ARTE.costa)(R,t);});}
 if(quiet||typeof requestAnimationFrame!=='function')draw(0);else{const tick=ts=>{draw(Math.floor(ts/120));requestAnimationFrame(tick);};requestAnimationFrame(tick);}
 }
+</script>
+<script src="arte-v3.js"></script>
+<script>
+(function(){if(!window.__V3F)return;const E=window.__V3F({PJ:{}}),VX=E.VX,PX3=E.PX3;const F=PX3.FONDOS,gris={pelo:'#8d929c',raya:'#5c616b',panza:'#d9d4cc',ojo:'#c9d65a'},nar={pelo:'#c8803e',raya:'#9a5a28',panza:'#f0dcc0',ojo:'#d8c040'},bla={pelo:'#e8e4dc',raya:'#b8b0a4',panza:'#f6f2ea',ojo:'#7ab8e0'},neg={pelo:'#3a3a40',raya:'#2a2a30',panza:'#5a5a60',ojo:'#d8c040'};
+const ES={rio:[T=>F.estero(T,null,0),'dia'],costa:[T=>F.playa(T,null,0),'dia'],laguna:[T=>F.humedal(T,null,0),'dia'],bahia:[T=>F.caleta(T,null,0),'atardecer'],valle:[T=>F.campo(T,null,0),'amanecer'],
+ gato:[T=>{F.consulta(T,null,0);VX.gato(gris,170,150,T,'sentado');},'dia'],renal:[T=>{F.casa(T,null,0);VX.gato(nar,150,150,T,'echado');},'atardecer'],vif:[T=>{F.urgencia(T,null,0);VX.gato(neg,((T*14)%360)-30,150,T,'camina');},'dia'],
+ crf:[T=>{F.consulta(T,null,0);VX.gato(bla,130,150,T,'sentado');VX.gato(gris,200,150,T,'echado',true);},'dia'],asma:[T=>{F.casa(T,null,0);VX.gato(nar,160,150,T,'sentado');},'noche']};
+const io=new IntersectionObserver(es=>{for(const e of es){const cv=e.target;if(e.isIntersecting){if(!cv._on){cv._on=1;const k=ES[cv.dataset.arte]||ES.costa;try{VX.tocar(cv,k[0],()=>k[1]);}catch(err){}}}else if(cv._on){cv._on=0;cv._vx={};}}},{rootMargin:'60px'});
+document.querySelectorAll('canvas[data-arte]').forEach(cv=>io.observe(cv));})();
 </script>
 </body>
 </html>

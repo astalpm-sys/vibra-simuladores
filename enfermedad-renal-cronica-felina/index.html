@@ -134,6 +134,7 @@ body.gated .wrap{filter:blur(3px);pointer-events:none;user-select:none}
 .gmsg{min-height:1.4em;color:var(--mute);font-size:14px}.gmsg.bad{color:var(--bad)}
 #cuenta{display:flex;gap:8px;align-items:center}#cuenta a{color:var(--acc)}
 </style>
+<script src="../arte-v3.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -2599,7 +2600,8 @@ function pantalla(h){const {b,el,st,n,esc}=h;const caso=h.caso;const C=CFG[caso]
 return {on:ON,activo,pantalla,CFG,SRC};
 })();
 
-const PX=(/*ARTE_V2*/true&&typeof PX3!=='undefined')?PX3.crear(PXV1,ARTE_V2['erc']):PXV1;
+const __V3=(typeof window!=='undefined'&&window.__V3F)?window.__V3F(RETRATOS):null;
+const PX=__V3?__V3.PX3.crear(PXV1,__V3.ARTE_V2['erc']):(/*ARTE_V2*/true&&typeof PX3!=='undefined')?PX3.crear(PXV1,ARTE_V2['erc']):PXV1;
 
 
 
