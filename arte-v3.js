@@ -1,4 +1,4 @@
-/* VIBRA · arte v3 (doble resolución), solo versión de prueba */
+/* VIBRA · arte v3 (doble resolución) */
 window.__V3F=function(RETRATOS){
 /* VIBRA · motor de pixel art v3 (320x180, dibujado píxel a píxel en un búfer propio) */
 const VX=(()=>{
