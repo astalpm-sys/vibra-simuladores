@@ -121,6 +121,7 @@ dialog h3{margin:0 0 10px;font:700 18px Lexend,sans-serif}
 @media(max-width:640px){.inds{grid-template-columns:repeat(4,minmax(0,1fr))}.stage{aspect-ratio:4/3}.txt{font-size:16.5px}.por{height:80%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .exs{margin:10px 0 16px;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 12px}.exs h4{margin:0 0 2px;font-size:16px}.exs .exm{font-size:12px;opacity:.8;margin-bottom:6px}.exs table{width:100%;border-collapse:collapse;font-size:14px}.exs th,.exs td{text-align:left;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}.exs th{font-size:12px;opacity:.8;font-weight:600}.exs .hi{color:#ff8a7a;font-weight:700}.exs .lo{color:#8fc7ff;font-weight:700}.exs .inf{white-space:pre-line;font-size:14px;line-height:1.5}.exs .exc{margin-top:6px;font-size:14px}.exs .exo{font-size:12px;opacity:.75;margin-top:6px}
+.pedi{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);cursor:pointer}.pedi input{width:20px;height:20px;margin-top:2px;flex:none}.pedi>span:nth-child(2){flex:1}.pedd{font-size:13px;opacity:.8}.pedc{font-size:12px;opacity:.8;flex:none;white-space:nowrap}.pedg{margin:14px 0 2px;font-size:15px}
 @media(max-width:600px){.exs table{font-size:13px}.exs th:nth-child(4),.exs td:nth-child(4){font-size:12px}}
 </style>
 <style>
@@ -1092,6 +1093,145 @@ function decidirPaquete(st, sel) {
 const vaciosAbiertos = st => Object.keys(VERDADES).filter(k => !sabe(st, k));
 function startState(nivel, modo) { const st = newState(nivel, modo); enterNode(st); return st; }
 
+/* ---------- VIBRA · Pedir exámenes (piezas comunes de los juegos de Farmacología) ----------
+   Rangos de referencia del gato:
+   - Hemograma y bioquímica: tablas del gato del Manual Veterinario MSD (msdhem, msdbio).
+   - T4 total: guía de IDEXX para el gato (idexxt4). Fructosamina: IDEXX Reino Unido (idexxfru).
+   - Densidad urinaria: consenso ISFM 2016 de ERC felina (bajo 1,035 es inapropiada con azotemia).
+   - SDMA, UPC y presión arterial: IRIS.
+   - Grosor del ventrículo izquierdo: consenso ACVIM 2020 (bajo 5 mm normal, 6 mm o más es hipertrofia).
+   Todos los valores de los pacientes son inventados para el juego. */
+const PR = {
+  hto: '30–45', hb: '9,8–15,4', gr: '5,0–10,0', vcm: '39–55', chcm: '30–36', ret: '0–0,6', leu: '5,5–19,5', neu: '2,5–12,5', lin: '1,5–7,0', mon: '0–0,9', eos: '0–0,8', pla: '300–800', pp: '6,0–7,5',
+  alt: '25–97', ast: '7–38', fa: '0–45', bil: '0–0,1', pt: '6,0–7,9', alb: '2,8–3,9', glob: '2,6–5,1', glu: '60–120', col: '71–156', bun: '19–34', crea: '0,9–2,2', ca: '8,7–11,7', p: '3,0–6,1', na: '146–156', k: '3,7–6,1', cl: '115–130', bic: '17–24', mg: '1,7–2,6', ck: '69–214',
+  sdma: '≤ 14', t4: '0,8–4,7', fru: '137–286', upc: '< 0,2', du: '> 1,035', pa: '< 140', vi: '< 6'
+};
+const fN = (x, d) => { const s = (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return s.join(','); };
+const f0 = x => fN(x, 0), f1 = x => fN(x, 1), f2 = x => fN(x, 2), f3 = x => fN(x, 3);
+/* Hemograma completo. o: valores numéricos; lo que falta queda en un valor normal de gato. */
+function HEMO(o) {
+  o = Object.assign({ hto: 36, vcm: 44, chcm: 33, ret: 0.3, leu: 9.8, neu: 6.1, lin: 2.9, mon: 0.3, eos: 0.4, pla: 340, pp: 7.0 }, o || {});
+  const hb = o.hb !== undefined ? o.hb : o.hto / 3, gr = o.hto * 10 / o.vcm;
+  const F = [['Hematocrito', f0(o.hto), '%', PR.hto], ['Hemoglobina', f1(hb), 'g/dL', PR.hb], ['Eritrocitos', f1(gr), '×10⁶/µL', PR.gr], ['VCM', f0(o.vcm), 'fL', PR.vcm], ['CHCM', f0(o.chcm), 'g/dL', PR.chcm], ['Reticulocitos', f1(o.ret), '%', PR.ret],
+    ['Leucocitos', f1(o.leu), '×10³/µL', PR.leu], ['Neutrófilos', f1(o.neu), '×10³/µL', PR.neu], ['Linfocitos', f1(o.lin), '×10³/µL', PR.lin], ['Monocitos', f1(o.mon), '×10³/µL', PR.mon], ['Eosinófilos', f1(o.eos), '×10³/µL', PR.eos],
+    ['Plaquetas', f0(o.pla), '×10³/µL', PR.pla], ['Proteínas plasmáticas', f1(o.pp), 'g/dL', PR.pp]];
+  if (o.frotis) F.push(['Frotis', o.frotis, '', '']);
+  return F;
+}
+/* Perfil bioquímico. o: valores numéricos; lo que falta queda normal. extra: filas al final (CK, bicarbonato...). */
+function BIO(o, extra) {
+  o = Object.assign({ alt: 48, ast: 24, fa: 22, bil: 0.1, alb: 3.3, glob: 3.9, glu: 105, col: 120, bun: 25, crea: 1.4, ca: 9.6, p: 4.4, na: 152, k: 4.3, cl: 120 }, o || {});
+  const F = [['ALT', f0(o.alt), 'U/L', PR.alt], ['AST', f0(o.ast), 'U/L', PR.ast], ['Fosfatasa alcalina (FA)', f0(o.fa), 'U/L', PR.fa], ['Bilirrubina total', f1(o.bil), 'mg/dL', PR.bil],
+    ['Proteínas totales', f1(o.alb + o.glob), 'g/dL', PR.pt], ['Albúmina', f1(o.alb), 'g/dL', PR.alb], ['Globulinas', f1(o.glob), 'g/dL', PR.glob], ['Glucosa', f0(o.glu), 'mg/dL', PR.glu], ['Colesterol', f0(o.col), 'mg/dL', PR.col],
+    ['Urea (BUN)', f0(o.bun), 'mg/dL', PR.bun], ['Creatinina', f1(o.crea), 'mg/dL', PR.crea], ['Calcio total', f1(o.ca), 'mg/dL', PR.ca], ['Fósforo', f1(o.p), 'mg/dL', PR.p], ['Sodio', f0(o.na), 'mEq/L', PR.na], ['Potasio', f1(o.k), 'mEq/L', PR.k], ['Cloro', f0(o.cl), 'mEq/L', PR.cl]];
+  return F.concat(extra || []);
+}
+/* Urianálisis completo con UPC. o: du (número), prot, glu, cet, sangre, ph, sed, upc */
+function ORINA(o) {
+  o = Object.assign({ du: 1.048, ph: 6.5, prot: 'negativo', glu: 'negativa', cet: 'negativas', sangre: 'negativa', sed: 'sin cristales, bacterias ni cilindros; escasas células epiteliales', upc: 0.1 }, o || {});
+  return [['Densidad urinaria (refractómetro)', f3(o.du), '', PR.du], ['pH', f1(o.ph), '', ''], ['Proteínas (tira)', o.prot, '', 'negativo o trazas'], ['Glucosa', o.glu, '', 'negativa', o.glu === 'negativa' ? '' : 'hi'], ['Cetonas', o.cet, '', 'negativas', o.cet === 'negativas' ? '' : 'hi'],
+    ['Sangre', o.sangre, '', 'negativa', o.sangre === 'negativa' ? '' : 'hi'], ['Sedimento', o.sed, '', ''], ['UPC (proteína/creatinina)', f2(o.upc), '', PR.upc]];
+}
+const FILA_T4 = v => ['T4 total', f1(v), 'µg/dL', PR.t4];
+const FILA_FRU = v => ['Fructosamina', f0(v), 'µmol/L', PR.fru];
+const FILA_SDMA = v => ['SDMA', f0(v), 'µg/dL', PR.sdma];
+const FILA_PA = v => ['Presión arterial sistólica (Doppler, promedio de 5 lecturas)', f0(v), 'mm Hg', PR.pa];
+
+const PED_GLOSARIO = [
+  ['ALT', 'Alanina aminotransferasa', 'Enzima de las células del hígado. Sube cuando esas células se dañan.'],
+  ['AST', 'Aspartato aminotransferasa', 'Enzima del hígado y del músculo. Sube con daño del hígado o del músculo.'],
+  ['FA', 'Fosfatasa alcalina', 'Enzima del hígado y del hueso. En el gato su vida media es corta, así que cualquier alza llama la atención. En inglés, ALP.'],
+  ['CK', 'Creatina quinasa', 'Enzima del músculo. Sube mucho cuando el músculo se daña, por ejemplo cuando le falta sangre.'],
+  ['BUN', 'Nitrógeno ureico en sangre', 'La urea que mide el laboratorio. Sube si el riñón filtra menos, con deshidratación o con sangrado digestivo.'],
+  ['SDMA', 'Dimetilarginina simétrica', 'Marcador de cuánto filtra el riñón. Sube antes que la creatinina y depende menos de la masa muscular. IRIS la usa junto a la creatinina.'],
+  ['UPC', 'Relación proteína/creatinina en orina', 'Mide cuánta proteína pierde el riñón por la orina. En el gato, sobre 0,4 es proteinuria según IRIS.'],
+  ['T4', 'Tiroxina total', 'Hormona de la tiroides. Está alta en el hipertiroidismo, frecuente en gatos mayores. Una enfermedad que no es de la tiroides puede bajarla y esconder un hipertiroidismo leve.'],
+  ['VCM', 'Volumen corpuscular medio', 'Tamaño promedio de los glóbulos rojos. Bajo: glóbulos pequeños, como en la falta de hierro.'],
+  ['CHCM', 'Concentración de hemoglobina corpuscular media', 'Cuánta hemoglobina lleva, en promedio, cada glóbulo rojo.'],
+  ['IRIS', 'International Renal Interest Society', 'Sociedad internacional que publica las guías para clasificar y tratar la enfermedad renal del perro y del gato.']
+];
+const PED_FUENTES = {
+  msdhem: { t: 'MSD Veterinary Manual. Hematology (complete blood count) reference ranges: columna del gato (adaptada de Latimer 2011 y Weiss y Wardrop 2010)', u: 'https://www.msdvetmanual.com/multimedia/table/hematology-complete-blood-count-reference-ranges' },
+  msdbio: { t: 'MSD Veterinary Manual. Serum biochemical analysis reference ranges: columna del gato (adaptada de Latimer 2011 y Kaneko 2008)', u: 'https://www.msdvetmanual.com/multimedia/table/serum-biochemical-analysis-reference-ranges' },
+  idexxt4: { t: 'IDEXX. Total T4 testing guide, gato: normal 0,8 a 4,7 µg/dL, zona gris 2,3 a 4,7 en gatos mayores o con signos, compatible con hipertiroidismo sobre 4,7', u: 'https://ca.idexx.com/files/total-t4-testing-guide-cat-unified.pdf' },
+  idexxfru: { t: 'IDEXX Reino Unido. Canine and feline fructosamine reference intervals: gato 137 a 286 µmol/L', u: 'https://idexx.co.uk/en-gb/veterinary/reference-laboratories/reference-laboratory-support/canine-feline-fructosamine-reference-intervals' },
+  isfm2016: { t: 'Sparkes A. H. y col., 2016. ISFM Consensus Guidelines on the Diagnosis and Management of Feline Chronic Kidney Disease. J Feline Med Surg 18(3):219-239. doi:10.1177/1098612X16631234', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11148907' },
+  irisstage: { t: 'International Renal Interest Society. IRIS Staging of CKD y guía de bolsillo (tabla para gatos)', u: 'https://www.iris-kidney.com/iris-staging-system' },
+  acvim: { t: 'Luis Fuentes V. y col., 2020. ACVIM consensus statement guidelines for the classification, diagnosis, and management of cardiomyopathies in cats. J Vet Intern Med 34(3):1062-1077. doi:10.1111/jvim.15745', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7255676' }
+};
+function pedUnir() {
+  if (typeof PEDIDOS === 'undefined') return;
+  const ya = new Set(GLOSARIO.map(g => g[0].toLowerCase()));
+  PED_GLOSARIO.concat(PEDIDOS.glosario || []).forEach(g => { if (!ya.has(g[0].toLowerCase())) { GLOSARIO.push(g); ya.add(g[0].toLowerCase()); } });
+  Object.entries(Object.assign({}, PED_FUENTES, PEDIDOS.fuentes || {})).forEach(([k, v]) => { if (!SRC[k]) SRC[k] = v; });
+}
+
+/* Pedir exámenes · VIBRA: CERIF (cuatro gatos: Tito, Greta, Nube y Pimienta). Valores inventados, coherentes con lo sorteado
+   (agente, retrovirus, riñones de Tito) y con el momento del caso: diciembre con Tito deshidratado, el control de enero,
+   la recaída de marzo y el control de junio. */
+const CRF_FASE = { b0: 'dic', b1: 'dic', b2: 'dic', b3: 'dic', c0: 'dic', c1: 'dic', c2h: 'dic', c2c: 'dic', c2l: 'dic', c2m: 'dic', c3: 'ene', m0: 'mar', k0: 'mar', k1: 'mar', s0: 'jun', f0: 'jun', f1: 'jun' };
+const crfDesh = (st, c) => c.fase === 'dic' && !has(st, 'hidrata');
+const crfErc = st => st.ver.renal === 'erc';
+const crfEnfermo = st => st.ver.agente === 'fcv' ? 'Pimienta' : 'Greta';
+const crfTito = (st, c) => c.fase !== 'mar';
+function crfRenal(st, c) {
+  const e = crfErc(st), d = crfDesh(st, c);
+  if (c.fase === 'ene' && has(st, 'ira')) return { cr: 3.4, sdma: 34, bun: 72, p: 6.8, k: 5.0, du: 1.014, upc: 0.25 };
+  if (c.fase === 'jun' && has(st, 'ira')) return { cr: 2.2, sdma: 22, bun: 40, p: 5.0, k: 4.2, du: 1.020, upc: 0.2 };
+  if (e) return d ? { cr: 2.6, sdma: 23, bun: 48, p: 5.4, k: 3.9, du: 1.024, upc: 0.18 } : { cr: c.fase === 'jun' ? 2.2 : 2.1, sdma: 21, bun: 38, p: 4.9, k: 4.1, du: 1.022, upc: 0.18 };
+  return d ? { cr: 1.7, sdma: 15, bun: 37, p: 4.6, k: 4.0, du: 1.052, upc: 0.1 } : { cr: 1.3, sdma: 12, bun: 26, p: 4.2, k: 4.1, du: 1.045, upc: 0.1 };
+}
+const PEDIDOS = {
+  quien: 'Valentina',
+  momento: (st, n) => CRF_FASE[n.id] || 'dic',
+  fuera: 'En este momento los gatos están en la casa: los exámenes se piden en la próxima consulta.',
+  items: [
+    { id: 'hemo', g: 'Sangre', t: (st, c) => 'Hemograma completo de ' + (crfTito(st, c) ? 'Tito' : crfEnfermo(st)), d: 'Glóbulos rojos, blancos y plaquetas.', c: 1, s: ['msdhem'], a: (st, c) => c.fase === 'dic' && st.ver.retro === 'vif',
+      filas: (st, c) => { if (!crfTito(st, c)) return HEMO({ hto: 37, leu: 17.9, neu: 14.8, lin: 1.4, eos: 0.2 }); const vif = st.ver.retro === 'vif';
+        if (c.fase === 'dic') return HEMO({ hto: crfDesh(st, c) ? 44 : 38, leu: vif ? 6.1 : 16.8, neu: vif ? 4.2 : 13.6, lin: vif ? 0.9 : 1.2, eos: 0.1, pp: crfDesh(st, c) ? 8.2 : 7.3 });
+        return HEMO({ hto: 37, leu: vif ? 6.4 : 9.6, neu: vif ? 4.1 : 6.0, lin: vif ? 1.3 : 2.7 }); },
+      concl: (st, c) => { if (!crfTito(st, c)) return 'Neutrófilos en el límite alto, por la infección. El hemograma no dice qué agente es.'; const vif = st.ver.retro === 'vif';
+        if (c.fase === 'dic') return (crfDesh(st, c) ? 'Hematocrito y proteínas altos por la deshidratación. ' : '') + (vif ? 'Leucocitos bajos para un gato con fiebre e infección, con linfocitos bajos: conviene buscar retrovirus.' : 'Leucograma de estrés e infección (neutrófilos altos y linfocitos bajos). No dice qué agente es.');
+        return vif ? 'Linfocitos en el límite bajo.' : 'Hemograma normal.'; } },
+    { id: 'bio', g: 'Sangre', t: (st, c) => 'Perfil bioquímico completo de ' + (crfTito(st, c) ? 'Tito' : crfEnfermo(st)), d: 'Hígado, proteínas, glucosa, riñón y electrolitos.', c: 1, s: ['msdbio', 'irisstage'], a: (st, c) => crfTito(st, c),
+      filas: (st, c) => { if (!crfTito(st, c)) return BIO({ glu: 158, crea: 1.3, bun: 30, alb: 3.4, glob: 4.4 }); const r = crfRenal(st, c), d = crfDesh(st, c);
+        return BIO({ alt: 55, alb: d ? 3.9 : 3.3, glob: d ? 4.7 : 4.1, glu: c.fase === 'dic' ? 162 : 110, bun: r.bun, crea: r.cr, p: r.p, k: r.k, na: d ? 158 : 152 }).map(f => f[0] === 'Creatinina' ? [f[0], f[1], f[2], 'IRIS etapa 1: bajo 1,6', r.cr >= 1.6 ? 'hi' : ''] : f); },
+      concl: (st, c) => { if (!crfTito(st, c)) return 'Glucosa alta por estrés. El resto, normal.'; const r = crfRenal(st, c);
+        if (c.fase === 'ene' && has(st, 'ira')) return 'La creatinina subió después del meloxicam: daño renal agudo sobre su riñón.';
+        if (crfDesh(st, c)) return 'Tito está deshidratado: la urea y la creatinina de hoy pueden estar altas solo por eso. Para saber cómo están sus riñones, se repite con Tito hidratado. Glucosa alta por estrés.';
+        return r.cr >= 1.6 ? 'Creatinina sobre 1,6 mg/dL ya hidratado: compatible con ERC en etapa 2 de IRIS. Un AINE está contraindicado en un gato con disfunción renal.' : 'Riñón e hígado normales.'; } },
+    { id: 'sdma', g: 'Sangre', t: 'SDMA de Tito', d: 'Marcador de la filtración renal que usa IRIS.', c: 1, s: ['irisstage'], a: true, si: (st, n) => CRF_FASE[n.id] !== 'mar',
+      filas: (st, c) => [FILA_SDMA(crfRenal(st, c).sdma)],
+      concl: (st, c) => { const v = crfRenal(st, c).sdma; return v >= 18 ? 'SDMA de 18 µg/dL o más: según IRIS, la filtración de Tito está baja.' + (crfDesh(st, c) ? ' Ojo: hoy está deshidratado.' : '') : v > 14 ? 'SDMA levemente alta con Tito deshidratado: se repite hidratado.' : 'SDMA normal.'; } },
+    { id: 'orina', g: 'Orina', t: 'Urianálisis completo de Tito con UPC', d: 'Densidad, tira, sedimento y proteína en orina. Tito tiene antecedente de cálculos.', c: 1, s: ['isfm2016', 'irisstage'], a: true, si: (st, n) => CRF_FASE[n.id] !== 'mar',
+      filas: (st, c) => { const r = crfRenal(st, c); return ORINA({ du: r.du, ph: 6.8, prot: r.upc >= 0.2 ? 'trazas' : 'negativo', sed: 'escasos cristales de estruvita; sin bacterias ni cilindros', upc: r.upc }); },
+      concl: (st, c) => { const r = crfRenal(st, c); return (r.du < 1.035 ? 'Orina poco concentrada: Tito no concentra bien, y eso apoya un problema del riñón.' : 'Orina bien concentrada: el riñón concentra.' + (crfDesh(st, c) ? ' Si la creatinina está alta hoy, lo más probable es la deshidratación.' : '')) + ' No proteinúrico. Unos pocos cristales sin cálculo ni infección no piden tratamiento.'; } },
+    { id: 't4', g: 'Hormonas', t: 'T4 total de Tito', d: 'Hormona tiroidea. Tito tiene 12 años.', c: 1, s: ['idexxt4', 'isfm2016'], a: (st, c) => c.fase === 'dic' || c.fase === 'ene', si: (st, n) => CRF_FASE[n.id] !== 'mar',
+      filas: () => [FILA_T4(2.1)],
+      concl: () => 'T4 normal: el hipertiroidismo es poco probable.' },
+    { id: 'fruG', g: 'Hormonas', t: 'Glucosa y fructosamina de Greta', d: 'Greta tiene sobrepeso. La fructosamina refleja la glucosa de las últimas semanas.', c: 1, s: ['idexxfru', 'msdbio'], a: false, si: (st, n) => CRF_FASE[n.id] !== 'mar',
+      filas: st => [['Glucosa', has(st, 'pred') ? '214' : '182', 'mg/dL', PR.glu], FILA_FRU(251)],
+      concl: st => 'Glucosa alta por estrés' + (has(st, 'pred') ? ' y por el corticoide' : '') + ', con fructosamina normal: no es diabetes. Su sobrepeso sí aumenta el riesgo a futuro, y los corticoides también.' },
+    { id: 'pa', g: 'Otros', t: 'Presión arterial sistólica de Tito', d: 'Doppler; IRIS la pide en todo gato con sospecha de ERC.', c: 1, s: ['irisstage'], a: (st, c) => crfErc(st), si: (st, n) => CRF_FASE[n.id] !== 'mar',
+      filas: (st, c) => [FILA_PA(c.fase === 'dic' ? 142 : c.fase === 'ene' ? 138 : 140)],
+      concl: (st, c) => c.fase === 'dic' || c.fase === 'jun' ? 'Prehipertenso (140 a 159 mm Hg): se repite en calma.' : 'Normotenso hoy.' },
+    { id: 'rxt', g: 'Imágenes', t: (st, c) => crfTito(st, c) ? 'Radiografía de tórax de Tito y Greta' : 'Radiografía de tórax de ' + crfEnfermo(st), d: 'Tres proyecciones por gato.', c: 2, s: ['iscaid'], a: false,
+      informe: (st, c) => crfTito(st, c) ? 'Tito: campos pulmonares y silueta cardíaca normales.\nGreta: ' + (st.ver.agente === 'myco' ? 'leve patrón bronquial, sin consolidación.' : 'campos pulmonares normales; la grasa del tórax disminuye el detalle.') + '\nSin derrame pleural en ninguno.' : 'Campos pulmonares normales. Sin consolidación ni derrame.',
+      concl: st => 'Sin neumonía: es una enfermedad de las vías respiratorias altas. La radiografía no dice qué agente la causa.' },
+    { id: 'rxa', g: 'Imágenes', t: 'Radiografía de abdomen de Tito', d: 'Busca cálculos, por su antecedente.', c: 2, s: ['isfm2016'], a: (st, c) => c.fase === 'dic', si: (st, n) => CRF_FASE[n.id] !== 'mar',
+      informe: st => 'Riñones ' + (crfErc(st) ? 'en el límite bajo de tamaño, de contorno algo irregular' : 'de tamaño y forma normales') + '.\nSin cálculos radiopacos en riñones, uréteres ni vejiga.',
+      concl: st => 'Sin cálculos que se vean en la radiografía.' + (crfErc(st) ? ' Para ver la estructura del riñón aporta más la ecografía.' : '') },
+    { id: 'ecoa', g: 'Imágenes', t: 'Ecografía abdominal de Tito', d: 'Riñones, vías urinarias y resto del abdomen.', c: 2, s: ['isfm2016'], a: st => crfErc(st), si: (st, n) => CRF_FASE[n.id] !== 'mar',
+      informe: st => crfErc(st) ? 'Riñones: algo pequeños, con la corteza hiperecoica y la diferenciación corticomedular disminuida.\nPelvis renales sin dilatación. Sin cálculos ni obstrucción.\nVejiga con sedimento escaso. Hígado, bazo e intestino sin alteraciones.' : 'Riñones de tamaño y estructura normales.\nSin cálculos ni obstrucción.\nVejiga, hígado, bazo e intestino sin alteraciones.',
+      concl: st => crfErc(st) ? 'Compatible con enfermedad renal crónica, sin obstrucción.' : 'Abdomen normal.' },
+    { id: 'ecoc', g: 'Imágenes', t: 'Ecocardiograma de Tito', d: 'Estructura y función del corazón.', c: 3, s: ['acvim'], a: false, si: (st, n) => CRF_FASE[n.id] !== 'mar',
+      filas: () => [['Pared libre del ventrículo izquierdo en diástole', '4,8', 'mm', PR.vi], ['Aurícula izquierda / aorta', '1,3', '', 'rango del laboratorio: bajo 1,5']],
+      informe: () => 'Estructura y función cardíacas dentro de lo normal. Sin derrames.',
+      concl: () => 'Corazón normal: no aporta al problema respiratorio.' }
+  ]
+};
+
+pedUnir();
 /* Textos y ajustes de pantalla de VIBRA: CERIF */
 const UI_X = {
   key: 'vibra-crf-prueba-v1',
@@ -2823,7 +2963,7 @@ function finScreen(){const e=ENDINGS.find(x=>x.id===st.end);const t=TIPO[e.tipo]
  const pasos=st.path.filter(p=>!p.ev);
  $('box').innerHTML='<div class="fin"><span class="tipo" style="background:'+t[1]+'">'+t[0]+'</span><h2>'+esc(e.t)+'</h2><p class="txt">'+esc(e.x)+'</p><p class="note">Por qué llegaste aquí: '+esc(e.cd)+'.</p><h3>Tu camino</h3><ol class="path">'+st.path.map(p=>p.ev?'<li style="list-style:none;margin-left:-20px" class="fx">Suceso: '+esc(p.a)+'</li>':'<li><b>'+esc(p.date)+':</b> '+esc(p.a)+(st.modo!=='facil'&&p.cargo?' <span class="fx">('+esc(ROLC[p.cargo])+')</span>':'')+(p.nivel?' <span class="nvb">★ cargo</span>':p.mesa?' <span class="msb">◆ equipo</span>':p.mesaDec?' <span class="msb">Reunión clínica</span>':p.inst?' <span class="nvb" style="background:#6b5414;color:#ffe7a3">Como '+esc(p.rol)+'</span>':'')+'</li>').join('')+'</ol><p class="note">Dificultad: '+MODOS[st.modo||'facil'][0]+'. Decisiones tomadas: '+pasos.filter(p=>!p.mesaDec&&!p.inst).length+' de '+NODES.length+'. </p><p class="note" id="guardado">'+(st._guardada==='ok'?'Tu partida quedó guardada para tu profesor.':'')+'</p><div class="row"><button class="go" id="bAgain">Jugar otra vez</button></div></div>';
  $('bAgain').onclick=()=>{const f=ui.fichas,pj=ui.pj;fresh();ui.fichas=f;ui.pj=pj;st=startState(nivelPJ(pj),pj.modo||'facil');st._inicio=new Date().toISOString();ui.rolVisto=[];applyPJ();ui.stage=entrada();save();render();window.scrollTo({top:0,behavior:'smooth'});};
- if(!st._guardada&&window.VIBRA_GUARDAR){st._guardada='enviando';save();const pj=ui.pj||{};window.VIBRA_GUARDAR({simulador:CASO.id,version:'0.1',iniciada:st._inicio||new Date().toISOString(),final:st.end,indicadores:st.ind,camino:{modo:st.modo,nivel:st.nivel,profesion:rolPJ(pj),cargo:cargoPJ(pj),pasos:st.path}}).then(r=>{st._guardada=r.ok?'ok':'error';save();const g=$('guardado');if(g)g.textContent=r.ok?'Tu partida quedó guardada para tu profesor.':'No se pudo guardar la partida ('+r.motivo+').';});}
+ if(!st._guardada&&window.VIBRA_GUARDAR){st._guardada='enviando';save();const pj=ui.pj||{};window.VIBRA_GUARDAR({simulador:CASO.id,version:'0.1',iniciada:st._inicio||new Date().toISOString(),final:st.end,indicadores:st.ind,camino:{modo:st.modo,nivel:st.nivel,profesion:rolPJ(pj),cargo:cargoPJ(pj),pasos:st.path,examenes:(st.pedidos||[]).map(p=>({id:p.id,nodo:p.node}))}}).then(r=>{st._guardada=r.ok?'ok':'error';save();const g=$('guardado');if(g)g.textContent=r.ok?'Tu partida quedó guardada para tu profesor.':'No se pudo guardar la partida ('+r.motivo+').';});}
  try{const h=JSON.parse(localStorage.getItem(KEY+'-hist')||'[]');if(!h.some(x=>x.t===st._t)){st._t=Date.now();h.push({t:st._t,f:e.id});localStorage.setItem(KEY+'-hist',JSON.stringify(h.slice(-50)));save();}}catch(err){}}
 
 /* ---------- diálogos ---------- */
@@ -2853,7 +2993,28 @@ $('bInd').onclick=()=>{dlg('<h3>¿Qué mide cada indicador?</h3><p>'+esc(IND_REG
 
 /* Exámenes realizados: cada examen pedido queda en una ficha clínica (valores, rango de referencia y fecha) */
 const EXLIST=typeof EXAMENES!=='undefined'?EXAMENES:[];
-function exHechos(){if(!st)return[];return EXLIST.filter(e=>{try{return !!e.si(st);}catch(_){return false;}});}
+/*PED_INI*/
+const PED=typeof PEDIDOS!=='undefined'?PEDIDOS:null;
+const PED_LUGAR={consulta:1,urgencia:1,hosp:1,laboratorio:1,pabellon:1};
+const PED_COSTO={1:'costo bajo',2:'costo medio',3:'costo alto'};
+function pedLista(){return st&&Array.isArray(st.pedidos)?st.pedidos:[];}
+function pedVista(p){return {t:p.t,fecha:p.fecha,origen:p.origen,s:p.s,filas:p.filas?()=>p.filas:null,informe:p.informe?()=>p.informe:null,concl:p.concl?()=>p.concl:null};}
+function exHechos(){if(!st)return[];return EXLIST.filter(e=>{try{return !!e.si(st);}catch(_){return false;}}).concat(pedLista().map(pedVista));}
+function pedPuede(){if(!PED)return null;if(!st||st.end||ui.stage==='intro'||ui.stage==='intro2'||ui.stage==='fin')return 'Los exámenes se piden durante la partida, en una consulta.';if(['linea','decidir','noticia'].indexOf(ui.stage)<0)return 'Los exámenes se piden durante una escena, antes de decidir. Vuelve a abrir la ficha en la próxima escena.';const n=node();if(!n)return 'Los exámenes se piden durante la partida, en una consulta.';if(!PED_LUGAR[n.place])return PED.fuera||'En este momento el paciente no está en la clínica: los exámenes se piden en la próxima visita.';return '';}
+function pedTx(x,n){return typeof x==='function'?x(st,{node:n.id,fase:PED.momento(st,n)}):x;}
+function pedFicha(it,n){const c={node:n.id,fase:PED.momento(st,n)};const v=x=>typeof x==='function'?x(st,c):(x===undefined?null:x);return {id:it.id,node:n.id,t:v(it.t),fecha:n.date+' · pedido por el equipo',origen:it.filas?'valores del juego':'informe del juego',filas:v(it.filas),informe:v(it.informe),concl:v(it.concl),s:it.s||[],ap:!!v(it.a)};}
+function dlgPon(h){const d=$('dlg');if(d.open){$('dlgBody').innerHTML=h;d.scrollTop=0;$('dlgBody').scrollTop=0;}else dlg(h);}
+function verFicha(){const L=exHechos();const m=pedPuede();dlgPon('<h3>Exámenes realizados</h3><p class="note">La ficha clínica del paciente: cada examen que el equipo pidió, con su fecha, sus valores y el rango de referencia. Los valores son del juego y cambian en cada partida; las flechas marcan lo que está fuera del rango. Los rangos de referencia vienen de la fuente indicada, y cada laboratorio tiene los suyos.</p>'+(m===null?'':m?'<p class="note"><b>Pedir exámenes:</b> '+esc(m)+'</p>':'<div class="row"><button class="go" id="bPedir">Pedir exámenes</button></div>')+(L.length?L.slice().reverse().map(exHTML).join(''):'<p class="note">Todavía no se ha pedido ningún examen en esta partida.</p>'));if($('bPedir'))$('bPedir').onclick=pedirDlg;}
+function pedirDlg(){const n=node();const ya=new Set(pedLista().filter(p=>p.node===n.id).map(p=>p.id));const its=PED.items.filter(i=>{try{return !i.si||i.si(st,n);}catch(_){return false;}});const G=[...new Set(its.map(i=>i.g))];
+ let h='<h3>Pedir exámenes</h3><p class="note">'+esc(n.date)+'. Marca lo que quieres pedir. Cada examen tiene un costo para '+esc(PED.quien)+' y no todos aportan en este momento: un examen que no responde la pregunta del caso suele salir normal. Los resultados quedan en la ficha clínica con la fecha de hoy.</p>';
+ G.forEach(g=>{h+='<h4 class="pedg">'+esc(g)+'</h4>'+its.filter(i=>i.g===g).map(i=>'<label class="pedi"><input type="checkbox" value="'+esc(i.id)+'"'+(ya.has(i.id)?' disabled':'')+'><span><b>'+esc(pedTx(i.t,n))+'</b>'+(i.d?'<br><span class="pedd">'+esc(pedTx(i.d,n))+'</span>':'')+(ya.has(i.id)?'<br><span class="pedd">Ya pedido en este momento.</span>':'')+'</span><span class="pedc">'+PED_COSTO[i.c||1]+'</span></label>').join('');});
+ h+='<p class="note" id="pedMsg" role="status"></p><div class="row"><button class="go" id="bPedOk">Pedir los marcados</button><button class="ghost" id="bPedVer">Volver a la ficha</button></div>';
+ dlgPon(h);$('bPedVer').onclick=verFicha;$('bPedOk').onclick=()=>{const ids=[...$('dlgBody').querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);if(!ids.length){$('pedMsg').textContent='Marca al menos un examen.';return;}pedir(ids);};}
+function pedir(ids){const n=node();const its=ids.map(id=>PED.items.find(i=>i.id===id)).filter(Boolean);const nuevos=its.map(i=>pedFicha(i,n));const costo=its.reduce((a,i)=>a+(i.c||1),0);const ap=nuevos.filter(x=>x.ap).length;
+ const fx={agr:-Math.max(1,Math.floor(costo/2))};if(ap)fx.sab=Math.min(ap,3);if(PED.fxExtra){const e=PED.fxExtra(st,n,ids)||{};for(const k in e)fx[k]=(fx[k]||0)+e[k];}
+ const prev={...st.ind};apply(st,fx);st.pedidos=pedLista().concat(nuevos);save();exBtn();inds(prev);
+ dlgPon('<h3>Resultados de lo que pediste</h3><div>'+fxLine(fx)+'</div><p class="note">'+esc(PED.nota||'Los resultados quedan en la ficha. Para actuar sobre un hallazgo, elige la decisión que corresponde en la escena.')+'</p>'+nuevos.map(p=>exHTML(pedVista(p))).join('')+'<div class="row"><button class="ghost" id="bPedVer">Ver toda la ficha</button></div>');$('bPedVer').onclick=verFicha;}
+/*PED_FIN*/
 function exNum(v){const n=parseFloat(String(v).replace(/\./g,'').replace(',','.'));return isNaN(n)?null:n;}
 function exFlag(v,ref){const n=exNum(v);if(n===null||!ref)return '';const r=String(ref);let m=/^\s*([\d.,]+)\s*[–-]\s*([\d.,]+)/.exec(r);if(m){const a=exNum(m[1]),b=exNum(m[2]);return n<a?'lo':n>b?'hi':'';}m=/^\s*(?:<|≤|menos de)\s*([\d.,]+)/.exec(r);if(m)return n>exNum(m[1])?'hi':'';m=/^\s*(?:>|≥|más de)\s*([\d.,]+)/.exec(r);if(m)return n<exNum(m[1])?'lo':'';return '';}
 function exHTML(e){let h='<div class="exs"><h4>'+esc(e.t)+'</h4><div class="exm">'+esc(typeof e.fecha==='function'?e.fecha(st):e.fecha)+(e.origen?' · '+esc(typeof e.origen==='function'?e.origen(st):e.origen):'')+'</div>';
@@ -2863,7 +3024,7 @@ function exHTML(e){let h='<div class="exs"><h4>'+esc(e.t)+'</h4><div class="exm"
  if(e.s&&e.s.length)h+='<div class="exo">Rangos de referencia: '+srcs(e.s)+'</div>';
  return h+'</div>';}
 function exBtn(){const b=$('bEx');if(!b)return;if(!EXLIST.length){b.style.display='none';return;}b.textContent='Exámenes ('+exHechos().length+')';}
-$('bEx').onclick=()=>{const L=exHechos();dlg('<h3>Exámenes realizados</h3><p class="note">La ficha clínica del paciente: cada examen que el equipo pidió, con su fecha, sus valores y el rango de referencia. Los valores son del juego y cambian en cada partida; las flechas marcan lo que está fuera del rango. Los rangos de referencia vienen de la fuente indicada, y cada laboratorio tiene los suyos.</p>'+(L.length?L.slice().reverse().map(exHTML).join(''):'<p class="note">Todavía no se ha pedido ningún examen en esta partida.</p>'));};
+$('bEx').onclick=verFicha;
 $('bFichas').onclick=()=>{const fs=ui.fichas||[];dlg('<h3>Fichas que has abierto</h3>'+(fs.length?fs.map(fichaHTML).join(''):'<p class="note">Todavía ninguna. Algunas decisiones abren una ficha técnica con fuentes.</p>')+'<p class="note">Las fichas se guardan aunque empieces de nuevo.</p>');};
 $('bFuentes').onclick=()=>{dlg('<h3>Fuentes</h3><p class="note">Los cuatro gatos, su tutora y los valores de laboratorio de cada partida son inventados; el caso se basa en dos consultas clínicas reales con sus datos cambiados. Estas fuentes respaldan cada recuadro de evidencia, cada ficha y cada dosis del juego.</p><ul>'+Object.values(SRC).map(s=>'<li>'+(s.u?'<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.t)+'</a>':esc(s.t))+'</li>').join('')+'</ul>');};
 $('bReset').onclick=()=>{if(confirm('¿Empezar una partida nueva? Se pierde la partida actual.')){const f=ui.fichas;fresh();ui.fichas=f;ui.stage='intro';save();render();}};

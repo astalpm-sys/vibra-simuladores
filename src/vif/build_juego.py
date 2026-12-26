@@ -10,7 +10,7 @@ titulo = 'VIBRA: VIF y anemia felina'
 px = rd('comun', 'px2_base.js').replace('/*PX_CASO*/', rd('juego', 'px_caso.js'))
 h = (rd('comun', 'src_base.html').replace('/*TITULO*/', titulo).replace('/*META*/', META)
      .replace('/*ARTE_VN*/', rd('comun', 'arte_vn.js')).replace('/*RETRATOS*/', rd('comun', 'retratos.js') + '\n' + rd('juego', 'retratos_caso.js'))
-     .replace('/*PX2*/', px).replace('/*UI_CASO*/', rd('juego', 'ui.js')).replace('/*SCENARIO*/', sc).replace('<!--CUENTAS_GATE-->', ''))
+     .replace('/*PX2*/', px).replace('/*UI_CASO*/', rd('juego', 'ui.js')).replace('/*SCENARIO*/', sc).replace('/*PEDIDOS*/', open(os.path.join(D, '..', 'examenes-pedidos', 'comun.js'), encoding='utf-8').read() + '\n' + rd('pedidos.js') + '\npedUnir();').replace('<!--CUENTAS_GATE-->', ''))
 open(os.path.join(D, 'juego', 'index.html'), 'w', encoding='utf-8').write(h)
 a = rd('arbol_src.html').replace('/*TIT*/', titulo).replace('/*SCENARIO*/', sc)
 open(os.path.join(D, 'arbol', 'index.html'), 'w', encoding='utf-8').write(a)
