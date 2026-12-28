@@ -922,9 +922,10 @@ function mapa(MP,st,mide,tort){const P=(MP||[]).map(([x,y])=>[x*5,y*5]);const e=
 const CREDITOS=Object.assign({},F.CREDITOS,{
  f_tortolas:'Embalse Las Tórtolas (31-10-2019). Foto: WeHaKa, Wikimedia Commons, CC BY-SA 4.0. Recortada.',
  f_satelite:'Santiago y la cordillera desde el espacio. Imagen: Agencia Espacial Europea (ESA), Wikimedia Commons, uso con atribución. Recortada.',
- f_congreso:'Edificio del Congreso Nacional, Valparaíso (03-09-2023). Foto: Carlos Figueroa Rojas, Wikimedia Commons, CC BY-SA 4.0. Recortada.'});
+ f_congreso:'Edificio del Congreso Nacional, Valparaíso (03-09-2023). Foto: Carlos Figueroa Rojas, Wikimedia Commons, CC BY-SA 4.0. Recortada.',
+ f_cuenca:'Cuenca alta del Mapocho vista desde el espacio: Sentinel-2 cloudless 2016 de EOX IT Services GmbH (contiene datos modificados de Copernicus Sentinel 2016), CC BY 4.0 (creativecommons.org/licenses/by/4.0). Recortada, con el recorrido del agua dibujado encima.'});
 const CORTO={f_mapocho:'Foto: Gatotienesueño · CC BY-SA 4.0',f_losbronces:'Foto: ErwinWoenckhaus · CC BY-SA 3.0',f_moneda:'Foto: Carlos Figueroa Rojas · CC BY-SA 4.0',
- f_tortolas:'Foto: WeHaKa · CC BY-SA 4.0',f_satelite:'Imagen: ESA · con atribución',f_congreso:'Foto: Carlos Figueroa Rojas · CC BY-SA 4.0'};
+ f_tortolas:'Foto: WeHaKa · CC BY-SA 4.0',f_satelite:'Imagen: ESA · con atribución',f_congreso:'Foto: Carlos Figueroa Rojas · CC BY-SA 4.0',f_cuenca:'Imagen: Sentinel-2 cloudless 2016 de EOX · datos Copernicus · CC BY 4.0'};
 function escena(kind){return S[kind]||null;}
 return {escena,lugar,mapa,setTu,tu:()=>TU,CREDITOS,CORTO,S,GEN,fig};})();
 if(typeof module!=='undefined')module.exports=RE_JUEGO;
@@ -938,7 +939,7 @@ const PX=AR.PX||(typeof globalThis!=='undefined'&&globalThis.PX)||null,RETRATOS=
 if(!PX||typeof RE==='undefined'||typeof RE_JUEGO==='undefined')return;
 const CLAVE='vibraArte',BASE=(typeof window!=='undefined'&&window.__ARTE_REAL_BASE)||'../arte-real/';
 const SRC={};['rio','mina','prensa','sala','estudio','tribunal','fiscalia','lab','oficina','clinica','predio','lecheria','feria','golf','costa','calle','municipio','bocatoma','pueblo','londres','zoo'].forEach(n=>SRC[n]='placas/'+n+'.webp');
-['mapocho','losbronces','moneda','tortolas','satelite','congreso'].forEach(n=>SRC['f_'+n]='fotos/'+n+'.webp');
+['mapocho','losbronces','moneda','tortolas','satelite','congreso','cuenca'].forEach(n=>SRC['f_'+n]='fotos/'+n+'.webp');
 const pend={};let usadas=new Set();
 function cargar(n){if(RE.PLACAS[n]||pend[n]||!SRC[n])return;const im=new Image();pend[n]=im;im.decoding='async';im.onload=()=>{RE.PLACAS[n]=im;delete pend[n];};im.onerror=()=>{pend[n]='error';};im.src=BASE+SRC[n];}
 RE.placa=n=>{usadas.add(n);const p=RE.PLACAS[n];if(!p)cargar(n);return p||null;};
@@ -966,6 +967,60 @@ if(RETRATOS&&RETRATOS.svg){const svg0=RETRATOS.svg,CACHE={};
   const k=JSON.stringify(q);if(!CACHE[k]){const c=document.createElement('canvas');c.width=c.height=192;const x=c.getContext('2d');x.scale(1.5,1.5);
    x.fillStyle=RE.lg(x,0,0,0,128,[[0,'#3a4a62'],[1,'#1c2230']]);x.fillRect(0,0,128,128);RE.blob(x,44,30,70,'#8aa0c0',.35);RE.gente(x,q,64,q.nino?196:272,q.nino?160:228,{T:1.2,gesto:'frente'});CACHE[k]=c.toDataURL('image/png');}
   return '<svg class="'+(cls||'')+'" viewBox="0 0 32 32" role="img" aria-label="'+esc(label||'Retrato')+'"><image href="'+CACHE[k]+'" x="0" y="0" width="32" height="32"/></svg>';}catch(e){return svg0.apply(this,arguments);}};}
+/* ---------- la descarga (n0 y n5): imagen satelital real con el avance de la mancha ---------- */
+const RUTA=[[520,112],[510,140],[506,175],[502,210],[499,250],[496,290],[488,330],[480,370],[470,410],[455,440],[438,462],[410,461],[380,460],[350,457],[320,455],[290,452],[262,452],[230,460],[200,470],[170,477],[142,483],[128,505],[121,540]];
+const MOLINA=[[700,512],[640,505],[600,500],[560,490],[523,485],[490,476],[460,468],[438,462]];
+function largo(P){const L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));return L;}
+const LR=largo(RUTA),LM=largo(MOLINA);
+function en(P,L,u){u=Math.max(0,Math.min(L[L.length-1],u));let i=1;while(i<L.length-1&&L[i]<u)i++;const f=(u-L[i-1])/((L[i]-L[i-1])||1);return [P[i-1][0]+(P[i][0]-P[i-1][0])*f,P[i-1][1]+(P[i][1]-P[i-1][1])*f];}
+function trazo(ctx,P,L,hasta,M){ctx.beginPath();let first=true;for(let i=0;i<P.length;i++){if(L[i]>hasta){const q=en(P,L,hasta);const s=M(q);ctx.lineTo(s[0],s[1]);break;}const s=M(P[i]);if(first){ctx.moveTo(s[0],s[1]);first=false;}else ctx.lineTo(s[0],s[1]);}}
+const ss=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t);},lerp=(a,b,k)=>a+(b-a)*k;
+function rotulo(ctx,txt,x,y,o){o=o||{};ctx.save();ctx.globalAlpha*=o.a==null?1:o.a;ctx.font='700 '+(o.t||15)+'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';ctx.textAlign=o.al||'left';ctx.textBaseline='middle';
+ const dx=o.al==='right'?-10:o.al==='center'?0:10;ctx.fillStyle=o.punto||'#ffffff';ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fill();
+ ctx.lineWidth=4;ctx.lineJoin='round';ctx.strokeStyle='rgba(8,12,20,.85)';ctx.strokeText(txt,x+dx,y+(o.dy||0));ctx.fillStyle=o.c||'#ffffff';ctx.fillText(txt,x+dx,y+(o.dy||0));ctx.restore();}
+function descarga(c,id){const N=!!c.noche,lento=c.lento||1,fu=c.fuerza||1;
+ return (ctx,T)=>{const t=T/lento,W=RE.W,H=RE.H;
+  /* cámara: empieza cerca de la mina y se abre hasta ver el Mapocho entrando a Santiago */
+  const k=ss(5,15,t);let w=lerp(380,860,k),h=w*9/16,cx=lerp(525,430,k),cy=lerp(160,298,k);cx=Math.max(w/2,Math.min(960-w/2,cx));cy=Math.max(h/2,Math.min(540-h/2,cy));
+  const x0=cx-w/2,y0=cy-h/2,s=960/w,M=p=>[(p[0]-x0)*s,(p[1]-y0)*s];
+  const img=RE.placa('f_cuenca');if(img){const f=img.width/960;ctx.drawImage(img,x0*f,y0*f,w*f,h*f,0,0,W,H);}else{ctx.fillStyle='#3a3026';ctx.fillRect(0,0,W,H);}
+  if(N){ctx.fillStyle='rgba(6,12,34,.52)';ctx.fillRect(0,0,W,H);
+   for(let i=0;i<70;i++){const p=M([120+RE.h01(i*7)*200,440+RE.h01(i*13)*100]);RE.blob(ctx,p[0],p[1],(3+RE.h01(i)*4)*Math.sqrt(s),'#ffd890',.35+.25*Math.sin(T*2+i));}}
+  else{ctx.fillStyle='rgba(255,240,220,.05)';ctx.fillRect(0,0,W,H);}
+  ctx.lineCap='round';ctx.lineJoin='round';
+  /* agua limpia: estero San Francisco, Mapocho y Molina */
+  const turb=ss(11,16,t)*fu;const agua=turb>0?RE.mix('#6ec3ee','#8f7a46',turb):'#6ec3ee';
+  for(const [P,L,col] of [[RUTA,LR,agua],[MOLINA,LM,'#6ec3ee']]){ctx.strokeStyle=RE.rgba(col,.35);ctx.lineWidth=7;trazo(ctx,P,L,1e9,M);ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=2.6;trazo(ctx,P,L,1e9,M);ctx.stroke();
+   const tot=L[L.length-1];for(let q=0;q<Math.round(tot/22);q++){const u=((q/(tot/22))+T*.035)%1*tot;const p=M(en(P,L,u));RE.blob(ctx,p[0],p[1],3.2,'#ffffff',.65);}}
+  /* planta: luces que se apagan con la falla eléctrica */
+  const pl=M([528,104]),apag=t>3.5;RE.blob(ctx,pl[0],pl[1],(apag?10:22)*Math.min(2.2,Math.sqrt(s)),apag?'#6a6a6a':'#ffd56a',apag?.25+.15*Math.sin(T*9):(N?.9:.55));
+  if(apag&&t<9)rotulo(ctx,'Falla eléctrica',pl[0],pl[1]-24,{c:'#ffb3a8',punto:'#ff5a4a',t:14});
+  /* rebalse y mancha que baja por el cauce */
+  if(t>7){const cut=M(RUTA[0]);const r=(10+8*Math.sin(T*4))*Math.min(2,Math.sqrt(s));RE.blob(ctx,cut[0],cut[1],r*2.2,'#e0702a',.55);
+   const p=ss(7,14+(id==='n5'?2:0),t)*fu,hasta=p*LR[LR.length-1];const col=RE.mix('#e0782e','#9a4f22',ss(11,16,t));
+   for(const [lw,a] of [[16,.18],[9,.4],[5,1]]){ctx.strokeStyle=RE.rgba(col,a);ctx.lineWidth=lw;trazo(ctx,RUTA,LR,hasta,M);ctx.stroke();}
+   const cab=M(en(RUTA,LR,hasta));RE.blob(ctx,cab[0],cab[1],18,'#ff9a4a',.55+.3*Math.sin(T*6));}
+  /* rótulos */
+  const R=(txt,p,t0,o)=>{if(t<t0)return;const q=M(p);if(q[0]<-40||q[0]>W+40||q[1]<-20||q[1]>H+20)return;rotulo(ctx,txt,q[0],q[1],Object.assign({a:ss(t0,t0+.8,t)},o||{}));};
+  R('Mina Los Bronces',[600,76],0);R('Planta de cátodos y piscinas',[528,104],1.5,{al:'right'});R('Muro Cut Off',[520,118],6,{al:'right',dy:12,c:'#ffd0a0'});
+  R('Estero San Francisco',[500,240],0,{al:'right'});R('Río Molina',[590,498],8.5,{dy:14});R('La Ermita: aquí nace el Mapocho',[438,462],9.5,{al:'right',dy:-16});
+  R('Río Mapocho',[250,455],12,{dy:16});R('Lo Barnechea',[318,414],12.5);R('Santiago',[60,470],13,{c:'#ffe9b0'});
+  if(id==='n5'){R('340 litros por segundo · pH 3,6',[526,128],7.5,{c:'#ffd0a0',t:14});if(t>16)R('Bocatomas de riego cerradas aguas abajo',[142,483],16,{c:'#ffb3a8',punto:'#ff5a4a',dy:18});}
+  /* norte y escala aproximada */
+  ctx.save();ctx.globalAlpha=.85;ctx.fillStyle='#ffffff';ctx.font='700 13px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText('N',W-32,30);ctx.beginPath();ctx.moveTo(W-32,36);ctx.lineTo(W-38,52);ctx.lineTo(W-26,52);ctx.closePath();ctx.fill();
+  const km=5,px=km*1000/((70.6895-70.0305)*111320*Math.cos(33.26*Math.PI/180)/960)*s;ctx.fillRect(24,H-44,px,4);ctx.textAlign='left';ctx.fillText(km+' km',24,H-52);ctx.restore();
+  RE.acabado(ctx,{vin:N?.4:.25,grano:.03});};}
+const esc0=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+AR.cine=function(id,done,c){if(!real()||!c||!c.caps)return false;const el=document.getElementById('stage');if(!el)return false;
+ el.innerHTML='<div class="cine" style="position:absolute;inset:0;aspect-ratio:auto;max-height:none"><canvas style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" role="img" aria-label="Imagen satelital real de la cuenca alta del Mapocho con el avance de la descarga dibujado encima"></canvas><span class="ph">'+esc0(c.titulo)+'</span><span class="clock">▶</span></div>';
+ const cv=el.querySelector('canvas'),ck=el.querySelector('.clock'),cap=document.getElementById('capOut');let last=-1,fin=false;const lento=c.lento||1;precargar();cargar('f_cuenca');
+ RE.tocar(cv,capa(descarga(c,id)),{quieto:c.dur*lento,onT:T=>{const t=T/lento;let ci=0;c.caps.forEach((x,i)=>{if(t>=x[0])ci=i;});
+  if(ck)ck.textContent=t<c.dur?Math.floor(T)+' s':'Fin';
+  if(t>=c.dur){if(!fin){fin=true;if(cap)cap.innerHTML=c.caps.map(x=>esc0(x[1])).join(' ')+'<small>'+esc0(c.fx||'')+'</small>';done&&done(true);}return;}
+  if(ci!==last&&cap){last=ci;cap.innerHTML=esc0(c.caps[ci][1])+(ci===c.caps.length-1?'<small>'+esc0(c.fx||'')+'</small>':'');}}});
+ return true;};
+if(typeof window!=='undefined'){window.__ARTE=AR;}
+
 /* ---------- elección del estilo ---------- */
 const css=document.createElement('style');css.textContent=
 '.arte-fondo{position:fixed;inset:0;background:rgba(6,8,14,.72);display:grid;place-items:center;z-index:9999;padding:16px}'+
