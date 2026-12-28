@@ -286,6 +286,14 @@ const MAPO=(()=>{
  function ciudad(T){cielo(70,T,0);rect(0,60,W,50,'#c8d4e0');for(let k=0;k<10;k++){const h=34+((k*41)%44);rect(k*34,110-h,28,h,['#8a96a8','#7a8698','#9aa6b8'][k%3]);for(let j=6;j<h-6;j+=8)for(let c=0;c<3;c++)rect(k*34+4+c*8,110-h+j,4,4,'#d8e4f0');}
   rect(0,110,W,70,'#8a8a8a');rect(0,138,W,30,'#4a4d52');for(let i=0;i<W;i+=24)rect(i,152,12,1,'#f4f4f4');trafico(T,166,6,34,['#d52b1e','#f4f4f4','#3a6a9a','#f2d23a','#2f7d4f','#1a1a1f']);
   for(let q=0;q<3;q++){const ph=((T*.05+q/3)%1);persona(GENTE[q+1],-10+ph*340,134,{walk:Math.floor(T*6+q)%4});}}
+ /* marcha por la avenida: gente con lienzos, familias y ciclistas */
+ function bici(x,y,T,c){const a=T*8;persona(P({ropa:c,sombrero:'casco',gorro:'#f2d23a'}),x+8,y-3,{walk:0,brazoD:'frente'});for(const wx of [x,x+14]){ellipse(wx,y-4,4,4,'#151515');ellipse(wx,y-4,3,3,'#9aa0a8');px(wx+Math.round(Math.cos(a)*2),y-4+Math.round(Math.sin(a)*2),'#151515');}
+  line(x,y-4,x+6,y-10,'#c8412f');line(x+6,y-10,x+14,y-4,'#c8412f');line(x+6,y-10,x+12,y-10,'#c8412f');}
+ function marcha(T){ciudad(T);rect(0,138,W,42,'#4a4d52');
+  for(let q=0;q<16;q++){const L=W+80;const x=((T*14+q*L/16)%L)-40;const y=150+(q%3)*9;const p=GENTE[q%6];persona(p,x,y,{walk:Math.floor(T*6+q)%4,brazoD:q%4===0?'arriba':'abajo'});
+   if(q%4===0){rect(x,y-32,1,8,'#6a4a30');rect(x-10,y-40,22,9,'#f4f1ea');rect(x-10,y-40,22,2,q%8?'#2f7d4f':'#5a9ac8');rect(x-8,y-36,18,1,'#7a7a7a');}}
+  for(let k=0;k<3;k++){const x=((T*30+k*120)%(W+60))-30;bici(x,178,T,['#3a6a9a','#d52b1e','#2f7d4f'][k]);}
+  rect(30,104,260,3,'#7a7a7a');for(let i=30;i<290;i+=10)rect(i,104,2,10,'#8a8a8a');}
  const S={
   tv:tvDe(insetRio),tvMina:tvDe(insetMina),tvGato:tvDe(insetGato),tvMar:tvDe(insetMar),
   repMina:repDe(T=>{(C0.mina?C0.mina.fn:(t=>cielo(100,t,0)))(T);}),
@@ -297,7 +305,7 @@ const MAPO=(()=>{
   humedalUrb:{modo:()=>'dia',fn:humedal},nieve:{modo:()=>'dia',fn:nieve},
   mar:C0.costaMapocho||tvDe(insetMar),
   avion:{modo:()=>'dia',fn:aeropuerto},minaActiva:{modo:()=>'dia',fn:T=>rajo(T,true)},minaParada:{modo:()=>'dia',fn:T=>rajo(T,false)},tribunal:{modo:()=>'dia',fn:tribunal},fiscalia:{modo:()=>'dia',fn:fiscalia},peritaje:{modo:()=>'dia',fn:peritaje},labBaja:{modo:()=>'dia',fn:T=>labo(T,'baja')},labSube:{modo:()=>'dia',fn:T=>labo(T,'sube')},labo:{modo:()=>'dia',fn:T=>labo(T,'')},bocaAbre:{modo:()=>'dia',fn:T=>bocatoma(T,true)},bocaCierra:{modo:()=>'dia',fn:T=>bocatoma(T,false)},lechugaNo:{modo:()=>'dia',fn:T=>lechugas(T,true)},feria:{modo:()=>'dia',fn:feria},parqueCerrado:{modo:()=>'dia',fn:parqueCerrado},reunion:{modo:()=>'dia',fn:T=>reunion(T,false)},sillas:{modo:()=>'dia',fn:T=>reunion(T,true)},senado:{modo:()=>'dia',fn:senado},londres:{modo:()=>'dia',fn:londres},santuario:{modo:()=>'dia',fn:santuario},pesca:{modo:()=>'dia',fn:pesca},deshielo:{modo:()=>'dia',fn:deshielo},plantaMin:{modo:()=>'dia',fn:T=>plantaMin(T,false)},inspeccion:{modo:()=>'dia',fn:inspeccion},aljibe:{modo:()=>'dia',fn:aljibe},empresa:{modo:()=>'dia',fn:empresa},exigencias:{modo:()=>'dia',fn:exigencias},confluencia:{modo:()=>'dia',fn:confluencia},ciudad:{modo:()=>'dia',fn:ciudad},
-  ceo:{modo:()=>'dia',fn:aeropuerto},mina:{modo:()=>'dia',fn:T=>rajo(T,true)},
+  marcha:{modo:()=>'dia',fn:marcha},  ceo:{modo:()=>'dia',fn:aeropuerto},mina:{modo:()=>'dia',fn:T=>rajo(T,true)},
   plantaNoche:{modo:()=>'noche',fn:T=>plantaMin(T,true)},repMinaN:repDe(T=>plantaMin(T,false)),repRioN:repDe(inspeccion),repCiudad:repDe(ciudad),repBoca:repDe(T=>bocatoma(T,false)),repLech:repDe(T=>lechugas(T,true))};
  return {cine:S,VX:V};
 })();
@@ -382,4 +390,6 @@ const FACT_ANIM={
  FACT_ANIM.r3={k:'plantaMin'};
  FACT_ANIM.r4={k:'feria'};
  FACT_ANIM.rCEO={k:'avion'};
+/* 26 y 27-12 */
+FACT_ANIM.rParal15={k:'tribunal'};FACT_ANIM.rMn27={k:'labBaja'};FACT_ANIM.rPiscinas27={k:'deshielo'};FACT_ANIM.rCompEq={k:'reunion'};FACT_ANIM.rMarcha27={k:'marcha'};
 (()=>{if(typeof PX==='undefined'||!PX||!MAPO.VX)return;const orig=PX.cinePx;PX.cinePx=function(cv,kind,onT){const s=MAPO.cine[kind];if(s&&cv&&cv.getContext){MAPO.VX.tocar(cv,s.fn,s.modo,{onT,quieto:16});return;}return orig.apply(this,arguments);};})();
