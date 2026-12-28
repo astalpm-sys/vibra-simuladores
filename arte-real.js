@@ -578,13 +578,14 @@ if(typeof module!=='undefined')module.exports=RE_FOTOS;
    Mismas escenas que el pixel art (mismos nombres), dibujadas con fotos libres, imágenes satelitales,
    lugares pintados y personas con proporción real. RE_JUEGO.escena(kind) y RE_JUEGO.lugar(place,w,st) devuelven
    una función (ctx,T) o null si no hay versión realista (entonces el juego usa el pixel art). */
-const RE_JUEGO=(()=>{const R=RE,{W,H,lg,rg,blob,blobE,elipse,sh,mix,rgba,h01,poly,rr,cl}=R;const M=RE_MUESTRA,F=RE_FOTOS;
+const RE_JUEGO=(()=>{
+const AR0=()=>(typeof window!=='undefined'&&window.__ARTE)||{RETRATOS:typeof RETRATOS!=='undefined'?RETRATOS:null,EDPJ:typeof EDPJ!=='undefined'?EDPJ:null};const R=RE,{W,H,lg,rg,blob,blobE,elipse,sh,mix,rgba,h01,poly,rr,cl}=R;const M=RE_MUESTRA,F=RE_FOTOS;
 const META=(typeof RE_META!=='undefined')?RE_META:{};const PI=Math.PI;
 const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
 
 /* ================= personas ================= */
 let TU={piel:'#d6a47c',pelo:'#2d2018',ropa:'#3a5f8a',peinado:'corto',credencial:true};
-function setTu(pj){try{const n=(typeof EDPJ!=='undefined'&&EDPJ.norm)?EDPJ.norm(pj):(pj||{});let pe=n.peinado||'corto';
+function setTu(pj){try{const n=(AR0().EDPJ&&AR0().EDPJ.norm)?AR0().EDPJ.norm(pj):(pj||{});let pe=n.peinado||'corto';
  if(pe==='mono'||pe==='trenza'||pe==='trenzalarga'||pe==='coletas')pe='coleta';if(!['corto','largo','coleta','bob','rizos','calvo'].includes(pe))pe='corto';
  const g=n.gorra;TU={piel:n.piel,pelo:n.pelo,ropa:n.ropa,pant:n.pantalon,peinado:pe,credencial:true,lentes:n.lentes==='si',bata:n.delantal==='si',
   barba:n.barba&&n.barba!=='no'&&n.barba!=='bigote',bigote:n.barba==='bigote',jockey:(g&&g!=='no'&&g!=='quirurgico')?(n.gorroC||'#2f6f8f'):null};}catch(e){}}
@@ -620,7 +621,7 @@ function azar(k){const pe=PEIN[Math.floor(h01(k*13+1)*PEIN.length)];const fem=['
   pant:['#2a2e38','#3a4a6a','#4a3a2a','#2e3442','#5a5a5e'][Math.floor(h01(k*19)*5)],peinado:pe,cuerpo:fem?'f':'m',barba:!fem&&h01(k*29)>.75,lentes:h01(k*31)>.8,edad:h01(k*37)>.85?'viejo':null,
   chaqueta:h01(k*41)>.7?mix(ROPAS[Math.floor(h01(k*43)*ROPAS.length)],'#202020',.5):null};}
 function pj(k){if(!k)return null;if(typeof k==='object')return k;if(k==='tu')return TU;if(GEN[k])return GEN[k];
- const r=typeof RETRATOS!=='undefined'&&RETRATOS.PJ&&RETRATOS.PJ[k];if(!r)return null;const p=R.desdeRetrato(r);const ex=r.extra||[];
+ const RT=AR0().RETRATOS;const r=RT&&RT.PJ&&RT.PJ[k];if(!r)return null;const p=R.desdeRetrato(r);const ex=r.extra||[];
  if(ex.includes('poncho'))p.chaqueta=sh(r.ropa||'#8a5a34',-.12);if(ex.includes('placa'))p.credencial=true;if(ex.includes('blazer'))p.chaqueta=sh(r.ropa||'#333',-.3);
  if(['mono','trenza','coletas','bob','largo'].includes(r.peinado))p.cuerpo='f';if(r.edad==='nino')p.nino=true;return p;}
 const existe=k=>!!pj(k);
@@ -932,7 +933,9 @@ if(typeof module!=='undefined')module.exports=RE_JUEGO;
    envuelve PX.draw, PX.cinePx, PX.mapa y PX.setTu, y si el jugador eligió «realista» dibuja con RE_JUEGO.
    Si una escena no tiene versión realista, se ve en pixel art como siempre. Elección guardada en localStorage. */
 (function(){
-if(typeof PX==='undefined'||!PX||typeof RE==='undefined'||typeof RE_JUEGO==='undefined')return;
+const AR=(typeof window!=='undefined'&&window.__ARTE)||{};
+const PX=AR.PX||(typeof globalThis!=='undefined'&&globalThis.PX)||null,RETRATOS=AR.RETRATOS||(typeof globalThis!=='undefined'&&globalThis.RETRATOS)||undefined;
+if(!PX||typeof RE==='undefined'||typeof RE_JUEGO==='undefined')return;
 const CLAVE='vibraArte',BASE=(typeof window!=='undefined'&&window.__ARTE_REAL_BASE)||'../arte-real/';
 const SRC={};['rio','mina','prensa','sala','estudio','tribunal','fiscalia','lab','oficina','clinica','predio','lecheria','feria','golf','costa','calle','municipio','bocatoma','pueblo','londres','zoo'].forEach(n=>SRC[n]='placas/'+n+'.webp');
 ['mapocho','losbronces','moneda','tortolas','satelite','congreso'].forEach(n=>SRC['f_'+n]='fotos/'+n+'.webp');
@@ -957,7 +960,7 @@ PX.mapa=function(cv,st,mide,tort){if(real()&&cv&&cv.getContext&&PX.MP){tomar(cv,
 PX.setTu=function(pj){try{RE_JUEGO.setTu(pj);}catch(e){}return O.setTu&&O.setTu.apply(this,arguments);};
 
 /* retratos de los diálogos: en estilo realista se dibuja el busto de la misma persona */
-if(typeof RETRATOS!=='undefined'&&RETRATOS.svg){const svg0=RETRATOS.svg,CACHE={};
+if(RETRATOS&&RETRATOS.svg){const svg0=RETRATOS.svg,CACHE={};
  RETRATOS.svg=function(p,cls,label){if(!real()||!p)return svg0.apply(this,arguments);try{const t=RE_JUEGO.tu&&RE_JUEGO.tu();
   const q=(t&&p.piel===t.piel&&p.pelo===t.pelo&&p.ropa===t.ropa)?t:Object.assign(RE.desdeRetrato(p),['mono','trenza','coletas','bob','largo'].includes(p.peinado)?{cuerpo:'f'}:{});
   const k=JSON.stringify(q);if(!CACHE[k]){const c=document.createElement('canvas');c.width=c.height=192;const x=c.getContext('2d');x.scale(1.5,1.5);
