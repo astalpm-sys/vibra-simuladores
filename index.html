@@ -173,5 +173,6 @@ const ES={rio:[T=>F.estero(T,null,0),'dia'],costa:[T=>F.playa(T,null,0),'dia'],l
 const io=new IntersectionObserver(es=>{for(const e of es){const cv=e.target;if(e.isIntersecting){if(!cv._on){cv._on=1;const k=ES[cv.dataset.arte]||ES.costa;try{VX.tocar(cv,k[0],()=>k[1]);}catch(err){}}}else if(cv._on){cv._on=0;cv._vx={};}}},{rootMargin:'60px'});
 document.querySelectorAll('canvas[data-arte]').forEach(cv=>io.observe(cv));})();
 </script>
+<script src="fondo.js"></script>
 </body>
 </html>
