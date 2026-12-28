@@ -2874,6 +2874,7 @@ return {on:ON,activo,pantalla,CFG,SRC};
 
 const __V3=(typeof window!=='undefined'&&window.__V3F)?window.__V3F(RETRATOS):null;
 const PX=__V3?__V3.PX3.crear(PXV1,__V3.ARTE_V2['vif']):(/*ARTE_V2*/true&&typeof PX3!=='undefined')?PX3.crear(PXV1,ARTE_V2['vif']):PXV1;
+window.__ARTE={get PX(){return PX},get RETRATOS(){return typeof RETRATOS!=='undefined'?RETRATOS:null},get EDPJ(){return typeof EDPJ!=='undefined'?EDPJ:null},get NODES(){try{return NODES}catch(e){return null}},get MAPA(){try{return MAPA}catch(e){return null}}};
 
 
 /* ---------- mapa del caso ---------- */
@@ -2914,7 +2915,7 @@ function cineSVG(c){const n=c.noche;const lab=(t,x,y,sz,anc)=>{const a='x="'+x+'
  s+='<g transform="translate(120 760)">'+[0,1,2].map(i=>'<g transform="translate('+i*70+' 0)"><ellipse cx="0" cy="0" rx="26" ry="13" fill="'+(n?'#c9c2b6':'#f2efe8')+'"/><ellipse cx="26" cy="-10" rx="10" ry="8" fill="'+(n?'#c9c2b6':'#f2efe8')+'"/></g>').join('')+'</g>';
  return s+labF+'</svg>';}
 let cineRAF=0;
-function cine(id,done){const c=CINE[id];const el=$('stage');cancelAnimationFrame(cineRAF);
+function cine(id,done){const c=CINE[id];if(window.__ARTE&&window.__ARTE.cine&&window.__ARTE.cine(id,done,c))return;const el=$('stage');cancelAnimationFrame(cineRAF);
  el.innerHTML='<div class="cine" style="position:absolute;inset:0;aspect-ratio:auto;max-height:none">'+cineSVG(c)+'<span class="ph">'+esc(c.titulo)+'</span><span class="clock" id="cClock">▶</span><div class="cap" id="cCap"></div></div>';
  const ag=el.querySelector('#agua'),mc=el.querySelector('#mancha'),br=el.querySelector('#brillo'),ch=el.querySelector('#chorro'),lu=el.querySelector('#luces'),gotas=[...el.querySelectorAll('.gota')],cap=el.querySelector('#cCap'),ck=el.querySelector('#cClock');
  let L=2400;try{L=mc.getTotalLength()||2400;}catch(e){}mc.setAttribute('stroke-dasharray',L+' '+L);mc.setAttribute('stroke-dashoffset',String(L));
@@ -3138,5 +3139,6 @@ render();
 <script>window.VIBRA_GUIA={"cat": "farmacologia", "id": "vif"};</script>
 <script src="../guia.js"></script>
 <script src="../atras.js"></script>
+<script src="../arte-real.js"></script>
 </body>
 </html>
