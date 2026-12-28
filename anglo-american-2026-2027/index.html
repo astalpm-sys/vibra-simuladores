@@ -106,6 +106,11 @@ dialog h3{margin:0 0 10px;font:700 18px Lexend,sans-serif}
 .cine svg{position:absolute;inset:0;width:100%;height:100%}
 .cap{position:absolute;left:4%;right:4%;bottom:5%;background:rgba(10,14,22,.82);border-radius:12px;padding:10px 14px;font-size:clamp(14px,2.2vw,19px);line-height:1.4;transition:opacity .4s}
 .cap small{display:block;color:#9fb3c8;font-size:12px;margin-top:4px}
+.capout{background:#0f1622;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0 14px;font-size:clamp(14px,2.2vw,17px);line-height:1.45}.capout:empty{display:none}
+.capout small{display:block;color:#9fb3c8;font-size:12px;margin-top:4px}.capout .paso{opacity:.42;transition:opacity .4s;margin:2px 0}.capout .paso.on{opacity:1}.capout .paso.on::before{content:"▶ ";color:var(--acc)}
+.lt{position:absolute;left:3%;bottom:5%;max-width:72%;background:rgba(20,25,35,.9);border-left:5px solid #d52b1e;padding:4px 10px;border-radius:4px;line-height:1.25}.lt b{display:block;font:700 clamp(11px,1.6vw,15px) Lexend,sans-serif}.lt small{display:block;color:#c8d4e4;font-size:clamp(10px,1.3vw,12.5px)}
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-20px);opacity:0;z-index:60;background:#1f6f43;color:#fff;border:2px solid #0f131b;box-shadow:0 0 0 2px #7ad06b;padding:10px 16px;border-radius:12px;max-width:min(92vw,520px);transition:opacity .4s,transform .4s;font-size:15px}.toast.on{opacity:1;transform:translate(-50%,0)}
+details.mleg summary{cursor:pointer;list-style:none}details.mleg summary::-webkit-details-marker{display:none}details.mleg summary b::after{content:" ▸";color:#9fb3c8}details.mleg[open] summary b::after{content:" ▾"}details.mleg:not([open]){padding:4px 10px}
 .clock{position:absolute;right:3%;top:4%;background:rgba(10,14,22,.82);border-radius:20px;padding:4px 12px;font:700 14px Lexend,sans-serif}
 .ph{position:absolute;left:3%;top:4%;background:rgba(10,14,22,.82);border-radius:20px;padding:4px 12px;font-size:13px}
 @media(max-width:640px){.cine{aspect-ratio:4/3}}
@@ -141,6 +146,8 @@ body.gated .wrap{filter:blur(3px);pointer-events:none;user-select:none}
 <div class="etapas" id="etapas"></div>
 <div class="inds" id="inds"></div><button class="lnk" id="bInd">¿Qué mide cada indicador?</button>
 <div class="stage" id="stage"></div>
+<div class="capout" id="capOut" aria-live="polite"></div>
+<div id="toast" class="toast" role="status" hidden></div>
 <div class="box" id="box" aria-live="polite"></div>
 <p class="note">Los hechos marcados como reales llevan su fuente; los personajes son inventados. Desde el 24 de diciembre de 2026 el caso es un escenario hipotético.</p>
 </div>
@@ -212,6 +219,7 @@ const GLOSARIO = [
   ['SAG', 'Servicio Agrícola y Ganadero', 'Vela por la salud de animales y cultivos; hace necropsias y muestreos agrícolas.'],
   ['PDI', 'Policía de Investigaciones', 'Policía que investiga delitos por orden de la Fiscalía; toma muestras con cadena de custodia.'],
   ['CDE', 'Consejo de Defensa del Estado', 'Defiende los intereses del Estado en tribunales; demandó por daño ambiental.'],
+  ['UTA', 'Unidad Tributaria Anual', 'Unidad que fija el Servicio de Impuestos Internos y se usa para calcular multas; equivale a 12 UTM (Unidades Tributarias Mensuales). Según Reporte Minero y The Clinic, 16 mil UTA eran unos US$13,8 millones en diciembre de 2026.'],
   ['Seremi', 'Secretaría Regional Ministerial', 'Representa a un ministerio en la región (por ejemplo, Salud o Medio Ambiente).'],
   ['CESFAM', 'Centro de Salud Familiar', 'Consultorio de atención primaria de salud de la comuna.'],
   ['DGA', 'Dirección General de Aguas', 'Mide caudales y calidad del agua de ríos y pozos.'],
@@ -325,6 +333,8 @@ const SRC = {
   ltCaut: { t: 'La Tercera, 24-12-2026. Segundo Tribunal Ambiental decretó de oficio medidas cautelares contra Anglo American', u: 'https://www.latercera.com/pulso/noticia/segundo-tribunal-ambintal-decreto-de-oficio-medidas-cautelares-contra-anglo-american-por-la-crisis-ambiental/' },
   cnnOnu: { t: 'CNN Chile, 24-12-2026. Ministra Toledo se reunió con representantes de la ONU para coordinar asistencia técnica', u: 'https://www.cnnchile.com/pais/emergencia-en-el-mapocho-ministra-toledo-se-reunio-con-representantes-de-la-onu-para-coordinar-asistencia-tecnica/' },
   bbOnu: { t: 'BioBioChile, 24-12-2026. Gobierno pide asistencia a la ONU para afrontar crisis del Mapocho', u: 'https://www.biobiochile.cl/noticias/nacional/chile/2026/12/24/gobierno-de-kast-pide-asistencia-a-la-onu-para-afrontar-crisis-del-mapocho-desatada-por-anglo-american.shtml' },
+  rmCargos: { t: 'Reporte Minero, 17-12-2026. SMA formula cargos: Los Bronces arriesga US$13,8 millones', u: 'https://www.reporteminero.cl/noticia/noticias/2026/12/sma-formula-cargos-los-bronces-arriesga-13-8-millones' },
+  clinicCargos: { t: 'The Clinic, 17-12-2026. Anglo American arriesga clausura y multa de 13 millones de dólares', u: 'https://www.theclinic.cl/2026/12/17/anglo-american-arriesga-clausura-y-multa-de-13-millones-de-dolares-sma-presenta-cargos-contra-la-minera-uno-gravisimo-por-derrame-en-los-bronces/' },
   bb25boca: { t: 'BioBioChile, 25-12-2026. Gobierno anuncia reapertura de bocatomas tras crisis del Mapocho, pero mantiene restricción a lechugas', u: 'https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/25/mas-y-responsabilidad-de-anglo-american-vamos-a-exigirle-reparacion-hasta-las-ultimas-consecuencias.shtml' },
   cnn25boca: { t: 'CNN Chile, 25-12-2026. Gobierno ordena abrir todas las bocatomas: «El agua es absolutamente segura para el riego»', u: 'https://www.cnnchile.com/pais/gobierno-ordena-abrir-todas-las-bocatomas-tras-crisis-de-los-bronces-el-agua-es-absolutamente-segura-para-el-riego/' },
   lt26boca: { t: 'La Tercera, 26-12-2026. Gobierno anuncia apertura de las 19 bocatomas del río Mapocho', u: 'https://www.latercera.com/nacional/noticia/tenemos-la-certeza-de-que-esta-agua-es-segura-para-el-riego-gobierno-anuncia-apertura-de-19-bocatomas-del-rio-mapocho/' },
@@ -520,7 +530,7 @@ const REAL = {
   rMaipo: { date: 'contexto', x: 'El Mapocho cruza Santiago y se une al Maipo en la comuna de El Monte.', s: ['ciudadano'], fx: {} },
   r1: { date: '25-11 al 4-12', x: 'Desde el 25 de noviembre hay descargas desde Los Bronces al río San Francisco, afluente del Mapocho. En muestras del 26 de noviembre, un estudio de Lo Barnechea halló siete metales sobre la norma de riego; en el San Francisco, manganeso 10,9 mg/L, cobre 8,416 mg/L y cadmio 0,101 mg/L, con pH 3,81. El 4 de diciembre el Gobierno de Santiago midió manganeso de 18,772 mg/L en El Arrayán (unas 94 veces el límite de riego) y de 14,446 mg/L en el Parque de la Familia (unas 72 veces).', s: ['clinic16', 'rmMn'], fx: { eco: -10 } },
   rDen: { date: '10 y 11-12', x: 'MODATIMA y la comisión de medio ambiente de CONFUSAM presentaron una denuncia ante la brigada de delitos ambientales de la PDI y pidieron muestreos independientes. Vecinos de la cuenca y la Corporación Defensa de la Cuenca del Mapocho denunciaron ante la SMA y pidieron monitoreos independientes publicados a diario; su denuncia sostiene que la planta de neutralización operó al 147 % de su capacidad de diseño.', s: ['desc10', 'clinic11'], fx: {} },
-  rLeg: { date: '17 al 19-12', x: 'La SMA formuló tres cargos contra Anglo American Sur: uno grave por no prevenir los vertimientos, uno gravísimo por informar la contingencia tarde e incompleta y uno leve. Las sanciones posibles van desde multas de hasta 16 mil UTA en conjunto hasta la clausura o la revocación del permiso ambiental. La SMA envió antecedentes al Ministerio Público y al Consejo de Defensa del Estado. La Fiscalía Oriente, la PDI y peritos del Lacrim hicieron diligencias en la faena y luego aguas abajo.', s: ['pauta17', 'emol18', 'pauta19'], fx: {} },
+  rLeg: { date: '17 al 19-12', x: 'La SMA formuló tres cargos contra Anglo American Sur: uno grave por no prevenir los vertimientos, uno gravísimo por informar la contingencia tarde e incompleta y uno leve. Las sanciones posibles van desde multas de hasta 16 mil UTA (Unidades Tributarias Anuales) en conjunto, unos US$13,8 millones según Reporte Minero y The Clinic, hasta la clausura o la revocación del permiso ambiental. La SMA envió antecedentes al Ministerio Público y al Consejo de Defensa del Estado. La Fiscalía Oriente, la PDI y peritos del Lacrim hicieron diligencias en la faena y luego aguas abajo.', s: ['pauta17', 'emol18', 'pauta19', 'rmCargos', 'clinicCargos'], fx: {} },
   rPol: { date: '20-12', x: 'En su visita a la faena, el ministro de Minería, Daniel Mas, dijo que la situación es "gravísima", que es "inaceptable la reiteración de las fallas", que "no está contenida la emergencia" y que "no tiene ningún sentido que la compañía siga produciendo cobre". Sobre el agua potable, afirmó que la que se bebe en Santiago "está absolutamente limpia", y pidió no politizar el caso. Anunció un comité de expertos. Ese día, diputados republicanos y socialistas anunciaron por separado comisiones investigadoras: unos sobre el impacto en el agua y otros sobre la oportunidad de las medidas del Gobierno. 41 alcaldes pidieron extender la paralización, y la SNA dijo que restablecer el riego es urgente.', s: ['clinicMas', 'pautaMas', 'pautaCong', 'pauta41'], fx: {} },
   rCDE: { date: '21-12', x: 'El Consejo de Defensa del Estado demandó a Anglo American Sur ante el Segundo Tribunal Ambiental: pide reparar cauces, sedimentos y suelos agrícolas, recuperar ecosistemas, mantener vigilancia sanitaria y asegurar agua alternativa. Según la demanda, el 2 de diciembre, horas después de la orden de la SMA de reducir las descargas, la empresa "decidió triplicarlo", de unos 150 a 500 L/s, y "no se trató de un rebalse incontrolado sino de una maniobra deliberada". También se querelló contra el gerente general y la gerenta de Medio Ambiente por afectación grave del medio ambiente y por no informar a la SMA la rotura de un clarificador de la planta de neutralización. Son acusaciones del CDE, que un tribunal todavía no resuelve.', s: ['megaCDE', 'cnnCDE'], fx: {} },
   rParal: { date: '19 al 22-12', x: 'La SMA pidió al Segundo Tribunal Ambiental paralizar Los Bronces por 30 días; el tribunal autorizó 10 días corridos desde el 19 de diciembre, hasta el 29. Se detienen la extracción y los procesos metalúrgicos, pero siguen el control de la contingencia, el monitoreo ambiental y la seguridad minera, porque los drenajes y el deshielo no paran. La mina tiene unos 1.800 trabajadores propios y contratistas; las fuentes no dicen cuántos quedaron sin labores. Sernageomin dio plazo hasta el 22 para reparar cuatro bombas, sumar respaldo eléctrico, una segunda línea de impulsión y reparar filtraciones, y hasta el 18 de enero para el proyecto de reubicar la piscina de lixiviación N.º 1. Según la empresa, la descarga al estero se detuvo a las 23:51 del 20 de diciembre; la SMA midió todavía unos 10 L/s de solución sin neutralizar la mañana del 21, con fotos, y presentó una nueva denuncia a la Fiscalía. El 22, la ministra del Medio Ambiente dijo que, según la SMA, ya había cesado; no hay hora oficial del cese. 41 alcaldes pidieron extender la paralización; la defensa de Anglo American pidió a la Corte de Santiago no alargarla.', s: ['uch19', 'tribAmb', 'pminero21', 'exante20', 'duplos21', 'bb22par', 'pauta41', 'terram', 'uch22sma', 'cnnCese'], fx: {} },
@@ -1084,14 +1094,14 @@ const INST = [
       { t: 'Negociar primero un acuerdo de reparación para los agricultores', fx: { con: 6, eco: -3, agr: 10 } },
       { t: 'Dar más plazo para que la faena vuelva a producir', fx: { eco: -8, con: -8, agr: 4 } },
       { t: 'Clausurar y exigir además supervisión técnica independiente en la faena', fx: { eco: 8, sab: 4, con: 5, coo: -2, agr: -4 }, set: ['clausura', 'seguimiento'] }] },
-  { id: 'i6', after: 'n7b', date: '23 de diciembre', rol: 'Ministro/a vocero/a de la emergencia', escena: 'prensa', real: ['rVoc'],
+  { id: 'i6', after: 'n7b', date: '23 de diciembre', rol: 'Ministro/a vocero/a de la emergencia', escena: 'prensaGob', lbl: ['Vocería de Gobierno', 'Conferencia de prensa'], real: ['rVoc'],
     ask: 'Conferencia de prensa: Salud y Agricultura dijeron cosas distintas sobre el riego. ¿Qué informas?',
     opts: [
       { t: 'Qué se sabe, qué no y cuándo habrá resultados, con los datos de cada punto de medición', fx: { con: 12, sab: 3 } },
       { t: 'Que todo está bajo control y no hay ningún riesgo', fx: { con: -8, per: -3, agr: 3 } },
       { t: 'Que el único responsable es la empresa, sin entregar datos', fx: { con: -3, coo: -3 } },
       { t: 'Recomendaciones concretas y una sola vocería: no acercarse al río, no dar agua de canal a los animales, lavar las hortalizas', fx: { per: 6, ani: 6, con: 8, coo: 4 } }] },
-  { id: 'isag', after: 'n7d', date: '23 y 24 de diciembre', rol: 'Director/a regional del SAG', escena: 'terreno', real: ['rFauna', 'rZoo', 'rFaunaRiesgo', 'rCadena'],
+  { id: 'isag', after: 'n7d', date: '23 y 24 de diciembre', rol: 'Director/a regional del SAG', escena: 'golf', lbl: ['SAG y PDI en la laguna del club de golf', 'Peritaje, necropsias y muestras'], real: ['rFauna', 'rZoo', 'rFaunaRiesgo', 'rCadena'],
     ask: 'Aparecen animales muertos en distintos puntos de la cuenca. ¿Qué ordenas?',
     opts: [
       { t: 'Necropsias y análisis toxicológicos de cada animal muerto, con la PDI y cadena de custodia', fx: { sab: 10, ani: 3 }, set: ['necropsia'] },
@@ -2718,6 +2728,170 @@ return {on:ON,activo,pantalla,CFG,SRC};
 const __V3=(typeof window!=='undefined'&&window.__V3F)?window.__V3F(RETRATOS):null;
 const PX=__V3?__V3.PX3.crear(PXV1,__V3.ARTE_V2['mapocho']):(/*ARTE_V2*/true&&typeof PX3!=='undefined')?PX3.crear(PXV1,ARTE_V2['mapocho']):PXV1;
 
+/* VIBRA: Anglo American · escenas propias de los hechos reales (solo arte; no cambia decisiones).
+   Se dibujan con el mismo motor de pixel art del juego (VX) y se suman a PX.cinePx sin tocar el arte común. */
+const MAPO=(()=>{
+ const E=(typeof __V3!=='undefined'&&__V3)?{VX:__V3.VX,P3:__V3.PX3}:((typeof VX!=='undefined'&&typeof PX3!=='undefined')?{VX,P3:PX3}:null);
+ if(!E||!E.VX||!E.P3)return {cine:{},VX:null};
+ const V=E.VX,U=E.P3.util||{},F=E.P3.FONDOS||{},C0=E.P3.CINE||{};
+ const {rect,px,ellipse,line,glow,lit,persona,vida,cielo,nubes,ridge,fbm,W,H}=V;
+ const u=n=>U[n]||(()=>{});const sh=(c,f)=>V.sh?V.sh(c,f):c;
+ const EV=(T,a,b)=>T<a?0:T>b?1:(T-a)/(b-a);
+ const P=(o)=>({piel:'#d9a47e',pelo:'#3a2a1f',ropa:'#2d5f9a',peinado:'corto',extra:[],...o});
+ const GENTE=[P({ropa:'#7a4fa0',peinado:'largo'}),P({piel:'#b8805a',pelo:'#222',ropa:'#2f7d4f'}),P({piel:'#e4b894',pelo:'#a2622e',ropa:'#d6452f',peinado:'mono'}),P({piel:'#c98d68',pelo:'#2a1c14',ropa:'#5a5f6e',peinado:'bob'}),P({piel:'#8d5a3b',pelo:'#1f1a17',ropa:'#e57a1e',peinado:'rizos'}),P({piel:'#f1c9a5',pelo:'#5a3b26',ropa:'#3f7a4f',peinado:'coleta'})];
+ const SAG=P({piel:'#c99a6e',pelo:'#2a1c14',ropa:'#3f7a4f',sombrero:'jockey',gorro:'#2f6f3a',extra:['chaleco']});
+ const PDI=P({piel:'#e0b08a',pelo:'#1f1a17',ropa:'#1d2433',extra:['credencial']});
+ const LAB=P({piel:'#f1c9a5',pelo:'#8a5a34',ropa:'#e9eef2',peinado:'coleta',extra:['bata']});
+ const AUT=P({piel:'#e0b08a',pelo:'#cfc8bd',ropa:'#2b3550',peinado:'corto',extra:['credencial']});
+ const sty=(T,s,talk)=>({...vida(T,s,talk)});
+ /* bandera de Chile: mitad de arriba blanca con cuadro azul y estrella blanca, mitad de abajo roja */
+ function bandera(x,y,w,T){const h=Math.round(w*2/3),hh=Math.round(h/2),q=Math.round(w/3);rect(x-2,y,2,h+40,'#c9c2b0');
+  for(let i=0;i<w;i++){const d=Math.round(Math.sin(T*2.2+i*.35)*1.2);rect(x+i,y+d,1,hh,i<q?'#0039a6':'#f4f4f4');rect(x+i,y+hh+d,1,h-hh,'#d52b1e');}
+  const cx=x+Math.round(q/2),cy=y+Math.round(hh/2)+Math.round(Math.sin(T*2.2+q*.17)*1.2);px(cx,cy,'#ffffff');px(cx-1,cy,'#ffffff');px(cx+1,cy,'#ffffff');px(cx,cy-1,'#ffffff');px(cx,cy+1,'#ffffff');}
+ function camara(x,y,T,s){rect(x+6,y-24,14,9,'#222');rect(x+18,y-22,4,5,'#333');rect(x+9,y-22,4,4,'#5f8fb5');if(((Math.floor(T*2)+s)%2)===0)lit(()=>px(x+8,y-23,'#ff3030'));}
+ function microfono(x,y,c){rect(x,y,1,7,'#2a2a33');rect(x-1,y-3,3,4,c||'#333');}
+ function espalda(x,y,c,hair){ellipse(x,y-14,5,5,hair);rect(x-7,y-9,14,10,c);rect(x-8,y-9,1,10,'#14101a');rect(x+7,y-9,1,10,'#14101a');}
+ function flash(x,y,T,s){if(((Math.floor(T*8)+s*5)%13)===0)lit(()=>{rect(x-3,y-3,7,7,'#ffffff');glow(x,y,14,'#fff7c2',.6);});}
+ function montanas(T,yb){ridge(0,yb,i=>yb-44+fbm(i/40)*34,'#8b9cc6');for(let i=0;i<W;i++){const y=Math.round(yb-44+fbm(i/40)*34);rect(i,y,1,5,'#eef3fa');}}
+ function rioCorte(x0,y0,x1,y1,col){for(let i=0;i<=40;i++){const k=i/40,x=x0+(x1-x0)*k,y=y0+(y1-y0)*k+Math.sin(k*9)*3;rect(x-3,y-1,7,3,col);}}
+ /* ---- noticiero de televisión: presentador/a en el estudio y una pantalla con imagen del lugar ---- */
+ function estudio(T,inset){rect(0,0,W,H,'#14223c');for(let x=0;x<W;x+=20)rect(x,0,1,120,'#1b2c4c');rect(0,118,W,62,'#0e1830');
+  rect(150,14,156,92,'#05070c');rect(152,16,152,88,'#0b1220');lit(()=>{inset(152,16,152,88,T);});rect(150,104,156,3,'#2a3a5c');
+  for(let k=0;k<4;k++)lit(()=>glow(20+k*44,4,18,'#6aa0ff',.10));
+  const v=sty(T,1,true);persona(P({piel:'#c99a6e',pelo:'#2a1c14',ropa:'#7a2f3a',peinado:'bob',extra:['credencial']}),78,156,{...v,brazoD:v.talk?'gesto':'abajo'});
+  rect(28,146,104,30,'#1d2a44');rect(28,146,104,3,'#3a5a8a');rect(40,154,80,2,'#3a5a8a');microfono(92,139,'#555');}
+ function insetRio(x,y,w,h,T){rect(x,y,w,h*.45,'#86b6e0');for(let i=0;i<w;i++){const yy=y+h*.45-8-Math.round(fbm(i/18+3)*12);rect(x+i,yy,1,y+h*.45-yy,'#8b9cc6');}rect(x,y+h*.45,w,h*.55,'#6f8a58');
+  const tint=Math.min(1,T/6);for(let i=0;i<w;i++){const yy=y+h*.55+Math.round(Math.sin(i/14+T*.6)*5)+i*.18;rect(x+i,yy,1,5,tint>.5?'#9a6a2a':'#5a9ac8');}}
+ function insetMina(x,y,w,h,T){rect(x,y,w,h*.3,'#9ec4e6');for(let k=0;k<6;k++)rect(x,y+h*.3+k*9,w,9,['#8a7a66','#94836d','#9d8c75','#8a7a66','#7d6e5c','#706252'][k]);
+  ellipse(x+w*.7,y+h*.72,22,6,'#4d9a8a');const dx=(T*14)%(w*.6);rect(x+10+dx,y+h*.5,10,5,'#e8b020');rect(x+12+dx,y+h*.5+5,2,2,'#222');rect(x+17+dx,y+h*.5+5,2,2,'#222');}
+ function insetGato(x,y,w,h,T){rect(x,y,w,h,'#1a1f1a');for(let k=0;k<18;k++){const rx=x+((k*37)%w),ry=y+h*.55+((k*13)%(h*.4));ellipse(rx,ry,8,4,'#3a403a');}
+  const cx=x+w*.15+((T*12)%(w*.75));u('gatoV')({pelo:'#9a9a90',raya:'#4a4a44',panza:'#c8c8bc',ojo:'#e8f0a0'},cx,y+h*.78,T,'camina',false);
+  lit(()=>{if(Math.floor(T*2)%2===0){rect(x+6,y+6,4,4,'#ff3030');}for(let i=0;i<w;i+=2)rect(x+i,y+((Math.floor(T*30)+i)%h),1,1,'#ffffff',.04);});
+  for(let i=0;i<w;i++){if(i%3===0)rect(x+i,y,1,h,'#000',.06);}}
+ function insetMar(x,y,w,h,T){rect(x,y,w,h*.4,'#9ec4e6');rect(x,y+h*.4,w,h*.6,'#2f6f9a');const p=Math.min(1,T/8);for(let j=0;j<h*.5;j++){const ww=Math.round((w*.35+w*.25*p)-Math.abs(j-h*.25)*2);if(ww>0)rect(x,y+h*.45+j,ww,1,'#8a7a3a',.8);}rect(x,y+h*.38,w,3,'#e8dcc0');}
+ const tvDe=inset=>({modo:()=>'dia',fn:T=>estudio(T,inset)});
+ /* ---- reportero/a en el lugar de los hechos: el fondo es la escena del lugar ---- */
+ function reportero(T,dx){const v=sty(T,2,true);persona(P({piel:'#e0b08a',pelo:'#5a3b26',ropa:'#c8412f',peinado:'coleta',extra:['credencial']}),70+(dx||0),152,{...v,brazoD:'gesto'});
+  rect(76+(dx||0),126,1,6,'#2a2a33');rect(75+(dx||0),123,3,4,'#d64a3a');
+  persona(P({piel:'#8d5a3b',pelo:'#1f1a17',ropa:'#3a3f48',sombrero:'jockey',gorro:'#222'}),30+(dx||0),154,{...vida(T,5,false)});camara(22+(dx||0),132,T,0);}
+ const repDe=base=>({modo:()=>'dia',fn:T=>{base(T);reportero(T,0);}});
+ const ST={flags:[],ind:{ani:60,eco:45,per:60}};
+ /* ---- punto de prensa con banderas de Chile ---- */
+ function prensaGob(T){rect(0,0,W,H,'#1e3a6a');for(let x=0;x<W;x+=24)for(let y=0;y<116;y+=24)rect(x+((y/24)%2)*12,y,12,12,'#24467e');
+  bandera(46,22,30,T);bandera(244,22,30,T);rect(110,18,100,40,'#f4f1ea');rect(110,18,100,6,'#0039a6');rect(110,52,100,6,'#d52b1e');
+  const v=sty(T,1,true);persona(AUT,160,114,{...v,brazoD:v.talk?'gesto':'abajo'});
+  rect(134,104,52,44,'#14101a');rect(135,105,50,42,'#2b3550');rect(135,105,50,3,'#3d4b70');rect(150,116,20,10,'#f4f1ea');rect(150,116,7,5,'#0039a6');rect(150,121,20,5,'#d52b1e');
+  for(let k=0;k<5;k++){microfono(142+k*9,96,['#d64a3a','#2f6f8f','#f2d23a','#3f7a4f','#e9e9e9'][k]);}
+  rect(0,148,W,32,'#3a3226');for(let q=0;q<8;q++){const x=18+q*40,y=170+(q%2)*8;const p=GENTE[q%6];espalda(x,y,p.ropa,p.pelo);if(q%3!==1){rect(x+6,y-24,12,8,'#222');rect(x+10,y-22,4,4,'#5f8fb5');flash(x+12,y-22,T,q);}else{rect(x+10,y-34,1,18,'#2a2a33');rect(x+8,y-37,5,4,'#333');}}}
+ function prensaMina(T){(C0.mina?C0.mina.fn:(t=>cielo(100,t,0)))(T);const v=sty(T,3,true);persona(P({...AUT,sombrero:'casco',extra:['chaleco']}),200,152,{...v,brazoD:v.talk?'gesto':'abajo'});
+  for(let k=0;k<4;k++){const x=168+k*14;rect(x,124,1,16,'#2a2a33');rect(x-1,121,4,4,['#d64a3a','#2f6f8f','#f2d23a','#e9e9e9'][k]);}
+  for(let q=0;q<4;q++){const x=110+q*22;const p=GENTE[q];persona(p,x,154,{...vida(T,q,false)});if(q%2===0){camara(x-8,132,T,q);flash(x+4,128,T,q);}}}
+ /* ---- diario: alguien lee la noticia en la mañana ---- */
+ function diario(T){rect(0,0,W,H,'#e8dcc4');rect(0,120,W,60,'#9a7a56');for(let i=0;i<W;i+=20)rect(i,120,1,60,'#8a6a48');
+  rect(200,16,96,70,'#6a8aa8');lit(()=>{rect(204,20,88,62,'#bcd8f0');for(let k=0;k<5;k++)rect(210+k*16,50-k%3*8,12,32+k%3*8,'#8a96a8');});rect(246,16,4,70,'#e8dcc4');rect(200,48,96,3,'#e8dcc4');
+  rect(52,116,72,40,'#7a3a3a');rect(48,108,10,50,'#6a3030');rect(118,108,10,50,'#6a3030');rect(52,104,72,16,'#8a4444');
+  persona(GENTE[3],88,152,{...vida(T,2,false),brazoD:'frente',brazoI:'frente'});
+  const fl=Math.round(Math.sin(T*1.5)*1);rect(64,128+fl,48,26,'#f4f1ea');rect(64,128+fl,48,1,'#c8c0b0');rect(88,128+fl,1,26,'#c8c0b0');rect(67,131+fl,42,4,'#14101a');
+  for(let k=0;k<5;k++){rect(67,138+fl+k*3,18,1,'#7a7a7a');rect(91,138+fl+k*3,18,1,'#7a7a7a');}rect(91,138+fl,18,7,'#8aa0b0');
+  rect(140,128,60,6,'#6a4a30');rect(150,134,4,24,'#5a3a24');rect(186,134,4,24,'#5a3a24');rect(160,120,8,8,'#f4f1ea');rect(168,122,2,4,'#f4f1ea');
+  for(let k=0;k<3;k++){const ph=(T*.5+k/3)%1;px(163+Math.sin(T*2+k)*1.5,118-ph*12,'#ffffff',(1-ph)*.7);}}
+ /* ---- cadena trófica: del agua al sedimento, a los peces y a las aves ---- */
+ function cadena(T){const m1=EV(T,0,5),m2=EV(T,6,10),m3=EV(T,12,16),m4=EV(T,18,22);cielo(70,T,0);montanas(T,74);rect(0,74,W,14,'#6f8a58');
+  for(let j=88;j<150;j++){const k=(j-88)/62;rect(0,j,W,1,V.mix?V.mix('#5a9ac8','#2a4a6a',k):'#3a6a8a');}
+  rect(0,150,W,30,'#5a4a36');for(let i=0;i<W;i+=7)rect(i,150+(i*13)%6,4,2,'#6a5a44');
+  for(let k=0;k<60;k++){const x=(k*53+T*22)%W,y=92+((k*29)%56);if(k/60<m1)lit(()=>rect(x,y,2,2,'#f0a030'));}
+  for(let k=0;k<40;k++){const x=(k*41)%W,y=152+((k*7)%14);rect(x,y,2,2,k/40<m2?'#7a7a6a':'#9ad06a');if(k/40<m1)rect(x+2,y,2,2,'#f0a030');}
+  for(let f=0;f<4;f++){const x=((T*16+f*80)%(W+40))-20,y=104+f*9+Math.sin(T*2+f)*3;const sick=m3>f/4;u('pezV')(x,y,false);if(sick)lit(()=>{px(x+2,y,'#e8901e');px(x+3,y+1,'#e8901e');});if(m3>=1&&f===3){}}
+  rect(200,74,120,16,'#6f8a58');const g=u('garza');g(250,88,T,m4>.6);if(m4>0){const fx=226,fy=96-m4*8;u('pezV')(fx,fy,false);lit(()=>{glow(240,72,10*m4,'#e8901e',.35);});}
+  if(m4>.3){u('jote')(120+Math.sin(T)*30,40,T,1);}}
+ /* ---- fauna: animales que beben del canal o comen forraje regado con él ---- */
+ function fauna(T){cielo(84,T,0);montanas(T,88);rect(0,88,W,92,'#7a9a4a');for(let i=0;i<W;i+=9)rect(i,88+((i*17)%60),3,2,'#6a8a3a');
+  for(let i=0;i<W;i++){const y=128+Math.round(Math.sin(i/30)*4);rect(i,y,1,10,'#8a6a30');if((i+Math.floor(T*10))%9===0)px(i,y+3,'#c8a050');}
+  u('cabra')(90,128,T,1,'bebe');u('cabra')(130,130,T,2,'come');if(V.vaca)V.vaca(200,126,T,1);u('garza')(270,128,T,true);
+  for(let k=0;k<3;k++)u('pezV')(30+k*24,133,true);for(let k=0;k<20;k++){const x=(k*47+T*15)%W;lit(()=>px(x,130+(k%3)*2,'#e8901e'));}
+  for(let r=0;r<4;r++)for(let i=0;i<W;i+=12)rect(i+(r*6)%12,96+r*6,5,4,'#4e7a2e');}
+ /* ---- laguna del club de golf: cancha alrededor, laguna al centro, equipo en la orilla ---- */
+ function golf(T){cielo(80,T,0);montanas(T,84);rect(0,84,W,96,'#5f9a3e');for(let i=0;i<W;i+=16)rect(i,84,8,96,'#68a446');
+  ellipse(268,104,26,7,'#e8d8a0');ellipse(40,100,20,6,'#e8d8a0');rect(286,74,1,22,'#e8e8e8');const fw=Math.floor(T*4)%2;rect(287,74,8,5,'#d52b1e');rect(287+fw,79,1,1,'#d52b1e');ellipse(286,96,3,1,'#2a2a2a');
+  for(let k=0;k<7;k++){const x=20+k*46;rect(x,70,3,16,'#6a4a30');ellipse(x+1,66,9,8,'#3e6e3a');}
+  ellipse(176,134,104,24,'#4a6a7a');ellipse(176,134,98,21,'#5a7c8a');for(let i=0;i<6;i++)rect(100+i*26,130+Math.round(Math.sin(T+i)*1),14,1,'#8aaab8');
+  for(let k=0;k<5;k++)u('pezV')(120+k*22,134+(k%2)*6,true);u('cisne')(150,128,T,1,true);u('cisne')(210,138,T,2,true);u('cisne')(190+Math.sin(T*.4)*20,124,T,3,false);
+  u('patoV')(130,140,T,1,true);u('tagua')(232,128,T,2,true);u('patoV')(244+Math.sin(T*.5)*8,140,T,3,false);
+  for(let k=0;k<3;k++){const x=((T*18+k*110)%(W+40))-20;V.gaviota&&V.gaviota(x,30+k*8,T,k,'#ffffff');}
+  rect(40,148,22,6,'#c8c0b0');rect(42,154,2,8,'#6a6a6a');rect(58,154,2,8,'#6a6a6a');u('cisne')(50,146,T,4,true);
+  persona(SAG,22,166,{...vida(T,1,false),brazoD:'frente'});persona(LAB,74,166,{...vida(T,2,true),brazoD:'frente'});persona(PDI,96,166,{...vida(T,3,false)});u('hielera')(104,156,T);}
+ /* ---- Zoológico Nacional: los animales beben agua potable ---- */
+ function zoo(T){cielo(90,T,0);montanas(T,92);rect(0,92,W,88,'#8aa05a');rect(0,92,W,2,'#6a8040');
+  for(let x=10;x<W;x+=14){rect(x,104,2,40,'#6a5a48');}rect(0,108,W,2,'#7a6a58');rect(0,126,W,2,'#7a6a58');
+  ellipse(220,150,40,9,'#5aa0d0');ellipse(220,150,36,7,'#7ac0e8');u('pinguino')(200,148,T,1);u('pinguino')(232,150,T,2);u('pelicanoPie')(260,146,T,1);
+  u('cabra')(90,146,T,1,'bebe');rect(70,140,40,8,'#9aa4ae');rect(72,141,36,5,'#7ac0e8');rect(110,118,3,24,'#9aa4ae');rect(104,118,10,3,'#9aa4ae');
+  const ph=(T*3)%1;lit(()=>{for(let k=0;k<4;k++)px(105,121+((ph*20+k*5)%18),'#9ad0f0');});
+  persona(P({ropa:'#2f6f3a',sombrero:'jockey',gorro:'#2f6f3a'}),130,162,{...vida(T,1,false),brazoD:'frente'});persona(LAB,160,162,{...vida(T,2,true),brazoD:'frente'});u('botella')(166,140,'#2f6f8f');}
+ /* ---- bagrecito: corte del río con un pez pequeño con bigotes entre las piedras ---- */
+ function bagre(T){for(let j=0;j<H;j++){const k=j/H;rect(0,j,W,1,V.mix?V.mix('#6ab4d8','#1e4a68',k):'#2a5a7a');}
+  lit(()=>{for(let k=0;k<6;k++){const x=30+k*55+Math.sin(T*.5+k)*8;for(let j=0;j<120;j+=2)rect(x+j*.2,j,3,2,'#ffffff',.06);}});
+  rect(0,150,W,30,'#6a5a44');for(let k=0;k<22;k++){const x=(k*37)%W,y=148+((k*11)%10);ellipse(x,y,9+(k%4)*3,6,['#8a8070','#7a7060','#9a9080'][k%3]);}
+  for(let k=0;k<7;k++){const x=20+k*46;for(let j=0;j<40;j+=2)rect(x+Math.round(Math.sin(T*1.5+j*.2+k)*2),150-j,2,2,'#3e7a3a');}
+  const bx=40+((T*16)%220),by=138+Math.sin(T*2)*3,dir=1;
+  ellipse(bx+12,by+3,14,4,'#8a6a40');rect(bx+2,by-1,20,2,'#9a7a4a');rect(bx-6,by+1,8,4,'#7a5a34');rect(bx-10,by-1,4,8,'#6a4a2a');ellipse(bx+24,by+3,5,3,'#8a6a40');px(bx+26,by+2,'#111');px(bx+27,by+2,'#111');
+  for(let k=0;k<6;k++)rect(bx+2+k*4,by+2+(k%2),2,1,'#5a4024');rect(bx+10,by+6,6,2,'#7a5a34');line(bx+28,by+4,bx+38,by+8,'#e8d8b8');line(bx+28,by+3,bx+38,by-1,'#e8d8b8');line(bx+27,by+5,bx+35,by+11,'#e8d8b8');
+  lit(()=>glow(bx+12,by+3,22,'#fff0c0',.10));
+  for(let k=0;k<6;k++){const ph=((T*.6+k/6)%1);px(bx+16+k*2,by-ph*40,'#dff2ff',(1-ph)*.6);}}
+ /* ---- humedal urbano del Mapocho ---- */
+ function humedal(T){cielo(70,T,0);for(let k=0;k<12;k++){const x=k*28,h=20+((k*37)%30);rect(x,70-h,22,h,['#8a96a8','#7a8698','#9aa6b8'][k%3]);lit(()=>{for(let j=0;j<h-6;j+=6)rect(x+4,70-h+4+j,3,2,'#f0e8a0',.6);});}
+  rect(0,70,W,34,'#6a8a58');for(let i=0;i<W;i++){const y=96+Math.round(Math.sin(i/26+T*.3)*3);rect(i,y,1,40,'#5a8aa8');if((i+Math.floor(T*12))%11===0)px(i,y+5,'#e8f4ff');}
+  rect(0,134,W,46,'#5f8a44');for(let k=0;k<40;k++){const x=(k*23)%W;rect(x,128,1,10,'#3e6e2a');rect(x+2,126,1,12,'#4e7a32');}
+  u('garza')(70,120,T,false);u('tagua')(150,112,T,1,false);V.pato&&V.pato(190+Math.sin(T*.5)*20,108,T,1);V.pato&&V.pato(220+Math.sin(T*.4)*16,114,T,2);
+  const rx=110,ry=146;ellipse(rx,ry,5,3,'#5a7a3a');px(rx-2,ry-3,'#e8e0a0');px(rx+2,ry-3,'#e8e0a0');px(rx-2,ry-3,'#111');if(Math.floor(T*1.5)%5===0)rect(rx-4,ry+1,2,1,'#5a7a3a');
+  for(let k=0;k<2;k++){const ph=((T+k*9)%18)/18;persona(GENTE[k+2],-20+ph*360,172,{walk:Math.floor(T*7+k)%4});}}
+ /* ---- nieve récord y aviso a la SMA ---- */
+ function nieve(T){const s=EV(T,0,7);cielo(90,T,0);rect(0,96,W,84,'#7d6e5c');rect(0,150,W,30,'#6a5d4e');ridge(0,110,i=>60+fbm(i/40)*40,'#8b9cc6');for(let i=0;i<W;i++){const y=Math.round(60+fbm(i/40)*40);rect(i,y,1,Math.round(6+s*16),'#f4f8fc');}
+  for(let k=0;k<6;k++){const y=110+k*8;rect(0,y,200,8,['#8a7a66','#94836d','#9d8c75','#8a7a66','#7d6e5c','#706252'][k]);rect(0,y,200,1,'#f4f8fc',s*.8);}
+  ellipse(150,150,30,6,'#4d9a8a');ellipse(150,150,30*Math.min(1,.6+s*.5),6,'#4d9a8a');
+  for(let k=0;k<70;k++){const x=((k*53.7+T*10)%W),y=((k*97.3+T*30)%H);px(x,y,'#ffffff',.8);}
+  rect(240,108,60,40,'#d8dce2');rect(238,104,64,5,'#4a5a70');for(let k=0;k<3;k++)rect(248+k*16,116,10,8,'#9ab4d0');
+  if(T>8&&T<14){const k=EV(T,8,13),x=150+k*110,y=120-Math.sin(k*Math.PI)*40;rect(x-6,y-4,12,8,'#f4f1ea');line(x-6,y-4,x,y,'#8a8a8a');line(x+6,y-4,x,y,'#8a8a8a');}
+  if(T>14){rect(30,150,14,20,'#c8ccd2');rect(54,150,14,20,'#c8ccd2');rect(30,146,14,4,'#9aa0a8');rect(54,146,14,4,'#9aa0a8');const b=Math.floor(T*3)%2;lit(()=>{line(52,148,70,170,b?'#ff3030':'#b02020');line(70,148,52,170,b?'#ff3030':'#b02020');rect(36,142,2,4,'#50c050');});}}
+ const S={
+  tv:tvDe(insetRio),tvMina:tvDe(insetMina),tvGato:tvDe(insetGato),tvMar:tvDe(insetMar),
+  repMina:repDe(T=>{(C0.mina?C0.mina.fn:(t=>cielo(100,t,0)))(T);}),
+  repPlanta:repDe(T=>{(F.planta||F.municipio||(()=>cielo(100,T,0)))(T,ST,0);}),
+  repRio:repDe(T=>{(F.rio||F.humedal||(()=>cielo(100,T,0)))(T,ST,0);}),
+  prensaGob:{modo:()=>'dia',fn:prensaGob},prensaMina:{modo:()=>'dia',fn:prensaMina},
+  diario:{modo:()=>'dia',fn:diario},cadena:{modo:()=>'dia',fn:cadena},fauna:{modo:()=>'dia',fn:fauna},
+  golf:{modo:()=>'dia',fn:golf},zoo:{modo:()=>'dia',fn:zoo},bagre:{modo:()=>'dia',fn:bagre},
+  humedalUrb:{modo:()=>'dia',fn:humedal},nieve:{modo:()=>'dia',fn:nieve},
+  mar:C0.costaMapocho||tvDe(insetMar)};
+ return {cine:S,VX:V};
+})();
+/* qué animación acompaña cada hecho real (lo que no está aquí se muestra como noticiero) */
+const FACT_ANIM={
+ rDetect:{k:'diario',tit:'La primera alerta vino del agua potable',sub:'Según La Tercera'},
+ rAntes:{k:'nieve',pasos:[[0,'9 de noviembre: la nieve en la faena es la mayor en 40 años, y la empresa escribe a la SMA (Superintendencia del Medio Ambiente).'],[8,'Promete limpiar obras, revisar canales y bombas, y derivar excesos al tranque Las Tórtolas.'],[14,'10 de noviembre: queda fuera de servicio una de las dos líneas de cal de la planta de neutralización.']]},
+ r0:{k:'repMina',tit:'En vivo · Los Bronces, Lo Barnechea',sub:'Falla eléctrica y rebalse al estero San Francisco'},
+ rCadena:{k:'cadena',pasos:[[0,'1. Los metales llegan al agua y se depositan en el sedimento del fondo.'],[6,'2. Matan a los microorganismos que son la base de la cadena.'],[12,'3. Los peces los acumulan en las branquias y el hígado.'],[18,'4. Las aves y mamíferos que comen esos peces también se intoxican.']]},
+ rFaunaRiesgo:{k:'fauna',pasos:[[0,'Los animales no necesitan beber del río para estar en riesgo.'],[6,'Los metales pasan al forraje regado y a los peces.'],[12,'Pueden quedar en la carne, la leche o los órganos de los animales.']]},
+ rZoo:{k:'zoo',tit:'Zoológico Nacional: solo agua potable',sub:'Parquemet'},
+ rFauna:{k:'golf',tit:'SAG y PDI: peritaje en la laguna',sub:'Club de Golf Los Leones'},
+ rGolf:{k:'golf',tit:'Mueren cisnes, patos y peces en una laguna',sub:'Club de Golf Los Leones, Las Condes'},
+ rCDE30:{k:'tv',tit:'CDE: «daño severo e irreparable»',sub:'Tele13 Radio'},
+ rProto30:{k:'tv',tit:'CDE pide aviso de descargas en 30 minutos',sub:'Noticias'},
+ rLeg:{k:'tvMina',tit:'SMA formula tres cargos contra Anglo American',sub:'Multas de hasta 16 mil UTA'},
+ rCosta:{k:'mar',pasos:[[0,'El agua del Mapocho sigue por el Maipo hasta el mar.'],[6,'En la confluencia se midió pH 4,9 en el Mapocho.'],[12,'Se tomaron muestras de agua y sedimento en la costa.']]},
+ rBagre:{k:'bagre',pasos:[[0,'El bagrecito, un pez nativo pequeño con bigotes, había vuelto al Mapocho.'],[8,'Está clasificado como especie vulnerable.']]},
+ rHumedal:{k:'humedalUrb',pasos:[[0,'El río Mapocho fue reconocido como humedal urbano en enero de 2026.'],[6,'Más de 600 hectáreas, desde Lo Barnechea hasta Padre Hurtado.'],[12,'Hay especies amenazadas, como la rana chilena.']]},
+ rCEO:{k:'ceo'},rMasCEO:{k:'ceo'},
+ rProt:{k:'protesta'},
+ rPol:{k:'prensaMina',tit:'Ministro de Minería en Los Bronces: «gravísima»',sub:'Visita a la faena'},
+ rDebate:{k:'prensaGob',tit:'Punto de prensa',sub:'Gobierno Regional Metropolitano'},
+ rOrrego:{k:'prensaGob',tit:'Punto de prensa',sub:'Gobierno Regional Metropolitano'},
+ rVoc:{k:'prensaGob',tit:'Vocería de Gobierno',sub:'Punto de prensa'},
+ rAgua:{k:'repPlanta',tit:'En vivo · Planta de agua potable',sub:'Seis de ocho plantas detenidas'},
+ rGato:{k:'tvGato',tit:'Primer registro del gato andino en Yerba Loca',sub:'Cámaras trampa'},
+ r1:{k:'repRio',tit:'En vivo · estero San Francisco',sub:'Descargas desde el 25 de noviembre'}
+};
+(()=>{if(typeof PX==='undefined'||!PX||!MAPO.VX)return;const orig=PX.cinePx;PX.cinePx=function(cv,kind,onT){const s=MAPO.cine[kind];if(s&&cv&&cv.getContext){MAPO.VX.tocar(cv,s.fn,s.modo,{onT,quieto:16});return;}return orig.apply(this,arguments);};})();
+
 
 /* ---------- mapa del río ---------- */
 const ESTACIONES=[['Muro Cut Off',770,70],['Túnel Ortiga',700,120],['Paso Marchant',640,165],['La Ermita',560,215],['El Arrayán',480,265],['Los Almendros',420,305],['Parque de la Familia',330,345],['Bocatomas de riego',230,400],['El Monte',110,470]];
@@ -2732,20 +2906,20 @@ function mapa(st,n){
  ESTACIONES.forEach((s,i)=>{h+='<span class="mlab '+(side[i]?'r':'l')+'" style="left:'+pc(P[i][0],192)+';top:'+pc(P[i][1],108)+'"><b>'+(i+1)+'</b> '+esc(s[0])+'</span>';});
  h+='<span class="mreg" style="left:80%;top:2%">Mina Los Bronces</span><span class="mreg" style="left:61%;top:3%">río Molina</span><span class="mreg" style="left:40%;top:86%">Santiago</span><span class="mreg" style="left:3%;top:74%">Campos de riego</span>';
  if(tort)h+='<span class="mreg" style="left:30%;top:12%">Tranque Las Tórtolas</span>';
- h+='</div><div class="mleg"><b>Recorrido del agua</b><span>El agua baja de la mina <i>(1)</i> hasta El Monte <i>(9)</i>.</span><span><i class="sw" style="background:'+rc+'"></i>Río: '+est+' ('+e+' de 100)</span><span><i class="sw dot"></i>Lugares reales del recorrido</span><span><i class="sw fl"></i>'+(mide?'Tu equipo toma muestras aquí':'Tu equipo aún no mide')+'</span></div>';
+ h+='</div><details class="mleg"'+(ui.legOpen?' open':'')+'><summary><b>Recorrido del agua</b></summary><span>El agua baja de la mina <i>(1)</i> hasta El Monte <i>(9)</i>.</span><span><i class="sw" style="background:'+rc+'"></i>Río: '+est+' ('+e+' de 100)</span><span><i class="sw dot"></i>Lugares reales del recorrido</span><span><i class="sw fl"></i>'+(mide?'Tu equipo toma muestras aquí':'Tu equipo aún no mide')+'</span></details>';
  return h;}
 
 
 
 /* ---------- cinemática: la descarga ---------- */
 const CINE={
- n0:{noche:true,fuerza:.8,titulo:'25 de noviembre, de madrugada',fx:'Fuente: SMA, formulación de cargos (17-12); BioBioChile (27-11).',caps:[
+ n0:{noche:true,fuerza:.8,lento:1.8,titulo:'25 de noviembre, de madrugada',fx:'Fuente: SMA, formulación de cargos (17-12); BioBioChile (27-11).',caps:[
   [0,'Estero San Francisco, en la cordillera sobre Lo Barnechea. El agua de deshielo baja clara hacia el río Mapocho.'],
   [3.5,'Una falla eléctrica detiene las bombas de refino de la Planta de Cátodos de Los Bronces.'],
   [7,'Las piscinas se llenan y la solución ácida rebalsa por el muro Cut Off hacia la quebrada La Disputada.'],
-  [11,'Según la SMA, el rebalse llega al estero durante unas 2 horas.'],
+  [11,'Según la SMA (Superintendencia del Medio Ambiente), el rebalse llega al estero durante unas 2 horas.'],
   [15,'El ácido y los metales tiñen el cauce. Aguas abajo, el Mapocho riega huertas y da de beber a animales.']],dur:20},
- n5:{noche:false,fuerza:1,titulo:'19 de diciembre',fx:'Fuente: SMA y Senapred, citados por The Clinic y Reporte Minero (19-12).',caps:[
+ n5:{noche:false,fuerza:1,lento:1.8,titulo:'19 de diciembre',fx:'Fuente: SMA y Senapred, citados por The Clinic y Reporte Minero (19-12).',caps:[
   [0,'Tras días de aparente calma, el estero vuelve a correr más claro.'],
   [3.5,'Falla la planta de neutralización. Sale solución de lixiviación sin neutralizar.'],
   [7,'Unos 340 litros por segundo, con pH 3,6: hierro 215 veces, cobre 32 y arsénico 16 veces sobre el agua neutralizada.'],
@@ -2776,11 +2950,11 @@ function cineSVG(c){const n=c.noche;const lab=(t,x,y,sz,anc)=>{const a='x="'+x+'
  return s+labF+'</svg>';}
 let cineRAF=0;
 function cine(id,done){const c=CINE[id];const el=$('stage');cancelAnimationFrame(cineRAF);
- el.innerHTML='<div class="cine" style="position:absolute;inset:0;aspect-ratio:auto;max-height:none">'+cineSVG(c)+'<span class="ph">'+esc(c.titulo)+'</span><span class="clock" id="cClock">▶</span><div class="cap" id="cCap"></div></div>';
- const ag=el.querySelector('#agua'),mc=el.querySelector('#mancha'),br=el.querySelector('#brillo'),ch=el.querySelector('#chorro'),lu=el.querySelector('#luces'),gotas=[...el.querySelectorAll('.gota')],cap=el.querySelector('#cCap'),ck=el.querySelector('#cClock');
+ el.innerHTML='<div class="cine" style="position:absolute;inset:0;aspect-ratio:auto;max-height:none">'+cineSVG(c)+'<span class="ph">'+esc(c.titulo)+'</span><span class="clock" id="cClock">▶</span></div>';
+ const ag=el.querySelector('#agua'),mc=el.querySelector('#mancha'),br=el.querySelector('#brillo'),ch=el.querySelector('#chorro'),lu=el.querySelector('#luces'),gotas=[...el.querySelectorAll('.gota')],cap=$('capOut'),ck=el.querySelector('#cClock');
  let L=2400;try{L=mc.getTotalLength()||2400;}catch(e){}mc.setAttribute('stroke-dasharray',L+' '+L);mc.setAttribute('stroke-dashoffset',String(L));
  const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;let t0=null,last=-1;
- function frame(ts){if(t0===null)t0=ts;const t=quiet?c.dur:(ts-t0)/1000;
+ function frame(ts){if(t0===null)t0=ts;const t=quiet?c.dur:(ts-t0)/1000/(c.lento||1);
   br.setAttribute('stroke-dashoffset',String(-t*60));
   const off=t>3.5;lu.setAttribute('opacity',off?(c.noche?'.15':'.35'):'1');
   const p=Math.max(0,Math.min(1,(t-7)/7))*c.fuerza;mc.setAttribute('stroke-dashoffset',String(L*(1-p)));
@@ -2788,7 +2962,7 @@ function cine(id,done){const c=CINE[id];const el=$('stage');cancelAnimationFrame
   const ch_on=t>6.5;ch.setAttribute('opacity',ch_on?'1':'0');
   gotas.forEach((g,i)=>{const k=((t*1.3+i/10)%1);g.setAttribute('cx',String(1486-k*60+Math.sin(i)*8));g.setAttribute('cy',String(128+k*120));g.setAttribute('opacity',String(1-k));});
   let ci=0;c.caps.forEach((cp,i)=>{if(t>=cp[0])ci=i;});if(ci!==last){last=ci;cap.innerHTML=esc(c.caps[ci][1])+(ci===c.caps.length-1?'<small>'+esc(c.fx)+'</small>':'');}
-  ck.textContent=t<c.dur?Math.floor(t)+' s':'Fin';
+  ck.textContent=t<c.dur?Math.floor(t*(c.lento||1))+' s':'Fin';
   if(t<c.dur)cineRAF=requestAnimationFrame(frame);else{cap.innerHTML=c.caps.map(x=>esc(x[1])).join(' ')+'<small>'+esc(c.fx)+'</small>';done&&done(true);} }
  cineRAF=requestAnimationFrame(frame);}
 
@@ -2830,8 +3004,8 @@ const PXC={
   [12,'La Fiscalía Oriente coordina su declaración y prepara citaciones a otros altos cargos de la empresa.']]}
 };
 const NOTAPOS=[[19,12],[60,12],[101,12],[39,30],[80,30]];
-function pxCine(id){const c=PXC[id];const el=$('stage');el.innerHTML='<canvas width="192" height="108" role="img" aria-label="'+esc(c.titulo)+'"></canvas><span class="when">'+esc(c.titulo)+'</span>'+(c.kind==='protesta'?'<span class="pban" id="pBan">¡Agua limpia para el Mapocho!</span>':'')+(c.notas?c.notas.map((x,i)=>'<span class="pnota" id="pN'+i+'" style="left:'+(NOTAPOS[i][0]/1.92).toFixed(1)+'%;top:'+(NOTAPOS[i][1]/1.08).toFixed(1)+'%">'+esc(x)+'</span>').join(''):'')+'<div class="cap" id="cCap"></div>';
- const cap=el.querySelector('#cCap'),ban=el.querySelector('#pBan');let last=-1;PX.cinePx(el.querySelector('canvas'),c.kind,T=>{if(ban)ban.style.opacity=(T>4.5&&T<14)?'1':'0';if(c.notas)c.notas.forEach((x,i)=>{const e=el.querySelector('#pN'+i);if(e)e.style.opacity=T>3+i*2?'1':'0';});let ci=0;c.caps.forEach((cp,i)=>{if(T>=cp[0])ci=i;});if(ci!==last){last=ci;cap.innerHTML=esc(c.caps[ci][1])+(ci===c.caps.length-1?'<small>'+esc(c.fx())+'</small>':'');}});}
+function pxCine(id){const c=PXC[id];const el=$('stage');el.innerHTML='<canvas width="192" height="108" role="img" aria-label="'+esc(c.titulo)+'"></canvas><span class="when">'+esc(c.titulo)+'</span>'+(c.kind==='protesta'?'<span class="pban" id="pBan">¡Agua limpia para el Mapocho!</span>':'')+(c.notas?c.notas.map((x,i)=>'<span class="pnota" id="pN'+i+'" style="left:'+(NOTAPOS[i][0]/1.92).toFixed(1)+'%;top:'+(NOTAPOS[i][1]/1.08).toFixed(1)+'%">'+esc(x)+'</span>').join(''):'')+'<div hidden id="cCap"></div>';
+ const cap=$('capOut'),ban=el.querySelector('#pBan');let last=-1;PX.cinePx(el.querySelector('canvas'),c.kind,T=>{if(ban)ban.style.opacity=(T>4.5&&T<14)?'1':'0';if(c.notas)c.notas.forEach((x,i)=>{const e=el.querySelector('#pN'+i);if(e)e.style.opacity=T>3+i*2?'1':'0';});let ci=0;c.caps.forEach((cp,i)=>{if(T/1.6>=cp[0])ci=i;});if(ci!==last){last=ci;cap.innerHTML=esc(c.caps[ci][1])+(ci===c.caps.length-1?'<small>'+esc(c.fx())+'</small>':'');}});}
 const entrada0=()=>{const n=node();return (CINE[n.id]||PXC[n.id])?'video':(n.real&&n.real.length?'noticia':'linea');};
 const entrada=()=>{const n=node();if(st.modo!=='facil'){ui.rolVisto=ui.rolVisto||[];if(!ui.rolVisto.includes(n.fase)){ui.rolVisto.push(n.fase);return 'rol';}}return entrada0();};
 const lines=()=>node().lines.filter(l=>!l.if||l.if(st));
@@ -2851,14 +3025,29 @@ function inds(prev){$('inds').innerHTML=IND.map(i=>{const v=st.ind[i.k],d=prev?v
 /* ---------- escenario ---------- */
 function stage(w){const n=node(),el=$('stage');const v=n.vista;
  const cap='<span class="when">'+esc(n.date)+'</span><span class="vtag">'+({mapa:'Mapa',escena:'Escena',pixel:'Pixel'}[v])+'</span>'+(n.hipotetico?'<span class="hip">Escenario hipotético</span>':'');
- if(v==='mapa'&&(ui.stage==='decidir'||ui.stage==='noticia'||ui.stage==='resultado'||!w||w==='narr')){el.innerHTML=mapa(st,n)+cap;mapaAnim();}
+ if(v==='mapa'&&(ui.stage==='decidir'||ui.stage==='noticia'||ui.stage==='resultado'||!w||w==='narr')){el.innerHTML=mapa(st,n)+cap;mapaAnim();const d=el.querySelector('details.mleg');if(d)d.ontoggle=()=>{ui.legOpen=d.open;};}
  else if(false){el.innerHTML='<canvas width="192" height="108" role="img" aria-label="Escena en pixel art"></canvas>'+cap;PX.draw(el.querySelector('canvas'),n.place,w,st);}
  else{el.innerHTML='<canvas width="192" height="108" role="img" aria-label="Escena en pixel art"></canvas>'+cap;PX.draw(el.querySelector('canvas'),n.place,w,st);}}
 function pxScene(place,w,cap){const el=$('stage');el.innerHTML='<canvas width="192" height="108" role="img" aria-label="Escena en pixel art"></canvas>'+(cap||'');PX.draw(el.querySelector('canvas'),place,w,st);}
 const retrato=w=>{if(!w||w==='narr')return '';const p=w==='tu'?RETRATOS.deJugador(ui.pj||PJ0):RETRATOS.PJ[w];return p?'<div class="retr habla">'+RETRATOS.svg(p,'',(PEOPLE[w]||{}).n)+'</div>':'';};
 
+/* animación de cada hecho real: noticiero, diario, reportero/a, punto de prensa o una reconstrucción del lugar */
+const LT_K=/^(tv|rep|prensa|diario)/;
+function factScene(k){const r=REAL[k];if(!r){stage('narr');return;}const a=(typeof FACT_ANIM!=='undefined'&&FACT_ANIM[k])||{k:'tv'};const el=$('stage');
+ const fuente=((SRC[(r.s||[])[0]]||{}).t||'').split(',')[0];
+ const lt=LT_K.test(a.k)?'<div class="lt"><b>'+esc(a.tit||('Noticias · '+r.date))+'</b><small>'+esc(a.sub||(fuente?'Fuente: '+fuente:''))+'</small></div>':'';
+ el.innerHTML='<canvas width="192" height="108" role="img" aria-label="'+esc(a.tit||'Animación del hecho')+'"></canvas><span class="when">'+esc(r.date)+'</span><span class="vtag">'+(a.pasos||!LT_K.test(a.k)?'Reconstrucción':'Noticia')+'</span>'+lt;
+ const co=$('capOut');let last=-1;if(a.pasos){co.innerHTML=a.pasos.map((p,i)=>'<div class="paso" id="ps'+i+'">'+esc(p[1])+'</div>').join('')+'<small>Reconstrucción animada en pixel art de lo que informó la prensa. No es una grabación real.</small>';}
+ PX.cinePx(el.querySelector('canvas'),a.k,T=>{if(!a.pasos)return;let ci=0;a.pasos.forEach((p,i)=>{if(T>=p[0])ci=i;});if(ci!==last){last=ci;a.pasos.forEach((p,i)=>{const e=document.getElementById('ps'+i);if(e)e.classList.toggle('on',i===ci);});}});}
+/* aviso al pasar de una fase a la siguiente */
+function faseToast(n){if(st.end||!n)return;const f=n.fase;if(ui.faseVista&&f>ui.faseVista){const t=$('toast');t.innerHTML='<b>¡Felicitaciones!</b> Completaste la '+esc(FN[ui.faseVista])+'. Ahora empieza la '+esc(FN[f])+'.';t.hidden=false;requestAnimationFrame(()=>t.classList.add('on'));clearTimeout(window._tt);window._tt=setTimeout(()=>{t.classList.remove('on');setTimeout(()=>{t.hidden=true;},450);},5200);}ui.faseVista=f;}
+/* volver atrás después de decidir */
+const snap=()=>JSON.stringify({st,ui:{...ui,undo:null}});
+function deshacer(){if(!ui.undo)return;const d=JSON.parse(ui.undo);st=d.st;ui=d.ui;ui.undo=null;save();render();window.scrollTo({top:0,behavior:'smooth'});}
+document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#bBack'))deshacer();});
+
 /* ---------- pantallas ---------- */
-function render(){etapas();inds(ui.prevInd);const b=$('box');
+function render(){etapas();inds(ui.prevInd);const b=$('box');{const co=$('capOut');if(co)co.innerHTML='';}
  if(ui.stage==='intro'||ui.stage==='intro2'){ui.pj=ui.pj||{...PJ0};applyPJ();pxScene('municipio','tu','<span class="when">VIBRA: Anglo American 2026-2027</span>');
   const sw=(k,arr)=>'<div class="sw" role="radiogroup" aria-label="'+k+'">'+arr.map(c=>Array.isArray(c)?'<button class="opt'+(ui.pj[k]===c[0]?' on':'')+'" data-k="'+k+'" data-v="'+c[0]+'">'+c[1]+'</button>':'<button class="dotc'+(ui.pj[k]===c?' on':'')+'" style="background:'+c+'" data-k="'+k+'" data-v="'+c+'" aria-label="'+k+' '+c+'"></button>').join('')+'</div>';
   b.innerHTML='<div class="intro"><div class="who">Bienvenida al equipo</div><p class="txt">Formas parte de un equipo Una Salud en Lo Barnechea, junto a la Dra. Valentina Rojas (médico/a del CESFAM) y Tomás Huenchullán (ingeniero ambiental del municipio). Cada integrante aporta desde su profesión y su cargo. Los hechos son los mismos para todos; según tu cargo cambian algunas de tus opciones, y en ciertos momentos asumirás otros cargos de la cadena institucional.</p>'+
@@ -2876,13 +3065,13 @@ function render(){etapas();inds(ui.prevInd);const b=$('box');
   $('pjO').oninput=e=>{ui.pj.otra=e.target.value.trim().slice(0,40);applyPJ();save();};
   $('bGo').onclick=()=>{st=startState(nivelPJ(ui.pj),ui.pj.modo||'facil');st._inicio=new Date().toISOString();ui.rolVisto=[];applyPJ();ui.stage=entrada();ui.ri=0;ui.li=0;save();render();};return;}
  if(ui.stage==='fin'){finScreen();return;}
- const n=node();
+ const n=node();faseToast(n);
  if(ui.stage==='rol'){applyPJ();pxScene(n.place,'tu','<span class="when">'+esc(FN[n.fase])+'</span>');b.innerHTML='<div class="real" style="border-color:#c49aff"><div class="k" style="color:#c49aff">Cambio de rol · '+esc(FN[n.fase])+'</div><div class="txt" style="margin:6px 0 0">Desde ahora estás en el nivel <b>'+esc(ROLN[st.nivel])+'</b>. Las decisiones marcadas con ★ son propias de este nivel.</div></div><div class="row"><button class="go" id="bNext">Seguir</button></div>';$('bNext').onclick=()=>{ui.stage=entrada0();ui.ri=0;ui.li=0;save();render();};$('bNext').focus();return;}
  if(ui.stage==='video'&&PXC[n.id]&&!CINE[n.id]){b.innerHTML='<div class="who">'+esc(PXC[n.id].titulo)+'</div><p class="note">Reconstrucción animada en pixel art de lo que informó la prensa. No es una grabación real, y las personas no son retratos de nadie.</p><div class="row"><button class="go" id="bNext">Continuar</button><button class="ghost" id="bReplay">Ver de nuevo</button></div>';
   pxCine(n.id);$('bReplay').onclick=()=>pxCine(n.id);$('bNext').onclick=()=>{ui.stage=n.real&&n.real.length?'noticia':'linea';ui.ri=0;ui.li=0;save();render();};return;}
  if(ui.stage==='video'){b.innerHTML='<div class="who">'+esc(CINE[n.id].titulo)+'</div><p class="note">Reconstrucción animada de lo que informaron las autoridades. No es una grabación real.</p><div class="row"><button class="go" id="bNext">Continuar</button><button class="ghost" id="bReplay">Ver de nuevo</button></div>';
   cine(n.id);$('bReplay').onclick=()=>cine(n.id);$('bNext').onclick=()=>{cancelAnimationFrame(cineRAF);ui.stage=n.real&&n.real.length?'noticia':'linea';ui.ri=0;ui.li=0;save();render();};return;}
- if(ui.stage==='noticia'){const r=REAL[n.real[ui.ri]];stage('narr');
+ if(ui.stage==='noticia'){const r=REAL[n.real[ui.ri]];factScene(n.real[ui.ri]);
   b.innerHTML='<div class="real"><div class="k">Hecho real · '+esc(r.date)+'</div><div class="txt" style="margin:6px 0 0">'+esc(r.x)+'</div><div class="srcs">Fuente: '+srcs(r.s)+'</div></div><div class="row"><button class="go" id="bNext">Seguir</button></div>';
   $('bNext').onclick=()=>{ui.ri++;if(ui.ri>=n.real.length){ui.stage='linea';ui.li=0;}save();render();};$('bNext').focus();return;}
  if(ui.stage==='linea'){const L=lines();if(!L.length){ui.stage='decidir';render();return;}const l=L[ui.li];stage(l.w);const p=PEOPLE[l.w]||{n:'',r:''};
@@ -2895,11 +3084,11 @@ function render(){etapas();inds(ui.prevInd);const b=$('box');
   return;}
  if(ui.stage==='inst'){
   if(ui.instRes){const R0=ui.instRes;PX.cinePx($('stage').querySelector('canvas')||(()=>{$('stage').innerHTML='<canvas width="192" height="108"></canvas>';return $('stage').querySelector('canvas');})(),R0.escena,()=>{});
-   b.innerHTML='<div class="instc"><div class="k">Ruta institucional · '+esc(R0.date)+'</div><div class="who">Como '+esc(R0.rol.charAt(0).toLowerCase()+R0.rol.slice(1))+', decidiste</div><div class="txt">'+esc(R0.t)+'</div><div>'+fxLine(R0.fx)+'</div>'+(R0.notas&&R0.notas.length?'<ul class="notas">'+R0.notas.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'')+'<p class="note">Incluye la presión de la crisis, que sigue mientras decides: personas −1, animales −1, río −2, economía local −1.</p></div><div class="row" style="margin-top:12px"><button class="go" id="bNext">'+(st.end?'Ver el final':'Continuar')+'</button></div>';
-   $('bNext').onclick=()=>{ui.instRes=null;ui.prevInd=null;if(st.end)ui.stage='fin';else if(instPendiente(st))ui.stage='inst';else{ui.stage=entrada();ui.ri=0;ui.li=0;}save();render();window.scrollTo({top:0,behavior:'smooth'});};$('bNext').focus();return;}
+   b.innerHTML='<div class="instc"><div class="k">Ruta institucional · '+esc(R0.date)+'</div><div class="who">Como '+esc(R0.rol.charAt(0).toLowerCase()+R0.rol.slice(1))+', decidiste</div><div class="txt">'+esc(R0.t)+'</div><div>'+fxLine(R0.fx)+'</div>'+(R0.notas&&R0.notas.length?'<ul class="notas">'+R0.notas.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'')+'<p class="note">Incluye la presión de la crisis, que sigue mientras decides: personas −1, animales −1, río −2, economía local −1.</p></div><div class="row" style="margin-top:12px"><button class="go" id="bNext">'+(st.end?'Ver el final':'Continuar')+'</button>'+(ui.undo?'<button class="ghost" id="bBack">Volver y cambiar mi decisión</button>':'')+'</div>';
+   $('bNext').onclick=()=>{ui.undo=null;ui.instRes=null;ui.prevInd=null;if(st.end)ui.stage='fin';else if(instPendiente(st))ui.stage='inst';else{ui.stage=entrada();ui.ri=0;ui.li=0;}save();render();window.scrollTo({top:0,behavior:'smooth'});};$('bNext').focus();return;}
   const m=instPendiente(st);if(!m){ui.stage=entrada();ui.ri=0;ui.li=0;save();render();return;}
   const el=$('stage');el.innerHTML='<canvas width="192" height="108" role="img" aria-label="'+esc(m.rol)+'"></canvas><span class="when">'+esc(m.date)+'</span><span class="vtag">Ruta institucional</span>'+(m.hipotetico?'<span class="hip">Escenario hipotético</span>':'');
-  PX.cinePx(el.querySelector('canvas'),m.escena,()=>{});
+  if(m.lbl)el.insertAdjacentHTML('beforeend','<div class="lt"><b>'+esc(m.lbl[0])+'</b><small>'+esc(m.lbl[1]||'')+'</small></div>');PX.cinePx(el.querySelector('canvas'),m.escena,()=>{});
   let o='<div class="instc"><div class="k">Ruta institucional · '+esc(m.date)+'</div><div class="rolc">Cambio de rol: ahora eres <b>'+esc(m.rol)+'</b></div><p class="note">El cargo es parte del juego: la persona es inventada. Los hechos de abajo son reales y llevan su fuente.</p>';
   (m.real||[]).forEach(k=>{const r=REAL[k];o+='<div class="real"><div class="k">Hecho real · '+esc(r.date)+'</div><div class="txt" style="margin:6px 0 0">'+esc(r.x)+'</div><div class="srcs">Fuente: '+srcs(r.s)+'</div></div>';});
   if(m.tipo==='plan'){const cb=(grp,lst,max)=>'<fieldset class="pl"><legend>'+grp+' <span class="note">(hasta '+max+')</span></legend>'+lst.map(([k,t])=>'<label><input type="checkbox" data-pl="'+(max===PLAN.maxPuntos&&lst===PLAN.puntos?'p':'m')+'" value="'+k+'"> '+esc(t)+'</label>').join('')+'</fieldset>';
@@ -2907,14 +3096,14 @@ function render(){etapas();inds(ui.prevInd);const b=$('box');
    o+='<div class="ask">'+esc(m.ask)+'</div>'+cb('Dónde',PLAN.puntos,PLAN.maxPuntos)+cb('Qué se muestrea',PLAN.matrices,PLAN.maxMatrices)+rd('Quién lo hace',PLAN.quien,'plq')+rd('Cada cuánto',PLAN.cada,'plc')+'<div class="row" style="margin-top:12px"><button class="go" id="bPlan" disabled>Enviar el plan</button></div></div>';
    b.innerHTML=o;const chk=()=>{const p=[...b.querySelectorAll('[data-pl="p"]:checked')],mm=[...b.querySelectorAll('[data-pl="m"]:checked')];b.querySelectorAll('[data-pl="p"]').forEach(x=>{x.disabled=!x.checked&&p.length>=PLAN.maxPuntos;});b.querySelectorAll('[data-pl="m"]').forEach(x=>{x.disabled=!x.checked&&mm.length>=PLAN.maxMatrices;});$('bPlan').disabled=!(p.length&&mm.length);};
    b.querySelectorAll('[data-pl]').forEach(x=>x.onchange=chk);
-   $('bPlan').onclick=()=>{const sel={puntos:[...b.querySelectorAll('[data-pl="p"]:checked')].map(x=>x.value),matrices:[...b.querySelectorAll('[data-pl="m"]:checked')].map(x=>x.value),quien:(b.querySelector('[name="plq"]:checked')||{}).value,cada:(b.querySelector('[name="plc"]:checked')||{}).value};const prev={...st.ind};const r=decidirPlan(st,sel);ui.instRes={date:r.m.date,rol:r.m.rol,t:r.o.t,fx:r.fx,escena:r.m.escena,notas:r.notas};ui.prevInd=prev;save();render();};
+   $('bPlan').onclick=()=>{const sel={puntos:[...b.querySelectorAll('[data-pl="p"]:checked')].map(x=>x.value),matrices:[...b.querySelectorAll('[data-pl="m"]:checked')].map(x=>x.value),quien:(b.querySelector('[name="plq"]:checked')||{}).value,cada:(b.querySelector('[name="plc"]:checked')||{}).value};ui.undo=snap();const prev={...st.ind};const r=decidirPlan(st,sel);ui.instRes={date:r.m.date,rol:r.m.rol,t:r.o.t,fx:r.fx,escena:r.m.escena,notas:r.notas};ui.prevInd=prev;save();render();};
    return;}
   if(m.tipo==='paquete'){o+='<div class="ask">'+esc(m.ask)+'</div>'+m.grupos.map(gq=>'<fieldset class="pl"><legend>'+esc(gq.t)+'</legend>'+gq.opts.map((x,i)=>'<label><input type="radio" name="pq_'+gq.k+'" value="'+i+'"> '+esc(x.t)+'</label>').join('')+'</fieldset>').join('')+'<div class="row" style="margin-top:12px"><button class="go" id="bPaq" disabled>Anunciar el paquete</button></div></div>';
    b.innerHTML=o;const chk=()=>{$('bPaq').disabled=!m.grupos.every(gq=>b.querySelector('[name="pq_'+gq.k+'"]:checked'));};b.querySelectorAll('input[name^="pq_"]').forEach(x=>x.onchange=chk);
-   $('bPaq').onclick=()=>{const sel={};m.grupos.forEach(gq=>{sel[gq.k]=+b.querySelector('[name="pq_'+gq.k+'"]:checked').value;});const prev={...st.ind};const r=decidirPaquete(st,sel);ui.instRes={date:r.m.date,rol:r.m.rol,t:r.o.t,fx:r.fx,escena:r.m.escena,notas:r.notas};ui.prevInd=prev;save();render();};
+   $('bPaq').onclick=()=>{const sel={};m.grupos.forEach(gq=>{sel[gq.k]=+b.querySelector('[name="pq_'+gq.k+'"]:checked').value;});ui.undo=snap();const prev={...st.ind};const r=decidirPaquete(st,sel);ui.instRes={date:r.m.date,rol:r.m.rol,t:r.o.t,fx:r.fx,escena:r.m.escena,notas:r.notas};ui.prevInd=prev;save();render();};
    return;}
   o+='<div class="ask">'+esc(m.ask)+'</div><div class="ch">'+m.opts.map((x,i)=>'<button data-q="'+i+'"><span class="l">'+'ABCD'[i]+'</span><span>'+esc(x.t)+'</span></button>').join('')+'</div></div>';
-  b.innerHTML=o;b.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{const prev={...st.ind};const r=decidirInst(st,+btn.dataset.q);ui.instRes={date:r.m.date,rol:r.m.rol,t:r.o.t,fx:r.fx,escena:r.m.escena};ui.prevInd=prev;save();render();});
+  b.innerHTML=o;b.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{ui.undo=snap();const prev={...st.ind};const r=decidirInst(st,+btn.dataset.q);ui.instRes={date:r.m.date,rol:r.m.rol,t:r.o.t,fx:r.fx,escena:r.m.escena};ui.prevInd=prev;save();render();});
   return;}
  if(ui.stage==='resultado'){const r=ui.last;if(r.mesa)pxCine('mesa');else stage('narr');
   let o='<div class="who">'+(r.t===SIN_DECIDIR.t?'Sin decisión':'Elegiste')+'</div><div class="txt">'+esc(r.t)+'</div><div>'+(r.fxd?'<span class="fx">'+esc(r.fxd)+'</span>':fxLine(r.fx))+'</div>';
@@ -2923,11 +3112,11 @@ function render(){etapas();inds(ui.prevInd);const b=$('box');
   if(mesaPendiente(st)){o+='<div class="ev" style="border-color:#3f8f6a"><div class="k">Primera sesión de la mesa</div><div class="ask">'+esc(MESA_DEC.ask)+'</div><div class="ch">'+MESA_DEC.opts.map((x,i)=>'<button class="ms" data-m="'+i+'"><span class="l">'+'ABCD'[i]+'</span><span>'+esc(x.t)+'<br><small class="fx">'+esc(x.abre)+'</small></span></button>').join('')+'</div></div>';
    b.innerHTML=o;b.querySelectorAll('[data-m]').forEach(btn=>btn.onclick=()=>{const prev={...st.ind};const x=decidirMesa(st,+btn.dataset.m);ui.mesaElegida={t:x.t,fx:x.fx,abre:x.abre};ui.prevInd=prev;save();render();});return;}
   if(ui.mesaElegida&&r.mesa){const m=ui.mesaElegida;o+='<div class="ev" style="border-color:#3f8f6a"><div class="k">La mesa priorizó</div><div>'+esc(m.t)+'</div><div style="margin-top:6px">'+fxLine(m.fx)+'</div><div class="note">'+esc(m.abre)+'</div></div>';}
-  o+='<div class="row" style="margin-top:12px"><button class="go" id="bNext">'+(st.end?'Ver el final':'Continuar')+'</button></div>';
-  b.innerHTML=o;$('bNext').onclick=()=>{ui.prevInd=null;ui.mesaElegida=null;if(st.end){ui.stage='fin';}else if(instPendiente(st)){ui.stage='inst';ui.instRes=null;}else{ui.stage=entrada();ui.ri=0;ui.li=0;}save();render();window.scrollTo({top:0,behavior:'smooth'});};$('bNext').focus();}
+  o+='<div class="row" style="margin-top:12px"><button class="go" id="bNext">'+(st.end?'Ver el final':'Continuar')+'</button>'+(ui.undo?'<button class="ghost" id="bBack">Volver y cambiar mi decisión</button>':'')+'</div>';
+  b.innerHTML=o;$('bNext').onclick=()=>{ui.undo=null;ui.prevInd=null;ui.mesaElegida=null;if(st.end){ui.stage='fin';}else if(instPendiente(st)){ui.stage='inst';ui.instRes=null;}else{ui.stage=entrada();ui.ri=0;ui.li=0;}save();render();window.scrollTo({top:0,behavior:'smooth'});};$('bNext').focus();}
 }
 function sinTiempo(){const prev={...st.ind};const before=st.seen.length;noDecidir(st);const evIds=st.seen.slice(before);ui.tGastado=0;ui.last={t:SIN_DECIDIR.t,fx:SIN_DECIDIR.fx,fxd:'',ficha:'',evs:evIds.map(id=>EVENTS.find(e=>e.id===id)).filter(Boolean)};ui.prevInd=prev;ui.stage='resultado';save();render();}
-function pick(i){ui.tGastado=0;const n=node(),o=n.opts[i],prev={...st.ind};const fx=fxOf(o,st);
+function pick(i){ui.undo=snap();ui.tGastado=0;const n=node(),o=n.opts[i],prev={...st.ind};const fx=fxOf(o,st);
  const before=st.seen.length;choose(st,i);const evIds=st.seen.slice(before);
  ui.last={t:o.t,mesa:(o.set||[]).includes('mesa'),fx,fxd:o.fxd||'',ficha:o.ficha||'',evs:evIds.map(id=>EVENTS.find(e=>e.id===id)).filter(Boolean)};
  ui.prevInd=prev;ui.stage='resultado';
@@ -2948,7 +3137,7 @@ $('dlgClose').onclick=()=>{const d=$('dlg');d.close?d.close():d.removeAttribute(
 /* ---------- Siglas y glosario ---------- */
 const GL=GLOSARIO.map(([k,n,d])=>({k,n,d}));
 const GL_RE=new RegExp('(^|[^A-Za-zÁÉÍÓÚáéíóúñÑ])('+GL.map(x=>x.k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|')+')(?:es|s)?(?![A-Za-zÁÉÍÓÚáéíóúñÑ])','g');
-const GL_EXP=new Set(['Sernapesca','Senapred','UPLA','PUCV','ACHIPIA','PNUMA','PNUD','FAO','SMA','SAG','PDI','CDE','Seremi','CESFAM','DGA','Sernageomin','SBAP','SISS','APR','RCA','PLS','NTU','OMS','SNA','RM','PEIN','CEO','Amuch']);
+const GL_EXP=new Set(['UTA','Sernapesca','Senapred','UPLA','PUCV','ACHIPIA','PNUMA','PNUD','FAO','SMA','SAG','PDI','CDE','Seremi','CESFAM','DGA','Sernageomin','SBAP','SISS','APR','RCA','PLS','NTU','OMS','SNA','RM','PEIN','CEO','Amuch']);
 function glosar(root){if(!root)return;ui.glVistas=ui.glVistas||[];const vistas=new Set(ui.glVistas);
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||p.closest('abbr,script,style,textarea,select,option,a,legend.nogl,.srcs'))return NodeFilter.FILTER_REJECT;GL_RE.lastIndex=0;return GL_RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
