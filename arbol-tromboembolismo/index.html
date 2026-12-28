@@ -180,36 +180,36 @@ table.mt{border-collapse:collapse;width:100%;font-size:15px}.mt th,.mt td{text-a
 const CASO = { id: 'ate', titulo: 'VIBRA: Tromboembolismo felino', periodo: 'un año en la vida de Lucas (caso docente ficticio)', ficticio: true };
 
 const IND = [
-  { k: 'ani', n: 'Salud de Lucas', d: 'El corazón, la circulación y las patas de Lucas: si hay trombo, si respira bien, si recupera el movimiento.', up: 'Estudiar el corazón a tiempo, prevenir el trombo cuando hay riesgo, tratar rápido y bien la urgencia.', dn: 'Pasar por alto el soplo, no prevenir con riesgo alto, esperar, dar fármacos equivocados.' },
-  { k: 'per', n: 'Dolor y bienestar', d: 'Cuánto dolor, miedo y estrés vive Lucas, y su calidad de vida en casa.', up: 'Analgesia primero, manejo suave, hospitalización corta, una despedida sin dolor si llega el momento.', dn: 'Exámenes antes de la analgesia, esperas largas, manipulación excesiva, alargar el sufrimiento.' },
-  { k: 'eco', n: 'Uso racional de fármacos', d: 'Si cada fármaco tiene indicación, dosis y vía correctas según la evidencia. Es el color del mapa.', up: 'Elegir el antitrombótico que recomiendan las guías, dosis escritas, evitar lo que no sirve o daña.', dn: 'Paracetamol, warfarina, trombolíticos de rutina, aspirina como única opción, fármacos sin indicación.' },
-  { k: 'con', n: 'Confianza de la familia', d: 'Cuánto confían Sofía y Tomás en el equipo, y cuánto cuentan lo que pasa en casa.', up: 'Explicar qué se sabe y qué no, dar las cifras con calma, presupuestos claros, decidir juntos.', dn: 'Decidir por ellos, ocultar costos o pronóstico, retarlos, prometer lo que no se sabe.' },
-  { k: 'sab', n: 'Información clínica', d: 'Cuánto sabe el equipo de verdad sobre Lucas: ecocardiograma, exámenes, cómo toma sus pastillas.', up: 'Examen completo, ecocardiograma, potasio y temperatura, preguntar en casa y registrar.', dn: 'Decidir a ciegas, exámenes que no responden la pregunta, no medir lo que puede matar.' },
-  { k: 'coo', n: 'Trabajo en equipo', d: 'Qué tan bien se coordinan la consulta, la urgencia, la hospitalización, la cardióloga y la familia.', up: 'Un protocolo, un responsable por turno, traspasos escritos, interconsultas a tiempo.', dn: 'Cada turno por su cuenta, avisos que no llegan, nadie a cargo.' },
-  { k: 'agr', n: 'Economía de la familia', d: 'Lo que puede gastar la familia sin endeudarse: exámenes, hospitalización y tratamiento.', up: 'Presupuestos por etapas, priorizar lo que cambia el pronóstico, opciones según lo que pueden pagar.', dn: 'Gastos sin aviso, exámenes repetidos, hospitalizaciones largas sin plan.' }
+  { k: 'ani', n: 'Salud de Lucas', d: 'El corazón, la circulación y las patas de Lucas: si hay trombo, si respira bien y si recupera el movimiento.', up: 'Estudiar el corazón a tiempo, prevenir el trombo cuando hay riesgo y tratar bien y rápido la urgencia.', dn: 'Pasar por alto el soplo, no prevenir cuando el riesgo es alto, esperar o dar fármacos equivocados.' },
+  { k: 'per', n: 'Dolor y bienestar', d: 'Cuánto dolor, miedo y estrés siente Lucas, y cómo es su calidad de vida en casa.', up: 'Dar analgesia primero, manejarlo con suavidad, hospitalizarlo poco tiempo y, si llega el momento, despedirlo sin dolor.', dn: 'Hacer exámenes antes de la analgesia, hacerlo esperar mucho, manipularlo en exceso o alargar su sufrimiento.' },
+  { k: 'eco', n: 'Uso racional de fármacos', d: 'Si cada fármaco tiene la indicación, la dosis y la vía correctas según la evidencia. Este indicador da el color del mapa.', up: 'Elegir el antitrombótico que recomiendan las guías, usar las dosis escritas y evitar lo que no sirve o hace daño.', dn: 'Dar paracetamol, warfarina, trombolíticos de rutina, aspirina como única opción o fármacos sin indicación.' },
+  { k: 'con', n: 'Confianza de la familia', d: 'Cuánto confían Sofía y Tomás en el equipo y cuánto cuentan de lo que pasa en casa.', up: 'Explicar qué se sabe y qué no, dar las cifras con calma, entregar presupuestos claros y decidir juntos.', dn: 'Decidir por ellos, ocultarles los costos o el pronóstico, retarlos o prometer lo que no se sabe.' },
+  { k: 'sab', n: 'Información clínica', d: 'Cuánto sabe de verdad el equipo sobre Lucas: su ecocardiograma, sus exámenes y cómo toma sus pastillas.', up: 'Hacer un examen completo y un ecocardiograma, medir el potasio y la temperatura, preguntar en casa y registrarlo todo.', dn: 'Decidir a ciegas, pedir exámenes que no responden la pregunta o no medir lo que puede matar.' },
+  { k: 'coo', n: 'Trabajo en equipo', d: 'Qué tan bien se coordinan la consulta, la urgencia, la hospitalización, la cardióloga y la familia.', up: 'Tener un protocolo, un responsable por turno, traspasos por escrito e interconsultas a tiempo.', dn: 'Que cada turno trabaje por su cuenta, que los avisos no lleguen y que nadie esté a cargo.' },
+  { k: 'agr', n: 'Economía de la familia', d: 'Cuánto puede gastar la familia en exámenes, hospitalización y tratamiento sin endeudarse.', up: 'Dar presupuestos por etapas, priorizar lo que cambia el pronóstico y ofrecer opciones según lo que pueden pagar.', dn: 'Cobrar gastos sin aviso, repetir exámenes u hospitalizar por mucho tiempo sin un plan.' }
 ];
-const IND_REGLA = 'Cada indicador va de 0 a 100. Cambian con cada decisión y con la presión de la enfermedad. No hay puntaje: los indicadores deciden cómo termina tu partida. Si dos o más de salud de Lucas, dolor y bienestar, confianza, información clínica, trabajo en equipo o economía de la familia caen a 20 o menos, la situación se escapa de las manos.';
+const IND_REGLA = 'Cada indicador va de 0 a 100. Los indicadores cambian con cada decisión y con la presión de la enfermedad. No hay puntaje: ellos deciden cómo termina tu partida. La situación se escapa de las manos si dos o más de estos indicadores caen a 20 o menos: salud de Lucas, dolor y bienestar, confianza, información clínica, trabajo en equipo o economía de la familia.';
 
 const GLOSARIO = [
-  ['ATE', 'Tromboembolismo arterial', 'Un trombo que se forma, casi siempre, en la aurícula izquierda del corazón enfermo, se suelta y tapa una arteria. En el gato suele tapar el final de la aorta y deja sin sangre las patas traseras. En inglés se usa también FATE o CATE; en español, TEA.'],
+  ['ATE', 'Tromboembolismo arterial', 'Es un trombo que se forma en el corazón enfermo, casi siempre en la aurícula izquierda. Luego se suelta y tapa una arteria. En el gato suele tapar el final de la aorta y deja sin sangre las patas traseras. En inglés también se usa FATE o CATE; en español, TEA.'],
   ['TEA', 'Tromboembolismo arterial', 'Lo mismo que ATE, en español.'],
   ['FATE', 'Feline aortic thromboembolism', 'Tromboembolismo aórtico felino, en inglés.'],
   ['CATE', 'Cardiogenic arterial thromboembolism', 'Tromboembolismo arterial de origen cardíaco, en inglés. Es el término del ensayo FAT CAT.'],
   ['MCH', 'Miocardiopatía (cardiomiopatía) hipertrófica', 'Engrosamiento del músculo del corazón. Es la cardiomiopatía más frecuente del gato.'],
-  ['AI', 'Aurícula izquierda', 'La cámara del corazón donde suele formarse el trombo. Mientras más grande, más riesgo.'],
-  ['SEC', 'Contraste ecocardiográfico espontáneo', 'En el ecocardiograma se ve como «humo» dentro de la aurícula: la sangre circula lenta. Es una señal de riesgo de trombo.'],
-  ['ICC', 'Insuficiencia cardíaca congestiva', 'El corazón no logra mover la sangre y se acumula líquido en o alrededor de los pulmones: el gato respira rápido y con esfuerzo.'],
-  ['NT-proBNP', 'Fracción N-terminal del propéptido natriurético tipo B', 'Proteína que libera el corazón cuando está sobrecargado. Hay una prueba rápida para la consulta. Si sale positiva, siempre hay que confirmar con ecocardiograma.'],
+  ['AI', 'Aurícula izquierda', 'Es la cámara del corazón donde suele formarse el trombo. Mientras más grande está, mayor es el riesgo.'],
+  ['SEC', 'Contraste ecocardiográfico espontáneo', 'En el ecocardiograma se ve como «humo» dentro de la aurícula, porque la sangre circula lenta. Es una señal de riesgo de trombo.'],
+  ['ICC', 'Insuficiencia cardíaca congestiva', 'El corazón no logra mover la sangre, y se acumula líquido en los pulmones o a su alrededor. El gato respira rápido y con esfuerzo.'],
+  ['NT-proBNP', 'Fracción N-terminal del propéptido natriurético tipo B', 'Proteína que libera el corazón cuando está sobrecargado. Existe una prueba rápida para hacerla en la consulta. Si sale positiva, siempre hay que confirmarla con un ecocardiograma.'],
   ['ACVIM', 'American College of Veterinary Internal Medicine', 'Colegio de especialistas en medicina interna veterinaria. Su consenso de 2020 clasifica las cardiomiopatías del gato en etapas A, B1, B2, C y D.'],
-  ['CURATIVE', 'Consenso sobre el uso racional de antitrombóticos en cuidados críticos veterinarios', 'Guías del colegio estadounidense de urgencia y cuidados críticos veterinarios (ACVECC), de 2019, actualizadas en 2022.'],
+  ['CURATIVE', 'Consenso sobre el uso racional de antitrombóticos en cuidados críticos veterinarios', 'Guías de 2019 del colegio estadounidense de urgencia y cuidados críticos veterinarios (ACVECC), actualizadas en 2022.'],
   ['ACVECC', 'American College of Veterinary Emergency and Critical Care', 'Colegio de especialistas en urgencia y cuidados críticos veterinarios. Publica el consenso CURATIVE.'],
   ['FAT CAT', 'Feline Arterial Thromboembolism; Clopidogrel vs. Aspirin Trial', 'Ensayo clínico que comparó clopidogrel con aspirina en gatos que sobrevivieron a un tromboembolismo.'],
   ['BLASTT', 'Ensayo de trombólisis temprana con activador tisular del plasminógeno', 'Ensayo de 2022 que probó tPA contra placebo en gatos con tromboembolismo aórtico.'],
   ['tPA', 'Activador tisular del plasminógeno', 'Fármaco trombolítico: intenta disolver el trombo.'],
   ['HBPM', 'Heparina de bajo peso molecular', 'Anticoagulante inyectable, por ejemplo enoxaparina o dalteparina.'],
-  ['HNF', 'Heparina no fraccionada', 'Anticoagulante inyectable más antiguo; en gatos se controla con la actividad anti-Xa.'],
+  ['HNF', 'Heparina no fraccionada', 'Anticoagulante inyectable más antiguo. En gatos, su efecto se controla con la actividad anti-Xa.'],
   ['anti-Xa', 'Actividad anti factor Xa', 'Examen que mide cuánto efecto tiene la heparina en la sangre.'],
-  ['AINE', 'Antiinflamatorio no esteroidal', 'Grupo de la aspirina. El gato los elimina lento.'],
+  ['AINE', 'Antiinflamatorio no esteroidal', 'Grupo al que pertenece la aspirina. El gato los elimina lento.'],
   ['VO', 'Vía oral', 'Por la boca.'],
   ['SC', 'Vía subcutánea', 'Inyección bajo la piel.'],
   ['IV', 'Vía intravenosa', 'Por la vena.'],
@@ -237,41 +237,41 @@ const SRC = {
 
 /* Evidencia: lo que dicen las fuentes. Aparece en los recuadros de cada decisión. */
 const REAL = {
-  rSoplo: { date: 'Borgeat y col., 2014', x: 'En 250 gatos con tromboembolismo atendidos en clínicas generales del Reino Unido, solo el 11,6 % tenía una cardiomiopatía diagnosticada antes del trombo. De los que no tenían diagnóstico, el 26,7 % ya tenía un hallazgo en la auscultación, como un soplo o un galope.', s: ['borgeat'], fx: {} },
+  rSoplo: { date: 'Borgeat y col., 2014', x: 'El estudio revisó 250 gatos con tromboembolismo atendidos en clínicas generales del Reino Unido. Solo el 11,6 % tenía una cardiomiopatía diagnosticada antes del trombo. De los que no tenían diagnóstico, el 26,7 % ya tenía un hallazgo en la auscultación, como un soplo o un galope.', s: ['borgeat'], fx: {} },
   rEtapas: { date: 'Consenso ACVIM, 2020', x: 'Las cardiomiopatías del gato se clasifican en etapas: A (predispuesto, sin enfermedad), B1 (enfermo sin signos y con bajo riesgo de insuficiencia cardíaca o trombo), B2 (sin signos pero con mayor riesgo), C (ya tuvo insuficiencia cardíaca o trombo) y D (insuficiencia refractaria). El tamaño de la aurícula izquierda separa B1 de B2. Un NT-proBNP positivo siempre se confirma con ecocardiograma, y el ECG no sirve para buscar la enfermedad.', s: ['acvim'], fx: {} },
-  rRiesgo: { date: 'ACVIM 2020 y CURATIVE 2019', x: 'El riesgo de trombo sube con una aurícula izquierda moderada o muy agrandada, con una aurícula que se contrae poco, con baja velocidad de la sangre en la orejuela, con contraste espontáneo («humo») o con un trombo ya visible, y si hubo un tromboembolismo antes. CURATIVE recomienda antitrombóticos para estos gatos, y la actualización de 2022 también para gatos con arritmias y enfermedad cardíaca estructural.', s: ['acvim', 'curative19', 'curative22'], fx: {} },
-  rClopi: { date: 'ACVIM 2020 y CURATIVE 2019', x: 'Para gatos con riesgo de trombo se recomienda clopidogrel, 18,75 mg por gato cada 24 horas por vía oral, con comida. CURATIVE prefiere el clopidogrel a la aspirina, no recomienda la aspirina como único antitrombótico y dice que la warfarina no se debe usar en gatos. En gatos con riesgo muy alto se puede sumar aspirina o un inhibidor del factor Xa oral.', s: ['acvim', 'curative19'], fx: {} },
-  rFatcat: { date: 'Ensayo FAT CAT, 2015', x: 'En 75 gatos que sobrevivieron a un tromboembolismo, el clopidogrel (18,75 mg por gato cada 24 horas) redujo la recurrencia frente a la aspirina (81 mg por gato cada 72 horas). La mediana hasta un nuevo trombo fue de 443 días con clopidogrel y de 192 días con aspirina. Ambos fármacos fueron bien tolerados. El 76 % de los gatos eran machos, el 83 % mestizos, y solo el 15 % tenía una cardiopatía conocida antes.', s: ['fatcat'], fx: {} },
-  rAgudo: { date: 'Consenso ACVIM, 2020', x: 'En el tromboembolismo agudo la guía recomienda analgesia con un opioide agonista mu (fentanilo, hidromorfona o metadona; la guía no da dosis) y empezar lo antes posible heparina de bajo peso molecular, heparina no fraccionada o un inhibidor del factor Xa oral. Cuando el gato pueda tragar, una carga de 75 mg de clopidogrel y luego 18,75 mg cada 24 horas. El tratamiento trombolítico no se recomienda.', s: ['acvim'], fx: {} },
-  rDosisHep: { date: 'CURATIVE, 2019', x: 'Dosis que propone CURATIVE para gatos: dalteparina 75 U/kg SC cada 6 horas (75 a 150 U/kg), enoxaparina 0,75 a 1 mg/kg SC cada 6 horas, heparina no fraccionada 250 U/kg SC cada 6 horas, controlada con anti-Xa entre 0,35 y 0,7 U/mL, y rivaroxabán 0,5 a 1 mg/kg al día, con datos todavía preliminares. Para el clopidogrel menciona una carga única de 37,5 mg; la guía ACVIM menciona 75 mg.', s: ['curative19', 'acvim'], fx: {} },
-  rTpa: { date: 'Ensayo BLASTT, 2022', x: 'En 40 gatos con trombo en dos o más patas, tratados dentro de 6 horas, el tPA (1 mg/kg, máximo 6 mg) no mejoró de forma significativa la sobrevida: 45 % de altas con tPA y 30 % con placebo. La lesión por reperfusión (subida del potasio) apareció en 33 % y 19 %. Un lactato alto en la pata afectada (sobre 11,5 mmol/L) se asoció a peor sobrevida. Los autores dicen que el tPA no puede ser hoy el tratamiento estándar.', s: ['blastt'], fx: {} },
-  rPron: { date: 'Borgeat 2014 y Smith 2003', x: 'En clínicas generales, el 61,2 % de los gatos con tromboembolismo se eutanasió al llegar y solo el 12 % seguía vivo a los 7 días. Una temperatura rectal más baja predijo más mortalidad. En un hospital de referencia, el 45 % de los gatos tratados llegó al alta, y la probabilidad de sobrevivir era del 50 % con 37,2 °C de temperatura al ingreso. Afectar una sola pata, la normotermia y no tener insuficiencia cardíaca son mejores señales, según la guía ACVIM.', s: ['borgeat', 'smith', 'acvim'], fx: {} },
-  rIcc: { date: 'ACVIM 2020 y Smith 2003', x: 'Para la insuficiencia cardíaca aguda, la guía propone furosemida 1 a 2 mg/kg IV en bolos o en infusión, y en casa 0,5 a 2 mg/kg VO cada 8 a 12 horas. Los inhibidores de la enzima convertidora no están indicados en la descompensación aguda. El pimobendan (0,625 a 1,25 mg por gato cada 12 horas) se puede considerar en la insuficiencia crónica si no hay una obstrucción relevante del tracto de salida del ventrículo izquierdo, algo que se ve en el ecocardiograma. En el estudio de Smith, los gatos con tromboembolismo e insuficiencia cardíaca vivieron una mediana de 77 días, frente a 223 días los que no la tenían.', s: ['acvim', 'smith'], fx: {} },
-  rDual: { date: 'Estudio de terapia doble, 2022', x: 'En 32 gatos tratados con clopidogrel 18,75 mg y rivaroxabán 2,5 mg por gato cada 24 horas, 5 tuvieron sangrados leves (nariz, vómito, heces u orina), ninguno grave. Entre los que ya habían tenido un trombo, el 16,7 % volvió a tenerlo. Es un estudio retrospectivo, sin grupo de comparación.', s: ['riva'], fx: {} },
+  rRiesgo: { date: 'ACVIM 2020 y CURATIVE 2019', x: 'El riesgo de trombo sube en estos casos: aurícula izquierda moderada o muy agrandada, aurícula que se contrae poco, baja velocidad de la sangre en la orejuela, contraste espontáneo («humo»), trombo ya visible o un tromboembolismo previo. CURATIVE recomienda antitrombóticos para estos gatos. Su actualización de 2022 los recomienda también en gatos con arritmias y enfermedad cardíaca estructural.', s: ['acvim', 'curative19', 'curative22'], fx: {} },
+  rClopi: { date: 'ACVIM 2020 y CURATIVE 2019', x: 'Para gatos con riesgo de trombo, las guías recomiendan clopidogrel, 18,75 mg por gato cada 24 horas por vía oral, con comida. CURATIVE prefiere el clopidogrel a la aspirina y no recomienda la aspirina como único antitrombótico. También dice que la warfarina no se debe usar en gatos. En gatos con riesgo muy alto se puede sumar aspirina o un inhibidor oral del factor Xa.', s: ['acvim', 'curative19'], fx: {} },
+  rFatcat: { date: 'Ensayo FAT CAT, 2015', x: 'En 75 gatos que sobrevivieron a un tromboembolismo, el clopidogrel (18,75 mg por gato cada 24 horas) redujo la recurrencia frente a la aspirina (81 mg por gato cada 72 horas). La mediana hasta un nuevo trombo fue de 443 días con clopidogrel y de 192 días con aspirina. Ambos fármacos fueron bien tolerados. El 76 % de los gatos eran machos y el 83 %, mestizos. Solo el 15 % tenía una cardiopatía conocida antes del trombo.', s: ['fatcat'], fx: {} },
+  rAgudo: { date: 'Consenso ACVIM, 2020', x: 'En el tromboembolismo agudo, la guía recomienda analgesia con un opioide agonista mu: fentanilo, hidromorfona o metadona (la guía no da dosis). También recomienda empezar lo antes posible heparina de bajo peso molecular, heparina no fraccionada o un inhibidor oral del factor Xa. Cuando el gato pueda tragar, se da una carga de 75 mg de clopidogrel y luego 18,75 mg cada 24 horas. La guía no recomienda el tratamiento trombolítico.', s: ['acvim'], fx: {} },
+  rDosisHep: { date: 'CURATIVE, 2019', x: 'Dosis que propone CURATIVE para gatos: dalteparina 75 U/kg SC cada 6 horas (75 a 150 U/kg); enoxaparina 0,75 a 1 mg/kg SC cada 6 horas; heparina no fraccionada 250 U/kg SC cada 6 horas, controlada con anti-Xa entre 0,35 y 0,7 U/mL; y rivaroxabán 0,5 a 1 mg/kg al día, con datos todavía preliminares. Para el clopidogrel, CURATIVE menciona una carga única de 37,5 mg. La guía ACVIM menciona 75 mg.', s: ['curative19', 'acvim'], fx: {} },
+  rTpa: { date: 'Ensayo BLASTT, 2022', x: 'El ensayo incluyó 40 gatos con trombo en dos o más patas, tratados dentro de 6 horas. El tPA (1 mg/kg, máximo 6 mg) no mejoró de forma significativa la sobrevida: llegó al alta el 45 % con tPA y el 30 % con placebo. La lesión por reperfusión (subida del potasio) apareció en el 33 % y el 19 %, respectivamente. Un lactato alto en la pata afectada (sobre 11,5 mmol/L) se asoció a peor sobrevida. Según los autores, hoy el tPA no puede ser el tratamiento estándar.', s: ['blastt'], fx: {} },
+  rPron: { date: 'Borgeat 2014 y Smith 2003', x: 'En clínicas generales, el 61,2 % de los gatos con tromboembolismo se eutanasió al llegar, y solo el 12 % seguía vivo a los 7 días. Una temperatura rectal más baja predijo una mayor mortalidad. En un hospital de referencia, el 45 % de los gatos tratados llegó al alta. Con una temperatura de 37,2 °C al ingreso, la probabilidad de sobrevivir era del 50 %. Según la guía ACVIM, son mejores señales tener una sola pata afectada, la normotermia y no tener insuficiencia cardíaca.', s: ['borgeat', 'smith', 'acvim'], fx: {} },
+  rIcc: { date: 'ACVIM 2020 y Smith 2003', x: 'Para la insuficiencia cardíaca aguda, la guía propone furosemida 1 a 2 mg/kg IV en bolos o en infusión. En casa propone 0,5 a 2 mg/kg VO cada 8 a 12 horas. Los inhibidores de la enzima convertidora no están indicados en la descompensación aguda. El pimobendan (0,625 a 1,25 mg por gato cada 12 horas) se puede considerar en la insuficiencia crónica. La condición es que no haya una obstrucción relevante del tracto de salida del ventrículo izquierdo, algo que se ve en el ecocardiograma. En el estudio de Smith, los gatos con tromboembolismo e insuficiencia cardíaca vivieron una mediana de 77 días. Los que no la tenían vivieron 223 días.', s: ['acvim', 'smith'], fx: {} },
+  rDual: { date: 'Estudio de terapia doble, 2022', x: 'El estudio incluyó 32 gatos tratados con clopidogrel 18,75 mg y rivaroxabán 2,5 mg por gato cada 24 horas. De ellos, 5 tuvieron sangrados leves (nariz, vómito, heces u orina) y ninguno tuvo un sangrado grave. Entre los que ya habían tenido un trombo, el 16,7 % volvió a tenerlo. Es un estudio retrospectivo, sin grupo de comparación.', s: ['riva'], fx: {} },
   rRecurr: { date: 'Borgeat y col., 2014', x: 'De los gatos que sobrevivieron al menos 7 días, el 46,7 % tuvo al menos otro tromboembolismo, con una mediana de 118 días. La mediana de sobrevida de ese grupo fue de 94 días, y el 20 % seguía vivo al año.', s: ['borgeat'], fx: {} },
-  rParac: { date: 'Manual Veterinario Merck, 2024', x: 'Los gatos son especialmente sensibles al paracetamol (acetaminofén): tienen poca capacidad de glucuronidación y producen metabolitos tóxicos. Hay signos desde 10 mg/kg. En pocas horas aparece metahemoglobinemia: mucosas de color café, dificultad para respirar, hinchazón de la cara y las patas. Los gatos también eliminan lento la aspirina.', s: ['merck'], fx: {} },
-  rCirugia: { date: 'Li y col., 2025', x: 'En 13 gatos operados para retirar el trombo de la aorta, 7 (53,8 %) llegaron al alta y 5 de ellos recuperaron por completo el movimiento de las patas traseras. Es un estudio pequeño y retrospectivo, con gatos elegidos por estar estables; sus resultados no se pueden generalizar.', s: ['cirugia'], fx: {} }
+  rParac: { date: 'Manual Veterinario Merck, 2024', x: 'Los gatos son especialmente sensibles al paracetamol (acetaminofén): tienen poca capacidad de glucuronidación y producen metabolitos tóxicos. Los signos aparecen desde 10 mg/kg. En pocas horas se produce metahemoglobinemia: mucosas de color café, dificultad para respirar e hinchazón de la cara y las patas. Los gatos también eliminan lento la aspirina.', s: ['merck'], fx: {} },
+  rCirugia: { date: 'Li y col., 2025', x: 'En 13 gatos operados para retirar el trombo de la aorta, 7 (53,8 %) llegaron al alta, y 5 de ellos recuperaron por completo el movimiento de las patas traseras. Es un estudio pequeño y retrospectivo, y los gatos se eligieron por estar estables. Sus resultados no se pueden generalizar.', s: ['cirugia'], fx: {} }
 };
 
 /* Lo que el equipo no sabe de Lucas. En cada partida el juego sortea qué es verdad. */
 const VERDADES = {
-  estadio: { n: 'Qué tan avanzada está la cardiomiopatía', vacio: 'El soplo y el galope dicen que algo pasa en el corazón, pero no cuánto: solo el ecocardiograma muestra el tamaño de la aurícula izquierda y si hay «humo» o un trombo.', op: [['b1', 0.3], ['b2', 0.42], ['b2sec', 0.28]] },
+  estadio: { n: 'Qué tan avanzada está la cardiomiopatía', vacio: 'El soplo y el galope indican que algo pasa en el corazón, pero no cuánto. Solo el ecocardiograma muestra el tamaño de la aurícula izquierda y si hay «humo» o un trombo.', op: [['b1', 0.3], ['b2', 0.42], ['b2sec', 0.28]] },
   adherencia: { n: 'Si Lucas toma su pastilla todos los días', vacio: 'La familia dice que «sí, se la damos», pero nadie ha preguntado cómo ni cuántas veces la escupe.', op: [['buena', 0.55], ['irregular', 0.45]] },
-  miembros: { n: 'Cuánto tapó el trombo', vacio: 'Hasta examinarlo con calma no se sabe si el trombo tapó una pata o las dos, ni cuánto movimiento queda.', op: [['una', 0.35], ['dos', 0.65]] },
-  icc: { n: 'Si hay líquido en los pulmones', vacio: 'Lucas respira rápido. Puede ser dolor o puede ser insuficiencia cardíaca: a simple vista no se distingue.', op: [['si', 0.5], ['no', 0.5]] },
-  potasio: { n: 'Si el potasio sube cuando vuelve la sangre', vacio: 'Cuando el trombo se disuelve y la sangre vuelve a las patas, puede soltar potasio de golpe. Solo se sabe midiendo.', op: [['sube', 0.3], ['normal', 0.7]] },
+  miembros: { n: 'Cuánto tapó el trombo', vacio: 'Mientras no lo examinen con calma, no se sabe si el trombo tapó una pata o las dos, ni cuánto movimiento le queda.', op: [['una', 0.35], ['dos', 0.65]] },
+  icc: { n: 'Si hay líquido en los pulmones', vacio: 'Lucas respira rápido. Puede ser por dolor o por insuficiencia cardíaca, y a simple vista no se distingue.', op: [['si', 0.5], ['no', 0.5]] },
+  potasio: { n: 'Si el potasio sube cuando vuelve la sangre', vacio: 'Cuando el trombo se disuelve y la sangre vuelve a las patas, el potasio puede subir de golpe. Solo se sabe midiéndolo.', op: [['sube', 0.3], ['normal', 0.7]] },
   bolsillo: { n: 'Cuánto puede gastar la familia', vacio: 'Sofía no ha dicho cuánto puede pagar, y el equipo no ha preguntado.', op: [['ajustado', 0.5], ['holgado', 0.5]] },
   sangrado: { n: 'Si Lucas sangra con dos antitrombóticos', vacio: 'Con dos antitrombóticos a la vez algunos gatos tienen sangrados leves.', op: [['si', 0.16], ['no', 0.84]] }
 };
 const RESULTADOS = {
   estadio: {
-    b1: { t: 'Lucas está en etapa B1: corazón engrosado, aurícula de tamaño normal', x: 'El ecocardiograma muestra el ventrículo izquierdo engrosado, pero la aurícula izquierda tiene tamaño normal, se contrae bien y no hay humo ni trombo. Según la guía ACVIM es una etapa B1: bajo riesgo por ahora, con control una vez al año.', fx: { sab: 8 }, s: ['acvim'] },
-    b2: { t: 'Lucas está en etapa B2: aurícula izquierda agrandada', x: 'El ecocardiograma muestra el ventrículo engrosado y una aurícula izquierda moderadamente agrandada, sin humo ni trombo. Según la guía ACVIM es una etapa B2: mayor riesgo de insuficiencia cardíaca y de trombo.', fx: { sab: 8 }, s: ['acvim'] },
+    b1: { t: 'Lucas está en etapa B1: corazón engrosado, aurícula de tamaño normal', x: 'El ecocardiograma muestra el ventrículo izquierdo engrosado. La aurícula izquierda tiene un tamaño normal y se contrae bien, y no hay humo ni trombo. Según la guía ACVIM, es una etapa B1: el riesgo es bajo por ahora, con un control una vez al año.', fx: { sab: 8 }, s: ['acvim'] },
+    b2: { t: 'Lucas está en etapa B2: aurícula izquierda agrandada', x: 'El ecocardiograma muestra el ventrículo engrosado y una aurícula izquierda moderadamente agrandada, sin humo ni trombo. Según la guía ACVIM, es una etapa B2, con mayor riesgo de insuficiencia cardíaca y de trombo.', fx: { sab: 8 }, s: ['acvim'] },
     b2sec: { t: 'Lucas está en etapa B2 con «humo» en la aurícula', x: 'El ecocardiograma muestra una aurícula izquierda muy agrandada, que se contrae poco, con contraste espontáneo: la sangre circula tan lenta que se ve como humo. Es una etapa B2 con riesgo muy alto de trombo.', fx: { sab: 9 }, s: ['acvim'] }
   },
   adherencia: {
-    buena: { t: 'Lucas toma su pastilla casi todos los días', x: 'Con el calendario y una llamada se confirma: Tomás se la da dentro de un premio después de la comida y Lucas no la escupe. Faltó un día en dos semanas.', fx: { sab: 5, con: 3 } },
-    irregular: { t: 'Lucas se salta la pastilla varios días a la semana', x: 'Preguntando con calma, Sofía cuenta que Lucas la escupe, que a veces se la encuentran en el suelo y que los fines de semana se olvidan. En la práctica la toma tres o cuatro días por semana.', fx: { sab: 5 }, set: ['sabe_irregular'] }
+    buena: { t: 'Lucas toma su pastilla casi todos los días', x: 'El calendario y una llamada lo confirman: Tomás se la da dentro de un premio después de la comida, y Lucas no la escupe. En dos semanas faltó un solo día.', fx: { sab: 5, con: 3 } },
+    irregular: { t: 'Lucas se salta la pastilla varios días a la semana', x: 'Cuando le preguntan con calma, Sofía cuenta que Lucas la escupe, que a veces la encuentran en el suelo y que los fines de semana se les olvida. En la práctica, la toma tres o cuatro días por semana.', fx: { sab: 5 }, set: ['sabe_irregular'] }
   },
   miembros: {
     una: { t: 'El trombo tapó una sola pata', x: 'La pata trasera derecha está fría, pálida y sin pulso, pero la izquierda tiene pulso y se mueve. Es la presentación de mejor pronóstico.', fx: { sab: 6 }, s: ['acvim'] },
@@ -283,14 +283,14 @@ const RESULTADOS = {
   },
   potasio: {
     sube: { t: 'El potasio empieza a subir', x: 'Las mediciones seriadas muestran que el potasio sube a medida que las patas recuperan algo de color. El equipo lo ve a tiempo y lo trata antes de que afecte al corazón.', fx: { sab: 6, ani: 3 } },
-    normal: { t: 'El potasio se mantiene normal', x: 'Las mediciones seriadas muestran el potasio estable todo el tiempo.', fx: { sab: 5 } }
+    normal: { t: 'El potasio se mantiene normal', x: 'En las mediciones seriadas, el potasio se mantiene estable todo el tiempo.', fx: { sab: 5 } }
   },
   bolsillo: {
-    ajustado: { t: 'La familia puede gastar poco', x: 'Sofía cuenta que este mes ya pagaron arriendo y colegio, y que pueden cubrir unos días de hospitalización, no una semana. Con eso a la vista el equipo arma un plan por etapas.', fx: { con: 5, agr: 4 } },
-    holgado: { t: 'La familia puede cubrir el tratamiento', x: 'Sofía cuenta que tienen ahorros para algo así y que prefieren saber cada gasto antes. Con eso a la vista el equipo arma un plan por etapas.', fx: { con: 5, agr: 2 } }
+    ajustado: { t: 'La familia puede gastar poco', x: 'Sofía cuenta que este mes ya pagaron el arriendo y el colegio. Pueden cubrir unos días de hospitalización, pero no una semana. Con esa información, el equipo arma un plan por etapas.', fx: { con: 5, agr: 4 } },
+    holgado: { t: 'La familia puede cubrir el tratamiento', x: 'Sofía cuenta que tienen ahorros para algo así y que prefieren conocer cada gasto antes. Con esa información, el equipo arma un plan por etapas.', fx: { con: 5, agr: 2 } }
   },
   sangrado: {
-    si: { t: 'Lucas tuvo un sangrado leve por la nariz', x: 'Dos semanas después de empezar los dos antitrombóticos, Lucas tuvo un sangrado leve por la nariz que paró solo.', fx: {} },
+    si: { t: 'Lucas tuvo un sangrado leve por la nariz', x: 'Dos semanas después de empezar con los dos antitrombóticos, Lucas sangró un poco por la nariz. El sangrado paró solo.', fx: {} },
     no: { t: 'Lucas no ha sangrado', x: 'En los controles no aparecen sangrados.', fx: {} }
   }
 };
@@ -298,19 +298,19 @@ const RESULTADOS = {
 /* Fichas de apoyo con fuente */
 const FICHAS = {
   benazepril: { t: 'Inhibidores de la enzima convertidora', x: 'La guía ACVIM dice que no están indicados durante la descompensación aguda de un gato con cardiomiopatía. En un ensayo con placebo, el benazepril no retrasó la falla del tratamiento en gatos con insuficiencia cardíaca.', s: ['acvim'] },
-  ntpro: { t: 'La prueba rápida de NT-proBNP', x: 'La guía ACVIM la considera útil cuando no hay ecografía disponible, pero un resultado normal no descarta la cardiomiopatía y uno positivo siempre se confirma con ecocardiograma. No se recomienda para decidir en un gato con dificultad respiratoria si el resultado tarda.', s: ['acvim'] },
+  ntpro: { t: 'La prueba rápida de NT-proBNP', x: 'La guía ACVIM la considera útil cuando no hay ecografía disponible. Un resultado normal no descarta la cardiomiopatía, y uno positivo siempre se confirma con ecocardiograma. Si el resultado tarda, no se recomienda para decidir en un gato con dificultad respiratoria.', s: ['acvim'] },
   ecg: { t: 'El ECG no sirve para buscar cardiomiopatía', x: 'La guía ACVIM no recomienda el electrocardiograma para buscar cardiomiopatía en gatos sin síntomas. Sí sirve para estudiar una arritmia.', s: ['acvim'] },
-  clopi: { t: 'Clopidogrel', x: 'Antiagregante plaquetario. Dosis de las guías para gatos con riesgo de trombo: 18,75 mg por gato cada 24 horas por vía oral, con comida. En el tromboembolismo agudo, la guía ACVIM menciona una carga de 75 mg cuando el gato puede tragar; CURATIVE menciona una carga de 37,5 mg.', s: ['acvim', 'curative19'] },
-  aspirina: { t: 'Aspirina en gatos', x: 'CURATIVE no recomienda la aspirina como único antitrombótico en gatos con riesgo de trombo, porque el clopidogrel funcionó mejor en el ensayo FAT CAT. Los gatos eliminan lento la aspirina; en FAT CAT se usó 81 mg por gato cada 72 horas.', s: ['curative19', 'fatcat', 'merck'] },
+  clopi: { t: 'Clopidogrel', x: 'Antiagregante plaquetario. Dosis de las guías para gatos con riesgo de trombo: 18,75 mg por gato cada 24 horas por vía oral, con comida. En el tromboembolismo agudo, la guía ACVIM menciona una carga de 75 mg cuando el gato puede tragar. CURATIVE menciona una carga de 37,5 mg.', s: ['acvim', 'curative19'] },
+  aspirina: { t: 'Aspirina en gatos', x: 'CURATIVE no recomienda la aspirina como único antitrombótico en gatos con riesgo de trombo, porque el clopidogrel funcionó mejor en el ensayo FAT CAT. Los gatos eliminan lento la aspirina. En FAT CAT se usaron 81 mg por gato cada 72 horas.', s: ['curative19', 'fatcat', 'merck'] },
   warfarina: { t: 'Warfarina', x: 'CURATIVE recomienda no usar warfarina en gatos: su efecto varía mucho de un gato a otro y el margen entre la dosis útil y la peligrosa es estrecho.', s: ['curative19'] },
-  analgesia: { t: 'Primero el dolor', x: 'El tromboembolismo es muy doloroso. La guía ACVIM recomienda un opioide agonista mu (fentanilo, hidromorfona o metadona). En el juego no damos la dosis: se usa la del formulario del curso.', s: ['acvim'] },
-  heparinas: { t: 'Heparinas y rivaroxabán', x: 'Dosis de CURATIVE para gatos: dalteparina 75 U/kg SC cada 6 horas, enoxaparina 0,75 a 1 mg/kg SC cada 6 horas, heparina no fraccionada 250 U/kg SC cada 6 horas con control anti-Xa (0,35 a 0,7 U/mL), y rivaroxabán 0,5 a 1 mg/kg al día con datos preliminares. La guía ACVIM acepta heparina o un inhibidor del factor Xa oral.', s: ['curative19', 'acvim'] },
+  analgesia: { t: 'Primero el dolor', x: 'El tromboembolismo es muy doloroso. La guía ACVIM recomienda un opioide agonista mu (fentanilo, hidromorfona o metadona). El juego no da la dosis: usa la del formulario del curso.', s: ['acvim'] },
+  heparinas: { t: 'Heparinas y rivaroxabán', x: 'Dosis de CURATIVE para gatos: dalteparina 75 U/kg SC cada 6 horas; enoxaparina 0,75 a 1 mg/kg SC cada 6 horas; heparina no fraccionada 250 U/kg SC cada 6 horas, con control anti-Xa (0,35 a 0,7 U/mL); y rivaroxabán 0,5 a 1 mg/kg al día, con datos preliminares. La guía ACVIM acepta heparina o un inhibidor oral del factor Xa.', s: ['curative19', 'acvim'] },
   trombolisis: { t: 'Trombolíticos', x: 'La guía ACVIM no recomienda los trombolíticos en el gato con tromboembolismo (nivel de evidencia alto). En el ensayo BLASTT, el tPA no mejoró de forma significativa la sobrevida frente al placebo.', s: ['acvim', 'blastt'] },
-  paracetamol: { t: 'Paracetamol: tóxico para gatos', x: 'Los gatos tienen poca capacidad de glucuronidación y el paracetamol les produce metahemoglobinemia en pocas horas: mucosas café, dificultad para respirar, hinchazón de la cara y las patas. Hay signos desde 10 mg/kg; un comprimido humano supera con creces esa dosis en un gato.', s: ['merck'] },
-  pronostico: { t: 'Lo que dicen los estudios sobre el pronóstico', x: 'En clínicas generales del Reino Unido el 61,2 % de los gatos se eutanasió al llegar y el 12 % seguía vivo a los 7 días. En un hospital de referencia el 45 % de los tratados llegó al alta. La temperatura al ingreso, el número de patas afectadas y la insuficiencia cardíaca cambian el pronóstico. Son promedios de grupos: no dicen qué le pasará a Lucas.', s: ['borgeat', 'smith', 'acvim'] },
-  furosemida: { t: 'Furosemida', x: 'Diurético para la insuficiencia cardíaca. Guía ACVIM: 1 a 2 mg/kg IV en bolos o infusión en la urgencia; en casa, 0,5 a 2 mg/kg VO cada 8 a 12 horas, partiendo a menudo con 1 a 2 mg/kg cada 12 horas.', s: ['acvim'] },
-  dual: { t: 'Clopidogrel más rivaroxabán', x: 'En un estudio de 32 gatos se usó clopidogrel 18,75 mg más rivaroxabán 2,5 mg por gato cada 24 horas. Hubo 5 sangrados leves y ninguno grave. La guía ACVIM acepta sumar un segundo antitrombótico en gatos con riesgo muy alto.', s: ['riva', 'acvim'] },
-  cirugia: { t: 'Cirugía para retirar el trombo', x: 'Hay pocos datos: en una serie de 13 gatos operados, el 53,8 % llegó al alta. Los gatos operados se eligieron por estar estables, así que el resultado no se puede comparar con el de todos los gatos con trombo.', s: ['cirugia'] }
+  paracetamol: { t: 'Paracetamol: tóxico para gatos', x: 'Los gatos tienen poca capacidad de glucuronidación. Por eso, el paracetamol les produce metahemoglobinemia en pocas horas: mucosas café, dificultad para respirar e hinchazón de la cara y las patas. Los signos aparecen desde 10 mg/kg, y un comprimido humano supera con creces esa dosis en un gato.', s: ['merck'] },
+  pronostico: { t: 'Lo que dicen los estudios sobre el pronóstico', x: 'En clínicas generales del Reino Unido, el 61,2 % de los gatos se eutanasió al llegar, y el 12 % seguía vivo a los 7 días. En un hospital de referencia, el 45 % de los tratados llegó al alta. La temperatura al ingreso, el número de patas afectadas y la insuficiencia cardíaca cambian el pronóstico. Son promedios de grupos: no dicen qué le pasará a Lucas.', s: ['borgeat', 'smith', 'acvim'] },
+  furosemida: { t: 'Furosemida', x: 'Diurético para la insuficiencia cardíaca. Dosis de la guía ACVIM: en la urgencia, 1 a 2 mg/kg IV en bolos o infusión. En casa, 0,5 a 2 mg/kg VO cada 8 a 12 horas; a menudo se parte con 1 a 2 mg/kg cada 12 horas.', s: ['acvim'] },
+  dual: { t: 'Clopidogrel más rivaroxabán', x: 'Un estudio en 32 gatos usó clopidogrel 18,75 mg más rivaroxabán 2,5 mg por gato cada 24 horas. Hubo 5 sangrados leves y ninguno grave. La guía ACVIM acepta sumar un segundo antitrombótico en gatos con riesgo muy alto.', s: ['riva', 'acvim'] },
+  cirugia: { t: 'Cirugía para retirar el trombo', x: 'Hay pocos datos. En una serie de 13 gatos operados, el 53,8 % llegó al alta. Esos gatos se eligieron por estar estables, así que el resultado no se puede comparar con el del total de gatos con trombo.', s: ['cirugia'] }
 };
 
 /* Exámenes realizados: la ficha clínica que el jugador abre con el botón «Exámenes». Valores e informes del juego;
@@ -323,7 +323,7 @@ const EXAMENES = [
   { id: 'xNtpro', t: 'NT-proBNP, prueba rápida en la consulta', fecha: 'Marzo · control anual', origen: 'resultado del juego', s: ['acvim'],
     si: st => has(st, 'ntpro'),
     filas: () => [['NT-proBNP (prueba rápida)', 'Positivo', '', 'Negativo', 'hi']],
-    concl: () => 'Positivo: el corazón está sobrecargado. No dice cuánto: hay que confirmar con ecocardiograma.' },
+    concl: () => 'Positivo: el corazón está sobrecargado. La prueba no dice cuánto, así que hay que confirmar con ecocardiograma.' },
   { id: 'xEcg', t: 'Electrocardiograma', fecha: 'Marzo', origen: 'informe del juego', s: [],
     si: st => has(st, 'ecg'),
     informe: () => 'Ritmo sinusal regular. Sin arritmias durante el registro. Ondas y complejos sin alteraciones evidentes.',
@@ -331,7 +331,7 @@ const EXAMENES = [
   { id: 'xEcoParcial', t: 'Ecocardiograma rápido', fecha: 'Marzo', origen: 'informe del juego', s: [],
     si: st => has(st, 'eco_parcial') && !has(st, 'sabe_estadio'),
     informe: () => 'Ventrículo izquierdo: pared engrosada.\nAurícula izquierda: no evaluada.\nBúsqueda de contraste espontáneo o trombo: no realizada.',
-    concl: () => 'Confirma el engrosamiento, pero sin la aurícula no se puede saber la etapa ni el riesgo de trombo.' },
+    concl: () => 'Confirma el engrosamiento. Sin evaluar la aurícula, no se puede saber la etapa ni el riesgo de trombo.' },
   { id: 'xEco', t: 'Ecocardiograma completo', fecha: st => mesInv(st, 'estadio', 'Marzo'), origen: 'informe del juego', s: ['acvim'],
     si: st => has(st, 'sabe_estadio'),
     informe: st => ({ b1: 'Ventrículo izquierdo: pared engrosada, con buena función sistólica.\nAurícula izquierda: tamaño normal, con buena contracción.\nSin contraste espontáneo ni trombos.\nSin derrame pericárdico ni pleural.', b2: 'Ventrículo izquierdo: pared engrosada.\nAurícula izquierda: moderadamente agrandada, con contracción conservada.\nSin contraste espontáneo ni trombos.\nSin derrame pericárdico ni pleural.', b2sec: 'Ventrículo izquierdo: pared engrosada.\nAurícula izquierda: muy agrandada, con contracción disminuida.\nContraste ecocardiográfico espontáneo («humo») en la aurícula y la orejuela. Sin trombo visible.\nSin derrame pericárdico ni pleural.' })[st.ver.estadio],
@@ -351,7 +351,7 @@ const EXAMENES = [
   { id: 'xRxC2', t: 'Radiografía de tórax', fecha: 'Junio · urgencia', origen: 'informe del juego', s: [],
     si: st => st.path.some(p => p.node === 'c2' && /^Radiografía/.test(p.a)),
     informe: () => 'Silueta cardíaca agrandada, sobre todo la aurícula izquierda.\nPatrón intersticial a alveolar compatible con edema pulmonar.\nDerrame pleural leve.\nLucas se agitó y le costó más respirar durante la toma.',
-    concl: () => 'Insuficiencia cardíaca congestiva. La radiografía confirmó el diagnóstico, pero lo estresó antes de tratar.' },
+    concl: () => 'Insuficiencia cardíaca congestiva. La radiografía confirmó el diagnóstico, pero estresó a Lucas antes del tratamiento.' },
   { id: 'xK', t: 'Potasio seriado en hospitalización', fecha: 'Hospitalización · cada 6 a 8 horas', origen: 'valores del juego', s: ['msdbio'],
     si: st => has(st, 'sabe_potasio'),
     filas: st => st.ver.potasio === 'sube' ? [['Potasio, ingreso', '4,6', 'mEq/L', '3,7–6,1'], ['Potasio, 8 horas', '5,8', 'mEq/L', '3,7–6,1'], ['Potasio, 16 horas', '6,7', 'mEq/L', '3,7–6,1'], ['Potasio, 24 horas', '5,9', 'mEq/L', '3,7–6,1']] : [['Potasio, ingreso', '4,5', 'mEq/L', '3,7–6,1'], ['Potasio, 8 horas', '4,4', 'mEq/L', '3,7–6,1'], ['Potasio, 16 horas', '4,6', 'mEq/L', '3,7–6,1'], ['Potasio, 24 horas', '4,3', 'mEq/L', '3,7–6,1']],
@@ -373,7 +373,7 @@ const PEOPLE = {
   tu: { n: 'Tú', r: 'Médico/a veterinario/a de la clínica (cargo que elige el jugador)' },
   sof: { n: 'Sofía Rivas', r: 'Tutora de Lucas, profesora de básica' },
   tom: { n: 'Tomás', r: 'Hijo de Sofía, 12 años' },
-  val: { n: 'Dra. Valentina Paredes', r: 'Cardióloga veterinaria, hace las interconsultas de la clínica' },
+  val: { n: 'Dra. Valentina Paredes', r: 'Cardióloga veterinaria a cargo de las interconsultas de la clínica' },
   die: { n: 'Dr. Diego Soto', r: 'Médico veterinario de la urgencia 24 horas, turno de noche' },
   pam: { n: 'Pamela Leiva', r: 'Técnica en enfermería veterinaria (TENS) de hospitalización' },
   mar: { n: 'Dra. Marta Ibáñez', r: 'Directora médica de la clínica' }
@@ -423,7 +423,7 @@ const NODES = [
   { id: 'n0', fase: 1, date: 'Marzo · control anual', place: 'consulta', vista: 'pixel', real: ['rSoplo'],
     lines: [
       { w: 'sof', x: 'Viene solo por la vacuna, doctor/a. Está perfecto: duerme, come y se sube a todos los muebles.' },
-      { w: 'narr', x: 'Lucas es un gato mestizo de pelo corto, macho castrado, de 8 años y 5 kilos. Al auscultarlo escuchas un soplo y un ritmo de galope que el año pasado no estaban anotados.' },
+      { w: 'narr', x: 'Lucas es un gato mestizo de pelo corto, macho castrado, de 8 años y 5 kilos. Al auscultarlo, escuchas un soplo y un ritmo de galope que no estaban anotados el año pasado.' },
       { w: 'pam', x: 'En la ficha del año pasado dice «corazón normal». ¿Lo vacunamos igual?' }
     ],
     ask: 'Lucas tiene un soplo y un galope nuevos, y viene solo por la vacuna. ¿Qué hace el equipo?',
@@ -433,9 +433,9 @@ const NODES = [
       { t: 'Vacunar y anotar «soplo leve, controlar el próximo año»', fx: { sab: -5, con: 2 }, set: ['ignora_soplo'] },
       { t: 'Tomar un electrocardiograma para descartar una cardiomiopatía', fx: { sab: -1, agr: -2, eco: -1 }, set: ['ecg'], ficha: 'ecg' },
       { nivel: 'terreno', t: 'Pedirle a tu supervisor/a que también lo ausculte antes de decir nada', fx: { coo: 5, sab: 2 }, set: ['pide_eco'] },
-      { nivel: 'fisc', t: 'Proponer el ecocardiograma y entregar a Sofía por escrito qué mirar en casa mientras tanto', fx: { sab: 3, con: 5 }, set: ['pide_eco', 'alarma'] },
-      { nivel: 'reg', t: 'Hacer tú mismo/a el ecocardiograma hoy, ya que eres la cardióloga de la clínica', fx: { sab: 4, agr: -3, coo: 2 }, set: ['pide_eco'], inv: 'estadio' },
-      { nivel: 'nac', t: 'Ofrecer ecocardiograma a precio reducido a todos los gatos con soplo detectado en un control', fx: { agr: 3, con: 3, coo: 2, sab: 2 }, set: ['pide_eco', 'programa_soplo'] }
+      { nivel: 'fisc', t: 'Proponer el ecocardiograma y darle a Sofía por escrito qué vigilar en casa mientras tanto', fx: { sab: 3, con: 5 }, set: ['pide_eco', 'alarma'] },
+      { nivel: 'reg', t: 'Hacer tú mismo/a el ecocardiograma hoy, como cardiólogo/a de la clínica', fx: { sab: 4, agr: -3, coo: 2 }, set: ['pide_eco'], inv: 'estadio' },
+      { nivel: 'nac', t: 'Ofrecer un ecocardiograma a precio reducido a todo gato con soplo detectado en un control', fx: { agr: 3, con: 3, coo: 2, sab: 2 }, set: ['pide_eco', 'programa_soplo'] }
     ] },
 
   { id: 'n1', fase: 1, date: 'Marzo · una semana después', place: 'consulta', vista: 'escena', real: ['rEtapas'],
@@ -445,42 +445,42 @@ const NODES = [
     ],
     ask: '¿Cómo estudia el equipo el corazón de Lucas?',
     opts: [
-      { si: st => !has(st, 'sabe_estadio'), t: 'Ecocardiograma completo: grosor del ventrículo, tamaño y contracción de la aurícula izquierda y búsqueda de humo o trombo', fx: { sab: 2, agr: -4 }, inv: 'estadio' },
-      { si: st => !has(st, 'sabe_estadio'), t: 'Ecocardiograma rápido, solo para ver si el músculo está grueso', fx: { sab: 3, agr: -2 }, set: ['eco_parcial'] },
+      { si: st => !has(st, 'sabe_estadio'), t: 'Hacer un ecocardiograma completo: grosor del ventrículo, tamaño y contracción de la aurícula izquierda, y búsqueda de humo o trombo', fx: { sab: 2, agr: -4 }, inv: 'estadio' },
+      { si: st => !has(st, 'sabe_estadio'), t: 'Hacer un ecocardiograma rápido, solo para ver si el músculo está grueso', fx: { sab: 3, agr: -2 }, set: ['eco_parcial'] },
       { si: st => !has(st, 'sabe_estadio'), t: 'No hacer ecocardiograma por el costo y decidir con el examen físico', fx: { sab: -4, agr: 3 }, set: ['sin_eco'] },
-      { si: st => !has(st, 'sabe_estadio'), t: 'Conversar primero cuánto pueden gastar y ofrecer el ecocardiograma en cuotas', fx: { con: 4, agr: 2 }, inv: 'bolsillo', set: ['pide_eco'] },
-      { si: st => has(st, 'sabe_estadio'), t: 'Explicarle a Sofía con el ecocardiograma en pantalla qué significa la etapa de Lucas', fx: { con: 6, sab: 2 } },
+      { si: st => !has(st, 'sabe_estadio'), t: 'Conversar primero sobre cuánto pueden gastar y ofrecer el ecocardiograma en cuotas', fx: { con: 4, agr: 2 }, inv: 'bolsillo', set: ['pide_eco'] },
+      { si: st => has(st, 'sabe_estadio'), t: 'Mostrarle a Sofía el ecocardiograma en pantalla y explicarle qué significa la etapa de Lucas', fx: { con: 6, sab: 2 } },
       { si: st => has(st, 'sabe_estadio'), t: 'Repetir el ecocardiograma con la cardióloga para estar seguros', fx: { agr: -4, sab: 1, con: -1 } },
       { t: 'Presentar el caso de Lucas en la reunión clínica del equipo', fx: { coo: 8, sab: 1 }, set: ['mesa'] }
     ] },
 
   { id: 'n2', fase: 1, date: 'Marzo · la decisión', place: 'consulta', vista: 'mapa', real: ['rRiesgo', 'rClopi'],
     lines: [
-      { w: 'val', get x() { const s = S_(); if (!s || !has(s, 'sabe_estadio')) return 'Sin ecocardiograma completo no sé si la aurícula está grande. Tendremos que decidir con lo que hay.'; const E = s.ver.estadio; return E === 'b1' ? 'La aurícula es normal. Es una B1: hoy el riesgo de trombo es bajo.' : E === 'b2' ? 'La aurícula está agrandada. Es una B2: el riesgo de trombo es real.' : 'Hay humo en la aurícula. Es una B2 con riesgo muy alto de trombo.'; } },
+      { w: 'val', get x() { const s = S_(); if (!s || !has(s, 'sabe_estadio')) return 'Sin un ecocardiograma completo, no sé si la aurícula está grande. Tendremos que decidir con lo que hay.'; const E = s.ver.estadio; return E === 'b1' ? 'La aurícula es normal. Es una B1: hoy el riesgo de trombo es bajo.' : E === 'b2' ? 'La aurícula está agrandada. Es una B2: el riesgo de trombo es real.' : 'Hay humo en la aurícula. Es una B2 con riesgo muy alto de trombo.'; } },
       { w: 'sof', x: '¿Va a tener que tomar remedios toda la vida? Es difícil darle pastillas, se esconde debajo de la cama.' }
     ],
     ask: '¿Qué indica el equipo para prevenir un trombo?',
     opts: [
-      { t: 'Clopidogrel 18,75 mg por gato cada 24 horas por vía oral, con comida', fx: st => ({ eco: (has(st, 'sabe_estadio') && st.ver.estadio === 'b1') ? -2 : 6, agr: -2, ani: 2 }), set: ['clopi'], ficha: 'clopi' },
-      { t: 'Aspirina, porque es barata y fácil de conseguir', fx: { eco: -5, agr: 1 }, set: ['aspirina'], ficha: 'aspirina' },
-      { t: 'Clopidogrel más rivaroxabán 2,5 mg por gato cada 24 horas, por si acaso', fx: st => ({ eco: (has(st, 'sabe_estadio') && st.ver.estadio === 'b2sec') ? 6 : -3, agr: -4 }), set: ['dual'], ficha: 'dual' },
-      { t: 'Nada por ahora, y controlar el corazón en 6 a 12 meses', fx: st => ({ eco: (has(st, 'sabe_estadio') && st.ver.estadio === 'b1') ? 4 : -2, agr: 2 }), set: ['sin_profilaxis'] },
-      { t: 'Warfarina, que es el anticoagulante que se usa en personas', fx: { eco: -9, ani: -3 }, set: ['warfarina'], ficha: 'warfarina' },
+      { t: 'Indicar clopidogrel 18,75 mg por gato cada 24 horas por vía oral, con comida', fx: st => ({ eco: (has(st, 'sabe_estadio') && st.ver.estadio === 'b1') ? -2 : 6, agr: -2, ani: 2 }), set: ['clopi'], ficha: 'clopi' },
+      { t: 'Indicar aspirina, porque es barata y fácil de conseguir', fx: { eco: -5, agr: 1 }, set: ['aspirina'], ficha: 'aspirina' },
+      { t: 'Indicar clopidogrel más rivaroxabán 2,5 mg por gato cada 24 horas, por si acaso', fx: st => ({ eco: (has(st, 'sabe_estadio') && st.ver.estadio === 'b2sec') ? 6 : -3, agr: -4 }), set: ['dual'], ficha: 'dual' },
+      { t: 'No indicar nada por ahora y controlar el corazón en 6 a 12 meses', fx: st => ({ eco: (has(st, 'sabe_estadio') && st.ver.estadio === 'b1') ? 4 : -2, agr: 2 }), set: ['sin_profilaxis'] },
+      { t: 'Indicar warfarina, el anticoagulante que se usa en personas', fx: { eco: -9, ani: -3 }, set: ['warfarina'], ficha: 'warfarina' },
       { nivel: 'reg', t: 'Decidir según tu ecocardiograma: sin antitrombótico si es B1, clopidogrel si es B2, y sumar rivaroxabán si hay humo', fx: st => ({ eco: has(st, 'sabe_estadio') ? 8 : -2, sab: 2 }), set: st => [st.ver.estadio === 'b1' ? 'sin_profilaxis' : st.ver.estadio === 'b2' ? 'clopi' : 'dual'] },
-      { nivel: 'nac', t: 'Dejar escrito un protocolo de la clínica para prevenir trombos en gatos con cardiomiopatía, y empezar clopidogrel', fx: { coo: 7, eco: 4, agr: -2 }, set: ['clopi', 'protocolo'] }
+      { nivel: 'nac', t: 'Dejar escrito un protocolo de la clínica para prevenir trombos en gatos con cardiomiopatía y empezar clopidogrel', fx: { coo: 7, eco: 4, agr: -2 }, set: ['clopi', 'protocolo'] }
     ] },
 
   { id: 'n3', fase: 1, date: 'Abril · en casa', place: 'casa', vista: 'pixel', real: [],
     lines: [
       { w: 'tom', x: 'Lucas se tragó la pastilla escondida en el paté y después la escupió detrás del sillón.' },
-      { w: 'sof', x: 'Doctor/a, ¿hay algo que tengamos que vigilar? No quiero que le pase nada estando yo en el colegio.' }
+      { w: 'sof', x: 'Doctor/a, ¿hay algo que tengamos que vigilar? No quiero que le pase algo mientras estoy en el colegio.' }
     ],
     ask: '¿Qué le enseña el equipo a la familia?',
     opts: [
-      { t: 'Los signos de alarma: patas traseras frías o arrastradas, quejido de dolor o respiración rápida, y venir de inmediato a la urgencia', fx: { con: 4, per: 3, coo: 2 }, set: ['alarma'] },
-      { si: st => anti(st) || has(st, 'aspirina'), t: 'Cómo darle la pastilla, un calendario para marcar cada dosis y una llamada en dos semanas', fx: { con: 4, coo: 2 }, inv: 'adherencia', set: ['apoyo_adherencia'] },
-      { t: 'Contar en casa la frecuencia respiratoria de Lucas mientras duerme y anotarla', fx: { sab: 3, con: 2 }, set: ['fr_casa'] },
-      { t: 'Nada especial: «si pasa algo, nos llaman»', fx: { con: -3 } },
+      { t: 'Enseñar los signos de alarma (patas traseras frías o arrastradas, quejidos de dolor o respiración rápida) y que vengan de inmediato a la urgencia', fx: { con: 4, per: 3, coo: 2 }, set: ['alarma'] },
+      { si: st => anti(st) || has(st, 'aspirina'), t: 'Enseñar cómo darle la pastilla, entregar un calendario para marcar cada dosis y llamar en dos semanas', fx: { con: 4, coo: 2 }, inv: 'adherencia', set: ['apoyo_adherencia'] },
+      { t: 'Enseñar a contar en casa la frecuencia respiratoria de Lucas mientras duerme y a anotarla', fx: { sab: 3, con: 2 }, set: ['fr_casa'] },
+      { t: 'No enseñar nada especial: «si pasa algo, nos llaman»', fx: { con: -3 } },
       { nivel: 'terreno', t: 'Enseñarle a Tomás a dar la pastilla y a anotar cada dosis en el calendario del refrigerador', fx: { con: 5, sab: 2 }, inv: 'adherencia', set: ['apoyo_adherencia'] },
       { nivel: 'fisc', t: 'Darles por escrito los signos de alarma y el teléfono de la urgencia 24 horas', fx: { con: 4, per: 3 }, set: ['alarma'] }
     ] },
@@ -488,15 +488,15 @@ const NODES = [
   /* ---------- Fase 2 · Sin trombo (por ahora): control a los 6 meses ---------- */
   { id: 'c0', fase: 2, date: 'Septiembre · control a los 6 meses', place: 'consulta', vista: 'pixel', real: [], solo: st => has(st, 'sin_ate') && !has(st, 'ate'),
     lines: [
-      { w: 'sof', get x() { const s = S_(); return s && (anti(s) || has(s, 'aspirina')) ? 'Está tan bien que pensamos dejarle la pastilla. ¿Para qué darle algo si no tiene nada?' : 'Lo vemos igual que siempre. ¿Hay que hacerle algo más?'; } },
+      { w: 'sof', get x() { const s = S_(); return s && (anti(s) || has(s, 'aspirina')) ? 'Está tan bien que pensamos dejar de darle la pastilla. ¿Para qué darle algo si no tiene nada?' : 'Lo vemos igual que siempre. ¿Hay que hacerle algo más?'; } },
       { w: 'val', x: 'La enfermedad del corazón no se ve desde afuera. Lo que importa es si la aurícula sigue creciendo.' }
     ],
     ask: '¿Qué propone el equipo en el control de los 6 meses?',
     opts: [
-      { t: 'Ecocardiograma de control para ver si la aurícula creció', fx: { sab: 4, agr: -3 }, inv: 'estadio', set: ['control_eco'] },
+      { t: 'Hacer un ecocardiograma de control para ver si la aurícula creció', fx: { sab: 4, agr: -3 }, inv: 'estadio', set: ['control_eco'] },
       { si: st => anti(st) || has(st, 'aspirina'), t: 'Suspender el antitrombótico, ya que Lucas está bien', fx: { con: 2, agr: 2 }, set: ['suspende'] },
       { si: st => anti(st) || has(st, 'aspirina'), t: 'Seguir con el antitrombótico y revisar con la familia cómo va la pastilla', fx: { con: 3 }, inv: 'adherencia', set: ['apoyo_adherencia'] },
-      { si: st => has(st, 'aspirina'), t: 'Cambiar la aspirina por clopidogrel, como recomiendan las guías', fx: { eco: 6, agr: -1 }, set: ['clopi'], ficha: 'clopi' },
+      { si: st => has(st, 'aspirina'), t: 'Cambiar la aspirina por clopidogrel', fx: { eco: 6, agr: -1 }, set: ['clopi'], ficha: 'clopi' },
       { si: st => !anti(st) && !has(st, 'aspirina') && has(st, 'sabe_estadio') && st.ver.estadio !== 'b1', t: 'Empezar ahora clopidogrel 18,75 mg cada 24 horas', fx: { eco: 6, agr: -2 }, set: ['clopi'], ficha: 'clopi' },
       { t: 'No volver a controlar hasta el próximo año', fx: { sab: -4, agr: 2 } }
     ] },
@@ -504,14 +504,14 @@ const NODES = [
   /* ---------- Fase 2 · La noche del trombo ---------- */
   { id: 'u0', fase: 2, date: 'Una madrugada de domingo · 2:40', place: 'casa', vista: 'pixel', real: [], solo: st => has(st, 'ate'),
     lines: [
-      { w: 'narr', x: 'Lucas da un grito y cae del sillón. Se arrastra con las patas delanteras; las traseras no le responden.' },
-      { w: 'sof', get x() { const s = S_(); return s && has(s, 'alarma') ? '¡Es lo que nos dijeron! Tiene las patas de atrás frías. Voy saliendo a la urgencia.' : 'No sé qué tiene, llora y no camina. Tengo paracetamol en el botiquín, ¿se lo doy?'; } }
+      { w: 'narr', x: 'Lucas da un grito y cae del sillón. Se arrastra con las patas delanteras, porque las traseras no le responden.' },
+      { w: 'sof', get x() { const s = S_(); return s && has(s, 'alarma') ? '¡Es lo que nos dijeron! Tiene las patas de atrás frías. Voy saliendo a la urgencia.' : 'No sé qué tiene. Llora y no camina. Tengo paracetamol en el botiquín, ¿se lo doy?'; } }
     ],
     ask: 'Sofía llama a la urgencia 24 horas. ¿Qué le dice el equipo por teléfono?',
     opts: [
-      { t: 'Que venga ya, con Lucas en su transportadora, y que no le dé ningún medicamento de la casa', fx: { per: 3, ani: 3, con: 3 }, set: ['llega_pronto'] },
-      { si: st => !has(st, 'alarma'), t: 'Que le dé medio paracetamol para el dolor y lo traiga en la mañana', fx: { eco: -10, per: -4 }, set: ['paracetamol', 'llega_tarde'], ficha: 'paracetamol' },
-      { t: 'Que espere a que abra la clínica de siempre, a las nueve', fx: { per: -8, ani: -5 }, set: ['llega_tarde'] },
+      { t: 'Pedirle que venga ya, con Lucas en su transportadora, y que no le dé ningún medicamento de la casa', fx: { per: 3, ani: 3, con: 3 }, set: ['llega_pronto'] },
+      { si: st => !has(st, 'alarma'), t: 'Decirle que le dé medio paracetamol para el dolor y lo traiga en la mañana', fx: { eco: -10, per: -4 }, set: ['paracetamol', 'llega_tarde'], ficha: 'paracetamol' },
+      { t: 'Decirle que espere a que abra la clínica de siempre, a las nueve', fx: { per: -8, ani: -5 }, set: ['llega_tarde'] },
       { si: st => has(st, 'alarma'), t: 'Preparar el box y avisar al médico/a de turno que llega un gato con sospecha de trombo', fx: { coo: 6, per: 4, ani: 3 }, set: ['llega_pronto', 'box'] },
       { nivel: 'nac', t: 'Activar el protocolo de la clínica para gatos con tromboembolismo', fx: st => has(st, 'protocolo') ? { coo: 8, per: 5, ani: 3 } : { coo: -2 }, set: ['llega_pronto', 'box'] }
     ] },
@@ -519,17 +519,17 @@ const NODES = [
   { id: 'u1', fase: 2, date: 'Domingo · 3:30, urgencia 24 horas', place: 'urgencia', vista: 'escena', real: ['rAgudo', 'rTpa'], solo: st => has(st, 'ate'),
     entry: st => has(st, 'llega_tarde') ? { ani: -4, per: -4 } : {},
     lines: [
-      { w: 'die', get x() { const s = S_(); return s && has(s, 'llega_tarde') ? 'Llegó con 36,1 °C y lleva más de seis horas así. Las patas están frías y duras.' : 'Lucas llega con 37,6 °C. Grita cuando lo tocas; respira rápido con la boca abierta.'; } },
+      { w: 'die', get x() { const s = S_(); return s && has(s, 'llega_tarde') ? 'Llegó con 36,1 °C y lleva más de seis horas así. Las patas están frías y duras.' : 'Lucas llega con 37,6 °C. Grita cuando lo tocas y respira rápido con la boca abierta.'; } },
       { w: 'pam', x: '¿Qué hago primero? ¿Lo pesamos, le pongo la vía o tomamos la radiografía?' }
     ],
     ask: '¿Qué hace primero el equipo de urgencia?',
     opts: [
-      { t: 'Analgesia con un opioide agonista mu antes de cualquier examen (dosis según el formulario)', fx: { per: 10, eco: 4, con: 3 }, set: ['analgesia'], ficha: 'analgesia' },
-      { t: 'Examen completo primero: temperatura, cuántas patas, movimiento y cómo respira', fx: { per: -3, sab: 2 }, inv: 'miembros' },
+      { t: 'Dar analgesia con un opioide agonista mu antes de cualquier examen (dosis según el formulario)', fx: { per: 10, eco: 4, con: 3 }, set: ['analgesia'], ficha: 'analgesia' },
+      { t: 'Hacer primero el examen completo: temperatura, patas afectadas, movimiento y respiración', fx: { per: -3, sab: 2 }, inv: 'miembros' },
       { t: 'Radiografía de tórax y exámenes de sangre antes del analgésico', fx: { per: -7, sab: 3, agr: -3 }, inv: 'icc' },
-      { t: 'Trombolítico (tPA) de inmediato para disolver el trombo', fx: { eco: -7, agr: -8 }, set: ['tpa'], ficha: 'trombolisis' },
-      { t: 'Heparina de bajo peso molecular cuanto antes', fx: { eco: 4, ani: 3 }, set: ['anticoag'], ficha: 'heparinas' },
-      { nivel: 'reg', t: 'Analgesia y, mientras hace efecto, una ecografía rápida del tórax en el box', fx: { per: 7, sab: 2, eco: 3 }, set: ['analgesia'], inv: 'icc' },
+      { t: 'Dar un trombolítico (tPA) de inmediato para disolver el trombo', fx: { eco: -7, agr: -8 }, set: ['tpa'], ficha: 'trombolisis' },
+      { t: 'Dar heparina de bajo peso molecular cuanto antes', fx: { eco: 4, ani: 3 }, set: ['anticoag'], ficha: 'heparinas' },
+      { nivel: 'reg', t: 'Dar analgesia y, mientras hace efecto, hacer una ecografía rápida del tórax en el box', fx: { per: 7, sab: 2, eco: 3 }, set: ['analgesia'], inv: 'icc' },
       { nivel: 'terreno', t: 'Pedir al médico/a de turno que te supervise y anotar la hora de cada fármaco', fx: { coo: 6, sab: 2 } },
       { mesa: 'mesa', t: 'Seguir lo que acordó el equipo en la reunión clínica', fx: st => has(st, 'mesa_urgencia') ? { per: 8, eco: 5, coo: 4 } : { coo: 3 }, set: ['analgesia'] }
     ] },
@@ -543,7 +543,7 @@ const NODES = [
     opts: [
       { t: 'Explicar el pronóstico con las cifras de los estudios, sin decidir por ellos', fx: { con: 6, sab: 2 }, set: ['pronostico'], ficha: 'pronostico' },
       { t: 'Tratar 72 horas y volver a evaluar juntos, con un presupuesto por etapas', fx: { con: 5 }, inv: 'bolsillo', set: ['prueba72'] },
-      { t: 'Recomendar la eutanasia humanitaria ahora, explicada con calma', fx: st => ({ per: has(st, 'analgesia') ? 4 : -2, con: has(st, 'pronostico') ? 2 : -3 }), set: ['eutanasia'] },
+      { t: 'Recomendar ahora la eutanasia humanitaria y explicarla con calma', fx: st => ({ per: has(st, 'analgesia') ? 4 : -2, con: has(st, 'pronostico') ? 2 : -3 }), set: ['eutanasia'] },
       { t: 'Tratar todo lo posible sin hablar todavía de costos', fx: { agr: -8, con: -2 }, set: ['sin_presupuesto'] },
       { t: 'Derivar a un hospital con cuidados intensivos en otra ciudad', fx: { agr: -6, coo: 3, per: -3 }, set: ['deriva'] },
       { nivel: 'reg', t: 'Proponer cirugía para retirar el trombo', fx: { agr: -10, per: -4, sab: 1 }, set: ['cirugia'], ficha: 'cirugia' },
@@ -552,18 +552,18 @@ const NODES = [
 
   { id: 'u3', fase: 2, date: 'Domingo a martes · hospitalización', place: 'hosp', vista: 'pixel', real: ['rDosisHep', 'rIcc'], solo: st => has(st, 'ate') && vivo(st),
     lines: [
-      { w: 'pam', get x() { const s = S_(); return s && has(s, 'intox') ? 'Tiene las encías color café y la cara hinchada. El paracetamol le está haciendo daño.' : 'Lucas está en su jaula con una manta. Si lo muevo mucho se queja.'; } },
+      { w: 'pam', get x() { const s = S_(); return s && has(s, 'intox') ? 'Tiene las encías color café y la cara hinchada. El paracetamol le está haciendo daño.' : 'Lucas está en su jaula con una manta. Si lo muevo mucho, se queja.'; } },
       { w: 'die', x: 'Necesito un plan claro para el turno: qué le damos, cada cuánto y qué medimos.' }
     ],
     ask: '¿Qué incluye el tratamiento en hospitalización?',
     opts: [
-      { t: 'Analgesia continua, enoxaparina 0,75 a 1 mg/kg SC cada 6 horas y clopidogrel 75 mg de carga cuando pueda tragar', fx: { eco: 8, ani: 5, per: 5, agr: -4 }, set: ['anticoag', 'analgesia', 'clopi_carga'], ficha: 'heparinas' },
-      { t: 'Rivaroxabán oral en vez de inyecciones, con analgesia', fx: { eco: 4, per: 5, ani: 3, agr: -2 }, set: ['anticoag', 'analgesia'], ficha: 'heparinas' },
-      { t: 'Solo clopidogrel oral, sin anticoagulante', fx: { eco: -2, ani: -2 }, set: ['clopi_carga'] },
-      { t: 'Aspirina y reposo', fx: { eco: -6, ani: -3 } },
-      { si: st => has(st, 'sabe_icc') && st.ver.icc === 'si', t: 'Furosemida 1 a 2 mg/kg IV y oxígeno, además de la analgesia y la heparina', fx: { ani: 9, eco: 5, per: 3 }, set: ['furo', 'anticoag', 'analgesia'], ficha: 'furosemida' },
+      { t: 'Indicar analgesia continua, enoxaparina 0,75 a 1 mg/kg SC cada 6 horas y una carga de clopidogrel de 75 mg cuando pueda tragar', fx: { eco: 8, ani: 5, per: 5, agr: -4 }, set: ['anticoag', 'analgesia', 'clopi_carga'], ficha: 'heparinas' },
+      { t: 'Indicar rivaroxabán oral en vez de inyecciones, con analgesia', fx: { eco: 4, per: 5, ani: 3, agr: -2 }, set: ['anticoag', 'analgesia'], ficha: 'heparinas' },
+      { t: 'Indicar solo clopidogrel oral, sin anticoagulante', fx: { eco: -2, ani: -2 }, set: ['clopi_carga'] },
+      { t: 'Indicar aspirina y reposo', fx: { eco: -6, ani: -3 } },
+      { si: st => has(st, 'sabe_icc') && st.ver.icc === 'si', t: 'Sumar furosemida 1 a 2 mg/kg IV y oxígeno a la analgesia y la heparina', fx: { ani: 9, eco: 5, per: 3 }, set: ['furo', 'anticoag', 'analgesia'], ficha: 'furosemida' },
       { si: st => has(st, 'intox'), t: 'Tratar la intoxicación por paracetamol según el formulario y consultar a toxicología', fx: { ani: 6, eco: 4 }, set: ['trata_intox'], ficha: 'paracetamol' },
-      { t: 'Furosemida a todos los gatos con trombo, por si hay líquido', fx: st => (st.ver.icc === 'si' ? { ani: 4, eco: -2 } : { ani: -3, eco: -5 }), set: ['furo'] },
+      { t: 'Dar furosemida a todo gato con trombo, por si hay líquido', fx: st => (st.ver.icc === 'si' ? { ani: 4, eco: -2 } : { ani: -3, eco: -5 }), set: ['furo'] },
       { nivel: 'terreno', t: 'Hacer una hoja de registro: dolor, temperatura y color de las patas cada pocas horas', fx: { sab: 5, coo: 4 } }
     ] },
 
@@ -575,10 +575,10 @@ const NODES = [
     entry: st => { const e = evolucion(st); st.flags.push('evol_' + e); return e === 'recupera' ? { ani: 8, per: 6 } : e === 'parcial' ? { ani: 2 } : { ani: -10, per: -8 }; },
     ask: '¿Qué decide el equipo con la familia a las 72 horas?',
     opts: [
-      { t: 'Alta con un plan escrito: antitrombótico, analgesia en casa, signos de alarma y control en una semana', fx: { con: 5, agr: 3, coo: 3 }, set: ['alta'] },
-      { t: 'Seguir hospitalizado tres días más', fx: st => (st.flags.includes('evol_no') ? { agr: -8, per: -6 } : { agr: -6, ani: 3 }), set: ['mas_hosp'] },
-      { si: st => st.flags.includes('evol_no') || st.flags.includes('evol_parcial'), t: 'Eutanasia humanitaria: Lucas no se recupera y sufre', fx: { per: 6, con: 2 }, set: ['eutanasia'] },
-      { t: 'Alta sin antitrombótico, ya que se ve mejor', fx: { eco: -6, con: 2, agr: 3 }, set: ['alta', 'sin_sec'] },
+      { t: 'Dar el alta con un plan escrito: antitrombótico, analgesia en casa, signos de alarma y control en una semana', fx: { con: 5, agr: 3, coo: 3 }, set: ['alta'] },
+      { t: 'Mantenerlo hospitalizado tres días más', fx: st => (st.flags.includes('evol_no') ? { agr: -8, per: -6 } : { agr: -6, ani: 3 }), set: ['mas_hosp'] },
+      { si: st => st.flags.includes('evol_no') || st.flags.includes('evol_parcial'), t: 'Proponer la eutanasia humanitaria, porque Lucas no se recupera y sufre', fx: { per: 6, con: 2 }, set: ['eutanasia'] },
+      { t: 'Dar el alta sin antitrombótico, ya que se ve mejor', fx: { eco: -6, con: 2, agr: 3 }, set: ['alta', 'sin_sec'] },
       { nivel: 'nac', t: 'Revisar con la familia la cuenta de la hospitalización y ofrecer un plan de pago', fx: { con: 4, agr: 6 }, set: ['alta'] }
     ] },
 
@@ -590,12 +590,12 @@ const NODES = [
     ],
     ask: '¿Qué antitrombótico indica el equipo para prevenir otro trombo?',
     opts: [
-      { t: 'Clopidogrel 18,75 mg por gato cada 24 horas, con comida', fx: { eco: 8, ani: 3, agr: -2 }, set: ['clopi_sec'], ficha: 'clopi' },
-      { t: 'Aspirina 81 mg por gato cada 72 horas', fx: { eco: -4, agr: 1 }, set: ['asp_sec'], ficha: 'aspirina' },
-      { t: 'Clopidogrel 18,75 mg más rivaroxabán 2,5 mg por gato cada 24 horas', fx: st => ({ eco: has(st, 'sabe_estadio') && st.ver.estadio === 'b2sec' ? 7 : 2, agr: -4, ani: 3 }), set: ['dual_sec'], ficha: 'dual' },
-      { t: 'Ninguno: el trombo ya pasó', fx: { eco: -9 }, set: ['sin_sec'] },
-      { si: st => has(st, 'sabe_icc') && st.ver.icc === 'si', t: 'Clopidogrel y furosemida oral, con control de la respiración en casa', fx: { eco: 7, ani: 5, agr: -3 }, set: ['clopi_sec', 'furo_casa'], ficha: 'furosemida' },
-      { nivel: 'nac', t: 'Crear un seguimiento telefónico de la clínica para gatos dados de alta tras un trombo, y clopidogrel', fx: { coo: 6, con: 3, eco: 6 }, set: ['clopi_sec', 'seguimiento'] }
+      { t: 'Indicar clopidogrel 18,75 mg por gato cada 24 horas, con comida', fx: { eco: 8, ani: 3, agr: -2 }, set: ['clopi_sec'], ficha: 'clopi' },
+      { t: 'Indicar aspirina 81 mg por gato cada 72 horas', fx: { eco: -4, agr: 1 }, set: ['asp_sec'], ficha: 'aspirina' },
+      { t: 'Indicar clopidogrel 18,75 mg más rivaroxabán 2,5 mg por gato cada 24 horas', fx: st => ({ eco: has(st, 'sabe_estadio') && st.ver.estadio === 'b2sec' ? 7 : 2, agr: -4, ani: 3 }), set: ['dual_sec'], ficha: 'dual' },
+      { t: 'No indicar ninguno, porque el trombo ya pasó', fx: { eco: -9 }, set: ['sin_sec'] },
+      { si: st => has(st, 'sabe_icc') && st.ver.icc === 'si', t: 'Indicar clopidogrel y furosemida oral, con control de la respiración en casa', fx: { eco: 7, ani: 5, agr: -3 }, set: ['clopi_sec', 'furo_casa'], ficha: 'furosemida' },
+      { nivel: 'nac', t: 'Indicar clopidogrel y crear un seguimiento telefónico de la clínica para gatos dados de alta tras un trombo', fx: { coo: 6, con: 3, eco: 6 }, set: ['clopi_sec', 'seguimiento'] }
     ] },
 
   { id: 'a1', fase: 3, date: 'Mes 1 en casa', place: 'casa', vista: 'pixel', real: ['rRecurr'], solo: st => has(st, 'ate') && vivo(st),
@@ -611,18 +611,18 @@ const NODES = [
       { si: st => has(st, 'sangro'), t: 'Evaluar el sangrado y seguir con los dos antitrombóticos si fue leve', fx: { sab: 3, con: 2 } },
       { si: st => has(st, 'sangro'), t: 'Dejar solo el clopidogrel tras el sangrado', fx: { con: 2 }, set: ['clopi_sec', 'quita_riva'] },
       { t: 'Decirles que si no pueden darle la pastilla, la dejen', fx: { con: -2 }, set: ['suspende2'] },
-      { t: 'Ejercicios suaves y control de cómo camina', fx: { per: 3, ani: 2 } }
+      { t: 'Indicar ejercicios suaves y controlar cómo camina', fx: { per: 3, ani: 2 } }
     ] },
 
   { id: 'c1', fase: 3, date: 'Marzo siguiente · un año después', place: 'consulta', vista: 'pixel', real: ['rEtapas'], solo: st => !has(st, 'ate'),
     lines: [
       { w: 'sof', x: 'Ya pasó un año. Lucas sigue igual de regalón.' },
-      { w: 'val', get x() { const s = S_(); return s && s.ver.estadio === 'b1' ? 'En una B1 la guía pide controlar una vez al año si la aurícula crece.' : 'Hay que ver cómo está la aurícula y si el tratamiento sigue siendo el correcto.'; } }
+      { w: 'val', get x() { const s = S_(); return s && s.ver.estadio === 'b1' ? 'En una B1, la guía pide revisar una vez al año si la aurícula crece.' : 'Hay que ver cómo está la aurícula y si el tratamiento sigue siendo el correcto.'; } }
     ],
     ask: '¿Qué hace el equipo en el control anual?',
     opts: [
-      { t: 'Ecocardiograma anual para ver si la aurícula creció', fx: { sab: 5, agr: -3 }, inv: 'estadio', set: ['control_eco'] },
-      { t: 'Revisar con la familia cómo va la pastilla, si la toma', fx: { con: 3 }, inv: 'adherencia' },
+      { t: 'Hacer el ecocardiograma anual para ver si la aurícula creció', fx: { sab: 5, agr: -3 }, inv: 'estadio', set: ['control_eco'] },
+      { t: 'Revisar con la familia si Lucas toma la pastilla y cómo se la dan', fx: { con: 3 }, inv: 'adherencia' },
       { t: 'Solo vacunar: si está bien, no hay que buscar problemas', fx: { sab: -4, agr: 2 } },
       { nivel: 'nac', t: 'Revisar cuántos gatos con soplo de la clínica ya tienen ecocardiograma y llamar a los que faltan', fx: { coo: 6, sab: 4 }, set: ['programa_soplo'] }
     ] },
@@ -635,12 +635,12 @@ const NODES = [
     ],
     ask: 'Lucas llega respirando con esfuerzo, sin trombo. ¿Qué hace primero el equipo de urgencia?',
     opts: [
-      { t: 'Oxígeno, manejo suave y furosemida 1 a 2 mg/kg IV, sin estresarlo con exámenes todavía', fx: { ani: 9, per: 4, eco: 6 }, set: ['furo', 'icc_cronica'], ficha: 'furosemida' },
+      { t: 'Dar oxígeno y furosemida 1 a 2 mg/kg IV con manejo suave, sin estresarlo todavía con exámenes', fx: { ani: 9, per: 4, eco: 6 }, set: ['furo', 'icc_cronica'], ficha: 'furosemida' },
       { t: 'Radiografía de tórax de inmediato, antes de cualquier tratamiento', fx: { per: -6, ani: -5, sab: 4 }, set: ['icc_cronica'] },
-      { t: 'Ecografía rápida del tórax en la camilla, con oxígeno al lado', fx: { sab: 4, per: 1 }, set: ['icc_cronica'], inv: 'icc' },
+      { t: 'Hacer una ecografía rápida del tórax en la camilla, con oxígeno al lado', fx: { sab: 4, per: 1 }, set: ['icc_cronica'], inv: 'icc' },
       { t: 'Empezar un inhibidor de la enzima convertidora (benazepril) para la urgencia', fx: { eco: -6, ani: -2 }, set: ['icc_cronica'], ficha: 'benazepril' },
       { t: 'Mandarlo a casa con un antibiótico por si es una neumonía', fx: { eco: -8, ani: -8, con: -2 }, set: ['icc_cronica'] },
-      { nivel: 'reg', t: 'Furosemida y oxígeno; cuando esté estable, ecocardiograma para decidir si sumar pimobendan', fx: { ani: 8, eco: 6, sab: 4, agr: -3 }, set: ['furo', 'icc_cronica'], ficha: 'furosemida' }
+      { nivel: 'reg', t: 'Dar furosemida y oxígeno y, cuando esté estable, hacer un ecocardiograma para decidir si sumar pimobendan', fx: { ani: 8, eco: 6, sab: 4, agr: -3 }, set: ['furo', 'icc_cronica'], ficha: 'furosemida' }
     ] },
 
   /* ---------- Fase 4 · El tiempo ---------- */
@@ -652,10 +652,10 @@ const NODES = [
     ],
     ask: 'Lucas tiene un segundo trombo. ¿Qué le propone el equipo a la familia?',
     opts: [
-      { t: 'Analgesia de inmediato y luego eutanasia humanitaria, con la familia presente', fx: { per: 8, con: 5 }, set: ['eutanasia', 'eutanasia2'] },
-      { t: 'Tratar otra vez 72 horas, igual que la primera', fx: { agr: -10, per: -4, ani: 3 }, set: ['retrata'] },
-      { t: 'Cuidados paliativos en casa con analgesia, sin hospitalizar', fx: { per: -2, con: 3, agr: 2 }, set: ['paliativo'] },
-      { t: 'Eutanasia sin analgesia previa, para no hacerlo esperar', fx: { per: -6, con: -4 }, set: ['eutanasia', 'eutanasia2'] }
+      { t: 'Dar analgesia de inmediato y luego la eutanasia humanitaria, con la familia presente', fx: { per: 8, con: 5 }, set: ['eutanasia', 'eutanasia2'] },
+      { t: 'Tratar otra vez 72 horas, igual que la primera vez', fx: { agr: -10, per: -4, ani: 3 }, set: ['retrata'] },
+      { t: 'Ofrecer cuidados paliativos en casa con analgesia, sin hospitalizar', fx: { per: -2, con: 3, agr: 2 }, set: ['paliativo'] },
+      { t: 'Hacer la eutanasia sin analgesia previa, para no hacerlo esperar', fx: { per: -6, con: -4 }, set: ['eutanasia', 'eutanasia2'] }
     ] },
 
   { id: 'r1', fase: 4, date: 'Un año y medio después del soplo', place: 'sala', vista: 'mapa', real: [],
@@ -665,17 +665,17 @@ const NODES = [
     ],
     ask: '¿Qué deja instalado el equipo en la clínica?',
     opts: [
-      { t: 'Un protocolo escrito de tromboembolismo felino: analgesia primero, heparina pronto, sin trombolíticos de rutina', fx: { coo: 8, eco: 5, per: 3 }, set: ['protocolo'] },
-      { t: 'Una hoja para tutores con los signos de alarma y el teléfono de la urgencia', fx: { con: 6, per: 2 }, set: ['hoja_tutores'] },
-      { t: 'Ecocardiograma para todo gato con soplo o galope detectado en un control', fx: { sab: 6, agr: -2 }, set: ['programa_soplo'] },
-      { t: 'Nada nuevo: cada caso es distinto', fx: { coo: -5 } },
+      { t: 'Escribir un protocolo de tromboembolismo felino: analgesia primero, heparina pronto y sin trombolíticos de rutina', fx: { coo: 8, eco: 5, per: 3 }, set: ['protocolo'] },
+      { t: 'Hacer una hoja para tutores con los signos de alarma y el teléfono de la urgencia', fx: { con: 6, per: 2 }, set: ['hoja_tutores'] },
+      { t: 'Pedir un ecocardiograma para todo gato con soplo o galope detectado en un control', fx: { sab: 6, agr: -2 }, set: ['programa_soplo'] },
+      { t: 'No instalar nada nuevo, porque cada caso es distinto', fx: { coo: -5 } },
       { nivel: 'nac', t: 'Capacitar a la recepción para reconocer por teléfono a un gato con trombo y pasarlo de inmediato', fx: { coo: 7, per: 3 }, set: ['triage'] }
     ] }
 ];
 
 /* Sucesos: se disparan solos según lo que hiciste o dejaste de hacer. Todos son inventados. */
 const EVENTS = [
-  { id: 'e_ate', after: 'n3', vista: 'escena', cd: 'El corazón de Lucas tenía riesgo y la prevención no alcanzó (o no la hubo)',
+  { id: 'e_ate', after: 'n3', vista: 'escena', cd: 'El corazón de Lucas tenía riesgo, y la prevención no alcanzó o no la hubo',
     when: st => riesgo(st), fx: {}, set: ['ate'],
     lines: [{ w: 'narr', x: 'Pasan unas semanas. Lucas parece estar bien, pero en su aurícula izquierda se está formando un trombo. Este suceso es del juego.' }] },
   { id: 'e_sin', after: 'n3', vista: 'escena', cd: 'El riesgo de Lucas era bajo o la prevención funcionó',
@@ -683,7 +683,7 @@ const EVENTS = [
     lines: [{ w: 'narr', x: 'Pasan los meses. Lucas sigue saltando a los muebles y durmiendo al sol. Por ahora, no hay trombo. Este suceso es del juego.' }] },
   { id: 'e_ate2', after: 'c0', vista: 'escena', cd: 'Se suspendió o faltó la prevención en un corazón con riesgo',
     when: st => riesgo2(st), fx: {}, set: ['ate', 'ate_tardio'],
-    lines: [{ w: 'narr', x: 'Unas semanas después del control, una noche, el trombo se suelta. Este suceso es del juego.' }] },
+    lines: [{ w: 'narr', x: 'Una noche, unas semanas después del control, el trombo se suelta. Este suceso es del juego.' }] },
   { id: 'e_parac', after: 'u0', vista: 'escena', cd: 'Le dieron paracetamol a Lucas',
     when: st => has(st, 'paracetamol'), fx: { ani: -18, per: -6 }, set: ['intox'],
     lines: [{ w: 'sof', x: 'Le di medio paracetamol como me dijeron. Ahora tiene la cara hinchada y las encías se le ven café.' }, { w: 'narr', x: 'Este suceso es inventado para el juego. El daño del paracetamol en gatos es real (ver la ficha).' }] },
@@ -718,12 +718,12 @@ const EVENTS = [
 
 /* Finales: se revisan en este orden. Los marcados «pronto» pueden ocurrir antes de terminar. */
 const ENDINGS = [
-  { id: 'colapso', tipo: 'colapso', pronto: true, t: 'Se nos fue de las manos', cd: 'Dos o más de salud de Lucas, dolor y bienestar, confianza, información clínica, trabajo en equipo y economía de la familia en 20 o menos (se revisa después de cada decisión)',
+  { id: 'colapso', tipo: 'colapso', pronto: true, t: 'Se nos fue de las manos', cd: 'Dos o más de estos indicadores en 20 o menos: salud de Lucas, dolor y bienestar, confianza, información clínica, trabajo en equipo y economía de la familia (se revisa después de cada decisión)',
     when: st => ['ani', 'per', 'con', 'sab', 'coo', 'agr'].filter(k => st.ind[k] <= 20).length >= 2,
     x: 'Cada decisión pendiente se sumó a la siguiente. El dolor de Lucas, las cuentas de la familia y los turnos que no se hablaban terminaron decidiendo por todos.' },
   { id: 'murio', tipo: 'triste', pronto: true, t: 'Lucas murió en el hospital', cd: 'Lucas murió durante la hospitalización',
     when: st => has(st, 'muerte'),
-    x: 'Lucas murió de madrugada, lejos de su casa. Algunas cosas no se podían cambiar; otras sí: lo que se midió, lo que se dio y a qué hora. La familia recordará esa noche durante mucho tiempo.' },
+    x: 'Lucas murió de madrugada, lejos de su casa. Algunas cosas no se podían cambiar. Otras sí: lo que se midió, lo que se dio y a qué hora. La familia recordará esa noche por mucho tiempo.' },
   { id: 'segundo', tipo: 'triste', pronto: true, t: 'El segundo trombo', cd: 'Hubo un segundo trombo y la familia eligió la eutanasia',
     when: st => has(st, 'eutanasia2'),
     x: 'Lucas tuvo dos trombos. El segundo llegó antes de lo que nadie esperaba, y la familia ya no quiso que pasara por lo mismo. Se despidieron de él en la clínica.' },
@@ -732,7 +732,7 @@ const ENDINGS = [
     x: 'Lucas se fue sin dolor, con Sofía y Tomás a su lado. No hubo un final feliz, pero sí uno cuidado: la familia entendió qué pasaba y decidió con la información en la mano.' },
   { id: 'despedida_dura', tipo: 'triste', pronto: true, t: 'Una despedida apurada', cd: 'Eutanasia con dolor y bienestar bajo 45 o confianza bajo 50',
     when: st => has(st, 'eutanasia'),
-    x: 'Lucas se fue en medio del dolor y la prisa. La familia sigue preguntándose si había otra forma de hacerlo, y si alguien les explicó lo que estaba pasando.' },
+    x: 'Lucas se fue en medio del dolor y la prisa. La familia todavía se pregunta si había otra forma de hacerlo y si alguien les explicó lo que estaba pasando.' },
   { id: 'deuda', tipo: 'triste', t: 'Lucas vive, la familia quedó endeudada', cd: 'Economía de la familia en 25 o menos',
     when: st => st.ind.agr <= 25,
     x: 'Lucas está en casa, pero Sofía sigue pagando la cuenta en cuotas. La próxima vez que algo le pase, quizás no puedan volver a la clínica.' },
@@ -769,10 +769,10 @@ const ENDINGS = [
 const MESA_DEC = {
   ask: 'Reunión clínica del equipo: ¿qué acuerdan para los gatos con cardiomiopatía como Lucas?',
   opts: [
-    { t: 'Qué hacer en la urgencia si llega un gato con trombo: analgesia primero y heparina pronto', fx: { coo: 6, per: 3 }, set: ['mesa_urgencia', 'protocolo'], abre: 'Si Lucas llega a la urgencia, el equipo sabrá qué hacer en los primeros minutos.' },
-    { t: 'Que todo gato con soplo o galope tenga ecocardiograma antes de decidir', fx: { sab: 6 }, set: ['programa_soplo'], abre: 'Los próximos gatos con soplo tendrán su ecocardiograma.' },
-    { t: 'Un calendario y una llamada de seguimiento para cada gato con antitrombótico', fx: { con: 4, coo: 3 }, set: ['apoyo_adherencia', 'seguimiento'], abre: 'Las familias recibirán una llamada para ver cómo va la pastilla.' },
-    { t: 'Presupuestos por etapas para urgencias largas', fx: { agr: 5, con: 3 }, set: ['presupuestos'], abre: 'Si hay que hospitalizar, la familia sabrá cada gasto antes.' }
+    { t: 'Acordar qué hacer en la urgencia si llega un gato con trombo: analgesia primero y heparina pronto', fx: { coo: 6, per: 3 }, set: ['mesa_urgencia', 'protocolo'], abre: 'Si Lucas llega a la urgencia, el equipo sabrá qué hacer en los primeros minutos.' },
+    { t: 'Acordar que todo gato con soplo o galope tenga un ecocardiograma antes de decidir', fx: { sab: 6 }, set: ['programa_soplo'], abre: 'Los próximos gatos con soplo tendrán su ecocardiograma.' },
+    { t: 'Entregar un calendario y hacer una llamada de seguimiento por cada gato con antitrombótico', fx: { con: 4, coo: 3 }, set: ['apoyo_adherencia', 'seguimiento'], abre: 'Las familias recibirán una llamada para ver cómo va la pastilla.' },
+    { t: 'Dar presupuestos por etapas en las urgencias largas', fx: { agr: 5, con: 3 }, set: ['presupuestos'], abre: 'Si hay que hospitalizar, la familia sabrá cada gasto antes.' }
   ]
 };
 
@@ -782,10 +782,10 @@ const INST = [
   { id: 'iDir', after: 'n2', date: 'Marzo', rol: 'Director/a médico/a de la clínica', escena: 'sala', hipotetico: true,
     ask: 'Tu clínica ve decenas de gatos al mes en control. ¿Qué cambias?',
     opts: [
-      { t: 'Auscultación cuidadosa en todo control anual y registro del soplo en la ficha', fx: { sab: 5, coo: 3 }, set: ['programa_soplo'] },
-      { t: 'Precios del ecocardiograma más bajos para gatos con soplo', fx: { agr: 4, con: 3 } },
-      { t: 'Nada: cada médico/a decide', fx: { coo: -4 } },
-      { t: 'Un protocolo de tromboembolismo felino para la urgencia', fx: { coo: 6, per: 2 }, set: ['protocolo'] }] },
+      { t: 'Exigir una auscultación cuidadosa en todo control anual y registrar el soplo en la ficha', fx: { sab: 5, coo: 3 }, set: ['programa_soplo'] },
+      { t: 'Bajar el precio del ecocardiograma para gatos con soplo', fx: { agr: 4, con: 3 } },
+      { t: 'No cambiar nada: cada médico/a decide', fx: { coo: -4 } },
+      { t: 'Crear un protocolo de tromboembolismo felino para la urgencia', fx: { coo: 6, per: 2 }, set: ['protocolo'] }] },
   { id: 'iTel', after: 'n3', date: 'Abril', rol: 'Recepcionista de la urgencia 24 horas, turno de noche', escena: 'urgencia', hipotetico: true,
     ask: 'A las 3 de la mañana llama alguien: «mi gato no mueve las patas de atrás». ¿Qué haces?',
     opts: [
@@ -798,28 +798,28 @@ const INST = [
   { id: 'iCardio', after: 'u3', date: 'Martes', rol: 'Cardiólogo/a de interconsulta', escena: 'hosp', hipotetico: true,
     ask: 'Te piden ver a Lucas en hospitalización. ¿Qué haces?',
     opts: [
-      { t: 'Ecocardiograma completo para ver la aurícula y buscar otro trombo', fx: { sab: 4, agr: -2 }, inv: 'estadio' },
-      { t: 'Ecografía rápida del tórax para buscar líquido', fx: { sab: 3 }, inv: 'icc' },
+      { t: 'Hacer un ecocardiograma completo para ver la aurícula y buscar otro trombo', fx: { sab: 4, agr: -2 }, inv: 'estadio' },
+      { t: 'Hacer una ecografía rápida del tórax para buscar líquido', fx: { sab: 3 }, inv: 'icc' },
       { t: 'Revisar las dosis del tratamiento contra las guías', fx: { eco: 6, coo: 3 } },
       { t: 'Decir que no es urgente y verlo la próxima semana', fx: { coo: -4, sab: -2 } }] },
   { id: 'imedidas', after: ['a1', 'c1'], date: 'Fin de año', rol: 'Director/a médico/a, junto al equipo', escena: 'sala', tipo: 'paquete', hipotetico: true,
     ask: 'Arma el plan de la clínica para el próximo año. Elige una medida para los gatos, una para las familias y una para el uso de fármacos.',
     grupos: [
       { k: 'gat', t: 'Los gatos', opts: [
-        { t: 'Ecocardiograma para todo gato con soplo o galope', fx: { sab: 5, ani: 3 }, set: ['programa_soplo'] },
-        { t: 'Protocolo de urgencia para tromboembolismo felino', fx: { coo: 5, per: 4 }, set: ['protocolo'] },
+        { t: 'Pedir un ecocardiograma para todo gato con soplo o galope', fx: { sab: 5, ani: 3 }, set: ['programa_soplo'] },
+        { t: 'Crear un protocolo de urgencia para tromboembolismo felino', fx: { coo: 5, per: 4 }, set: ['protocolo'] },
         { t: 'Ofrecer cirugía a todos los gatos con trombo', fx: { agr: -5, per: -2 } },
-        { t: 'Ninguna medida nueva para los gatos', fx: { ani: -3 } }] },
+        { t: 'No tomar medidas nuevas para los gatos', fx: { ani: -3 } }] },
       { k: 'fam', t: 'Las familias', opts: [
-        { t: 'Hoja de signos de alarma y teléfono de urgencia', fx: { con: 5, per: 2 }, set: ['hoja_tutores'] },
-        { t: 'Presupuestos por etapas y planes de pago', fx: { agr: 5, con: 3 } },
+        { t: 'Entregar una hoja con los signos de alarma y el teléfono de urgencia', fx: { con: 5, per: 2 }, set: ['hoja_tutores'] },
+        { t: 'Ofrecer presupuestos por etapas y planes de pago', fx: { agr: 5, con: 3 } },
         { t: 'Cobrar todo por adelantado', fx: { agr: -2, con: -5 } },
-        { t: 'Ninguna medida nueva para las familias', fx: { con: -3 } }] },
+        { t: 'No tomar medidas nuevas para las familias', fx: { con: -3 } }] },
       { k: 'far', t: 'El uso de fármacos', opts: [
-        { t: 'Tabla de dosis de antitrombóticos con su fuente, pegada en la urgencia', fx: { eco: 6, coo: 3 } },
+        { t: 'Pegar en la urgencia una tabla de dosis de antitrombóticos con su fuente', fx: { eco: 6, coo: 3 } },
         { t: 'Prohibir los trombolíticos fuera de un estudio', fx: { eco: 4, agr: 2 } },
-        { t: 'Aspirina para todos porque es barata', fx: { eco: -6 } },
-        { t: 'Ninguna medida nueva para los fármacos', fx: { eco: -3 } }] }] }
+        { t: 'Dar aspirina a todos, porque es barata', fx: { eco: -6 } },
+        { t: 'No tomar medidas nuevas para los fármacos', fx: { eco: -3 } }] }] }
 ];
 
 /* Plan de monitoreo en hospitalización. Reglas del juego, inspiradas en BLASTT y ACVIM. */
@@ -836,13 +836,13 @@ const MAPA = { titulo: 'El mundo de Lucas', sub: 'Una ciudad ficticia', lugares:
 
 const FASES = { 1: 'Fase 1 · El soplo', 2: 'Fase 2 · El trombo', 3: 'Fase 3 · Volver a casa', 4: 'Fase 4 · El tiempo' };
 const TXT = {
-  lead: 'El primer simulador de Farmacología acompaña a Lucas, un gato de 8 años con cardiomiopatía, desde que se le descubre un soplo hasta un año y medio después. El tromboembolismo arterial aparece o no según lo que decida el jugador: estudiar el corazón, prevenir con el antitrombótico correcto, enseñar a la familia, tratar la urgencia y prevenir el segundo trombo. Ningún final es "correcto": cada uno muestra qué pasó con Lucas y su familia.',
+  lead: 'El primer simulador de Farmacología acompaña a Lucas, un gato de 8 años con cardiomiopatía, desde que le descubren un soplo hasta un año y medio después. El tromboembolismo arterial aparece o no según lo que decida el jugador en cada etapa: estudiar el corazón, elegir el antitrombótico, enseñar a la familia, tratar la urgencia y prevenir el segundo trombo. Ningún final es "correcto": cada uno muestra qué pasó con Lucas y su familia.',
   vistas: '<b>Mapa:</b> el mundo de Lucas, con la clínica, su casa, la urgencia, la hospitalización, la farmacia y la cardióloga. <b>Escena:</b> conversaciones en la consulta, la urgencia y la sala con la familia. <b>Pixel:</b> la consulta, la casa y la hospitalización.',
   revisar: [
     '<b>Caso ficticio:</b> Lucas, su familia y el equipo son inventados. Solo es real lo que va en los recuadros «Evidencia» y en las fichas, con su fuente (consenso ACVIM 2020, CURATIVE 2019 y 2022, FAT CAT, BLASTT, Borgeat 2014, Smith 2003, terapia doble 2022, cirugía 2025 y Manual Merck).',
     '<b>Dosis:</b> solo van las que están escritas en esas fuentes: clopidogrel 18,75 mg y cargas de 75 o 37,5 mg, aspirina 81 mg cada 72 horas, rivaroxabán 2,5 mg y 0,5 a 1 mg/kg, enoxaparina, dalteparina, heparina no fraccionada y furosemida. La analgesia con opioides va «según el formulario», porque la guía no da dosis.',
-    '<b>Lo que no se sabe:</b> son siete cosas que el equipo no sabe de Lucas (etapa del corazón, si toma la pastilla, cuánto tapó el trombo, si hay líquido en los pulmones, si sube el potasio, cuánto puede gastar la familia y si sangra con dos antitrombóticos). En cada partida el juego sortea qué era verdad.',
-    '<b>El trombo aparece o no:</b> depende de la etapa del corazón (que el juego sortea), del antitrombótico elegido y de si Lucas lo toma. Es una regla del juego inspirada en las guías, no un cálculo de riesgo real.',
+    '<b>Lo que no se sabe:</b> hay siete cosas que el equipo desconoce de Lucas: la etapa del corazón, si toma la pastilla, cuánto tapó el trombo, si hay líquido en los pulmones, si sube el potasio, cuánto puede gastar la familia y si sangra con dos antitrombóticos. En cada partida, el juego sortea qué era verdad.',
+    '<b>El trombo aparece o no:</b> depende de la etapa del corazón, que el juego sortea, del antitrombótico elegido y de si Lucas lo toma. Es una regla del juego inspirada en las guías, no un cálculo de riesgo real.',
     '<b>Sucesos inventados:</b> la intoxicación por paracetamol, el potasio que sube, el edema, la cuenta y la muerte en el hospital son del juego. El daño del paracetamol en gatos y la lesión por reperfusión sí están descritos en las fuentes.',
     '<b>Equilibrio:</b> los valores de cada efecto y los umbrales de los finales son una primera propuesta y se ajustan fácil.'
   ]

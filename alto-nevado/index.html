@@ -203,20 +203,20 @@ init();
 const CASO = { id: 'alto', titulo: 'VIBRA: Alto Nevado', periodo: 'doce semanas después de las lluvias extremas', ficticio: true };
 
 const IND = [
-  { k: 'per', n: 'Personas', d: 'La salud de quienes viven junto al estero: niñas y niños que juegan en las pozas, trabajadores agrícolas, familias que usan el agua del estero o de pozos.', up: 'Notificar y tratar a tiempo, buscar casos, agua segura, evitar el contacto con aguas anegadas, protección para quien trabaja en el barro.', dn: 'Esperar el laboratorio para tratar, negar el rumor del agua sin medirla, dejar a los niños jugar en las pozas.' },
-  { k: 'ani', n: 'Animales', d: 'La salud y el bienestar de perros, bovinos, cerdos y fauna silvestre del valle, también cuando se discute sacrificarlos o envenenar roedores.', up: 'Diagnosticar y tratar, vacunar, control de roedores que no mate a la fauna, sacrificar solo con criterio.', dn: 'Sacrificar sin diagnóstico, envenenar roedores en masa, dejar a los perros enfermos sin atención.' },
-  { k: 'eco', n: 'Agua y ambiente', d: 'El estado del estero Las Perdices, las lagunas, los suelos y el vertedero informal. Es el color del estero en el mapa.', up: 'Medir aguas arriba y abajo, fiscalizar purines y antibióticos, cerrar el vertedero, recuperar la ribera.', dn: 'Seguir descargando, dejar el vertedero, dejar de medir cuando baja la noticia.' },
-  { k: 'con', n: 'Confianza', d: 'Cuánto cree la comunidad en lo que dicen la Seremi, el SAG, la municipalidad y el equipo, y cuánto avisa de lo que ve.', up: 'Decir qué se sabe y qué no, publicar resultados, escuchar a agricultores y vecinos.', dn: 'Decir que el agua está bien sin medirla, culpar sin pruebas, callar.' },
-  { k: 'sab', n: 'Datos', d: 'Cuánto se sabe de verdad: serovar, origen de la contaminación, estado del agua potable, diagnóstico del niño, distribución de los casos. Aquí se cierran los vacíos del caso.', up: 'Diagnóstico en personas y animales, muestreo aguas arriba y abajo, comparar aislados, fechas y lugares de cada caso.', dn: 'Suponer en vez de medir, una sola muestra, no cruzar datos entre Salud y el SAG.' },
-  { k: 'coo', n: 'Coordinación', d: 'Qué tan bien trabajan juntos Seremi de Salud, SAG, SMA, municipalidad, DGA, BioPork, agricultores, escuelas y vecinos.', up: 'Una mesa territorial, un solo vocero, datos compartidos, responsables claros.', dn: 'Cada servicio por su lado, la comunidad dividida, mensajes contradictorios.' },
-  { k: 'agr', n: 'Sustento', d: 'El ingreso de los agricultores y crianceros del valle, de los trabajadores de BioPork y del comercio local.', up: 'Apoyo a quienes pierden animales o cosechas, medidas proporcionadas, reglas claras para la empresa.', dn: 'Sacrificios sin apoyo, cierres sin criterio, rumores que hunden la venta de todo lo del valle.' }
+  { k: 'per', n: 'Personas', d: 'La salud de quienes viven junto al estero: niñas y niños que juegan en las pozas, trabajadores agrícolas y familias que usan el agua del estero o de pozos.', up: 'Notificar y tratar a tiempo, buscar casos, entregar agua segura, evitar el contacto con aguas anegadas y proteger a quien trabaja en el barro.', dn: 'Esperar el laboratorio para tratar, negar el rumor del agua sin medirla o dejar que los niños jueguen en las pozas.' },
+  { k: 'ani', n: 'Animales', d: 'La salud y el bienestar de perros, bovinos, cerdos y fauna silvestre del valle, también cuando se discute sacrificarlos o envenenar roedores.', up: 'Diagnosticar y tratar, vacunar, controlar los roedores sin matar a la fauna y sacrificar solo con criterio.', dn: 'Sacrificar sin diagnóstico, envenenar roedores en masa o dejar a los perros enfermos sin atención.' },
+  { k: 'eco', n: 'Agua y ambiente', d: 'El estado del estero Las Perdices, las lagunas, los suelos y el vertedero informal. Es el color del estero en el mapa.', up: 'Medir aguas arriba y abajo, fiscalizar purines y antibióticos, cerrar el vertedero y recuperar la ribera.', dn: 'Seguir descargando, mantener el vertedero o dejar de medir cuando el tema sale de las noticias.' },
+  { k: 'con', n: 'Confianza', d: 'Cuánto cree la comunidad en lo que dicen la Seremi, el SAG, la municipalidad y el equipo, y cuánto avisa de lo que ve.', up: 'Decir qué se sabe y qué no, publicar los resultados y escuchar a agricultores y vecinos.', dn: 'Decir que el agua está bien sin medirla, culpar sin pruebas o quedarse callado.' },
+  { k: 'sab', n: 'Datos', d: 'Cuánto se sabe de verdad: el serovar, el origen de la contaminación, el estado del agua potable, el diagnóstico del niño y dónde están los casos. Aquí se cierran los vacíos del caso.', up: 'Diagnosticar en personas y animales, muestrear aguas arriba y abajo, comparar aislados y registrar la fecha y el lugar de cada caso.', dn: 'Suponer en vez de medir, tomar una sola muestra o no cruzar datos entre Salud y el SAG.' },
+  { k: 'coo', n: 'Coordinación', d: 'Qué tan bien trabajan juntos Seremi de Salud, SAG, SMA, municipalidad, DGA, BioPork, agricultores, escuelas y vecinos.', up: 'Armar una mesa territorial, tener un solo vocero, compartir los datos y definir responsables claros.', dn: 'Que cada servicio trabaje por su lado, que la comunidad se divida y que circulen mensajes contradictorios.' },
+  { k: 'agr', n: 'Sustento', d: 'El ingreso de los agricultores y crianceros del valle, de los trabajadores de BioPork y del comercio local.', up: 'Apoyar a quienes pierden animales o cosechas, tomar medidas proporcionadas y dar reglas claras a la empresa.', dn: 'Sacrificar sin dar apoyo, cerrar sin criterio o dejar correr rumores que hunden la venta de todo lo del valle.' }
 ];
-const IND_REGLA = 'Cada indicador va de 0 a 100. Cambian con cada decisión y con la presión del brote. No hay puntaje: los indicadores deciden cómo termina tu partida. Si dos o más de personas, animales, confianza, datos, coordinación o sustento caen a 20 o menos, la situación se escapa de las manos.';
+const IND_REGLA = 'Cada indicador va de 0 a 100. Los indicadores cambian con cada decisión y con la presión del brote. No hay puntaje: ellos deciden cómo termina tu partida. Si dos o más indicadores caen a 20 o menos, la situación se escapa de las manos. Cuentan personas, animales, confianza, datos, coordinación y sustento.';
 
 const GLOSARIO = [
   ['Leptospirosis', 'Enfermedad causada por bacterias Leptospira', 'Pasa de animales a personas por la orina, el agua o el barro contaminados. Puede ser leve o muy grave.'],
-  ['Leptospira interrogans', 'Especie de bacteria que causa la leptospirosis', 'Se divide en serovares; cada uno suele tener su animal reservorio.'],
-  ['Serovar', 'Variante de Leptospira', 'Se distingue por sus antígenos. Saber el serovar orienta qué animal mantiene el brote.'],
+  ['Leptospira interrogans', 'Especie de bacteria que causa la leptospirosis', 'Se divide en serovares. Cada uno suele tener su propio animal reservorio.'],
+  ['Serovar', 'Variante de Leptospira', 'Se distingue por sus antígenos. Conocer el serovar orienta sobre qué animal mantiene el brote.'],
   ['Reservorio', 'Animal que mantiene la bacteria', 'La lleva y la elimina por la orina, muchas veces sin enfermar.'],
   ['MAT', 'Prueba de aglutinación microscópica', 'Prueba de referencia para la leptospirosis: mide anticuerpos contra cada serovar.'],
   ['PCR', 'Reacción en cadena de la polimerasa', 'Detecta el material genético de la bacteria.'],
@@ -224,10 +224,10 @@ const GLOSARIO = [
   ['UFC', 'Unidades formadoras de colonias', 'Cuenta bacterias vivas en una muestra. El caso informa E. coli sobre 2.000 UFC por 100 mL.'],
   ['E. coli', 'Escherichia coli', 'Bacteria del intestino. En el agua indica contaminación fecal, de personas o de animales.'],
   ['BLEE (ESBL)', 'Betalactamasas de espectro extendido', 'Enzimas que hacen a una bacteria resistente a muchos antibióticos.'],
-  ['SHU', 'Síndrome hemolítico urémico', 'Complicación grave, sobre todo en niños, de algunas E. coli productoras de toxina: daña la sangre y el riñón.'],
-  ['Purines', 'Mezcla de heces, orina y agua de un plantel', 'Se acumulan en pozos y se usan como abono; con una inundación pueden llegar al estero.'],
+  ['SHU', 'Síndrome hemolítico urémico', 'Complicación grave de algunas E. coli productoras de toxina, sobre todo en niños. Daña la sangre y el riñón.'],
+  ['Purines', 'Mezcla de heces, orina y agua de un plantel', 'Se acumulan en pozos y se usan como abono. Con una inundación pueden llegar al estero.'],
   ['Seremi', 'Secretaría Regional Ministerial', 'Representa a un ministerio en la región. La Seremi de Salud vigila los casos y el agua potable.'],
-  ['SAG', 'Servicio Agrícola y Ganadero', 'Vela por la salud de los animales; su laboratorio identificó la bacteria en el caso.'],
+  ['SAG', 'Servicio Agrícola y Ganadero', 'Vela por la salud de los animales. En el caso, su laboratorio identificó la bacteria.'],
   ['SMA', 'Superintendencia del Medio Ambiente', 'Fiscaliza que las empresas cumplan sus permisos ambientales, como la RCA de BioPork.'],
   ['RCA', 'Resolución de calificación ambiental', 'El permiso ambiental de un proyecto, con sus condiciones.'],
   ['DGA', 'Dirección General de Aguas', 'Administra los derechos y la información de las aguas.'],
@@ -236,7 +236,7 @@ const GLOSARIO = [
   ['DS 90', 'Decreto Supremo 90 de 2000', 'Norma que fija los límites de contaminantes en las descargas de residuos líquidos a aguas superficiales.'],
   ['Rodenticida', 'Veneno para roedores', 'Puede matar también a aves rapaces, zorros y perros que comen roedores envenenados.'],
   ['Una Salud', 'Enfoque One Health', 'La salud de las personas, los animales y el ambiente es una sola y se trabaja en conjunto.'],
-  ['Vacío del caso', 'Dato que el enunciado no informa', 'En el juego se puede investigar. Lo que resulta es inventado y cambia en cada partida.']
+  ['Vacío del caso', 'Dato que el enunciado no informa', 'En el juego puedes investigarlo. El resultado es inventado y cambia en cada partida.']
 ];
 
 const START = { per: 58, ani: 50, eco: 48, con: 40, sab: 20, coo: 30, agr: 55 };
@@ -251,55 +251,55 @@ const SRC = {
 
 /* Datos reales de contexto: no ocurren en Alto Nevado (que es ficticia), pero son ciertos. */
 const REAL = {
-  rInundacion: { date: 'OPS, 2017', x: 'La leptospirosis tiene potencial epidémico sobre todo después de lluvias intensas o inundaciones. Las personas se infectan por contacto con la orina de animales infectados o con agua o suelo contaminados. El contagio entre personas es muy raro.', s: ['opsLepto'], fx: {} },
+  rInundacion: { date: 'OPS, 2017', x: 'La leptospirosis tiene potencial epidémico, sobre todo después de lluvias intensas o inundaciones. Las personas se infectan al tener contacto con la orina de animales infectados, o con agua o suelo contaminados. El contagio entre personas es muy raro.', s: ['opsLepto'], fx: {} },
   rNotifica: { date: 'Chile, Decreto 7 de 2019', x: 'En Chile la leptospirosis es de notificación inmediata: se notifica ante la sospecha clínica, sin esperar la confirmación del laboratorio.', s: ['ds7'], fx: {} },
-  rTratar: { date: 'OPS, 2017', x: 'Ante un caso sospechoso, el antibiótico debe empezar idealmente antes del quinto día de enfermedad, sin esperar el laboratorio: la serología puede seguir negativa hasta una semana después de los primeros síntomas.', s: ['opsLepto'], fx: {} },
-  rReservorios: { date: 'Literatura científica, 2020', x: 'Cada serovar suele tener su reservorio: las ratas mantienen Icterohaemorrhagiae y Copenhageni, los perros Canicola y los bovinos Hardjo. Por eso el serovar orienta la búsqueda del origen.', s: ['putz20'], fx: {} },
-  rCerdos: { date: 'Manual MSD de veterinaria', x: 'Los cerdos mantienen los serovares Pomona y Bratislava; Icterohaemorrhagiae y Canicola les llegan de forma accidental. En las cerdas el signo más común es el aborto en las últimas semanas de gestación.', s: ['msdCerdos'], fx: {} }
+  rTratar: { date: 'OPS, 2017', x: 'Ante un caso sospechoso, lo ideal es empezar el antibiótico antes del quinto día de enfermedad, sin esperar el laboratorio. La serología puede seguir negativa hasta una semana después de los primeros síntomas.', s: ['opsLepto'], fx: {} },
+  rReservorios: { date: 'Literatura científica, 2020', x: 'Cada serovar suele tener su reservorio: las ratas mantienen Icterohaemorrhagiae y Copenhageni; los perros, Canicola, y los bovinos, Hardjo. Por eso el serovar orienta la búsqueda del origen.', s: ['putz20'], fx: {} },
+  rCerdos: { date: 'Manual MSD de veterinaria', x: 'Los cerdos mantienen los serovares Pomona y Bratislava. Icterohaemorrhagiae y Canicola les llegan de forma accidental. En las cerdas, el signo más común es el aborto en las últimas semanas de gestación.', s: ['msdCerdos'], fx: {} }
 };
 
 const VERDADES = {
-  serovar: { n: 'Qué serovar de Leptospira circula', vacio: 'El caso dice «Leptospira interrogans serovar ı»: el serovar quedó incompleto y no dice de qué animal salió la muestra.', op: [['ictero', 0.4], ['pomona', 0.35], ['canicola', 0.25]] },
-  agua: { n: 'Si el agua potable está contaminada', vacio: 'El caso solo informa «rumores» sobre el agua potable; no hay muestras de la red ni de los pozos.', op: [['segura', 0.6], ['contaminada', 0.4]] },
-  origen: { n: 'De dónde vienen el E. coli y la tetraciclina del estero', vacio: 'El caso informa E. coli sobre 2.000 UFC/100 mL y restos de tetraciclina, pero no dónde ni cuándo se muestreó, ni compara aguas arriba y abajo del plantel.', op: [['biopork', 0.4], ['mixto', 0.35], ['otro', 0.25]] },
+  serovar: { n: 'Qué serovar de Leptospira circula', vacio: 'El caso dice «Leptospira interrogans serovar ı»: el serovar quedó incompleto. Tampoco dice de qué animal salió la muestra.', op: [['ictero', 0.4], ['pomona', 0.35], ['canicola', 0.25]] },
+  agua: { n: 'Si el agua potable está contaminada', vacio: 'El caso solo informa «rumores» sobre el agua potable. No hay muestras de la red ni de los pozos.', op: [['segura', 0.6], ['contaminada', 0.4]] },
+  origen: { n: 'De dónde vienen el E. coli y la tetraciclina del estero', vacio: 'El caso informa E. coli sobre 2.000 UFC/100 mL y restos de tetraciclina. Pero no dice dónde ni cuándo se muestreó, ni compara aguas arriba y abajo del plantel.', op: [['biopork', 0.4], ['mixto', 0.35], ['otro', 0.25]] },
   nino: { n: 'Qué tiene el niño de 9 años', vacio: 'El caso no dice el diagnóstico del niño ni si está entre los 12 casos confirmados.', op: [['lepto', 0.6], ['shu', 0.4]] },
-  casos: { n: 'Dónde y cuándo se enfermaron los 12 casos', vacio: 'El caso no da fechas de inicio, lugares, ocupación ni exposición de los casos: no se puede calcular cuánto aumentó ni dónde.', op: [['pozas', 0.5], ['trabajo', 0.5]] },
+  casos: { n: 'Dónde y cuándo se enfermaron los 12 casos', vacio: 'El caso no da fechas de inicio, lugares, ocupación ni exposición de los casos. Así no se puede calcular cuánto aumentaron ni dónde.', op: [['pozas', 0.5], ['trabajo', 0.5]] },
   aves: { n: 'De qué murieron las aves acuáticas', vacio: 'El caso informa aves muertas en las lagunas, sin necropsias ni análisis.', op: [['botulismo', 0.5], ['contaminacion', 0.5]] }
 };
 const RESULTADOS = {
   serovar: {
-    ictero: { t: 'el serovar es Icterohaemorrhagiae, de las ratas', x: 'La prueba de aglutinación microscópica en personas y perros, y la PCR en riñones de roedores capturados junto al vertedero, apuntan al serovar Icterohaemorrhagiae. Su reservorio clásico es la rata. El vertedero informal y la inundación pesan más que el plantel en este brote.', fx: { sab: 8 } },
-    pomona: { t: 'el serovar es Pomona, de los cerdos', x: 'La prueba de aglutinación microscópica en personas, bovinos y cerdas de BioPork apunta al serovar Pomona, que mantienen los cerdos. Las cerdas con abortos del plantel tienen títulos altos. Los purines arrastrados por la inundación son una vía probable.', fx: { sab: 8 }, set: ['pomona_biopork'] },
+    ictero: { t: 'el serovar es Icterohaemorrhagiae, de las ratas', x: 'Se hizo la prueba de aglutinación microscópica en personas y perros, y PCR en riñones de roedores capturados junto al vertedero. Ambas apuntan al serovar Icterohaemorrhagiae, cuyo reservorio clásico es la rata. En este brote, el vertedero informal y la inundación pesan más que el plantel.', fx: { sab: 8 } },
+    pomona: { t: 'el serovar es Pomona, de los cerdos', x: 'La prueba de aglutinación microscópica en personas, bovinos y cerdas de BioPork apunta al serovar Pomona, que mantienen los cerdos. Las cerdas del plantel que abortaron tienen títulos altos. Una vía probable son los purines que arrastró la inundación.', fx: { sab: 8 }, set: ['pomona_biopork'] },
     canicola: { t: 'el serovar es Canicola, de los perros', x: 'La prueba de aglutinación microscópica en personas y en los perros con ictericia apunta al serovar Canicola, que mantienen los perros. Hay muchos perros sin dueño y sin vacunar que beben y orinan en las pozas.', fx: { sab: 8 } }
   },
   agua: {
-    segura: { t: 'el agua potable cumple la norma', x: 'Las muestras de la red de agua potable rural y de los estanques salen sin E. coli y con cloro residual. El rumor era falso. Algunos pozos particulares sí salen contaminados.', fx: { sab: 6, con: 3 }, set: ['pozos_malos'] },
+    segura: { t: 'el agua potable cumple la norma', x: 'Las muestras de la red de agua potable rural y de los estanques salen sin E. coli y con cloro residual. El rumor era falso. Pero algunos pozos particulares sí salen contaminados.', fx: { sab: 6, con: 3 }, set: ['pozos_malos'] },
     contaminada: { t: 'el agua potable rural está contaminada', x: 'Dos de las cinco muestras del agua potable rural salen con E. coli: la inundación dañó una cámara y el cloro no alcanza. El rumor tenía base.', fx: { sab: 6, per: -3 }, set: ['agua_mala'] }
   },
   origen: {
-    biopork: { t: 'la contaminación del estero sale sobre todo de BioPork', x: 'Aguas arriba del plantel el estero sale casi limpio; aguas abajo, el E. coli se multiplica por veinte y aparece la tetraciclina. Los aislados de E. coli BLEE del estero se parecen a los de los purines del plantel.', fx: { sab: 8 }, set: ['origen_biopork'] },
-    mixto: { t: 'la contaminación viene del plantel y de fosas sépticas inundadas', x: 'Aguas arriba del plantel ya hay E. coli por fosas sépticas desbordadas de las casas; aguas abajo sube y aparece la tetraciclina del plantel. Las dos fuentes suman.', fx: { sab: 8 }, set: ['origen_mixto'] },
-    otro: { t: 'la contaminación no viene principalmente de BioPork', x: 'El E. coli ya está alto aguas arriba del plantel, por fosas sépticas y el vertedero. La tetraciclina viene de una lechería que trata mastitis río arriba. Los aislados de BioPork no se parecen a los del estero.', fx: { sab: 8 }, set: ['origen_otro'] }
+    biopork: { t: 'la contaminación del estero sale sobre todo de BioPork', x: 'Aguas arriba del plantel, el estero sale casi limpio. Aguas abajo, el E. coli se multiplica por veinte y aparece la tetraciclina. Los aislados de E. coli BLEE del estero se parecen a los de los purines del plantel.', fx: { sab: 8 }, set: ['origen_biopork'] },
+    mixto: { t: 'la contaminación viene del plantel y de fosas sépticas inundadas', x: 'Aguas arriba del plantel ya hay E. coli, que viene de las fosas sépticas desbordadas de las casas. Aguas abajo, el E. coli sube y aparece la tetraciclina del plantel. Las dos fuentes se suman.', fx: { sab: 8 }, set: ['origen_mixto'] },
+    otro: { t: 'la contaminación no viene principalmente de BioPork', x: 'El E. coli ya está alto aguas arriba del plantel, por las fosas sépticas y el vertedero. La tetraciclina viene de una lechería río arriba, que la usa para tratar mastitis. Los aislados de BioPork no se parecen a los del estero.', fx: { sab: 8 }, set: ['origen_otro'] }
   },
   nino: {
     lepto: { t: 'el niño tiene leptospirosis grave', x: 'La PCR en sangre del niño sale positiva para Leptospira. Tiene compromiso renal y pulmonar. Jugó varias tardes en una poza junto a un sector con ratas. Sí forma parte del brote.', fx: { sab: 5 } },
-    shu: { t: 'el niño tiene un síndrome hemolítico urémico, no leptospirosis', x: 'La PCR para Leptospira sale negativa. En sus deposiciones hay E. coli productora de toxina Shiga: es un síndrome hemolítico urémico, por tragar agua de la poza con contaminación fecal. No es parte del brote de leptospirosis, pero sí del mismo problema de agua.', fx: { sab: 5 }, set: ['nino_shu'] }
+    shu: { t: 'el niño tiene un síndrome hemolítico urémico, no leptospirosis', x: 'La PCR para Leptospira sale negativa. En sus deposiciones hay E. coli productora de toxina Shiga. Es un síndrome hemolítico urémico: tragó agua de la poza con contaminación fecal. No es parte del brote de leptospirosis, pero sí del mismo problema del agua.', fx: { sab: 5 }, set: ['nino_shu'] }
   },
   casos: {
-    pozas: { t: 'los casos se concentran en familias junto a las pozas', x: 'Con fechas de inicio y domicilios, 8 de los 12 casos viven a menos de 300 metros de las pozas formadas por la inundación y se enfermaron en las dos semanas siguientes a las lluvias. Hay que vaciar o cercar las pozas.', fx: { sab: 6, per: 2 }, set: ['foco_pozas'] },
-    trabajo: { t: 'los casos se concentran en trabajadores agrícolas', x: 'Con fechas de inicio y ocupación, 7 de los 12 casos son trabajadores que limpiaron canales y potreros inundados sin botas ni guantes. Hay que proteger a quienes trabajan en el barro.', fx: { sab: 6, per: 2 }, set: ['foco_trabajo'] }
+    pozas: { t: 'los casos se concentran en familias junto a las pozas', x: 'Con las fechas de inicio y los domicilios se ve el patrón. De los 12 casos, 8 viven a menos de 300 metros de las pozas que dejó la inundación, y se enfermaron en las dos semanas que siguieron a las lluvias. Hay que vaciar o cercar las pozas.', fx: { sab: 6, per: 2 }, set: ['foco_pozas'] },
+    trabajo: { t: 'los casos se concentran en trabajadores agrícolas', x: 'Con las fechas de inicio y la ocupación se ve el patrón. De los 12 casos, 7 son trabajadores que limpiaron canales y potreros inundados sin botas ni guantes. Hay que proteger a quienes trabajan en el barro.', fx: { sab: 6, per: 2 }, set: ['foco_trabajo'] }
   },
   aves: {
     botulismo: { t: 'las aves murieron de botulismo', x: 'Las necropsias de patos y taguas muestran botulismo aviar: el agua tibia y estancada, con materia orgánica, favorece a la bacteria que produce la toxina. No es leptospirosis.', fx: { sab: 5, eco: 2 } },
-    contaminacion: { t: 'las aves murieron por el agua contaminada y sin oxígeno', x: 'Las necropsias de patos y taguas, y el agua de la laguna, muestran poco oxígeno y mucha materia orgánica tras el arrastre de residuos. No es leptospirosis.', fx: { sab: 5, eco: 2 } }
+    contaminacion: { t: 'las aves murieron por el agua contaminada y sin oxígeno', x: 'Las necropsias de patos y taguas, y el análisis del agua de la laguna, muestran poco oxígeno y mucha materia orgánica después de que el agua arrastró residuos. No es leptospirosis.', fx: { sab: 5, eco: 2 } }
   }
 };
 
 const FICHAS = {
-  notifica: { t: 'Notificar y tratar a tiempo', x: 'En Chile la leptospirosis se notifica de inmediato ante la sospecha clínica (Decreto 7 de 2019). Según la OPS, el antibiótico debe empezar idealmente antes del quinto día, sin esperar el laboratorio, porque la serología puede seguir negativa la primera semana.', s: ['ds7', 'opsLepto'] },
-  serovares: { t: 'Cada serovar tiene su reservorio', x: 'Las ratas mantienen Icterohaemorrhagiae y Copenhageni, los perros Canicola, los bovinos Hardjo y los cerdos Pomona y Bratislava. Saber el serovar no prueba el origen, pero orienta dónde buscar. «Serovar ı», como dice el caso, no permite saberlo.', s: ['putz20', 'msdCerdos'] },
-  transmision: { t: 'Cómo se transmite', x: 'Por contacto de la piel lastimada o las mucosas con la orina de animales infectados, o con agua y barro contaminados. Aumenta después de lluvias e inundaciones. El contagio entre personas es muy raro.', s: ['opsLepto'] },
-  vacios: { t: 'Lo que el caso no dice', x: 'El enunciado no informa: el serovar completo ni de qué animal salió la muestra, si el agua potable está contaminada, dónde se tomaron las muestras del estero ni si se comparó aguas arriba y abajo del plantel, el diagnóstico del niño ni si está entre los 12 casos, las fechas y lugares de los casos, ni de qué murieron las aves. Los informes del curso los señalan como vacíos. En el juego puedes investigarlos; el resultado cambia en cada partida.', s: ['caso'] }
+  notifica: { t: 'Notificar y tratar a tiempo', x: 'En Chile, la leptospirosis se notifica de inmediato ante la sospecha clínica (Decreto 7 de 2019). Según la OPS, lo ideal es empezar el antibiótico antes del quinto día, sin esperar el laboratorio, porque la serología puede seguir negativa durante la primera semana.', s: ['ds7', 'opsLepto'] },
+  serovares: { t: 'Cada serovar tiene su reservorio', x: 'Las ratas mantienen Icterohaemorrhagiae y Copenhageni; los perros, Canicola; los bovinos, Hardjo, y los cerdos, Pomona y Bratislava. Conocer el serovar no prueba el origen, pero orienta dónde buscar. Con «serovar ı», como dice el caso, no se puede saber.', s: ['putz20', 'msdCerdos'] },
+  transmision: { t: 'Cómo se transmite', x: 'Se transmite cuando la piel lastimada o las mucosas tocan la orina de animales infectados, o agua y barro contaminados. Los casos aumentan después de lluvias e inundaciones. El contagio entre personas es muy raro.', s: ['opsLepto'] },
+  vacios: { t: 'Lo que el caso no dice', x: 'El enunciado no informa el serovar completo ni de qué animal salió la muestra. Tampoco dice si el agua potable está contaminada, dónde se tomaron las muestras del estero ni si se comparó aguas arriba y abajo del plantel. No da el diagnóstico del niño ni dice si está entre los 12 casos. Faltan las fechas y los lugares de los casos, y de qué murieron las aves. Los informes del curso los señalan como vacíos. En el juego puedes investigarlos, y el resultado cambia en cada partida.', s: ['caso'] }
 };
 
 const METALES = [
@@ -327,7 +327,7 @@ const NODES = [
   { id: 'n0', fase: 1, date: 'Semana 1 · lunes', place: 'estero', vista: 'pixel', real: ['rInundacion'],
     lines: [
       { w: 'gla', x: 'El estero Las Perdices se salió y arrastró de todo: barro, basura del vertedero y el olor del chiquero de BioPork. Quedaron pozas por todos lados y los niños se bañan ahí.' },
-      { w: 'pau', x: 'Hay ratas muertas y vivas por todas partes. Esto es un riesgo de leptospirosis.' }
+      { w: 'pau', x: 'Hay ratas muertas y vivas por todas partes. Hay riesgo de leptospirosis.' }
     ],
     ask: 'El estero se desbordó y quedaron pozas junto a las casas. ¿Qué hace el equipo primero?',
     opts: [
@@ -335,41 +335,41 @@ const NODES = [
       { t: 'Repartir botas y guantes a quienes limpian canales y potreros', fx: { per: 5, agr: -1 }, set: ['epp'] },
       { t: 'Esperar a que bajen las aguas', fx: { per: -6, eco: -3 }, set: ['espera0'] },
       { t: 'Muestrear el agua de las pozas y del estero en varios puntos, con fecha y lugar', fx: { sab: 7, coo: -1 }, set: ['muestreo_agua'] },
-      { nivel: 'terreno', t: 'Con la junta de vecinos, vaciar o cercar las pozas más cercanas a las casas', fx: { per: 6, con: 5, coo: -2 }, set: ['pozas_cercadas'] },
+      { nivel: 'terreno', t: 'Vaciar o cercar, con la junta de vecinos, las pozas más cercanas a las casas', fx: { per: 6, con: 5, coo: -2 }, set: ['pozas_cercadas'] },
       { nivel: 'fisc', t: 'Inspeccionar hoy el pozo de purines de BioPork para ver si rebalsó', fx: { sab: 4, eco: 3, con: 2 }, set: ['inspeccion0'] },
-      { nivel: 'reg', t: 'Convocar a Salud, SAG, SMA, DGA, municipio, BioPork, agricultores y vecinos en una mesa Una Salud', fx: { coo: 12, con: 2 }, set: ['mesa'] },
-      { nivel: 'nac', t: 'Pedir al ISP y al SAG refuerzo de laboratorio para leptospirosis en personas y animales', fx: { sab: 8, coo: 3 }, set: ['lab_refuerzo'] }
+      { nivel: 'reg', t: 'Convocar a una mesa Una Salud a Salud, SAG, SMA, DGA, municipio, BioPork, agricultores y vecinos', fx: { coo: 12, con: 2 }, set: ['mesa'] },
+      { nivel: 'nac', t: 'Pedir al ISP y al SAG refuerzo de laboratorio para diagnosticar leptospirosis en personas y animales', fx: { sab: 8, coo: 3 }, set: ['lab_refuerzo'] }
     ] },
 
   { id: 'n1', fase: 1, date: 'Semana 1 · miércoles', place: 'clinica', vista: 'escena', real: ['rNotifica', 'rTratar'],
     lines: [
-      { w: 'jor', x: 'Doce casos confirmados de leptospirosis, más niños con diarrea y temporeros con fiebre. Algunos llegaron al quinto día porque desconfiaban de venir.' },
+      { w: 'jor', x: 'Tenemos doce casos confirmados de leptospirosis. Además, hay niños con diarrea y temporeros con fiebre. Algunos llegaron al quinto día porque desconfiaban y no querían venir.' },
       { w: 'narr', x: 'El caso no dice cuándo ni dónde se enfermó cada uno.' }
     ],
     ask: '¿Cómo responde la red de salud?',
     opts: [
       { t: 'Notificar cada sospecha de inmediato y tratar con antibiótico sin esperar el laboratorio', fx: { per: 9, coo: 3 }, set: ['trata_precoz'], ficha: 'notifica' },
       { t: 'Esperar la confirmación del laboratorio antes de tratar', fx: { per: -8 }, set: ['espera_lab'] },
-      { t: 'Registrar fecha de inicio, domicilio, ocupación y exposición de cada caso', fx: { sab: 4, per: 2 }, inv: 'casos' },
+      { t: 'Registrar la fecha de inicio, el domicilio, la ocupación y la exposición de cada caso', fx: { sab: 4, per: 2 }, inv: 'casos' },
       { t: 'Atender a quienes lleguen, sin cambiar nada', fx: { per: -5, sab: -2 } },
-      { mesa: 'mesa', t: 'Que la mesa una los casos humanos con los hallazgos en animales y agua en un solo mapa', fx: { sab: 6, coo: 5 }, inv: 'casos', set: ['tablero'] },
+      { mesa: 'mesa', t: 'Pedir a la mesa que junte en un solo mapa los casos humanos y los hallazgos en animales y agua', fx: { sab: 6, coo: 5 }, inv: 'casos', set: ['tablero'] },
       { nivel: 'terreno', t: 'Buscar casa por casa a personas con fiebre en los sectores inundados', fx: { per: 7, sab: 3, con: 3 }, set: ['busqueda_activa'], inv: 'casos' }
     ] },
 
   { id: 'n2', fase: 1, date: 'Semana 1 · viernes', place: 'predio', vista: 'escena', real: ['rReservorios'],
     lines: [
-      { w: 'pau', x: 'Los perros vienen con ictericia y orina con sangre, los bovinos con fiebre y abortos. El laboratorio dice «Leptospira interrogans serovar» y nada más: el serovar quedó incompleto.' },
+      { w: 'pau', x: 'Los perros llegan con ictericia y orina con sangre; los bovinos, con fiebre y abortos. El laboratorio dice «Leptospira interrogans serovar» y nada más: el serovar quedó incompleto.' },
       { w: 'gla', x: 'Todos dicen que son los chanchos de BioPork. ¿Hay que matar a mis vacas?' }
     ],
     ask: '¿Qué hace el equipo con los animales enfermos?',
     opts: [
-      { t: 'Prueba de aglutinación microscópica y PCR en personas, perros, bovinos, cerdos y roedores para saber el serovar', fx: { sab: 4, ani: 3, coo: 2 }, inv: 'serovar', ficha: 'serovares' },
-      { t: 'Sacrificar los bovinos con abortos para cortar el brote', fx: { ani: -9, agr: -7, con: -5 }, set: ['sacrificio_bovinos'] },
+      { t: 'Hacer prueba de aglutinación microscópica y PCR en personas, perros, bovinos, cerdos y roedores para saber el serovar', fx: { sab: 4, ani: 3, coo: 2 }, inv: 'serovar', ficha: 'serovares' },
+      { t: 'Sacrificar a los bovinos con abortos para cortar el brote', fx: { ani: -9, agr: -7, con: -5 }, set: ['sacrificio_bovinos'] },
       { t: 'Tratar a los animales enfermos y vacunar a perros y bovinos', fx: { ani: 7, agr: -2 }, set: ['vacuna_animales'] },
       { si: st => !has(st, 'mesa'), t: 'Proponer una mesa Una Salud con Salud, SAG, SMA, municipio, BioPork, agricultores y vecinos', fx: { coo: 10, sab: 2 }, set: ['mesa'] },
       { t: 'Dar por hecho que son los cerdos de BioPork', fx: st => es(st, 'serovar', 'pomona') ? { con: 2, sab: -2 } : { con: -3, sab: -4 }, set: ['supone_cerdos'] },
       { nivel: 'terreno', t: 'Atender a los perros de la comunidad y castrar y vacunar a los que no tienen dueño', fx: { ani: 6, per: 2, con: 3 }, set: ['perros'] },
-      { nivel: 'fisc', t: 'Muestrear las cerdas de BioPork y revisar sus registros de abortos', fx: { sab: 5 }, inv: 'serovar' }
+      { nivel: 'fisc', t: 'Muestrear a las cerdas de BioPork y revisar sus registros de abortos', fx: { sab: 5 }, inv: 'serovar' }
     ] },
 
   { id: 'n3', fase: 1, date: 'Semana 1 · sábado', place: 'municipio', vista: 'mapa',
@@ -383,17 +383,17 @@ const NODES = [
       { t: 'Decir que el agua es segura, sin medirla', fx: st => es(st, 'agua', 'contaminada') ? { per: -10, con: -8 } : { con: -3 }, set: ['niega_agua'] },
       { t: 'Repartir agua envasada a todas las familias mientras se mide', fx: { per: 5, agr: -2, con: 3 }, set: ['agua_envasada'], inv: 'agua' },
       { t: 'Cortar el agua potable hasta nuevo aviso', fx: { per: -4, con: -6, agr: -3 } },
-      { nivel: 'reg', t: 'Ordenar al comité de agua potable rural reforzar la cloración y medir cloro todos los días', fx: { per: 6, coo: 3 }, set: ['cloro'], inv: 'agua' }
+      { nivel: 'reg', t: 'Ordenar al comité de agua potable rural reforzar la cloración y medir el cloro todos los días', fx: { per: 6, coo: 3 }, set: ['cloro'], inv: 'agua' }
     ] },
 
   { id: 'n4', fase: 2, date: 'Semana 2 · martes', place: 'clinica', vista: 'escena',
     lines: [
-      { w: 'jor', x: 'Llegó Benjamín, nueve años. Fiebre alta, casi no orina y respira mal. Jugó varias tardes en una poza.' },
+      { w: 'jor', x: 'Llegó Benjamín, de nueve años. Tiene fiebre alta, casi no orina y respira mal. Jugó varias tardes en una poza.' },
       { w: 'narr', x: 'El caso no dice qué tiene Benjamín ni si es uno de los doce. Eso cambia lo que hay que hacer y lo que se puede decir.' }
     ],
     ask: 'Benjamín está grave. ¿Qué hace el equipo además de atenderlo?',
     opts: [
-      { t: 'Trasladarlo a UCI pediátrica, tratar como leptospirosis y estudiar también otras causas', fx: { per: 7, sab: 2 }, set: ['uci'], inv: 'nino', ficha: 'vacios' },
+      { t: 'Trasladarlo a UCI pediátrica, tratarlo como leptospirosis y estudiar también otras causas', fx: { per: 7, sab: 2 }, set: ['uci'], inv: 'nino', ficha: 'vacios' },
       { t: 'Trasladarlo a UCI pediátrica y anunciar que es el caso número trece de leptospirosis', fx: st => es(st, 'nino', 'shu') ? { per: 4, con: -6 } : { per: 4, con: 1 }, set: ['uci', 'anuncia_lepto'] },
       { t: 'Esperar el resultado antes de trasladarlo', fx: { per: -9 } },
       { t: 'Dar a la prensa el nombre de la familia y su sector', fx: { con: -8 }, set: ['expone'] },
@@ -402,17 +402,17 @@ const NODES = [
 
   { id: 'n5', fase: 2, date: 'Semana 2 · jueves', place: 'radio', vista: 'escena',
     lines: [
-      { w: 'vio', x: 'Hay protestas frente a la municipalidad. Unos piden cerrar BioPork, otros que se declare emergencia sanitaria, y los trabajadores del plantel defienden su empleo.' },
+      { w: 'vio', x: 'Hay protestas frente a la municipalidad. Unos piden cerrar BioPork; otros, que se declare emergencia sanitaria. Y los trabajadores del plantel defienden su empleo.' },
       { w: 'rod', x: 'Nosotros no inventamos la lluvia. Esto fue un evento climático.' }
     ],
     ask: '¿Qué dice el equipo a la comunidad?',
     opts: [
-      { t: 'Qué se sabe, qué no y qué hacer: no tocar el agua de las pozas, consultar si hay fiebre, el agua potable según lo medido', fx: st => ({ con: sabe(st, 'agua') ? 9 : 5, per: 5 }), set: ['campana'] },
-      { t: '«BioPork es el responsable»', fx: st => sabe(st, 'origen') && es(st, 'origen', 'biopork') ? { con: 3, coo: -3 } : { con: -3, coo: -6 }, set: ['culpa_biopork'] },
-      { t: '«Fue la lluvia, nadie tiene la culpa»', fx: { con: -6, eco: -2 }, set: ['minimiza'] },
+      { t: 'Explicar qué se sabe, qué no y qué hacer: no tocar el agua de las pozas, consultar si hay fiebre y qué indican las mediciones del agua potable', fx: st => ({ con: sabe(st, 'agua') ? 9 : 5, per: 5 }), set: ['campana'] },
+      { t: 'Decir: «BioPork es el responsable»', fx: st => sabe(st, 'origen') && es(st, 'origen', 'biopork') ? { con: 3, coo: -3 } : { con: -3, coo: -6 }, set: ['culpa_biopork'] },
+      { t: 'Decir: «Fue la lluvia, nadie tiene la culpa»', fx: { con: -6, eco: -2 }, set: ['minimiza'] },
       { t: 'Pedir que se declare emergencia sanitaria comunal, con recursos para la respuesta', fx: { per: 4, coo: 4, agr: -2 }, set: ['emergencia'] },
       { t: 'No hablar hasta tener todos los datos', fx: { con: -8 }, set: ['silencio'] },
-      { mesa: 'mesa', t: 'Un solo vocero de la mesa, con agricultores, BioPork y vecinos sentados juntos', fx: { con: 8, coo: 6 }, set: ['campana', 'vocero'] }
+      { mesa: 'mesa', t: 'Hablar con un solo vocero de la mesa, con agricultores, BioPork y vecinos sentados juntos', fx: { con: 8, coo: 6 }, set: ['campana', 'vocero'] }
     ] },
 
   { id: 'n6', fase: 2, date: 'Semana 3', place: 'planta', vista: 'escena',
@@ -437,12 +437,12 @@ const NODES = [
     ],
     ask: '¿Cómo controla el equipo a los roedores?',
     opts: [
-      { t: 'Control integrado: limpiar el vertedero, guardar la basura y los alimentos, trampas en las casas', fx: { per: 5, ani: 4, eco: 4, agr: -1 }, set: ['control_integrado'] },
-      { t: 'Rodenticida en todo el valle', fx: { per: 3, ani: -8, eco: -5, con: 2 }, set: ['veneno_masivo'] },
-      { t: 'Rodenticida solo en cebaderos cerrados en las casas, sin dejarlo al aire libre', fx: { per: 4, ani: -1 }, set: ['cebaderos'] },
+      { t: 'Hacer control integrado: limpiar el vertedero, guardar la basura y los alimentos y poner trampas en las casas', fx: { per: 5, ani: 4, eco: 4, agr: -1 }, set: ['control_integrado'] },
+      { t: 'Poner rodenticida en todo el valle', fx: { per: 3, ani: -8, eco: -5, con: 2 }, set: ['veneno_masivo'] },
+      { t: 'Poner rodenticida solo en cebaderos cerrados en las casas, sin dejarlo al aire libre', fx: { per: 4, ani: -1 }, set: ['cebaderos'] },
       { t: 'No hacer nada con las ratas', fx: { per: -6, con: -4 } },
-      { t: 'Necropsias de las aves muertas de las lagunas', fx: { sab: 3, ani: 2 }, inv: 'aves' },
-      { nivel: 'reg', t: 'Ordenar el cierre del vertedero informal y su limpieza, con la municipalidad', fx: { eco: 6, per: 4, coo: 3 }, set: ['cierra_vertedero', 'control_integrado'] }
+      { t: 'Hacer necropsias de las aves muertas de las lagunas', fx: { sab: 3, ani: 2 }, inv: 'aves' },
+      { nivel: 'reg', t: 'Ordenar, junto a la municipalidad, el cierre y la limpieza del vertedero informal', fx: { eco: 6, per: 4, coo: 3 }, set: ['cierra_vertedero', 'control_integrado'] }
     ] },
 
   { id: 'n8', fase: 3, date: 'Semana 5', place: 'sala', vista: 'escena',
@@ -452,11 +452,11 @@ const NODES = [
     ],
     ask: '¿Cómo se toman las decisiones con la comunidad?',
     opts: [
-      { t: 'Una mesa territorial con vecinos, agricultores, BioPork, escuela y servicios, con actas públicas', fx: { coo: 8, con: 6 }, set: ['mesa_territorial'] },
+      { t: 'Formar una mesa territorial con vecinos, agricultores, BioPork, la escuela y los servicios, con actas públicas', fx: { coo: 8, con: 6 }, set: ['mesa_territorial'] },
       { t: 'Decidir entre los servicios técnicos y avisar a la comunidad', fx: { coo: 3, con: -5 } },
       { t: 'Hacer una consulta en redes sociales', fx: { con: -2, sab: -2 } },
       { t: 'Presentar a la comunidad, en palabras simples, cada vacío investigado y su resultado', fx: st => ({ con: Object.keys(VERDADES).filter(k => sabe(st, k)).length >= 3 ? 9 : 3, sab: 2 }), set: ['transparencia'] },
-      { nivel: 'terreno', t: 'Reuniones por sector, en horario en que los temporeros puedan ir', fx: { con: 7, coo: 3 }, set: ['participa'] }
+      { nivel: 'terreno', t: 'Hacer reuniones por sector, en horarios en que los temporeros puedan ir', fx: { con: 7, coo: 3 }, set: ['participa'] }
     ] },
 
   { id: 'n9', fase: 3, date: 'Semana 6', place: 'predio', vista: 'mapa', hipotetico: true,
@@ -469,21 +469,21 @@ const NODES = [
       { t: 'Tratar, vacunar y separar a los positivos según el serovar que circula, sin sacrificio masivo', fx: st => sabe(st, 'serovar') ? { ani: 8, agr: 3, con: 4 } : { ani: 4, agr: 2, con: 2 }, set: ['manejo_proporcional'] },
       { t: 'Sacrificar a todos los animales con anticuerpos', fx: { ani: -10, agr: -9, con: -6 }, set: ['sacrificio_masivo'] },
       { t: 'No hacer nada con los animales', fx: { ani: -6, per: -3 } },
-      { t: 'Sacrificio solo de animales enfermos sin tratamiento posible, con indemnización y bienestar animal', fx: { ani: 3, agr: -2, con: 2 }, set: ['sacrificio_criterio'] },
+      { t: 'Sacrificar solo a los animales enfermos sin tratamiento posible, con indemnización y bienestar animal', fx: { ani: 3, agr: -2, con: 2 }, set: ['sacrificio_criterio'] },
       { nivel: 'fisc', t: 'Revisar en BioPork el plan sanitario y la vacunación de sus cerdas', fx: st => es(st, 'serovar', 'pomona') ? { ani: 6, sab: 3 } : { ani: 2, sab: 2 }, set: ['plan_biopork'] }
     ] },
 
   { id: 'n10', fase: 3, date: 'Semana 7', place: 'escuela', vista: 'escena',
     lines: [
-      { w: 'ant', x: 'Siguen los niños con diarrea. Las familias no saben si mandarlos a clases ni si el agua de la escuela es buena.' },
-      { w: 'narr', x: 'Las gastroenteritis de los escolares no son leptospirosis: hablan del agua y de la contaminación fecal.' }
+      { w: 'ant', x: 'Los niños siguen con diarrea. Las familias no saben si mandarlos a clases ni si el agua de la escuela es buena.' },
+      { w: 'narr', x: 'Las gastroenteritis de los escolares no son leptospirosis: apuntan al agua y a la contaminación fecal.' }
     ],
     ask: '¿Qué hace el equipo con la escuela?',
     opts: [
       { t: 'Medir el agua de la escuela, reforzar el lavado de manos y enseñar a no jugar en las pozas', fx: { per: 6, con: 4, sab: 2 }, set: ['escuela'] },
       { t: 'Cerrar la escuela un mes', fx: { per: 2, con: -5, agr: -2 } },
       { t: 'Decir que la diarrea es leptospirosis', fx: { con: -4, sab: -3 }, set: ['error_diarrea'] },
-      { t: 'Que los propios estudiantes mapeen las pozas y los puntos de agua de su sector', fx: { per: 4, sab: 3, con: 5 }, set: ['escuela', 'participa'] },
+      { t: 'Invitar a los propios estudiantes a mapear las pozas y los puntos de agua de su sector', fx: { per: 4, sab: 3, con: 5 }, set: ['escuela', 'participa'] },
       { nivel: 'nac', t: 'Llevar agua segura a todas las escuelas rurales afectadas por las lluvias', fx: { per: 6, coo: 2 }, set: ['escuela'] }
     ] },
 
@@ -494,8 +494,8 @@ const NODES = [
     ],
     ask: '¿Qué se hace con los antibióticos y la resistencia?',
     opts: [
-      { t: 'Plan de uso prudente de antibióticos en los planteles y lecherías del valle, con receta y registro', fx: { eco: 5, ani: 3, agr: -2 }, set: ['uso_prudente'] },
-      { t: 'Prohibir todo antibiótico en animales del valle', fx: { ani: -7, agr: -6, con: -3 } },
+      { t: 'Armar un plan de uso prudente de antibióticos en los planteles y lecherías del valle, con receta y registro', fx: { eco: 5, ani: 3, agr: -2 }, set: ['uso_prudente'] },
+      { t: 'Prohibir todo antibiótico en los animales del valle', fx: { ani: -7, agr: -6, con: -3 } },
       { t: 'Vigilar la resistencia en el agua, los animales y los pacientes con el mismo método', fx: { sab: 6, coo: 3 }, set: ['vig_resistencia'] },
       { t: 'Culpar a BioPork por la resistencia', fx: st => es(st, 'origen', 'otro') ? { con: -6, coo: -4 } : { con: -2, coo: -3 }, set: ['culpa_biopork'] },
       { nivel: 'fisc', t: 'Exigir que el plantel trate sus purines antes de usarlos como abono', fx: { eco: 6, agr: -2 }, set: ['trata_purines'] }
@@ -503,16 +503,16 @@ const NODES = [
 
   { id: 'n12', fase: 4, date: 'Semana 10', place: 'estero', vista: 'mapa',
     lines: [
-      { w: 'narr', x: 'Bajaron los casos. Llega la discusión de qué hacer para que la próxima lluvia no repita todo.' },
+      { w: 'narr', x: 'Los casos bajaron. Ahora toca discutir qué hacer para que la próxima lluvia no repita todo.' },
       { w: 'gla', x: 'El estero siempre se sale. Lo que no puede ser es que traiga todo esto.' }
     ],
     ask: '¿Qué obras y cambios en el territorio propone el equipo?',
     opts: [
       { t: 'Recuperar la ribera del estero con una franja de vegetación entre los predios y el agua', fx: { eco: 7, agr: -2 }, set: ['ribera'] },
-      { t: 'Pozos de purines techados y elevados, fuera de la zona que se inunda', fx: { eco: 6, agr: -3 }, set: ['purines_seguros'] },
+      { t: 'Construir pozos de purines techados y elevados, fuera de la zona que se inunda', fx: { eco: 6, agr: -3 }, set: ['purines_seguros'] },
       { t: 'Cerrar para siempre el vertedero informal y llevar la basura a un relleno autorizado', fx: { eco: 6, per: 3, coo: 2 }, set: ['cierra_vertedero'] },
       { t: 'Canalizar el estero con hormigón', fx: { eco: -5, agr: 2 } },
-      { t: 'Ninguna obra: las inundaciones son naturales', fx: { eco: -6, con: -4 } }
+      { t: 'No hacer obras: las inundaciones son naturales', fx: { eco: -6, con: -4 } }
     ] },
 
   { id: 'n13', fase: 4, date: 'Semana 12', place: 'sala', vista: 'mapa',
@@ -522,10 +522,10 @@ const NODES = [
     ],
     ask: '¿Qué deja instalado el equipo?',
     opts: [
-      { t: 'Vigilancia integrada: casos humanos, animales y agua en un mismo sistema, también después de cada lluvia', fx: { sab: 7, coo: 5, per: 4 }, set: ['vig_perm'] },
-      { t: 'Un plan de respuesta ante inundaciones: pozas, roedores, agua potable y protección de trabajadores', fx: { per: 6, coo: 4 }, set: ['plan_inundacion'] },
-      { t: 'Monitoreo permanente del estero aguas arriba y abajo de cada fuente, con datos públicos', fx: { eco: 5, sab: 5, con: 3 }, set: ['monitoreo_estero'] },
-      { t: 'Una mesa territorial permanente del valle', fx: { coo: 7, con: 4 }, set: ['mesa_perm'] },
+      { t: 'Instalar vigilancia integrada: casos humanos, animales y agua en un mismo sistema, también después de cada lluvia', fx: { sab: 7, coo: 5, per: 4 }, set: ['vig_perm'] },
+      { t: 'Dejar un plan de respuesta ante inundaciones: pozas, roedores, agua potable y protección de trabajadores', fx: { per: 6, coo: 4 }, set: ['plan_inundacion'] },
+      { t: 'Monitorear de forma permanente el estero aguas arriba y abajo de cada fuente, con datos públicos', fx: { eco: 5, sab: 5, con: 3 }, set: ['monitoreo_estero'] },
+      { t: 'Dejar una mesa territorial permanente del valle', fx: { coo: 7, con: 4 }, set: ['mesa_perm'] },
       { t: 'Cerrar la emergencia y volver a lo de siempre', fx: { sab: -6, coo: -4, eco: -3 }, set: ['guardia_baja'] }
     ] }
 ];
@@ -539,7 +539,7 @@ const EVENTS = [
     lines: [{ w: 'gla', x: 'Mataron a mis vacas y después dijeron que no sabían qué serovar era. ¿Para qué las mataron, entonces?' }, { w: 'narr', x: 'Escenario hipotético del juego.' }] },
   { id: 'e_agua', after: 'n3', vista: 'mapa', cd: 'Se dijo que el agua era segura sin medirla, y no lo era',
     when: st => has(st, 'niega_agua') && es(st, 'agua', 'contaminada'), fx: { per: -8, con: -8 }, set: ['brote_agua'],
-    lines: [{ w: 'jor', x: 'Veinte casos de diarrea en dos días, todos de la red de agua potable rural. Les habíamos dicho que el agua estaba bien.' }, { w: 'narr', x: 'Este suceso es inventado para el juego.' }] },
+    lines: [{ w: 'jor', x: 'Tenemos veinte casos de diarrea en dos días, todos de la red de agua potable rural. Y les habíamos dicho que el agua estaba bien.' }, { w: 'narr', x: 'Este suceso es inventado para el juego.' }] },
   { id: 'e_trece', after: 'n4', vista: 'escena', cd: 'Se anunció que el niño tenía leptospirosis y no la tenía',
     when: st => has(st, 'anuncia_lepto') && es(st, 'nino', 'shu'), fx: { con: -6, sab: -2 }, set: ['error_nino'],
     lines: [{ w: 'vio', x: 'El resultado de Benjamín salió negativo para leptospirosis. Ahora la radio pregunta qué más nos están diciendo mal.' }, { w: 'narr', x: 'Escenario hipotético del juego.' }] },
@@ -558,7 +558,7 @@ const EVENTS = [
 ];
 
 const ENDINGS = [
-  { id: 'colapso', tipo: 'colapso', t: 'Se nos fue de las manos', cd: 'Dos o más de personas, animales, confianza, datos, coordinación y sustento en 20 o menos (se revisa después de cada decisión)',
+  { id: 'colapso', tipo: 'colapso', t: 'Se nos fue de las manos', cd: 'Dos o más indicadores en 20 o menos entre personas, animales, confianza, datos, coordinación y sustento (se revisa después de cada decisión)',
     when: st => ['per', 'ani', 'con', 'sab', 'coo', 'agr'].filter(k => st.ind[k] <= 20).length >= 2,
     x: 'Cada problema sin resolver alimentó al siguiente. La gente dejó de consultar, los servicios dejaron de hablarse y el valle quedó dividido entre culpables y víctimas.' },
   { id: 'luto', tipo: 'triste', t: 'El valle de luto', cd: 'Hubo una muerte, un brote por agua o casos por esperar el laboratorio, y personas en 35 o menos',
@@ -579,10 +579,10 @@ const ENDINGS = [
   { id: 'desconfianza', tipo: 'abierto', t: 'Nadie nos cree', cd: 'Confianza en 25 o menos',
     when: st => st.ind.con <= 25,
     x: 'El equipo acertó en varias cosas, pero el valle dejó de escucharlo. El próximo rumor va a correr más rápido que el próximo resultado.' },
-  { id: 'mitad', tipo: 'abierto', t: 'Una salud a medias', cd: 'Una de personas, animales o agua y ambiente en 70 o más, y otra en 40 o menos',
+  { id: 'mitad', tipo: 'abierto', t: 'Una salud a medias', cd: 'Uno de estos indicadores en 70 o más y otro en 40 o menos: personas, animales o agua y ambiente',
     when: st => { const v = ['per', 'ani', 'eco'].map(k => st.ind[k]); return v.some(x => x >= 70) && v.some(x => x <= 40); },
     x: 'El equipo cuidó muy bien una parte del problema y descuidó otra. En la leptospirosis, lo que le pasa al estero, a las ratas y a las vacas termina pasándole a la gente.' },
-  { id: 'preparados', tipo: 'feliz', t: 'La próxima lluvia nos encuentra listos', cd: 'Personas, confianza y coordinación en 55 o más, agua y ambiente en 45 o más, cuatro o más vacíos del caso investigados, y quedaron funcionando dos o más de: vigilancia integrada, plan de inundaciones, monitoreo del estero o mesa permanente',
+  { id: 'preparados', tipo: 'feliz', t: 'La próxima lluvia nos encuentra listos', cd: 'Personas, confianza y coordinación en 55 o más; agua y ambiente en 45 o más; cuatro o más vacíos del caso investigados, y al menos dos de estas medidas funcionando: vigilancia integrada, plan de inundaciones, monitoreo del estero o mesa permanente',
     when: st => st.ind.per >= 55 && st.ind.con >= 55 && st.ind.coo >= 55 && st.ind.eco >= 45 && Object.keys(VERDADES).filter(k => sabe(st, k)).length >= 4 && ['vig_perm', 'plan_inundacion', 'monitoreo_estero', 'mesa_perm'].filter(f => has(st, f)).length >= 2,
     x: 'Las lluvias extremas van a volver. Pero ahora el valle sabe qué serovar busca, el estero se mide aguas arriba y abajo, y doña Gladys se sienta en la misma mesa que el plantel y la Seremi.' },
   { id: 'resiste', tipo: 'feliz', t: 'El valle resiste', cd: 'Personas, animales y agua y ambiente en 50 o más, y confianza en 45 o más',
@@ -594,10 +594,10 @@ const ENDINGS = [
 ];
 
 const MESA_DEC = {
-  ask: 'Primera sesión de la mesa: ¿qué va a priorizar la mesa en su plan de trabajo?',
+  ask: 'Primera sesión de la mesa: ¿qué priorizará en su plan de trabajo?',
   opts: [
     { t: 'Las personas primero: tratar a tiempo, buscar casos y proteger a quienes trabajan en el barro', fx: { per: 6, coo: 3 }, set: ['trata_precoz', 'epp'], abre: 'El Cesfam y el SAG trabajarán con el mismo mapa de sectores inundados.' },
-    { t: 'Los vacíos primero: serovar, agua potable y origen de la contaminación', fx: { sab: 10 }, set: ['lab_refuerzo'], abre: 'Cada vez que investigues un vacío del caso tendrás más apoyo de laboratorio.' },
+    { t: 'Los vacíos primero: serovar, agua potable y origen de la contaminación', fx: { sab: 10 }, set: ['lab_refuerzo'], abre: 'Cada vez que investigues un vacío del caso, tendrás más apoyo de laboratorio.' },
     { t: 'Los animales primero: diagnóstico, vacunación y nada de sacrificios sin criterio', fx: { ani: 7, agr: 3 }, set: ['vacuna_animales'], abre: 'Doña Gladys sabrá qué pasará con sus vacas antes de que alguien decida por ella.' },
     { t: 'El estero primero: vertedero, purines y pozas', fx: { eco: 8, per: 2 }, set: ['pozas_cercadas'], abre: 'El vertedero y el pozo de purines tendrán un plan antes de la próxima lluvia.' }
   ]
@@ -608,10 +608,10 @@ const INST = [
   { id: 'iSeremi', after: 'n1', date: 'Semana 1 · miércoles', rol: 'Seremi de Salud', escena: 'sala', hipotetico: true,
     ask: 'Tienes doce casos de leptospirosis en una comuna. ¿Qué ordenas primero?',
     opts: [
-      { t: 'Alerta a la red asistencial: sospechar, notificar y tratar sin esperar el laboratorio', fx: { per: 8, coo: 3 }, set: ['trata_precoz'] },
-      { t: 'Investigación epidemiológica de cada caso: fecha, lugar, ocupación y exposición', fx: { sab: 6, per: 2 }, inv: 'casos' },
+      { t: 'Alertar a la red asistencial: sospechar, notificar y tratar sin esperar el laboratorio', fx: { per: 8, coo: 3 }, set: ['trata_precoz'] },
+      { t: 'Hacer la investigación epidemiológica de cada caso: fecha, lugar, ocupación y exposición', fx: { sab: 6, per: 2 }, inv: 'casos' },
       { t: 'Esperar instrucciones del ministerio', fx: { per: -5, coo: -4 } },
-      { t: 'Un comunicado general sobre la leptospirosis', fx: { con: 2 } }] },
+      { t: 'Emitir un comunicado general sobre la leptospirosis', fx: { con: 2 } }] },
   { id: 'iSAG', after: 'n2', date: 'Semana 1 · viernes', rol: 'Director/a regional del SAG', escena: 'predio', hipotetico: true,
     ask: 'Tu laboratorio informó un serovar incompleto. ¿Qué haces?',
     opts: [
@@ -622,12 +622,12 @@ const INST = [
   { id: 'iSMA', after: 'n6', date: 'Semana 3', rol: 'Jefe/a regional de la SMA', escena: 'planta', hipotetico: true,
     ask: 'Llegan denuncias contra BioPork. ¿Qué haces?',
     opts: [
-      { t: 'Inspección sin aviso, con muestras aguas arriba y abajo y del efluente', fx: { sab: 6, con: 3 }, inv: 'origen' },
+      { t: 'Inspeccionar sin aviso y tomar muestras aguas arriba, aguas abajo y del efluente', fx: { sab: 6, con: 3 }, inv: 'origen' },
       { t: 'Pedirle a la empresa su último informe de seguimiento', fx: { sab: -2, con: -3 } },
-      { t: 'Medidas provisionales de inmediato, antes de muestrear', fx: { eco: 3, agr: -4, coo: -2 } },
+      { t: 'Dictar medidas provisionales de inmediato, antes de muestrear', fx: { eco: 3, agr: -4, coo: -2 } },
       { t: 'Archivar las denuncias: fue la lluvia', fx: { con: -6, eco: -3 } }] },
   { id: 'iplan', after: 'n7', date: 'Semana 4', rol: 'Coordinador/a de vigilancia de la mesa Una Salud', escena: 'terreno', tipo: 'plan', hipotetico: true,
-    ask: 'Tienes tres equipos por un mes. Arma el plan de vigilancia: dónde, qué, quién y cada cuánto.' },
+    ask: 'Tienes tres equipos durante un mes. Arma el plan de vigilancia: dónde, qué, quién y cada cuánto.' },
   { id: 'iAlcalde', after: 'n8', date: 'Semana 5', rol: 'Alcalde/sa de Alto Nevado', escena: 'municipio', hipotetico: true,
     ask: 'Los vecinos piden que el municipio haga algo con el vertedero informal. ¿Qué haces?',
     opts: [
@@ -646,19 +646,19 @@ const INST = [
     ask: 'Arma el paquete de medidas Una Salud para la próxima temporada de lluvias. Elige una medida para las personas, una para los animales y una para el ambiente.',
     grupos: [
       { k: 'hum', t: 'Salud de las personas', opts: [
-        { t: 'Tratamiento precoz y búsqueda de casos tras cada inundación', fx: { per: 6, sab: 2 }, set: ['plan_inundacion'] },
-        { t: 'Protección para trabajadores agrícolas y de limpieza', fx: { per: 5, agr: 1 } },
+        { t: 'Tratar de forma precoz y buscar casos después de cada inundación', fx: { per: 6, sab: 2 }, set: ['plan_inundacion'] },
+        { t: 'Proteger a los trabajadores agrícolas y de limpieza', fx: { per: 5, agr: 1 } },
         { t: 'Prohibir el acceso al estero', fx: { per: 2, con: -5 } },
         { t: 'Mantener solo lo que ya existe', fx: { per: -2 } }] },
       { k: 'ani', t: 'Salud de los animales', opts: [
-        { t: 'Vacunación de perros y bovinos según el serovar que circula', fx: { ani: 6, per: 2 } },
-        { t: 'Uso prudente de antibióticos en planteles y lecherías', fx: { ani: 4, eco: 3 } },
-        { t: 'Sacrificio de animales positivos', fx: { ani: -6, agr: -4 } },
-        { t: 'Ninguna medida nueva para animales', fx: { ani: -4 } }] },
+        { t: 'Vacunar a perros y bovinos según el serovar que circula', fx: { ani: 6, per: 2 } },
+        { t: 'Exigir uso prudente de antibióticos en planteles y lecherías', fx: { ani: 4, eco: 3 } },
+        { t: 'Sacrificar a los animales positivos', fx: { ani: -6, agr: -4 } },
+        { t: 'No sumar medidas nuevas para los animales', fx: { ani: -4 } }] },
       { k: 'amb', t: 'Salud del ambiente', opts: [
-        { t: 'Monitoreo del estero aguas arriba y abajo con datos públicos', fx: { eco: 6, sab: 3 }, set: ['monitoreo_estero'] },
-        { t: 'Cierre del vertedero y control integrado de roedores', fx: { eco: 5, per: 3 } },
-        { t: 'Purines fuera de la zona de inundación', fx: { eco: 5, agr: -2 } },
+        { t: 'Monitorear el estero aguas arriba y abajo, con datos públicos', fx: { eco: 6, sab: 3 }, set: ['monitoreo_estero'] },
+        { t: 'Cerrar el vertedero y hacer control integrado de roedores', fx: { eco: 5, per: 3 } },
+        { t: 'Sacar los pozos de purines de la zona de inundación', fx: { eco: 5, agr: -2 } },
         { t: 'Esperar a que el estero se recupere solo', fx: { eco: -5 } }] }] }
 ];
 
@@ -668,7 +668,7 @@ const PLAN = {
   quien: [['seremi', 'Seremi de Salud', ['pacientes', 'potable', 'agua']], ['sag', 'SAG', ['animales', 'roedores']], ['sma', 'SMA', ['agua', 'atb']], ['isp', 'ISP', ['pacientes', 'animales', 'roedores'], 'indep'], ['univ', 'Universidad', ['agua', 'atb', 'animales', 'roedores'], 'indep'], ['biopork', 'El propio plantel BioPork', ['agua'], 'interesado']],
   cada: [['una', 'Una sola vez'], ['semanal', 'Una vez por semana'], ['diaria', 'Todos los días']],
   maxPuntos: 3, maxMatrices: 3,
-  contraste: ['arriba', 'abajo'], contrasteNota: 'Comparas el estero aguas arriba y aguas abajo del plantel: así se separan las fuentes.', sinContrasteNota: 'Sin comparar aguas arriba y abajo del plantel no sabrás de dónde viene la contaminación.',
+  contraste: ['arriba', 'abajo'], contrasteNota: 'Comparas el estero aguas arriba y aguas abajo del plantel: así se separan las fuentes.', sinContrasteNota: 'Si no comparas aguas arriba y abajo del plantel, no sabrás de dónde viene la contaminación.',
   revela: [[s => (s.puntos || []).includes('arriba') && (s.puntos || []).includes('abajo') && (s.matrices || []).some(m => ['agua', 'atb'].includes(m)), 'origen'], [s => (s.matrices || []).includes('potable'), 'agua'], [s => (s.matrices || []).includes('roedores') || (s.matrices || []).includes('animales'), 'serovar']]
 };
 
@@ -676,7 +676,7 @@ const MAPA = { titulo: 'Alto Nevado', sub: 'Comuna ficticia', lugares: [['Las po
 
 const FASES = { 1: 'Fase 1 · La crecida (semana 1)', 2: 'Fase 2 · El niño (semanas 2 a 4)', 3: 'Fase 3 · Las responsabilidades (semanas 5 a 8)', 4: 'Fase 4 · Lo que queda (semanas 10 a 12)' };
 const TXT = {
-  lead: 'El cuarto simulador lleva al aula el Caso N.º 1 de la evaluación sumativa 3: La encrucijada de Alto Nevado, comuna ficticia con 12 casos de leptospirosis tras lluvias extremas, perros y bovinos enfermos, un estero con E. coli y antibióticos, un plantel porcino bajo sospecha y un niño de 9 años grave. Ningún final es "correcto": cada uno muestra qué pasó con las personas, los animales y el agua.',
+  lead: 'El cuarto simulador lleva al aula el Caso N.º 1 de la evaluación sumativa 3: La encrucijada de Alto Nevado. En esta comuna ficticia hay 12 casos de leptospirosis tras lluvias extremas, perros y bovinos enfermos, un estero con E. coli y antibióticos, un plantel porcino bajo sospecha y un niño de 9 años grave. Ningún final es «correcto»: cada uno muestra qué pasó con las personas, los animales y el agua.',
   vistas: '<b>Mapa:</b> el valle con las pozas, el Cesfam, los predios, el agua potable rural, BioPork y el vertedero. <b>Escena:</b> conversaciones en el Cesfam, los predios, el plantel, la escuela y la radio. <b>Pixel:</b> recorridos por el estero desbordado y el vertedero.',
   revisar: [
     '<b>Caso ficticio:</b> el juego dice al inicio que Alto Nevado es un caso docente ficticio y que los datos reales de contexto (OPS, Decreto 7 de 2019, literatura de reservorios) son generales.',
@@ -859,24 +859,24 @@ function startState(nivel, modo) { const st = newState(nivel, modo); enterNode(s
 const UI_X = {
   key: 'vibra-alto-prueba-v1',
   lugarIntro: 'estero',
-  equipo: 'Formas parte de un equipo Una Salud de Alto Nevado, junto al Dr. Jorge Llanos (médico del Cesfam) y Paula Fuentes (médica veterinaria del SAG). Cada integrante aporta desde su profesión y su cargo. Según tu cargo cambian algunas de tus opciones, y en ciertos momentos asumirás otros cargos de la cadena institucional.',
-  intro: '<p><b style="background:#c2571f;color:#fff;border-radius:6px;padding:1px 8px">Caso docente ficticio</b> Alto Nevado es una comuna inventada, del enunciado de la evaluación 3 del curso. En doce semanas vas a tomar 14 decisiones después de unas lluvias extremas: 12 casos de leptospirosis, perros y bovinos enfermos, un estero con E. coli y antibióticos, el plantel porcino BioPork bajo sospecha y un niño de 9 años grave. Los recuadros <b>dato real de contexto</b> son ciertos y llevan su fuente; la comuna, las personas y los sucesos son inventados.</p>',
+  equipo: 'Formas parte de un equipo Una Salud de Alto Nevado. Te acompañan el Dr. Jorge Llanos, médico del Cesfam, y Paula Fuentes, médica veterinaria del SAG. Cada integrante aporta desde su profesión y su cargo. Tu cargo cambia algunas de tus opciones, y en ciertos momentos asumirás otros cargos de la cadena institucional.',
+  intro: '<p><b style="background:#c2571f;color:#fff;border-radius:6px;padding:1px 8px">Caso docente ficticio</b> Alto Nevado es una comuna inventada que viene del enunciado de la evaluación 3 del curso. Durante doce semanas tomarás 14 decisiones después de unas lluvias extremas. Habrá 12 casos de leptospirosis, perros y bovinos enfermos, un estero con E. coli y antibióticos, el plantel porcino BioPork bajo sospecha y un niño de 9 años grave. Los recuadros <b>dato real de contexto</b> son ciertos y llevan su fuente. La comuna, las personas y los sucesos son inventados.</p>',
   colorEco: e => e >= 55 ? '#4f8fb8' : e >= 38 ? '#6f7f6a' : '#8a6a3a',
   mapaAria: 'Mapa del valle ficticio con las pozas, el Cesfam, los predios, el agua potable rural, el plantel y el vertedero, y el estero Las Perdices',
   mreg: '<span class="mreg" style="left:40%;top:3%">Cordillera</span><span class="mreg" style="left:4%;top:56%">Estero Las Perdices</span>',
   ecoNombre: 'Agua y ambiente',
   leyRojo: 'Casos en personas',
   siglas: ['MAT', 'PCR', 'UFC', 'BLEE (ESBL)', 'SHU', 'Seremi', 'SAG', 'SMA', 'RCA', 'DGA', 'APR', 'DS 7', 'DS 90', 'UCI'],
-  notaMapa: 'En el mapa del valle, el color y el ancho del estero siguen al indicador «Agua y ambiente»: si empeora, el agua se pone café y se desborda. Los puntos rojos son casos en personas. Debajo de cada decisión verás cuánto subió o bajó cada indicador.',
+  notaMapa: 'En el mapa del valle, el color y el ancho del estero siguen al indicador «Agua y ambiente». Si el indicador empeora, el agua se pone café y se desborda. Los puntos rojos son casos en personas. Debajo de cada decisión verás cuánto subió o bajó cada indicador.',
   pxc: {
     n0: { kind: 'crecida', titulo: 'La crecida del estero Las Perdices', fx: () => 'Animación del caso docente ficticio. Las personas y el valle son inventados.', caps: [
       [0, 'Alto Nevado. Llueve tres días seguidos, más de lo que nadie recuerda.'],
       [4, 'El estero Las Perdices sube y se desborda. El pozo de purines del plantel BioPork rebalsa.'],
       [8, 'El agua arrastra barro y basura del vertedero informal hacia los potreros y las casas.'],
-      [12, 'Cuando baja, quedan pozas por todas partes. Las ratas salen de sus madrigueras inundadas.'],
+      [12, 'Cuando el agua baja, quedan pozas por todas partes. Las ratas salen de sus madrigueras inundadas.'],
       [15, 'Y los niños salen a jugar al agua. Nadie sabe todavía qué trae esa agua.']] },
     mesa: { kind: 'mesa', titulo: 'Primera sesión de la mesa Una Salud', fx: () => 'Escena del juego: la mesa y sus integrantes son inventados.', notas: ['Personas', 'Vacíos del caso', 'Animales', 'El estero', 'Un solo vocero'], caps: [
-      [0, 'La mesa se reúne por primera vez: Seremi de Salud, SAG, SMA, DGA, municipio, BioPork, agricultores y vecinos en la misma sala.'],
+      [0, 'La mesa se reúne por primera vez. En la misma sala están la Seremi de Salud, el SAG, la SMA, la DGA, el municipio, BioPork, los agricultores y los vecinos.'],
       [4, 'Cada integrante cuenta lo que ve desde su lugar: pacientes con fiebre, vacas que abortan, un estero café. De la discusión salen propuestas.'],
       [9, 'Ahora la mesa tiene que decidir qué priorizar.']] }
   }
@@ -1401,6 +1401,7 @@ function cinePx(cv,kind,onT){if(!cv||!cv.getContext)return;x=cv.getContext('2d')
 const setTu=pj=>{TU={piel:pj.piel,pelo:pj.pelo,ropa:pj.ropa,peinado:pj.peinado==='gorro'?'gorro':pj.peinado,gorro:'#2f6f8f',extra:['credencial']};};
 return {draw,setTu,mapa,MP,cinePx};
 })();
+
 ;return PX;})();
 /* VIBRA · motor de pixel art v2 (320x180, dibujado píxel a píxel en un búfer propio) */
 const VX=(()=>{
@@ -1929,6 +1930,13 @@ CINE.rescate={modo:()=>'noche',fn:T=>{const fase=T<6?0:T<12?1:2;cielo(50,T,0);in
  if(fase<2){const d=Math.max(0,40-T*8)*1.67;gato(ram,160+d,152,T,d>0?'flaco':'sentado',true);}else gato(ram,167,152,T,'echado',true);
  if(fase>0){const h=quien('cam',233,152,{...vida(T,2),flip:true,pose:fase===2?'agachado':'parado',brazoD:fase===2?'frente':'abajo'});}
  lluvia(T,70,14,'#b8c8e0',.3,140);}};
+CINE.brote={modo:T=>T<12?'noche':'atardecer',fn:T=>{casa(T,null,0);const fase=T<6?0:T<12?1:2;
+ const calle={pelo:'#5a5a5e',raya:'#3a3a3e',panza:'#8a8a8e',ojo:'#e8d040'},nube={pelo:'#e8e4dc',raya:'#c8c0b4',panza:'#f6f2ea',ojo:'#7ab8e0'},tito={pelo:'#d8873a',raya:'#a85a24',panza:'#f4e2c8',ojo:'#7ac84a'},greta={pelo:'#8d929c',raya:'#5c616b',panza:'#d9d4cc',ojo:'#c9d65a'};
+ rect(150,158,14,4,'#3f6fa0');rect(151,157,12,1,'#8fc8f0');
+ if(fase===0){const d=Math.min(T*14,90);gato(calle,250-d,T<2?86:162,T,'flaco',false);gato(nube,110,162,T,'sentado',true);}
+ else{gato(nube,150,162,T,fase===2?'echado':'sentado',true);if(Math.floor(T*3)%4===0)lit(()=>{px(176,150,'#ffffff');px(178,149,'#ffffff');px(180,151,'#ffffff');});}
+ if(fase>0){gato(tito,70,162,T,'sentado',false);if(fase===2&&Math.floor(T*3)%5===1)lit(()=>{px(92,150,'#ffffff');px(94,149,'#ffffff');});}
+ if(fase===2){gato(greta,200,162,T,'sentado',true);quien('val',280,168,{...vida(T,2),flip:true});}}};
 CINE.crecida={modo:T=>T<10?'dia':'dia',fn:T=>{const llueve=T<10;const t=VX.tod;
  if(llueve){lit(()=>vgrad(0,104,['#3a4250','#4f5866','#6a7280','#8a8f96']));for(let k=0;k<8;k++){const cx=((hash(k)*480+T*(5+k%3*3))%480+480)%480-80;lit(()=>VX.ellipse(cx,10+hash(k+2)*40,44,9,'#4a5260',.8));}}else cielo(104,T,0);
  cordillera(0,100);rect(0,104,W,76,'#7f9d5a');for(let j=106;j<126;j+=4)rect(0,j,W,1,'#8cab64');
@@ -2094,7 +2102,30 @@ return {
  erc:{mapa:MP=>PX3.MAPAS.ciudad(MP,{gato:{pelo:'#d8873a',raya:'#a85a24',panza:'#f4e2c8',ojo:'#7ac84a'},camino:['crisis'],ruta:[30,82,150,58],mide:[0,2]}),equipo:[['tu'],['jav'],['car']],mesa:['cam','ign','tu','rut',{piel:'#c78a62',pelo:'#222222',ropa:'#3f7a4f',peinado:'corto',extra:['chaleco']},{piel:'#e4b894',pelo:'#a2622e',ropa:'#2d5f9a',peinado:'bob',extra:['credencial']},{piel:'#d8a07a',pelo:'#3a2418',ropa:'#7a4fa0',peinado:'largo',extra:[]}],
   fauna:gatoFarma({color:{pelo:'#d8873a',raya:'#a85a24',panza:'#f4e2c8',ojo:'#7ac84a'},cuenco:true,modo:(fl,a)=>a<35?'echado':a<55?'flaca':'sano'})},
  vif:{mapa:MP=>PX3.MAPAS.ciudad(MP,{gato:{pelo:'#6a6a6a',raya:'#3a3a3a',panza:'#b8b0a8',ojo:'#e8d040'},camino:['recaida'],ruta:[30,82,150,58],mide:[0,2]}),equipo:[['tu'],['pau'],['fra']],mesa:['cam','ign','tu','rut',{piel:'#c78a62',pelo:'#222222',ropa:'#3f7a4f',peinado:'corto',extra:['chaleco']},{piel:'#e4b894',pelo:'#a2622e',ropa:'#2d5f9a',peinado:'bob',extra:['credencial']},{piel:'#d8a07a',pelo:'#3a2418',ropa:'#7a4fa0',peinado:'largo',extra:[]}],
-  fauna:gatoFarma({color:{pelo:'#6a6a6a',raya:'#3a3a3a',panza:'#b8b0a8',ojo:'#e8d040'},cuenco:true,modo:(fl,a)=>a<35?'echado':a<55?'flaca':'sano'})}};
+  fauna:gatoFarma({color:{pelo:'#6a6a6a',raya:'#3a3a3a',panza:'#b8b0a8',ojo:'#e8d040'},cuenco:true,modo:(fl,a)=>a<35?'echado':a<55?'flaca':'sano'})},
+ crf:{mapa:MP=>PX3.MAPAS.ciudad(MP,{gato:{pelo:'#e8e4dc',raya:'#b8b0a4',panza:'#f6f2ea',ojo:'#7ab8e0'},camino:['recaida'],ruta:[40,40,150,58],mide:[0,2]}),equipo:[['tu'],['jav'],['ant']],mesa:['val','ant','tu','tom',{piel:'#c78a62',pelo:'#222222',ropa:'#3f7a4f',peinado:'corto',extra:['chaleco']},{piel:'#e4b894',pelo:'#a2622e',ropa:'#2d5f9a',peinado:'bob',extra:['credencial']},{piel:'#d8a07a',pelo:'#3a2418',ropa:'#7a4fa0',peinado:'largo',extra:[]}],
+  fauna:(place,T,st)=>{const s=st||{flags:[],ind:{ani:70}};const fl=s.flags||[];const a=(s.ind&&s.ind.ani)||70;
+   const tito={pelo:'#d8873a',raya:'#a85a24',panza:'#f4e2c8',ojo:'#7ac84a'},greta={pelo:'#8d929c',raya:'#5c616b',panza:'#d9d4cc',ojo:'#c9d65a'},nube={pelo:'#e8e4dc',raya:'#c8c0b4',panza:'#f6f2ea',ojo:'#7ab8e0'},pim={pelo:'#2a2624',raya:'#1a1614',panza:'#4a4440',ojo:'#e8d040'};
+   const muerto=fl.includes('muerte')||fl.includes('eutanasia');const enf=a<50,grave=a<35;
+   if(place==='casa'){rect(246,156,14,4,'#3f6fa0');rect(247,155,12,1,'#8fc8f0');
+    if(!grave){const d=(T*14)%220;gatoV(pim,260-d,162,T,'camina',true);}else gatoV(pim,210,162,T,'echado');
+    gatoV(greta,120,160,T,enf?'echado':'sano');gatoV(tito,64,162,T,grave?'echado':enf?'flaca':'sano');if(!(muerto&&fl.includes('eutanasia')))gatoV(nube,170,150,T,enf?'echado':'sano');}
+   if(place==='consulta'||place==='laboratorio')gatoV(tito,place==='laboratorio'?120:196,place==='laboratorio'?96:126,T,grave?'echado':enf?'flaca':'sano');
+   if(place==='urgencia'||place==='pabellon')gatoV(greta,180,126,T,'echado');
+   if(place==='hosp')gatoV(tito,152,100,T,'echado');
+   if(place==='sala'){rect(250,118,36,22,'#6b6f7a');rect(253,121,30,16,'#3a3f4a');gatoV(nube,276,140,T,'echado');}}},
+ asma:(()=>{const can={pelo:'#c8803e',raya:'#9a5a28',panza:'#f0dcc0',ojo:'#d8c040'};const {ellipse,lit,px}=U;
+  const humo=(x,y,T,n,c,alto)=>{for(let k=0;k<n;k++){const ph=((T*.3+k/n)%1);ellipse(x+Math.sin(T+k)*2+ph*6,y-ph*alto,2+ph*5,1.5+ph*3,c,(1-ph)*.45);}};
+  const estufa=(T,x,y)=>{rect(x,y,22,30,'#3a3a40');rect(x+2,y-24,6,24,'#4a4a52');rect(x+3,y+8,16,12,'#1a1a1e');lit(()=>{const f=Math.floor(T*8)%2;rect(x+6,y+12+f,5,6,'#e8573f');rect(x+11,y+11-f,4,7,'#f2a03a');});};
+  const base=gatoFarma({color:can,cuenco:true,modo:(fl,a)=>a<35?'echado':a<55?'flaca':'sano'});
+  return {mapa:MP=>PX3.MAPAS.ciudad(MP,{gato:can,camino:['recaida'],ruta:[30,82,150,58],mide:[0,2]}),equipo:[['tu'],['fer'],['iso']],
+   mesa:['rod','iso','tu','dav',{piel:'#c78a62',pelo:'#222222',ropa:'#3f7a4f',peinado:'corto',extra:['chaleco']},{piel:'#e4b894',pelo:'#a2622e',ropa:'#2d5f9a',peinado:'bob',extra:['credencial']},{piel:'#d8a07a',pelo:'#3a2418',ropa:'#7a4fa0',peinado:'largo',extra:[]}],
+   cine:{asma:{modo:()=>'noche',fn:T=>{PX3.FONDOS.casa(T,null,0);const fase=T<6?0:T<12?1:2;estufa(T,28,112);humo(34,84,T,6,'#8a8f9e',30);
+    const r=quien('rod',236,168,{...VX.vida(T,2),flip:true});humo(222,132,T,4,'#c8ccd2',18);quien('ben',276,170,{...VX.vida(T,2),flip:true});
+    VX.gato(can,150,162,T,fase<2?'sentado':'echado',false);
+    if(fase===1&&Math.floor(T*3)%3===0)lit(()=>{px(172,150,'#ffffff');px(174,149,'#ffffff');px(176,151,'#ffffff');});
+    if(fase===2&&Math.floor(T*2)%2===0)lit(()=>{px(174,158,'#ffffff');px(176,157,'#ffffff');});}}},
+   fauna:(place,T,st)=>{base(place,T,st);const fl=(st&&st.flags)||[];if(place==='casa'){estufa(T,28,112);if(!fl.includes('sin_humo'))humo(34,84,T,6,'#8a8f9e',30);if(!fl.includes('estufa_ok'))humo(40,110,T,3,'#9a9aa0',12);}}};})()};
 function coste(T,st,c,tipo){U.costaF(T,st,c,{tipo,marea:eco(st)});}
 })();
 
@@ -2183,9 +2214,205 @@ if(ON&&typeof RETRATOS!=='undefined'){const _svg=RETRATOS.svg;RETRATOS.svg=(p,c,
 return {on:ON,html,toPixel,norm,svg:svgJ,O};
 })();
 
+/* VIBRA · manejo inicial ABCDE en las urgencias de los juegos de Farmacología, con acciones animadas.
+   ON se apaga en la versión publicada (vibra/build.py cambia la marca ABCDE) hasta que el profesor diga que sí.
+   En Fácil el juego guía A, B, C, D, E en orden; en Medio y Difícil el jugador elige el orden y carga con las consecuencias. */
+const ABCDE=(()=>{
+const ON=/*ABCDE*/true;
+const {rect,px,ellipse,line,glow,sh,mix,lit}=VX;
+const UT=PX3.util;
+/* ---------- fuentes verificadas ---------- */
+const SRC={
+ msd:{t:'Linklater A. Initial Triage and Resuscitation of Small Animal Emergency Patients. Manual Veterinario MSD (revisión dic. 2025)',u:'https://www.merckvetmanual.com/emergency-medicine-and-critical-care/evaluation-and-initial-treatment-of-small-animal-emergency-patients/initial-triage-and-resuscitation-of-small-animal-emergency-patients'},
+ temp:{t:'Manual Veterinario MSD. Normal Rectal Temperature Ranges (gato: 38,1 a 39,2 °C)',u:'https://www.msdvetmanual.com/multimedia/table/normal-rectal-temperature-ranges'},
+ lynch:{t:'Lynch A. Providing Supplemental Oxygen to Patients. Today\'s Veterinary Practice, 2018 (act. 2024)',u:'https://todaysveterinarypractice.com/respiratory-medicine/providing-supplemental-oxygen-to-patients/'},
+ waddell:{t:'Waddell LS. Oxygen Therapy in Dogs & Cats. Clinician\'s Brief, 2016',u:'https://www.cliniciansbrief.com/article/oxygen-therapy'},
+ aherne:{t:'Aherne M. Feline Arterial Thromboembolism. Today\'s Veterinary Practice, ene-feb 2021',u:'https://todaysveterinarypractice.com/wp-content/uploads/sites/4/2020/12/TVP-2021-0102_Feline_Arterial_Thromboembolism.pdf'},
+ rishniw:{t:'Rishniw M. An Overview of Feline Aortic Thromboembolism. Clinician\'s Brief, 2006',u:'https://www.cliniciansbrief.com/article/feline-aortic-thromboembolism'},
+ leefowler:{t:'Lee-Fowler T. Asthma in Cats: Acute and Long-Term Management Guidelines. Today\'s Veterinary Practice, 2018 (act. 2022)',u:'https://todaysveterinarypractice.com/respiratory-medicine/the-asthmatic-cat-management-guidelines/'},
+ msd22:{t:'Dowling PM. Systemic Treatment of Inflammatory Airway Disease in Animals. Manual Veterinario MSD (mod. sep. 2024)',u:'https://www.msdvetmanual.com/pharmacology/systemic-pharmacotherapeutics-of-the-respiratory-system/systemic-treatment-of-inflammatory-airway-disease-in-animals'},
+ uq:{t:'UQ VETS. SOP FEL_002 Intravenous Catheterisation in Cats. Universidad de Queensland, 2022',u:'https://research-support.uq.edu.au/files/76490/FEL_002%20-%20Intravenous%20Catheterisation%20in%20Cats.pdf'}
+};
+const LET={A:['Vía aérea','Airway'],B:['Respiración','Breathing'],C:['Circulación','Circulation'],D:['Estado neurológico','Disability'],E:['Exposición y temperatura','Exposure']};
+const ORDEN=['A','B','C','D','E'];
+/* ---------- arte: escena de urgencia con el gato en la camilla y tu personaje detrás ---------- */
+let X={gato:{pelo:'#8d929c',raya:'#5c616b',panza:'#d9d4cc',ojo:'#c9d65a'},temp:'38,5',tllc:2,muc:'#e8a0a8',crep:false,fr:40,dolor:false};
+const ST0={flags:[],ind:{ani:60,eco:60}};
+const DIG={'0':['111','101','101','101','111'],'1':['010','110','010','010','111'],'2':['111','001','111','100','111'],'3':['111','001','111','001','111'],'4':['101','101','111','001','001'],'5':['111','100','111','001','111'],'6':['111','100','111','101','111'],'7':['111','001','010','010','010'],'8':['111','101','111','101','111'],'9':['111','101','111','001','111'],',':['000','000','000','010','100']};
+function num(s,x,y,c,k){k=k||2;for(const ch of String(s)){const g=DIG[ch];if(!g){x+=2*k;continue;}g.forEach((row,j)=>[...row].forEach((v,i)=>{if(v==='1')rect(x+i*k,y+j*k,k,k,c);}));x+=(ch===','?2:4)*k;}}
+function base(T,pxX,brazos){const F=PX3.FONDOS.urgencia;F(T,ST0,0);
+ const v=VX.vida(T,1,false);const h=UT.quien('tu',pxX,132,{...v,brazoD:brazos||'frente',brazoI:brazos==='abajo'?'abajo':'frente'});
+ rect(120,126,100,7,'#c9ced3');rect(120,126,100,1,'#eef1f3');rect(120,132,100,1,'#9aa3ae');
+ UT.gatoV(X.gato,176,126,T,'echado');return h;}
+function panel(T,f){rect(5,15,98,66,'#1c2240');rect(7,17,94,62,'#f4f6f8');f(8,18);}
+const NARIZ=[188,119],PECHO=[175,117],ANCA=[163,119],PATA=[186,124],OJO=[185,115];
+function manguera(x0,y0,x1,y1,c){const mx=(x0+x1)/2,my=Math.max(y0,y1)+8;for(let i=0;i<=20;i++){const t=i/20;const x=(1-t)*(1-t)*x0+2*(1-t)*t*mx+t*t*x1,y=(1-t)*(1-t)*y0+2*(1-t)*t*my+t*t*y1;px(x,y,c||'#c9b48a');}}
+function balon(){rect(222,96,9,44,'#2f8f4f');rect(223,96,2,44,sh('#2f8f4f',1.25));rect(222,92,9,4,'#9aa3ae');rect(224,86,5,6,'#d8dde4');rect(228,88,3,2,'#3a5578');}
+function niebla(x,y,T,dir,n){for(let i=0;i<(n||6);i++){const ph=((T*1.4+i/(n||6))%1);px(x+dir*ph*12+Math.sin(T*3+i)*1.5,y-ph*3+Math.cos(T*2+i),'#dff3ff',1-ph);}}
+function atril(){rect(206,62,2,64,'#8a93a3');rect(200,62,14,2,'#8a93a3');rect(201,64,10,16,'#eef3f8');rect(202,66,8,10,'#bfe0f2');rect(205,80,2,4,'#d8dde4');}
+function gota(T,rapido){const ph=(T*(rapido?4:1.6))%1;rect(205,84,2,6,'#d8f0ff');if(ph<.8)px(206,85+Math.floor(ph*5),'#5aa8e0');}
+/* evaluaciones */
+const EV={
+ A:T=>{const h=base(T,196);if(h.R)line(h.R[0],h.R[1],NARIZ[0]-1,NARIZ[1],'#e0b08a');niebla(NARIZ[0]+1,NARIZ[1],T,1,5);
+  panel(T,(x,y)=>{ellipse(x+46,y+30,30,20,'#d86a7a');ellipse(x+46,y+32,22,13,'#8a2a3a');ellipse(x+46,y+34,9,6,'#2a0e16');rect(x+20,y+12,52,4,'#f4f1ee');rect(x+20,y+46,52,4,'#f4f1ee');ellipse(x+46,y+44,10,4,'#e88a9a');
+   for(let i=0;i<4;i++){const ph=(T*.9+i/4)%1;px(x+46,y+34-ph*14,'#7fd0ff');px(x+47,y+34-ph*14,'#7fd0ff');}});},
+ B:T=>{const h=base(T,174);line(174,(h.top||110)+12,PECHO[0],PECHO[1],'#2b2f38');rect(PECHO[0]-1,PECHO[1]-1,3,3,'#c3c9d2');
+  panel(T,(x,y)=>{rect(x+2,y+2,86,40,'#0d1a22');const rapido=X.fr>45;for(let i=0;i<84;i++){const v=Math.sin((i+T*30)*(rapido?.32:.16));px(x+3+i,y+22-Math.round(v*(rapido?6:9)),'#3fd38a');}
+   num(X.fr,x+4,y+46,'#1c2240',2);if(X.crep&&Math.floor(T*3)%2===0){for(let k=0;k<5;k++)px(x+40+k*8,y+48+(k%2)*4,'#c8412f');}});},
+ C:T=>{const h=base(T,170);if(h.R)line(h.R[0],h.R[1],ANCA[0],ANCA[1]+4,'#e0b08a');
+  panel(T,(x,y)=>{rect(x+6,y+8,76,26,X.muc);rect(x+6,y+4,76,4,'#f4f1ee');for(let i=0;i<6;i++)rect(x+10+i*12,y+4,8,6,'#f4f1ee');
+   const ciclo=3+X.tllc;const t=T%ciclo;const k=t<1?1:Math.max(0,1-(t-1)/X.tllc);if(t<1)rect(x+36,y+30,12,10,'#e0b08a');ellipse(x+42,y+22,7,6,mix(X.muc,'#ffffff',k*.85));
+   num(String(X.tllc).replace('.',','),x+6,y+44,'#1c2240',2);});},
+ D:T=>{const h=base(T,194);if(h.R){line(h.R[0],h.R[1],OJO[0],OJO[1],'#f2e48a');glow(OJO[0],OJO[1],6,'#fff2a0',.35);}
+  panel(T,(x,y)=>{ellipse(x+46,y+30,34,20,X.gato.ojo);const luz=(T%3)<1.6;const r=luz?3:9;ellipse(x+46,y+30,r,16,'#120c16');px(x+38,y+22,'#ffffff');px(x+39,y+22,'#ffffff');if(X.dolor)for(let i=0;i<3;i++){rect(x+70+i*6,y+4,2,6,'#c8412f');}});},
+ E:T=>{const h=base(T,156);if(h.R)line(h.R[0],h.R[1],ANCA[0],ANCA[1],'#eef1f4');rect(ANCA[0]-1,ANCA[1]-1,3,2,'#3b6fb0');
+  panel(T,(x,y)=>{rect(x+8,y+8,76,40,'#3a5578');rect(x+12,y+12,68,32,'#cfe3c8');const lis=T%4>1.2;if(lis)num(X.temp,x+16,y+18,'#1c2a1c',4);else if(Math.floor(T*4)%2)rect(x+16,y+26,6,4,'#1c2a1c');});}
+};
+/* acciones */
+const ACC={
+ o2flow:T=>{const h=base(T,196);balon();manguera(226,92,NARIZ[0]+4,NARIZ[1],'#9fd0e8');niebla(NARIZ[0]+3,NARIZ[1],T,-1,7);
+  panel(T,(x,y)=>{rect(x+34,y+4,20,48,'#e9eef2');rect(x+38,y+8,12,40,'#d8f0ff');const b=y+30+Math.round(Math.sin(T*2));ellipse(x+44,b,3,3,'#2f8f4f');for(let i=0;i<5;i++)rect(x+52,y+12+i*8,4,1,'#1c2240');num('2',x+60,y+26,'#1c2240',2);num('3',x+60,y+18,'#1c2240',2);
+   for(let i=0;i<5;i++){const ph=(T*.8+i/5)%1;px(x+20,y+54-ph*20,'#7fd0ff');}});},
+ o2jaula:T=>{base(T,206);balon();manguera(226,92,198,108,'#9fd0e8');lit(()=>{rect(156,98,44,28,'#bfe6f4',.22);});rect(156,98,44,1,'#e9f6fb');rect(156,98,1,28,'#e9f6fb');rect(199,98,1,28,'#e9f6fb');
+  for(let i=0;i<10;i++){const ph=(T*.5+i/10)%1;px(160+((i*13)%36),124-ph*24,'#ffffff',.5*(1-ph));}},
+ o2mask:T=>{const h=base(T,196);balon();manguera(226,92,NARIZ[0]+5,NARIZ[1],'#9fd0e8');rect(NARIZ[0]-1,NARIZ[1]-3,6,6,'#e9eef2');rect(NARIZ[0],NARIZ[1]-2,4,4,'#c3d6e2');
+  if(Math.floor(T*5)%2){rect(176,104,2,4,'#c8412f');rect(180,102,2,4,'#c8412f');}},
+ via:T=>{const h=base(T,192);atril();const t=T%10;if(t>6){manguera(206,90,PATA[0],PATA[1],'#d8f0ff');gota(T,false);}
+  panel(T,(x,y)=>{const P=X.gato.pelo;rect(x+2,y+18,88,22,P);for(let i=0;i<88;i+=6)rect(x+2+i,y+18,2,22,sh(P,.85));
+   if(t>1)rect(x+30,y+18,30,22,'#f0c4b0');if(t<1.6)for(let i=0;i<6;i++){const ph=(T*2+i/6)%1;px(x+30+i*5,y+16-ph*10,P);}
+   rect(x+32,y+27,26,3,'#6a7fd0');
+   if(t>1.6&&t<3.2){const k=(t-1.6)/1.6;rect(x+30+Math.round(k*24),y+20,6,6,'#6fb3e0');}
+   if(t>3.2){const k=Math.min(1,(t-3.2)/1.4);rect(x+66-Math.round(k*16),y+27,22,3,'#e9e4dc');rect(x+84-Math.round(k*16),y+25,8,7,'#f2c230');if(t>4.4&&t<5.4)rect(x+60,y+27,4,3,'#c8412f');}
+   if(t>5.6)rect(x+44,y+17,22,24,'#f4f1ee',.85);if(t>6)rect(x+66,y+27,22,3,'#d8f0ff');});},
+ bolo:T=>{base(T,192);atril();manguera(206,90,PATA[0],PATA[1],'#d8f0ff');gota(T,true);if(Math.floor(T*4)%2)for(let i=0;i<3;i++)rect(156+i*6,104,2,4,'#c8412f');},
+ manta:T=>{base(T,170);const M='#5a7fb0';rect(160,112,26,14,M);for(let i=0;i<26;i+=4)rect(160+i,112,2,14,sh(M,1.15));rect(160,112,26,1,sh(M,1.3));},
+ guatero:T=>{base(T,160);rect(158,116,10,8,'#c8412f');rect(160,114,4,2,'#8a2a20');if(Math.floor(T*5)%2){rect(160,104,2,4,'#c8412f');rect(166,102,2,4,'#c8412f');}},
+ limpia:T=>{const h=base(T,196);const ph=Math.sin(T*3);const x=NARIZ[0]+Math.round(ph*2),y=NARIZ[1]-3;if(h.R)line(h.R[0],h.R[1],x,y,'#e0b08a');ellipse(x,y,2,2,'#ffffff');},
+ nebu:T=>{base(T,200);rect(196,112,10,12,'#e9eef2');rect(198,110,6,2,'#9aa3ae');for(let i=0;i<14;i++){const ph=(T*.7+i/14)%1;px(196-ph*10+Math.sin(T+i)*2,112-ph*8,'#ffffff',.8*(1-ph));}},
+ dolor:T=>{const h=base(T,190);if(h.L){rect(h.L[0]-3,h.L[1]-4,6,8,'#8a5a34');rect(h.L[0]-2,h.L[1]-3,4,6,'#f4f1ee');}for(let i=0;i<3;i++)if(Math.floor(T*3+i)%2)rect(170+i*6,104,2,4,'#c8412f');},
+ intuba:T=>{const h=base(T,198);line(NARIZ[0],NARIZ[1]+1,NARIZ[0]+12,NARIZ[1]-6,'#e9f6fb');rect(NARIZ[0]+11,NARIZ[1]-8,3,3,'#3b6fb0');if(Math.floor(T*5)%2){rect(172,104,2,4,'#c8412f');rect(178,102,2,4,'#c8412f');}},
+ nada:T=>{base(T,194,'abajo');}
+};
+if(typeof PX3!=='undefined'&&PX3.CINE){Object.entries(EV).forEach(([k,f])=>PX3.CINE['abc_'+k]={modo:()=>'dia',fn:f});Object.entries(ACC).forEach(([k,f])=>PX3.CINE['abc_'+k]={modo:()=>'dia',fn:f});}
+const PASOS={via:[[0,'Rasurar la piel sobre la vena cefálica'],[1.6,'Limpiar con clorhexidina e insertar el catéter'],[3.2,'Lavar el catéter para confirmar que está en la vena'],[4.4,'Fijar con tela adhesiva'],[6,'Conectar la línea: vía venosa permeable']],
+ A:[[0,'Miras, palpas y escuchas: ¿pasa el aire?']],B:[[0,'Cuentas la respiración y auscultas el tórax']],C:[[0,'Pulso, color de mucosas y tiempo de llenado capilar']],D:[[0,'Estado mental, respuesta y pupilas']],E:[[0,'Temperatura rectal y revisión de todo el cuerpo']],
+ o2flow:[[0,'Oxígeno a flujo libre frente a la nariz, sin sujetarlo']],o2jaula:[[0,'Jaula de oxígeno: menos manipulación']],o2mask:[[0,'Mascarilla sujeta a la fuerza']],bolo:[[0,'Bolo de cristaloide a goteo rápido']],manta:[[0,'Manta, sin calor directo']],guatero:[[0,'Guatero caliente sobre las patas']],limpia:[[0,'Limpiar ojos y nariz con suero tibio']],nebu:[[0,'Nebulización con suero fisiológico']],dolor:[[0,'Escala de dolor en la ficha']],intuba:[[0,'Tubo endotraqueal en un gato despierto']],nada:[[0,'Sigues con la próxima letra']]};
+/* ---------- casos: hallazgos y acciones por urgencia ---------- */
+const has=(st,f)=>st.flags.includes(f);
+const O2FLOW={t:'Oxígeno a flujo libre, 2 a 3 L/min frente a la nariz, sin sujetarlo',anim:'o2flow',set:['abc_o2'],nota:'Con 2 a 3 L/min el flujo libre da cerca de 25 a 40 % de oxígeno inspirado, y suele estresar poco, aunque no todos lo toleran.',s:['lynch','waddell']};
+const O2JAULA={t:'Jaula de oxígeno, y examinarlo cuando respire mejor',anim:'o2jaula',set:['abc_o2'],nota:'La jaula da cerca de 50 a 70 % de oxígeno y deja que el paciente se estabilice con poco estrés, pero al abrir la puerta la concentración cae casi de inmediato.',s:['msd','waddell']};
+const O2MASK={t:'Mascarilla apretada, aunque se resista',anim:'o2mask',nota:'La mascarilla se evita en pacientes angustiados, y el manejo estresante puede descompensar a un paciente con dificultad respiratoria.',s:['waddell','lynch']};
+const VIA={t:'Canular la vena cefálica de una pata delantera: rasurar, limpiar, insertar, lavar y fijar',anim:'via',set:['abc_via'],nota:'Son los pasos del protocolo de catéter intravenoso en gatos de la Universidad de Queensland. Con la vía permeable se puede dar la analgesia y los fármacos por vena.',s:['uq']};
+const MANTA={t:'Abrigar con una manta, sin calor directo',anim:'manta',set:['abc_manta']};
+const NADA_A={t:'La vía aérea está permeable: sigues con la respiración',anim:'nada',fx:{}};
+const INTUBA={t:'Intubarlo por si acaso',anim:'intuba',fx:{per:-6,eco:-3},nota:'La intubación es para la obstrucción completa de la vía aérea. Este paciente respira y vocaliza: la vía aérea está permeable.',s:['msd']};
+const tN=(st,a,b)=>a;
+const CFG={
+ ate:{
+  gato:()=>({pelo:'#8d929c',raya:'#5c616b',panza:'#d9d4cc',ojo:'#c9d65a'}),
+  u1:{critico:'B',X:st=>({temp:has(st,'llega_tarde')?'36,1':'37,6',tllc:2,muc:'#e8b0b4',crep:st.ver.icc==='si',fr:64,dolor:true}),
+   A:{h:()=>'Lucas grita y maúlla: el aire pasa. No hay ruidos de obstrucción ni nada en la boca.',acc:[NADA_A,INTUBA]},
+   B:{h:()=>'Respira 64 veces por minuto con la boca abierta. Puede ser por el dolor o por líquido en los pulmones: a simple vista no se distingue.',
+    acc:[{...O2FLOW,fx:st=>st.ver.icc==='si'?{ani:5,per:2}:{ani:1,per:2},nota:'Todo gato con dificultad respiratoria necesita oxígeno. '+O2FLOW.nota,s:['aherne','lynch','waddell']},{...O2JAULA,fx:st=>st.ver.icc==='si'?{ani:6,per:3,sab:-1}:{per:2,sab:-1}},{...O2MASK,fx:st=>({per:-5,ani:st.ver.icc==='si'?-2:-3})}]},
+   C:{h:()=>'El corazón late a 220 por minuto, con galope. Al menos una pata trasera está fría, sin pulso femoral y con la almohadilla pálida; las delanteras tienen pulso. Mucosas rosado pálido, llenado capilar de 2 segundos.',
+    acc:[{...VIA,fx:{coo:2,eco:2}},{t:'Bolo de cristaloide de 20 mL/kg para que vuelva el pulso de las patas',anim:'bolo',set:['abc_bolo'],fx:st=>st.ver.icc==='si'?{ani:-8,eco:-6}:{ani:-2,eco:-4},nota:'Los fluidos intravenosos se dan con mucho cuidado en un gato con cardiopatía, y la mayoría de los gatos con trombo tiene una cardiopatía importante. La pata no tiene pulso por el trombo.',s:['aherne','rishniw']},{t:'Todavía no: la analgesia va primero',anim:'nada',fx:{per:1}}]},
+   D:{h:()=>'Consciente y alerta, con dolor intenso al tocarlo. No mueve bien las patas traseras. Dolor, parálisis, falta de pulso, palidez y frío en la pata son los cinco signos del trombo.',
+    acc:[{t:'Anotar el dolor con una escala compuesta y avisar que la analgesia va primero',anim:'dolor',set:['abc_dolor'],fx:{sab:2,per:2},nota:'La analgesia con un opioide agonista mu se da lo antes posible. El MSD recomienda medir el dolor con una escala compuesta.',s:['aherne','msd']},{t:'Revisar pupilas y reflejos uno por uno antes de la analgesia',anim:'nada',fx:{per:-4,sab:2}}]},
+   E:{h:st=>'Temperatura rectal '+(has(st,'llega_tarde')?'36,1':'37,6')+' °C. En el gato la normal es de 38,1 a 39,2 °C.',ref:['temp','aherne'],
+    acc:[{...MANTA,fx:{per:2},nota:'El calentamiento activo se evita hasta corregir la perfusión. Una temperatura rectal bajo 37 °C se asocia a no sobrevivir.',s:['aherne']},{t:'Guatero caliente sobre las patas traseras',anim:'guatero',fx:{per:-3,ani:-3},nota:'El calentamiento activo se evita hasta corregir la perfusión.',s:['aherne']},{t:'No abrigar por ahora',anim:'nada',fx:{}}]}},
+  c2:{critico:'B',X:()=>({temp:'37,4',tllc:2,muc:'#e8b0b4',crep:true,fr:56}),
+   A:{h:()=>'Respira con la boca abierta, pero el aire pasa sin ruidos de obstrucción.',acc:[NADA_A,INTUBA]},
+   B:{h:()=>'Respira 56 veces por minuto, con esfuerzo y la boca abierta. Se oyen crepitaciones en los pulmones.',
+    acc:[{...O2FLOW,fx:{ani:5,per:2},nota:'Todo gato con dificultad respiratoria necesita oxígeno. '+O2FLOW.nota,s:['aherne','lynch','waddell']},{...O2JAULA,fx:{ani:7,per:3}},{...O2MASK,fx:{per:-6,ani:-4}},{t:'Sin oxígeno: primero la radiografía',anim:'nada',fx:{ani:-6,per:-3},nota:'Todo gato con dificultad respiratoria necesita oxígeno, y la estabilidad del paciente no se sacrifica para hacer exámenes.',s:['aherne']}]},
+   C:{h:()=>'Corazón a 240 por minuto, con galope. Las patas están tibias y con pulso. Mucosas algo pálidas, llenado capilar de 2 segundos.',
+    acc:[{t:'Esperar a que el oxígeno lo calme y canular la vena cefálica después',anim:'via',set:['abc_via'],fx:{coo:2,per:2},nota:'Un paciente con dificultad respiratoria puede descompensarse con el manejo estresante. Los pasos del catéter son los del protocolo de la Universidad de Queensland.',s:['lynch','uq']},{t:'Canular ya, sujetándolo fuerte',anim:'via',set:['abc_via'],fx:{per:-4,ani:-3},nota:'Un paciente con dificultad respiratoria puede descompensarse con el manejo estresante.',s:['lynch']},{t:'Bolo de cristaloide de 20 mL/kg',anim:'bolo',fx:{ani:-9,eco:-6},nota:'Los fluidos intravenosos se dan con mucho cuidado en un gato con cardiopatía.',s:['aherne','rishniw']}]},
+   D:{h:()=>'Alerta y ansioso. No se quiere acostar.',acc:[{t:'Manejo suave: luz baja, poco ruido y pocas personas',anim:'nada',fx:{per:3}},{t:'Examen neurológico completo ahora',anim:'nada',fx:{per:-3,sab:1}}]},
+   E:{h:()=>'Temperatura rectal 37,4 °C (en el gato la normal es de 38,1 a 39,2 °C). El edema pulmonar cardiogénico suele venir con una hipotermia leve.',ref:['temp','msd'],acc:[{...MANTA,fx:{per:2}},{t:'No abrigar por ahora',anim:'nada',fx:{}}]}}},
+ erc:{
+  gato:()=>({pelo:'#d8873a',raya:'#a85a24',panza:'#f4e2c8',ojo:'#7ac84a'}),
+  k0:{critico:'C',X:st=>{const g=!(has(st,'alarma')||has(st,'seguimiento'));return {temp:g?'36,8':'37,9',tllc:g?3:2,muc:g?'#e8c8c8':'#e8a0a8',fr:36};},
+   A:{h:()=>'Respira por la nariz sin ruidos. Tiene úlceras en la boca y aliento a orina, pero la vía aérea está libre.',acc:[{...NADA_A},INTUBA]},
+   B:{h:()=>'Respira 36 veces por minuto, sin esfuerzo, con los pulmones limpios.',acc:[{t:'Sin oxígeno: respira bien',anim:'nada',fx:{}},{t:'Oxígeno con mascarilla por si acaso',anim:'o2mask',fx:{per:-3,agr:-1},nota:'La mascarilla puede no tolerarse en pacientes ansiosos.',s:['lynch']}]},
+   C:{h:st=>(has(st,'alarma')||has(st,'seguimiento'))?'Mucosas pegajosas, llenado capilar de 2 segundos y pulso firme: deshidratada, sin signos de shock.':'Pulso débil y rápido, mucosas secas y pálidas, llenado capilar de 3 segundos: muy deshidratada y con poca perfusión.',
+    acc:[{...VIA,t:'Canular la vena cefálica y sacar la muestra de sangre antes de los fluidos',set:['abc_via','abc_muestra'],fx:{sab:3,coo:2}},{...VIA,t:'Canular y conectar los fluidos sin sacar muestra',fx:{sab:-2,coo:1}}]},
+   D:{h:()=>'Deprimida y débil. Responde cuando la llamas.',acc:[{t:'Anotar el estado mental para compararlo después',anim:'dolor',fx:{sab:1}},{t:'Seguir sin anotar',anim:'nada',fx:{}}]},
+   E:{h:st=>'Temperatura rectal '+((has(st,'alarma')||has(st,'seguimiento'))?'37,9':'36,8')+' °C. En el gato la normal es de 38,1 a 39,2 °C.',ref:['temp'],acc:[{...MANTA,t:'Abrigar con una manta y un ambiente tibio mientras se rehidrata',fx:{per:3}},{t:'No abrigar por ahora',anim:'nada',fx:{}}]}}},
+ vif:{
+  gato:()=>({pelo:'#6a6a6a',raya:'#3a3a3a',panza:'#b8b0a8',ojo:'#e8d040'}),
+  n0:{critico:'C',X:()=>({temp:'37,8',tllc:2,muc:'#f0dcdc',fr:44}),
+   A:{h:()=>'La vía aérea está libre. Tiene secreción en los ojos y algo en la nariz.',acc:[NADA_A,INTUBA]},
+   B:{h:()=>'Respira 44 veces por minuto, algo rápido, sin crepitaciones.',acc:[{...O2FLOW,t:'Oxígeno a flujo libre mientras lo examinas',fx:{per:1}},{t:'Sin oxígeno por ahora',anim:'nada',fx:{}}]},
+   C:{h:()=>'Mucosas muy pálidas, casi blancas. El corazón late a 210 por minuto, con un soplo. Pulso rápido y débil.',
+    acc:[{...VIA,t:'Canular la vena cefálica y guardar sangre para el hemograma y la tipificación antes de los fluidos',set:['abc_via','abc_muestra'],fx:{sab:3,coo:2}},{t:'Bolo rápido de cristaloide para levantarlo',anim:'bolo',fx:st=>st.ver.soplo==='cardio'?{ani:-8,eco:-4}:{ani:-3,eco:-3},nota:'Ramón tiene un soplo que nadie ha caracterizado; si es cardíaco, los fluidos rápidos lo sobrecargan.'}]},
+   D:{h:()=>'Decaído, pero responde y camina un poco.',acc:[{t:'Anotar el estado mental para compararlo después',anim:'dolor',fx:{sab:1}},{t:'Seguir sin anotar',anim:'nada',fx:{}}]},
+   E:{h:()=>'Temperatura rectal 37,8 °C. En el gato la normal es de 38,1 a 39,2 °C.',ref:['temp'],acc:[{...MANTA,fx:{per:3}},{t:'No abrigar por ahora',anim:'nada',fx:{}}]}},
+  k0:{critico:'C',X:()=>({temp:'39,9',tllc:2,muc:'#f0d0d0',fr:40}),
+   A:{h:()=>'Babea y tiene la boca roja por la estomatitis, pero el aire pasa.',acc:[NADA_A,INTUBA]},
+   B:{h:()=>'Respira 40 veces por minuto, sin esfuerzo.',acc:[{t:'Sin oxígeno: respira bien',anim:'nada',fx:{}},{...O2FLOW,t:'Oxígeno a flujo libre mientras lo examinas',fx:{per:1}}]},
+   C:{h:()=>'Mucosas pálidas y corazón rápido.',acc:[{...VIA,t:'Canular la vena cefálica y guardar sangre para el hemograma antes de tratar',set:['abc_via','abc_muestra'],fx:{sab:3,coo:2}},{t:'Sin vía por ahora',anim:'nada',fx:{}}]},
+   D:{h:()=>'Muy decaído.',acc:[{t:'Anotar el estado mental para compararlo después',anim:'dolor',fx:{sab:1}},{t:'Seguir sin anotar',anim:'nada',fx:{}}]},
+   E:{h:()=>'Temperatura rectal 39,9 °C: tiene fiebre. En el gato la normal es de 38,1 a 39,2 °C.',ref:['temp'],acc:[{t:'No abrigar y buscar la causa de la fiebre',anim:'nada',fx:{sab:2}},{...MANTA,fx:{per:-2}}]}}},
+ crf:{
+  gato:st=>st.ver.agente==='fcv'?{pelo:'#2a2624',raya:'#1a1614',panza:'#4a4440',ojo:'#e8d040'}:{pelo:'#8d929c',raya:'#5c616b',panza:'#d9d4cc',ojo:'#c9d65a'},
+  k0:{critico:'B',X:st=>({temp:'40,1',tllc:2.5,muc:'#e8a0a8',fr:40}),
+   A:{h:st=>st.ver.agente==='fcv'?'Pimienta tiene úlceras en la lengua y babea, pero el aire pasa.':'Greta tiene la nariz tapada con secreción espesa y respira por la boca.',
+    acc:[{t:'Limpiar con suavidad ojos y nariz con suero tibio',anim:'limpia',set:['abc_limpia'],fx:{per:3},nota:'Limpiar ojos y nariz es parte del cuidado de enfermería que recomiendan las guías ABCD que cita el juego.'},{...NADA_A,t:'La vía aérea está permeable: sigues con la respiración'}]},
+   B:{h:()=>'Respira 40 veces por minuto, con algo de esfuerzo.',acc:[{...O2FLOW,fx:{per:2,ani:1}},{t:'Nebulizar con suero fisiológico',anim:'nebu',set:['abc_nebu'],fx:{per:3},nota:'Nebulizar con suero fisiológico hidrata la vía aérea y suelta las secreciones (guías ABCD que cita el juego).'},{...O2MASK,fx:{per:-4}}]},
+   C:{h:()=>'Mucosas secas y llenado capilar de 2,5 segundos: está deshidratada.',acc:[{...VIA,t:'Canular la vena cefálica para dar fluidos',fx:{ani:2,coo:1}},{t:'Sin vía por ahora',anim:'nada',fx:{}}]},
+   D:{h:()=>'Decaída, pero alerta.',acc:[{t:'Anotar el estado mental para compararlo después',anim:'dolor',fx:{sab:1}},{t:'Seguir sin anotar',anim:'nada',fx:{}}]},
+   E:{h:()=>'Temperatura rectal 40,1 °C: tiene fiebre. En el gato la normal es de 38,1 a 39,2 °C.',ref:['temp'],acc:[{t:'No abrigar',anim:'nada',fx:{}},{...MANTA,fx:{per:-2}}]}}},
+ asma:(()=>{const crisis=(fr,temp)=>({critico:'B',X:st=>({temp,tllc:1.5,muc:has(st,'tarde')?'#c8a0b8':'#e8a0a8',fr}),
+   A:{h:()=>'Respira con la boca abierta, pero el aire pasa: no hay ruidos en la garganta ni nada en la boca. El problema está más abajo, en los bronquios.',acc:[NADA_A,INTUBA]},
+   B:{h:()=>'Respira '+fr+' veces por minuto con la boca abierta. Le cuesta botar el aire, empuja con la barriga y se oyen sibilancias. Así se ve una crisis de asma.',
+    acc:[{...O2FLOW,fx:{ani:5,per:2},nota:'En la crisis de asma el gato se estabiliza primero con oxígeno y poca manipulación. '+O2FLOW.nota,s:['leefowler','lynch']},{...O2JAULA,fx:{ani:6,per:3,sab:-1},s:['leefowler','waddell']},{...O2MASK,fx:{per:-6,ani:-4},nota:'Se prefiere una mascarilla suelta a una ajustada, por la reinhalación de CO2, y el manejo estresante puede descompensar a un gato con dificultad respiratoria.',s:['leefowler','lynch']},{t:'Sin oxígeno: primero la radiografía',anim:'nada',fx:{ani:-6,per:-3},nota:'Se estabiliza con oxígeno antes de cualquier examen.',s:['leefowler']}]},
+   C:{h:st=>'El corazón late a 210 por minuto'+(st.ver.corazon==='cmh'?', y se oye un ritmo de galope suave':', con ritmo regular y sin soplos')+'. Mucosas '+(has(st,'tarde')?'algo moradas':'rosadas')+', llenado capilar de 1,5 segundos.',
+    acc:[{t:'Esperar a que el oxígeno la calme y canular la vena cefálica después',anim:'via',set:['abc_via'],fx:{coo:2,per:2},nota:'Lee-Fowler pide estabilizar con oxígeno y una sedación suave y poner una vía venosa si se puede. Los pasos del catéter son los del protocolo de la Universidad de Queensland.',s:['leefowler','uq']},{t:'Canular ya, sujetándola fuerte',anim:'via',set:['abc_via'],fx:{per:-5,ani:-3},nota:'Un gato con dificultad respiratoria puede descompensarse con el manejo estresante.',s:['lynch']},{t:'Sin vía por ahora: la terbutalina va bajo la piel',anim:'nada',fx:{},nota:'La terbutalina de la crisis se puede dar SC o IM, con efecto en unos 15 minutos.',s:['leefowler']}]},
+   D:{h:()=>'Alerta y muy ansiosa. No se quiere acostar.',acc:[{t:'Manejo suave: luz baja, poco ruido y pocas personas',anim:'nada',fx:{per:3}},{t:'Examen neurológico completo ahora',anim:'nada',fx:{per:-3,sab:1}}]},
+   E:{h:()=>'Temperatura rectal '+temp+' °C. En el gato la normal es de 38,1 a 39,2 °C.',ref:['temp'],acc:[{t:'No abrigar: la temperatura está normal',anim:'nada',fx:{}},{...MANTA,fx:{per:-1}}]}});
+  return {gato:()=>({pelo:'#c8803e',raya:'#9a5a28',panza:'#f0dcc0',ojo:'#d8c040'}),a1:crisis(64,'38,6'),k0:crisis(58,'38,4')};})()
+};
+/* ---------- pantalla ---------- */
+const fxDe=(a,st)=>typeof a.fx==='function'?a.fx(st):(a.fx||{});
+function activo(caso,nodo,st){return ON&&!!(CFG[caso]&&CFG[caso][nodo])&&!(st.abcde&&st.abcde[nodo]&&st.abcde[nodo].fin);}
+function srcs(ks,esc){return (ks||[]).map(k=>SRC[k]?'<a href="'+esc(SRC[k].u)+'" target="_blank" rel="noopener">'+esc(SRC[k].t)+'</a>':'').filter(Boolean).join(' · ');}
+function efecto(fx,esc){const ks=Object.keys(fx||{}).filter(k=>fx[k]);if(!ks.length)return '';const nom=k=>{const i=(typeof IND!=='undefined'?IND:[]).find(x=>x.k===k);return i?i.n:k;};
+ return '<div class="note">Efecto: '+ks.map(k=>esc(nom(k))+' '+(fx[k]>0?'+':'')+fx[k]).join(' · ')+'</div>';}
+function escena(el,kind,titulo,pasos){el.innerHTML='<canvas width="192" height="108" role="img" aria-label="'+titulo+'"></canvas><span class="when">'+titulo+'</span><div class="cap" id="abCap"></div>';
+ const cap=el.querySelector('#abCap');let last=-1;const P=pasos||[[0,'']];PX.cinePx(el.querySelector('canvas'),kind,T=>{const t=kind==='abc_via'?T%10:T;let ci=0;P.forEach((p,i)=>{if(t>=p[0])ci=i;});if(ci!==last){last=ci;cap.textContent=P[ci][1];}});}
+function pantalla(h){const {b,el,st,n,esc}=h;const caso=h.caso;const C=CFG[caso][n.id];
+ st.abcde=st.abcde||{};const S=st.abcde[n.id]=st.abcde[n.id]||{orden:[],acc:{},fase:'intro'};
+ X=Object.assign({},X,{gato:CFG[caso].gato(st)},C.X?C.X(st):{});
+ const guiado=(st.modo||'facil')==='facil';const quedan=ORDEN.filter(l=>!S.orden.includes(l));
+ const tit=l=>l+' · '+LET[l][0]+' ('+LET[l][1]+')';
+ const ir=()=>{h.save();pantalla(h);};
+ if(S.fase==='intro'){escena(el,'abc_nada','Manejo inicial ABCDE',[[0,'Llega a la urgencia. Antes de decidir, lo examinas en orden.']]);
+  b.innerHTML='<div class="who">Manejo inicial ABCDE</div><p class="txt">Antes de decidir el tratamiento, examinas al paciente con el ABCDE: <b>A</b> vía aérea (<i>airway</i>), <b>B</b> respiración (<i>breathing</i>), <b>C</b> circulación, <b>D</b> estado neurológico (<i>disability</i>) y <b>E</b> exposición y temperatura. El orden importa: primero lo que mata más rápido.</p><p class="note">'+(guiado?'En Fácil el juego te lleva letra por letra.':'En '+(st.modo==='dificil'?'Difícil':'Medio')+' eliges tú el orden. Revisar tarde lo urgente, o saltarte una letra, tiene consecuencias.')+' El Manual Veterinario MSD agrega una X al comienzo (XABCDE) por las hemorragias que hay que controlar antes que todo.</p><p class="note">Fuente: '+srcs(['msd'],esc)+'</p><div class="row"><button class="go" id="abGo">Empezar el ABCDE</button></div>';
+  b.querySelector('#abGo').onclick=()=>{if(guiado){S.cur='A';S.orden.push('A');S.fase='eval';}else S.fase='elige';ir();};return;}
+ if(S.fase==='elige'){escena(el,'abc_nada','Manejo inicial ABCDE',[[0,'¿Qué revisas ahora?']]);
+  b.innerHTML='<div class="who">¿Qué revisas ahora?</div><p class="note">Ya revisaste: '+(S.orden.length?S.orden.map(l=>esc(LET[l][0])).join(', '):'nada todavía')+'.</p><div class="ch">'+quedan.map(l=>'<button data-l="'+l+'"><span class="l">'+l+'</span><span>'+esc(LET[l][0])+' <span class="note">('+LET[l][1]+')</span></span></button>').join('')+'</div>'+(S.orden.length?'<div class="row" style="margin-top:10px"><button class="ghost" id="abSalta">Pasar a decidir sin revisar lo que falta</button></div>':'');
+  b.querySelectorAll('[data-l]').forEach(x=>x.onclick=()=>{S.cur=x.dataset.l;S.orden.push(S.cur);S.fase='eval';ir();});
+  const sa=b.querySelector('#abSalta');if(sa)sa.onclick=()=>{S.fase='resumen';ir();};return;}
+ if(S.fase==='eval'){const l=S.cur,L=C[l];escena(el,'abc_'+l,tit(l),PASOS[l]);
+  b.innerHTML='<div class="who">'+esc(tit(l))+'</div><p class="txt">'+esc(L.h(st))+'</p>'+(L.ref?'<p class="note">Fuente: '+srcs(L.ref,esc)+'</p>':'')+'<div class="ask">¿Qué haces?</div><div class="ch">'+L.acc.map((a,i)=>'<button data-i="'+i+'"><span class="l">'+(i+1)+'</span><span>'+esc(a.t)+'</span></button>').join('')+'</div>';
+  b.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{const a=L.acc[+x.dataset.i];const fx=fxDe(a,st);h.apply(st,fx);(a.set||[]).forEach(f=>st.flags.push(f));S.acc[l]=+x.dataset.i;S.fx=fx;S.fase='accion';ir();});return;}
+ if(S.fase==='accion'){const l=S.cur,a=C[l].acc[S.acc[l]];escena(el,'abc_'+(a.anim||l),esc(a.t),PASOS[a.anim]||[[0,a.t]]);
+  const sig=guiado?ORDEN.find(x=>!S.orden.includes(x)):null;
+  b.innerHTML='<div class="who">'+esc(tit(l))+'</div><p class="txt">'+esc(a.t)+'.</p>'+(a.nota?'<div class="real"><div class="k">Evidencia</div><div class="txt" style="margin:6px 0 0">'+esc(a.nota)+'</div>'+(a.s?'<div class="srcs">Fuente: '+srcs(a.s,esc)+'</div>':'')+'</div>':'')+efecto(S.fx,esc)+'<div class="row"><button class="go" id="abSig">'+(quedan.length?(guiado?'Seguir con '+sig+' · '+esc(LET[sig][0]):'Elegir lo que revisas ahora'):'Ver el resumen del ABCDE')+'</button><button class="ghost" id="abRep">Ver de nuevo</button></div>';
+  b.querySelector('#abRep').onclick=()=>escena(el,'abc_'+(a.anim||l),esc(a.t),PASOS[a.anim]||[[0,a.t]]);
+  b.querySelector('#abSig').onclick=()=>{if(!quedan.length)S.fase='resumen';else if(guiado){S.cur=sig;S.orden.push(sig);S.fase='eval';}else S.fase='elige';ir();};return;}
+ if(S.fase==='resumen'){escena(el,'abc_nada','Resumen del ABCDE',[[0,'Con esto decides el tratamiento.']]);
+  let msg=[];if(!S.pen){S.pen=true;let pf={};const pos=S.orden.indexOf(C.critico);
+   if(!guiado&&C.critico&&(pos<0||pos>ORDEN.indexOf(C.critico))){const f=C.critico==='B'?{ani:-4,per:-2}:{ani:-3};Object.keys(f).forEach(k=>pf[k]=(pf[k]||0)+f[k]);S.msgOrden=pos<0?'No revisaste '+LET[C.critico][0].toLowerCase()+', que en este paciente era lo urgente.':'Revisaste '+LET[C.critico][0].toLowerCase()+' en el lugar '+(pos+1)+', y en este paciente era lo urgente.';}
+   const falt=ORDEN.filter(x=>!S.orden.includes(x));if(falt.length){pf.sab=(pf.sab||0)-2*falt.length;S.msgFalta='Te saltaste: '+falt.map(x=>LET[x][0].toLowerCase()).join(', ')+'.';}
+   if(Object.keys(pf).length){h.apply(st,pf);S.pfx=pf;}st.flags.push(falt.length?'abcde_incompleto':'abcde_completo');}
+  const filas=S.orden.map(l=>'<li><b>'+l+' · '+esc(LET[l][0])+':</b> '+esc(C[l].acc[S.acc[l]]?C[l].acc[S.acc[l]].t:'sin acción')+'</li>').join('');
+  b.innerHTML='<div class="who">Resumen del ABCDE</div><ul>'+filas+'</ul>'+(S.msgOrden?'<p class="txt">'+esc(S.msgOrden)+'</p>':'')+(S.msgFalta?'<p class="txt">'+esc(S.msgFalta)+'</p>':'')+(S.pfx?efecto(S.pfx,esc):'')+'<div class="row"><button class="go" id="abFin">Seguir con la decisión</button></div>';
+  b.querySelector('#abFin').onclick=()=>{S.fin=true;h.save();h.sigue();};return;}}
+return {on:ON,activo,pantalla,CFG,SRC};
+})();
+
 const __V3=(typeof window!=='undefined'&&window.__V3F)?window.__V3F(RETRATOS):null;
 const PX=__V3?__V3.PX3.crear(PXV1,__V3.ARTE_V2['alto']):(/*ARTE_V2*/true&&typeof PX3!=='undefined')?PX3.crear(PXV1,ARTE_V2['alto']):PXV1;
-
 
 
 /* ---------- mapa del caso ---------- */
@@ -2252,7 +2479,7 @@ const NIVEL_CARGO={'Sin cargo directivo':'terreno','Profesional del municipio':'
 const nivelPJ=pj=>pj.cargo==='Otro'?(pj.nivelOtro||'terreno'):(NIVEL_CARGO[pj.cargo]||'terreno');
 const ROLN={terreno:'Equipo de terreno (hospital, municipio, SAG o Sernapesca)',fisc:'Fiscalización (SAG o Seremi de Salud)',reg:'Autoridad regional (Seremi, delegación o gobierno regional)',nac:'Autoridad nacional (ministerio)'};
 const ROLC={terreno:'Equipo de terreno',fisc:'Fiscalizador/a',reg:'Autoridad regional',nac:'Autoridad nacional'};
-const MODOS={facil:['Fácil','Eliges un cargo y juegas todo el caso con él.'],medio:['Medio','Tu cargo rota en cada fase: terreno, fiscalización, autoridad regional y autoridad nacional.'],dificil:['Difícil','Como el medio, pero con 60 segundos para cada decisión. Si se acaba el tiempo, el equipo no decide.']};
+const MODOS={facil:['Fácil','Eliges un cargo y lo mantienes durante todo el caso.'],medio:['Medio','Tu cargo rota en cada fase: terreno, fiscalización, autoridad regional y autoridad nacional.'],dificil:['Difícil','Igual que Medio, pero tienes 60 segundos para cada decisión. Si se acaba el tiempo, el equipo se queda sin decidir.']};
 const TIEMPO=60;
 const cargoPJ=pj=>pj.cargo==='Otro'?(pj.cargoOtro||''):(pj.cargo&&pj.cargo!=='Sin cargo directivo'?pj.cargo:'');
 const rolPJ=pj=>{const pr=pj.prof==='Otra'?(pj.otra||''):(ROL[pj.prof]||'');const c=(pj.modo&&pj.modo!=='facil'&&st)?ROLC[st.nivel]:cargoPJ(pj);return [pr,c].filter(Boolean).join(' · ')||'Integrante del equipo';};
@@ -2299,13 +2526,13 @@ function render(){etapas();inds(ui.prevInd);const b=$('box');
  if(ui.stage==='intro'||ui.stage==='intro2'){ui.pj=ui.pj||{...PJ0};applyPJ();pxScene(UI_X.lugarIntro,'tu','<span class="when">'+esc(CASO.titulo)+'</span>');
   const sw=(k,arr)=>'<div class="sw" role="radiogroup" aria-label="'+k+'">'+arr.map(c=>Array.isArray(c)?'<button class="opt'+(ui.pj[k]===c[0]?' on':'')+'" data-k="'+k+'" data-v="'+c[0]+'">'+c[1]+'</button>':'<button class="dotc'+(ui.pj[k]===c?' on':'')+'" style="background:'+c+'" data-k="'+k+'" data-v="'+c+'" aria-label="'+k+' '+c+'"></button>').join('')+'</div>';
   b.innerHTML='<div class="intro"><div class="who">Bienvenida al equipo</div><p class="txt">'+UI_X.equipo+'</p>'+
-  '<div class="pj"><div class="pjf"><label for="pjN"><b>Tu nombre</b></label><input id="pjN" maxlength="24" autocomplete="off" placeholder="Por ejemplo, Camila o Diego" value="'+esc(ui.pj.nombre)+'"><label for="pjP"><b>Tu profesión</b></label><select id="pjP"><option value="">Elige tu profesión</option>'+PROF.map(x=>'<option'+(ui.pj.prof===x?' selected':'')+'>'+x+'</option>').join('')+'</select><input id="pjO" maxlength="40" autocomplete="off" placeholder="Escribe tu profesión" value="'+esc(ui.pj.otra||'')+'"'+(ui.pj.prof==='Otra'?'':' hidden')+'><b>Dificultad</b><div class="sw">'+Object.entries(MODOS).map(([k,v])=>'<button class="opt'+(ui.pj.modo===k?' on':'')+'" data-modo="'+k+'">'+v[0]+'</button>').join('')+'</div><div class="note" id="modoTxt">'+MODOS[ui.pj.modo||'facil'][1]+'</div><div id="cargoBox"'+(ui.pj.modo&&ui.pj.modo!=='facil'?' hidden':'')+'><label for="pjC"><b>Tu cargo</b></label><select id="pjC">'+CARGOS.map(x=>'<option'+((ui.pj.cargo||'Sin cargo directivo')===x?' selected':'')+'>'+x+'</option>').join('')+'</select><input id="pjCO" maxlength="40" autocomplete="off" placeholder="Escribe tu cargo" value="'+esc(ui.pj.cargoOtro||'')+'"'+(ui.pj.cargo==='Otro'?'':' hidden')+'><select id="pjNO"'+(ui.pj.cargo==='Otro'?'':' hidden')+'>'+Object.entries(ROLN).map(([k,v])=>'<option value="'+k+'"'+(ui.pj.nivelOtro===k?' selected':'')+'>Nivel: '+v+'</option>').join('')+'</select><div class="note" id="nivelTxt">Tu nivel de poder: '+ROLN[nivelPJ(ui.pj)]+'. Algunas decisiones cambian según el nivel.</div></div>'+(typeof EDPJ!=='undefined'&&EDPJ.on?EDPJ.html(sw,ui.pj):'<b>Piel</b>'+sw('piel',OPC.piel)+'<b>Pelo</b>'+sw('pelo',OPC.pelo)+'<b>Peinado</b>'+sw('peinado',OPC.peinado)+'<b>Ropa</b>'+sw('ropa',OPC.ropa))+'</div><div class="pjv" id="pjV">'+RETRATOS.svg(RETRATOS.deJugador(ui.pj),'','Tu personaje')+'</div></div>'+
-  UI_X.intro+'<ul><li><b>Lo nuevo:</b> el caso deja datos sin informar. Algunas decisiones los investigan y te muestran el resultado, que cambia en cada partida. Si actúas sin investigar, puede salir bien o mal según lo que era verdad.</li><li>No hay puntaje ni respuesta correcta: solo consecuencias.</li><li>Siete indicadores, arriba de la escena, muestran cómo va la crisis: '+IND.map(i=>i.n.toLowerCase()).join(', ')+'. Van de 0 a 100 y cambian con cada decisión. Si dos o más caen a 20 o menos, la situación se escapa de las manos. Toca «¿Qué mide cada indicador?» para ver el detalle.</li><li>Las siglas aparecen explicadas la primera vez; si olvidas una, tócala o abre el <b>Glosario</b>.</li><li>Puedes jugar todas las veces que quieras: cada camino termina distinto.</li></ul><div class="row"><button class="go" id="bGo">Empezar</button></div></div>';
+  '<div class="pj"><div class="pjf"><label for="pjN"><b>Tu nombre</b></label><input id="pjN" maxlength="24" autocomplete="off" placeholder="Por ejemplo, Camila o Diego" value="'+esc(ui.pj.nombre)+'"><label for="pjP"><b>Tu profesión</b></label><select id="pjP"><option value="">Elige tu profesión</option>'+PROF.map(x=>'<option'+(ui.pj.prof===x?' selected':'')+'>'+x+'</option>').join('')+'</select><input id="pjO" maxlength="40" autocomplete="off" placeholder="Escribe tu profesión" value="'+esc(ui.pj.otra||'')+'"'+(ui.pj.prof==='Otra'?'':' hidden')+'><b>Dificultad</b><div class="sw">'+Object.entries(MODOS).map(([k,v])=>'<button class="opt'+(ui.pj.modo===k?' on':'')+'" data-modo="'+k+'">'+v[0]+'</button>').join('')+'</div><div class="note" id="modoTxt">'+MODOS[ui.pj.modo||'facil'][1]+'</div><div id="cargoBox"'+(ui.pj.modo&&ui.pj.modo!=='facil'?' hidden':'')+'><label for="pjC"><b>Tu cargo</b></label><select id="pjC">'+CARGOS.map(x=>'<option'+((ui.pj.cargo||'Sin cargo directivo')===x?' selected':'')+'>'+x+'</option>').join('')+'</select><input id="pjCO" maxlength="40" autocomplete="off" placeholder="Escribe tu cargo" value="'+esc(ui.pj.cargoOtro||'')+'"'+(ui.pj.cargo==='Otro'?'':' hidden')+'><select id="pjNO"'+(ui.pj.cargo==='Otro'?'':' hidden')+'>'+Object.entries(ROLN).map(([k,v])=>'<option value="'+k+'"'+(ui.pj.nivelOtro===k?' selected':'')+'>Nivel: '+v+'</option>').join('')+'</select><div class="note" id="nivelTxt">Tu nivel de poder: '+ROLN[nivelPJ(ui.pj)]+'. Algunas decisiones cambian según tu nivel.</div></div>'+(typeof EDPJ!=='undefined'&&EDPJ.on?EDPJ.html(sw,ui.pj):'<b>Piel</b>'+sw('piel',OPC.piel)+'<b>Pelo</b>'+sw('pelo',OPC.pelo)+'<b>Peinado</b>'+sw('peinado',OPC.peinado)+'<b>Ropa</b>'+sw('ropa',OPC.ropa))+'</div><div class="pjv" id="pjV">'+RETRATOS.svg(RETRATOS.deJugador(ui.pj),'','Tu personaje')+'</div></div>'+
+  UI_X.intro+'<ul><li><b>Lo nuevo:</b> el caso no informa algunos datos. Algunas decisiones sirven para investigarlos y te muestran un resultado que cambia en cada partida. Si actúas sin investigar, puede salir bien o mal según lo que era cierto.</li><li>No hay puntaje ni respuestas correctas: cada decisión tiene consecuencias.</li><li>Arriba de la escena, siete indicadores muestran cómo va la crisis: '+IND.map(i=>i.n.toLowerCase()).join(', ')+'. Van de 0 a 100 y cambian con cada decisión. Si dos o más bajan a 20 o menos, la situación se te escapa de las manos. Para saber qué mide cada uno, toca «¿Qué mide cada indicador?».</li><li>Cada sigla se explica la primera vez que aparece. Si olvidas una, tócala o abre el <b>Glosario</b>.</li><li>Puedes jugar todas las veces que quieras: cada camino lleva a un final distinto.</li></ul><div class="row"><button class="go" id="bGo">Empezar</button></div></div>';
   const redraw=()=>{applyPJ();$('pjV').innerHTML=RETRATOS.svg(RETRATOS.deJugador(ui.pj),'','Tu personaje');pxScene(UI_X.lugarIntro,'tu','<span class="when">'+esc(CASO.titulo)+'</span>');save();};
   b.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{ui.pj[x.dataset.k]=x.dataset.v;b.querySelectorAll('[data-k="'+x.dataset.k+'"]').forEach(y=>y.classList.toggle('on',y===x));redraw();});
   $('pjN').oninput=e=>{ui.pj.nombre=e.target.value.trim().slice(0,24);applyPJ();save();};
   $('pjP').onchange=e=>{ui.pj.prof=e.target.value;$('pjO').hidden=ui.pj.prof!=='Otra';applyPJ();save();};
-  const nivelTxt=()=>{$('nivelTxt').textContent='Tu nivel de poder: '+ROLN[nivelPJ(ui.pj)]+'. Algunas decisiones cambian según el nivel.';};
+  const nivelTxt=()=>{$('nivelTxt').textContent='Tu nivel de poder: '+ROLN[nivelPJ(ui.pj)]+'. Algunas decisiones cambian según tu nivel.';};
   $('pjC').onchange=e=>{ui.pj.cargo=e.target.value;$('pjCO').hidden=ui.pj.cargo!=='Otro';$('pjNO').hidden=ui.pj.cargo!=='Otro';nivelTxt();applyPJ();save();};
   $('pjNO').onchange=e=>{ui.pj.nivelOtro=e.target.value;nivelTxt();save();};
   b.querySelectorAll('[data-modo]').forEach(x=>x.onclick=()=>{ui.pj.modo=x.dataset.modo;b.querySelectorAll('[data-modo]').forEach(y=>y.classList.toggle('on',y===x));$('modoTxt').textContent=MODOS[ui.pj.modo][1];$('cargoBox').hidden=ui.pj.modo!=='facil';applyPJ();save();});
@@ -2412,5 +2639,7 @@ let ui0=null;const d=load();if(d){st=d.st;ui=d.ui;}else{fresh();}applyPJ();
 render();
 }
 </script>
+<script>window.VIBRA_GUIA={"cat": "una-salud", "id": "alto"};</script>
+<script src="../guia.js"></script>
 </body>
 </html>

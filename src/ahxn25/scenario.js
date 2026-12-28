@@ -9,15 +9,15 @@
 const CASO = { id: 'ahxn25', titulo: 'VIBRA: AHXN-25 Maule 2025', periodo: '20 semanas de seguimiento (2025, caso hipotético)', hipotetico: true };
 
 const IND = [
-  { k: 'per', n: 'Personas', d: 'La salud de quienes trabajan en los predios, sus familias y la comunidad de la comuna.', up: 'Preguntar por la exposición a cerdos y aves, tomar muestras, proteger a los trabajadores, estudiar contactos, licencias pagadas.', dn: 'Tratar solo los síntomas, trabajadores sin protección, esconder casos, aislar sin apoyo.' },
-  { k: 'ani', n: 'Cerdos y aves de corral', d: 'La salud y el bienestar de los cerdos y las aves de los 20 predios porcinos y mixtos del radio de 10 km.', up: 'Notificar, tomar muestras, separar aves de cerdos, bioseguridad con apoyo, agua de bebida separada del canal.', dn: 'Ocultar animales enfermos, antibióticos para un virus, sacrificar sin criterio, dejar de vigilar.' },
-  { k: 'eco', n: 'Laguna y aves silvestres', d: 'El estado de la laguna de riego y de las aves acuáticas que viven o pasan por ella. Es el color de la laguna en el mapa.', up: 'Nivel mínimo de agua, monitoreo de aves, retirar cadáveres con protección, no ahuyentar ni vaciar la laguna.', dn: 'Vaciar la laguna, ahuyentar o dispersar a las aves, regar como si nada, dejar de vigilar.' },
-  { k: 'con', n: 'Confianza', d: 'Cuánto cree la comunidad en lo que dicen el equipo y las autoridades, y cuánto avisa de lo que ve.', up: 'Decir qué se sabe y qué no, reconocer y corregir errores, proteger la privacidad de personas y predios.', dn: 'Cifras imposibles en la prensa, alarmar, minimizar, exponer a una persona o un predio.' },
-  { k: 'sab', n: 'Calidad de los datos', d: 'Cuánto se puede creer en los números del caso: definiciones claras, denominadores, fechas y correcciones con registro. Sube cuando detectas y corriges bien un error de la base.', up: 'Ver el error, preguntar a quien registró, conservar el dato original y anotar cada corrección.', dn: 'Pasar el error por alto, borrar lo incómodo, inventar un dato, calcular tasas imposibles.' },
-  { k: 'coo', n: 'Coordinación', d: 'Qué tan bien trabajan juntos SAG, Salud, Medio Ambiente, la DGA, el municipio, los regantes, los productores y la universidad.', up: 'Una mesa Una Salud, un solo vocero, protocolos con responsables, datos compartidos.', dn: 'Cada servicio por su cuenta, guardar datos, pasar el problema a otro.' },
-  { k: 'agr', n: 'Economía y riego', d: 'El sustento de los productores porcinos y mixtos, de los regantes y de las familias que trabajan en el valle.', up: 'Apoyo para mejorar la bioseguridad, acuerdos de riego, mensajes claros sobre el consumo de carne.', dn: 'Clausuras sin apoyo, listas públicas de predios, rumores sobre la carne de cerdo, cosechas sin agua.' }
+  { k: 'per', n: 'Personas', d: 'La salud de quienes trabajan en los predios, sus familias y la comunidad de la comuna.', up: 'Preguntar por la exposición a cerdos y aves, tomar muestras, proteger a los trabajadores, estudiar los contactos y dar licencias pagadas.', dn: 'Tratar solo los síntomas, dejar a los trabajadores sin protección, esconder casos o aislar sin apoyo.' },
+  { k: 'ani', n: 'Cerdos y aves de corral', d: 'La salud y el bienestar de los cerdos y las aves en los 20 predios porcinos y mixtos que hay en un radio de 10 km.', up: 'Notificar, tomar muestras, separar las aves de los cerdos, apoyar la bioseguridad y dar a los cerdos agua de bebida separada del canal.', dn: 'Ocultar animales enfermos, dar antibióticos contra un virus, sacrificar sin criterio o dejar de vigilar.' },
+  { k: 'eco', n: 'Laguna y aves silvestres', d: 'El estado de la laguna de riego y de las aves acuáticas que viven en ella o pasan por ella. En el mapa se ve en el color de la laguna.', up: 'Mantener un nivel mínimo de agua, monitorear las aves, retirar los cadáveres con protección y no ahuyentar a las aves ni vaciar la laguna.', dn: 'Vaciar la laguna, ahuyentar o dispersar a las aves, regar como si nada o dejar de vigilar.' },
+  { k: 'con', n: 'Confianza', d: 'Cuánto cree la comunidad en lo que dicen el equipo y las autoridades, y cuánto les avisa de lo que ve.', up: 'Decir qué se sabe y qué no, reconocer y corregir los errores, y proteger la privacidad de las personas y los predios.', dn: 'Publicar cifras imposibles en la prensa, alarmar, minimizar o exponer a una persona o a un predio.' },
+  { k: 'sab', n: 'Calidad de los datos', d: 'Cuánto se puede confiar en los números del caso. Depende de que haya definiciones claras, denominadores, fechas y correcciones registradas. Sube cada vez que detectas un error de la base y lo corriges bien.', up: 'Ver el error, preguntar a quien registró el dato, conservar el original y anotar cada corrección.', dn: 'Pasar el error por alto, borrar lo incómodo, inventar un dato o calcular tasas imposibles.' },
+  { k: 'coo', n: 'Coordinación', d: 'Qué tan bien trabajan juntos el SAG, Salud, Medio Ambiente, la DGA, el municipio, los regantes, los productores y la universidad.', up: 'Armar una mesa Una Salud, tener un solo vocero, fijar protocolos con responsables y compartir los datos.', dn: 'Que cada servicio trabaje por su cuenta, guardarse los datos o pasarle el problema a otro.' },
+  { k: 'agr', n: 'Economía y riego', d: 'El sustento de los productores porcinos y mixtos, de los regantes y de las familias que trabajan en el valle.', up: 'Apoyar las mejoras de bioseguridad, llegar a acuerdos de riego y dar mensajes claros sobre el consumo de carne.', dn: 'Clausurar sin apoyo, publicar listas de predios, dejar correr rumores sobre la carne de cerdo o dejar las cosechas sin agua.' }
 ];
-const IND_REGLA = 'Cada indicador va de 0 a 100. Todos parten en un valor distinto y cambian con cada decisión y con la presión del brote. No hay puntaje: los indicadores deciden cómo termina tu partida. Si dos o más de personas, cerdos y aves de corral, confianza, calidad de los datos, coordinación o economía caen a 20 o menos, la situación se escapa de las manos.';
+const IND_REGLA = 'Cada indicador va de 0 a 100. Cada uno parte en un valor distinto y cambia con tus decisiones y con la presión del brote. No hay puntaje: los indicadores deciden cómo termina tu partida. La situación se escapa de las manos si dos o más de estos indicadores caen a 20 o menos: personas, cerdos y aves de corral, confianza, calidad de los datos, coordinación o economía.';
 
 /* La base de datos del caso docente, tal como se entregó (sin corregir). */
 const DATOS = {
@@ -42,53 +42,53 @@ const DATOS = {
    Cada uno se resuelve en el juego con una bandera: _ok (lo viste y lo corregiste bien),
    _mal (lo usaste mal: borraste, inventaste o publicaste una cifra imposible) o _pasa (no lo viste). */
 const ERRORES = [
-  { id: 'ili', t: 'Más casos ILI que trabajadores', x: 'En 9 de los 20 predios (P3, P5, P7, P8, P10, P15, P17, P19 y P20) hay más casos de síndrome tipo influenza que trabajadores: 132 casos frente a 96 trabajadores. En P3 y P17 hay 17 casos con 2 trabajadores.', por: 'Si los casos son consultas o episodios repetidos, y no personas, no se puede calcular una tasa de ataque. Hay que preguntar qué se contó, sin borrar ni recortar el dato.' },
+  { id: 'ili', t: 'Más casos ILI que trabajadores', x: 'En 9 de los 20 predios (P3, P5, P7, P8, P10, P15, P17, P19 y P20) hay más casos de síndrome tipo influenza que trabajadores: 132 casos frente a 96 trabajadores. En P3 y P17 hay 17 casos y solo 2 trabajadores en cada uno.', por: 'Si los casos son consultas o episodios repetidos y no personas, no se puede calcular una tasa de ataque. Hay que preguntar qué se contó, sin borrar ni recortar el dato.' },
   { id: 'ilidef', t: 'ILI no es AHXN-25', x: 'Los casos ILI son un síndrome: fiebre, tos y dolor de garganta. No dicen qué virus los causó.', por: 'Sin PCR u otra confirmación, ningún caso ILI es un caso de AHXN-25. Entre agosto y octubre también circulan la influenza estacional y otros virus respiratorios.' },
-  { id: 'dens', t: 'La densidad no tiene unidad', x: 'La columna «densidad de cerdos» va de 10 a 69 y no dice si son cerdos por metro cuadrado, por galpón o por hectárea. En 12 predios los casos clínicos son más que la «densidad».', por: 'Una densidad no es el número de cerdos del predio. Usarla como total da porcentajes imposibles, como 69 casos en «25 cerdos» (276 %) en P1.' },
-  { id: 'denomP', t: 'Falta cuántos cerdos hay', x: 'La base trae 1.018 casos clínicos y 406 casos AHXN-25 en cerdos, pero no el número de cerdos de cada predio ni cuántos se analizaron.', por: 'Sin denominador no hay prevalencia ni tasa. Dividir 406 por 1.018 (40 %) no es positividad, porque no se sabe a quién se le tomó muestra.' },
-  { id: 'denomA', t: 'Aves positivas sin denominador', x: 'Hay 147 aves positivas y 432 aves muertas en 20 semanas, pero no cuántas aves se analizaron cada semana. En las semanas 16 y 19 los positivos caen (6 de 30 muertas y 8 de 37) sin explicación.', por: 'Sin saber cuántas aves se analizaron no se puede calcular positividad; la caída puede ser solo que se analizaron menos aves.' },
-  { id: 'lineal', t: 'Un conteo de aves demasiado perfecto', x: 'Las aves observadas suben 18 o 19 cada semana, sin un solo salto: de 300 a 650. Una recta explica el 99,999 % de la serie.', por: 'Los conteos reales de fauna suben y bajan. Una serie así hace sospechar de cómo se construyó, y las 9.491 observaciones no son 9.491 aves distintas: muchas se cuentan varias veces.' },
+  { id: 'dens', t: 'La densidad no tiene unidad', x: 'La columna «densidad de cerdos» va de 10 a 69 y no dice si son cerdos por metro cuadrado, por galpón o por hectárea. En 12 predios, los casos clínicos superan la «densidad».', por: 'Una densidad no es el número de cerdos del predio. Si se usa como total, da porcentajes imposibles: en P1 serían 69 casos en «25 cerdos» (276 %).' },
+  { id: 'denomP', t: 'Falta cuántos cerdos hay', x: 'La base trae 1.018 casos clínicos y 406 casos AHXN-25 en cerdos, pero no el número de cerdos de cada predio ni cuántos se analizaron.', por: 'Sin denominador no hay prevalencia ni tasa. Dividir 406 por 1.018 (40 %) no es positividad, porque no se sabe a qué cerdos se les tomó muestra.' },
+  { id: 'denomA', t: 'Aves positivas sin denominador', x: 'En 20 semanas hay 147 aves positivas y 432 aves muertas, pero no se sabe cuántas aves se analizaron cada semana. En las semanas 16 y 19, los positivos caen sin explicación (6 de 30 muertas y 8 de 37).', por: 'Sin saber cuántas aves se analizaron, no se puede calcular la positividad. La caída puede deberse solo a que se analizaron menos aves.' },
+  { id: 'lineal', t: 'Un conteo de aves demasiado perfecto', x: 'Las aves observadas suben de 300 a 650, con 18 o 19 más cada semana y sin un solo salto. Una recta explica el 99,999 % de la serie.', por: 'Los conteos reales de fauna suben y bajan. Una serie así hace dudar de cómo se construyó. Además, las 9.491 observaciones no son 9.491 aves distintas: muchas se cuentan varias veces.' },
   { id: 'agua', t: 'Porcentaje de qué', x: 'El nivel de agua baja de 57,5 % a 15,8 %, pero no se dice cuál es el 100 %.', por: 'Sin saber la superficie o el volumen de referencia, no se sabe cuánto espacio les queda a las aves ni cuántas aves hay por hectárea.' },
-  { id: 'escala', t: 'Bioseguridad de 1 a 5, ¿al derecho o al revés?', x: 'La bioseguridad va de 1 a 5, pero no se dice si 1 es la mejor o la peor, ni con qué pauta se puntuó.', por: 'Si se lee al revés, se visita a los predios equivocados. Además es una escala ordinal: su promedio (2,75) no significa mucho.' },
-  { id: 'conf', t: 'Una variable esconde a otra', x: 'Los predios con más densidad tienen mejor bioseguridad (ρ = +0,51), los mixtos están más cerca de la laguna (2,3 frente a 4,6 km) y los predios con contacto con aves tienen menos casos (18,3 frente a 23,3).', por: 'Sin ajustar por bioseguridad, la densidad parece «proteger» y la laguna parece no importar. Es confusión, no protección.' },
-  { id: 'tend', t: 'Todo sube con las semanas', x: 'Semana, temperatura y nivel de agua se mueven casi juntos (|ρ| ≥ 0,99). El nivel de agua y las aves muertas tienen ρ = −0,98, pero con las diferencias de una semana a otra baja a −0,19.', por: 'Dos series con la misma tendencia en el tiempo salen muy correlacionadas aunque una no cause a la otra. Hay que presentarlas como asociación.' },
-  { id: 'cal', t: 'Veinte semanas no caben en tres meses', x: 'El caso dice que el brote fue de agosto a octubre, unas 13 semanas, pero la base ambiental tiene 20 semanas seguidas, casi 5 meses.', por: 'Sin el calendario real no se sabe qué pasó al mismo tiempo en la laguna, los predios y las personas.' },
+  { id: 'escala', t: 'Bioseguridad de 1 a 5, ¿al derecho o al revés?', x: 'La bioseguridad va de 1 a 5, pero no se dice si 1 es la mejor o la peor, ni con qué pauta se puntuó.', por: 'Si se lee al revés, se visitan los predios equivocados. Además, es una escala ordinal: su promedio (2,75) dice poco.' },
+  { id: 'conf', t: 'Una variable esconde a otra', x: 'Los predios con más densidad tienen mejor bioseguridad (ρ = +0,51). Los mixtos están más cerca de la laguna (2,3 frente a 4,6 km). Y los predios con contacto con aves tienen menos casos (18,3 frente a 23,3).', por: 'Sin ajustar por bioseguridad, la densidad parece «proteger» y la laguna parece no importar. Es confusión, no protección.' },
+  { id: 'tend', t: 'Todo sube con las semanas', x: 'Semana, temperatura y nivel de agua se mueven casi juntos (|ρ| ≥ 0,99). El nivel de agua y las aves muertas tienen ρ = −0,98. Si se usan las diferencias de una semana a otra, baja a −0,19.', por: 'Dos series con la misma tendencia en el tiempo salen muy correlacionadas, aunque una no cause la otra. Hay que presentar la relación como una asociación.' },
+  { id: 'cal', t: 'Veinte semanas no caben en tres meses', x: 'El caso dice que el brote fue de agosto a octubre, unas 13 semanas. Pero la base ambiental tiene 20 semanas seguidas, casi 5 meses.', por: 'Sin el calendario real no se sabe qué pasó al mismo tiempo en la laguna, los predios y las personas.' },
   { id: 'vinculo', t: 'Predios sin fechas', x: 'La planilla de predios no tiene fechas: son totales de todo el período. La de ambiente es semanal.', por: 'No se puede unir cada predio con una semana de la laguna. Hacerlo sería inventar una secuencia (falacia ecológica).' },
-  { id: 'nuble', t: 'San Ignacio no está en el Maule', x: 'El caso sitúa el brote en San Ignacio, Región del Maule, pero San Ignacio pertenece a la Región de Ñuble desde 2018.', por: 'La región decide qué Seremi, qué oficina del SAG y qué recursos responden. Cruzar con datos regionales equivocados da resultados equivocados.' },
-  { id: 'informe', t: 'Errores en el borrador de un informe', x: 'Un borrador dice que los días sobre 30 °C llegaron a 7 por semana (el máximo es 5, en la semana 20), que las semanas 18 y 19 tuvieron 4 y 5 días (fueron 3 y 4) y que los casos clínicos superan el total de cerdos (no se conoce el total).', por: 'Los errores también están en los análisis, no solo en la base. Cada cifra de un informe se contrasta con los datos antes de firmar.' }
+  { id: 'nuble', t: 'San Ignacio no está en el Maule', x: 'El caso sitúa el brote en San Ignacio, en la Región del Maule. Pero San Ignacio pertenece a la Región de Ñuble desde 2018.', por: 'La región decide qué Seremi, qué oficina del SAG y qué recursos responden. Si se cruzan datos de la región equivocada, los resultados salen equivocados.' },
+  { id: 'informe', t: 'Errores en el borrador de un informe', x: 'Un borrador tiene tres errores. Dice que los días sobre 30 °C llegaron a 7 por semana, pero el máximo es 5 (semana 20). Dice que las semanas 18 y 19 tuvieron 4 y 5 días, pero fueron 3 y 4. Y dice que los casos clínicos superan el total de cerdos, que no se conoce.', por: 'Los errores no están solo en la base: también aparecen en los análisis. Antes de firmar un informe, cada cifra se contrasta con los datos.' }
 ];
 const errOk = st => ERRORES.filter(e => has(st, e.id + '_ok')).length;
 const errMal = st => ERRORES.filter(e => has(st, e.id + '_mal')).length;
 
 /* Glosario: siglas y términos que aparecen en el juego. */
 const GLOSARIO = [
-  ['AHXN-25', 'Influenzavirus A, subtipo AHXN-25', 'Virus inventado para este caso docente: no existe. En el caso tiene segmentos de origen aviar y porcino.'],
+  ['AHXN-25', 'Influenzavirus A, subtipo AHXN-25', 'Virus inventado para este caso docente: no existe. En el caso, su genoma tiene segmentos de origen aviar y porcino.'],
   ['SAG', 'Servicio Agrícola y Ganadero', 'Vela por la salud de los animales y las plantas. Recibe denuncias de animales enfermos, toma muestras y puede ordenar medidas en los predios.'],
   ['Seremi', 'Secretaría Regional Ministerial', 'Representa a un ministerio en la región, por ejemplo Salud o Agricultura.'],
   ['Minsal', 'Ministerio de Salud', 'A cargo de la salud de las personas.'],
   ['MMA', 'Ministerio del Medio Ambiente', 'A cargo de la biodiversidad, los humedales y la calidad del ambiente.'],
   ['DGA', 'Dirección General de Aguas', 'Servicio del Ministerio de Obras Públicas que administra los derechos de agua y fiscaliza las extracciones.'],
-  ['MOP', 'Ministerio de Obras Públicas', 'Del que depende la DGA y las obras de riego.'],
+  ['MOP', 'Ministerio de Obras Públicas', 'Ministerio del que dependen la DGA y las obras de riego.'],
   ['ISP', 'Instituto de Salud Pública', 'Laboratorio nacional de referencia para la salud de las personas.'],
-  ['INDAP', 'Instituto de Desarrollo Agropecuario', 'Apoya con asesoría y créditos a pequeños productores agrícolas.'],
+  ['INDAP', 'Instituto de Desarrollo Agropecuario', 'Apoya a los pequeños productores agrícolas con asesoría y créditos.'],
   ['CESFAM', 'Centro de Salud Familiar', 'Consultorio de atención primaria de la comuna.'],
   ['APS', 'Atención primaria de salud', 'El primer nivel de atención: CESFAM, postas y consultorios.'],
   ['ILI', 'Síndrome tipo influenza', 'Del inglés influenza-like illness: fiebre con tos o dolor de garganta. Es un síndrome, no un diagnóstico: lo pueden causar varios virus.'],
   ['PCR', 'Reacción en cadena de la polimerasa', 'Examen de laboratorio que detecta el material genético de un virus y permite confirmar de cuál se trata.'],
   ['EPP', 'Equipo de protección personal', 'Mascarilla, guantes, antiparras, buzo y botas para quien trabaja con animales enfermos.'],
-  ['RAM', 'Resistencia a los antimicrobianos', 'Cuando bacterias u otros microbios dejan de responder a los medicamentos. Usar antibióticos sin necesidad, por ejemplo contra un virus, la favorece.'],
-  ['Reordenamiento', 'Mezcla de segmentos de dos virus', 'Cuando dos virus influenza infectan la misma célula pueden intercambiar segmentos. El cerdo puede infectarse con virus de aves y de personas, por eso se le llama «vaso de mezcla».'],
+  ['RAM', 'Resistencia a los antimicrobianos', 'Ocurre cuando las bacterias u otros microbios dejan de responder a los medicamentos. Usar antibióticos sin necesidad, por ejemplo contra un virus, la favorece.'],
+  ['Reordenamiento', 'Mezcla de segmentos de dos virus', 'Cuando dos virus influenza infectan la misma célula, pueden intercambiar segmentos. El cerdo puede infectarse con virus de aves y de personas; por eso se le llama «vaso de mezcla».'],
   ['Zoonosis', 'Enfermedad que pasa de animales a personas', 'La influenza A puede pasar entre aves, cerdos y personas.'],
   ['Una Salud', 'Enfoque Una Salud', 'Mirar juntas la salud de las personas, de los animales y del ambiente, porque dependen unas de otras.'],
   ['Bioseguridad', 'Bioseguridad', 'Medidas para que un agente infeccioso no entre ni salga de un predio: control de acceso, cambio de ropa, pediluvios, mallas, agua protegida.'],
-  ['Predio mixto', 'Predio con cerdos y aves', 'En el caso, predio que cría cerdos y también aves, que pueden tener contacto con la laguna.'],
+  ['Predio mixto', 'Predio con cerdos y aves', 'En el caso, predio que cría cerdos y también aves. Esas aves pueden tener contacto con la laguna.'],
   ['Prevalencia', 'Prevalencia', 'Proporción de una población que tiene una condición en un momento. Necesita un denominador: cuántos animales o personas hay.'],
-  ['Tasa de ataque', 'Tasa de ataque', 'Casos nuevos divididos por la población expuesta durante un brote. Si el numerador cuenta consultas y no personas, la tasa puede pasar del 100 %, y eso es imposible.'],
+  ['Tasa de ataque', 'Tasa de ataque', 'Casos nuevos divididos por la población expuesta durante un brote. Si el numerador cuenta consultas y no personas, la tasa puede pasar del 100 %, algo imposible.'],
   ['Denominador', 'Denominador', 'El número de abajo de una proporción: cuántos animales, personas o muestras había. Sin él, un conteo no dice cuán frecuente es algo.'],
   ['Positividad', 'Positividad', 'Muestras positivas divididas por muestras analizadas. No es lo mismo que positivas divididas por muertas.'],
   ['Correlación', 'Correlación', 'Medida de cuánto se mueven juntas dos variables. No dice cuál causa a cuál.'],
   ['ρ', 'Coeficiente de Spearman', 'Correlación por rangos; va de −1 a +1. Se usa con datos ordinales o que no siguen una distribución normal.'],
-  ['Tendencia temporal', 'Tendencia temporal', 'Cuando varias series suben o bajan con el tiempo. Puede producir correlaciones altas entre ellas sin que una cause a la otra.'],
+  ['Tendencia temporal', 'Tendencia temporal', 'Ocurre cuando varias series suben o bajan con el tiempo. Puede producir correlaciones altas entre ellas aunque una no cause la otra.'],
   ['Confusión', 'Variable de confusión', 'Una tercera variable relacionada con la exposición y con el efecto, que cambia o invierte la asociación que se ve.'],
   ['Escala ordinal', 'Escala ordinal', 'Categorías con orden pero sin distancias iguales entre ellas, como una bioseguridad de 1 a 5. Su promedio se interpreta con cuidado.'],
   ['Falacia ecológica', 'Falacia ecológica', 'Concluir algo sobre cada predio o persona a partir de datos agregados de un grupo o de un período.'],
@@ -111,20 +111,20 @@ const SRC = {
 
 /* Fichas de apoyo: se abren desde algunas opciones. */
 const FICHAS = {
-  notocar: { t: 'Si encuentras un ave enferma o muerta', x: 'Mantener distancia, no tocarla, no moverla y avisar al SAG para que tome las muestras con protección. Es la recomendación que dieron Salud y el SAG durante la influenza aviar H5N1 en Chile en 2023, y vale también para este caso.', s: ['minsal24'] },
-  denominador: { t: 'Numerador y denominador', x: 'Un conteo (147 aves positivas, 406 cerdos con AHXN-25, 132 casos ILI) es solo el numerador. Para saber cuán frecuente es algo falta el denominador: cuántas aves se analizaron, cuántos cerdos hay o se muestrearon, cuántas personas trabajan. En la base del caso faltan los tres.', s: ['base'] },
-  lineal: { t: 'Cómo se construye un conteo de aves', x: 'Un conteo confiable dice quién contó, desde qué punto, a qué hora, cuánto rato y con qué método, y se repite igual cada vez. Los conteos reales suben y bajan con el clima y el esfuerzo. Si la serie sube casi igual cada semana, hay que preguntar cómo se hizo antes de usarla. Y sumar conteos de varias semanas no da aves distintas: las mismas aves se cuentan una y otra vez.', s: ['base'] },
-  agua: { t: '¿Porcentaje de qué?', x: 'Un nivel de agua de 15,8 % puede ser poco o mucho según cuál sea el 100 %: el volumen del tranque, la altura de la compuerta o la superficie de la laguna llena. Para entender cuánto se juntan las aves sirve más la superficie de agua en hectáreas y las aves por hectárea.', s: ['base'] },
-  escala: { t: 'Una escala que hay que leer bien', x: 'En la base, los predios con bioseguridad 1 tienen en promedio 35,3 casos AHXN-25 y los de 5 tienen 5,8. Eso es coherente si 5 es la mejor, pero la base no lo dice. Antes de priorizar visitas hay que confirmar el sentido y la pauta con quien puntuó. Y como es ordinal, se describe con medianas y frecuencias más que con promedios.', s: ['base'] },
-  prevalencia: { t: 'Lo que la base no permite calcular', x: 'Sin el número de cerdos por predio no hay prevalencia. La «densidad» no tiene unidad y no es un total: en 12 predios los casos clínicos superan ese número. Lo honesto es decir qué se puede calcular (cuántos predios tienen casos, cómo se distribuyen) y pedir el dato que falta.', s: ['base'] },
-  confusion: { t: 'Cuando una variable esconde a otra', x: 'En la base, los predios más densos tienen mejor bioseguridad (ρ = +0,51). Por eso la densidad parece «proteger» (r = −0,49 con los casos ILI). Y los predios mixtos, que tienen contacto con aves, están más cerca de la laguna (2,3 km frente a 4,6 km). Comparar sin ajustar por bioseguridad confunde. Ajustando por bioseguridad, la distancia a la laguna vuelve a importar.', s: ['base'] },
-  tendencia: { t: 'Asociación en el tiempo no es causa', x: 'Semana, temperatura y nivel de agua se mueven casi juntos (|ρ| ≥ 0,99). Si se correlaciona el nivel de agua con las aves muertas, sale ρ = −0,98. Si se usan los cambios de una semana a la siguiente, baja a −0,19. Gran parte de la asociación es la tendencia compartida. Se puede describir, pero no decir que una variable «explica» a la otra.', s: ['base'] },
-  ili: { t: 'Casos ILI: personas, consultas o episodios', x: 'En 9 predios hay más casos ILI que trabajadores (132 frente a 96). Puede que se contaran consultas y no personas, que un trabajador consultara varias veces, que se sumaran temporeros que no están en la dotación o que haya errores de digitación. Hasta saberlo, no se calcula tasa de ataque, no se borran los predios y no se «corrigen» los casos al número de trabajadores. ILI tampoco es AHXN-25: hace falta PCR.', s: ['base'] },
-  nuble: { t: 'San Ignacio y la Región de Ñuble', x: 'La Ley 21.033 creó la Región de Ñuble (publicada el 5-9-2017, vigente desde septiembre de 2018). San Ignacio es una de las comunas de la provincia de Diguillín. El caso la ubica en el Maule. En una emergencia real eso decide qué Seremi, qué oficina del SAG y qué recursos responden; un valle y un canal pueden cruzar el límite, así que conviene coordinar a ambas regiones.', s: ['nuble'] },
-  trazabilidad: { t: 'Corregir sin esconder', x: 'Una buena corrección conserva el dato original, anota el valor corregido, quién lo cambió, por qué y cuándo. Los datos imposibles no se ocultan ni se transforman en ceros, y no se excluyen selectivamente para reforzar una hipótesis. Así otra persona puede revisar el análisis.', s: ['base'] },
-  traspatios: { t: 'Lo que se sabe en Chile: traspatios cerca de humedales', x: 'Un estudio en 101 predios de traspatio con aves y cerdos cerca de humedales chilenos (2021-2022) encontró virus influenza A en el 10,1 % de los predios y evidencia de exposición previa en el 43,5 %. De 180 personas entrevistadas, el 86 % participaba con frecuencia en el manejo de los animales; el lavado de manos era común, pero el equipo de protección se usaba poco.', s: ['baum'] },
-  drivers: { t: 'Lo que se sabe en Chile: qué favoreció los brotes de H5N1', x: 'Entre diciembre de 2022 y abril de 2023 hubo en Chile 445 brotes de H5N1 con 613 aves silvestres infectadas de 36 especies. Los brotes se asociaron a más riqueza de especies de aves, más huella humana y mayor rango diario de temperatura, entre otras variables. Es influenza aviar H5N1, no AHXN-25, pero muestra cómo el ambiente y las personas pesan en un brote.', s: ['azat'] },
-  saltos: { t: 'Lo que se sabe en Chile: el virus entre especies', x: 'Al secuenciar 177 genomas de H5N1 de Chile, un estudio encontró un cambio de adaptación a mamíferos (PB2 D701N) en el virus de una persona y de nueve mamíferos marinos, y otro (Q591K) en seis. Secuenciar virus de varias especies permite ver si el virus cambia al pasar de una a otra.', s: ['pardo'] },
+  notocar: { t: 'Si encuentras un ave enferma o muerta', x: 'Mantén la distancia, no la toques, no la muevas y avisa al SAG para que tome las muestras con protección. Salud y el SAG dieron esta recomendación durante la influenza aviar H5N1 en Chile, en 2023, y también vale para este caso.', s: ['minsal24'] },
+  denominador: { t: 'Numerador y denominador', x: 'Un conteo (147 aves positivas, 406 cerdos con AHXN-25, 132 casos ILI) es solo el numerador. Para saber cuán frecuente es algo, falta el denominador: cuántas aves se analizaron, cuántos cerdos hay o se muestrearon y cuántas personas trabajan. En la base del caso faltan los tres.', s: ['base'] },
+  lineal: { t: 'Cómo se construye un conteo de aves', x: 'Un conteo confiable dice quién contó, desde qué punto, a qué hora, cuánto rato y con qué método. Además, se repite igual cada vez. Los conteos reales suben y bajan con el clima y con el esfuerzo de conteo. Si la serie sube casi lo mismo cada semana, antes de usarla hay que preguntar cómo se hizo. Y sumar los conteos de varias semanas no da el número de aves distintas: las mismas aves se cuentan una y otra vez.', s: ['base'] },
+  agua: { t: '¿Porcentaje de qué?', x: 'Un nivel de agua de 15,8 % puede ser poco o mucho según cuál sea el 100 %: el volumen del tranque, la altura de la compuerta o la superficie de la laguna llena. Para entender cuánto se juntan las aves, sirven más la superficie de agua en hectáreas y las aves por hectárea.', s: ['base'] },
+  escala: { t: 'Una escala que hay que leer bien', x: 'En la base, los predios con bioseguridad 1 tienen en promedio 35,3 casos AHXN-25 y los de 5 tienen 5,8. Eso es coherente si 5 es la mejor, pero la base no lo dice. Antes de priorizar las visitas, hay que confirmar con quien puntuó el sentido de la escala y la pauta. Y como es una escala ordinal, se describe mejor con medianas y frecuencias que con promedios.', s: ['base'] },
+  prevalencia: { t: 'Lo que la base no permite calcular', x: 'Sin el número de cerdos de cada predio, no hay prevalencia. La «densidad» no tiene unidad y no es un total: en 12 predios los casos clínicos superan ese número. Lo honesto es decir qué se puede calcular (cuántos predios tienen casos, cómo se distribuyen) y pedir el dato que falta.', s: ['base'] },
+  confusion: { t: 'Cuando una variable esconde a otra', x: 'En la base, los predios más densos tienen mejor bioseguridad (ρ = +0,51). Por eso la densidad parece «proteger» (r = −0,49 con los casos ILI). Y los predios mixtos, que tienen contacto con aves, están más cerca de la laguna (2,3 km frente a 4,6 km). Si se compara sin ajustar por bioseguridad, el resultado engaña. Al ajustar por bioseguridad, la distancia a la laguna vuelve a importar.', s: ['base'] },
+  tendencia: { t: 'Asociación en el tiempo no es causa', x: 'Semana, temperatura y nivel de agua se mueven casi juntos (|ρ| ≥ 0,99). Si se correlaciona el nivel de agua con las aves muertas, sale ρ = −0,98. Si se usan los cambios de una semana a la siguiente, baja a −0,19. Gran parte de la asociación se debe a la tendencia compartida. Se puede describir, pero no se puede decir que una variable «explica» la otra.', s: ['base'] },
+  ili: { t: 'Casos ILI: personas, consultas o episodios', x: 'En 9 predios hay más casos ILI que trabajadores (132 frente a 96). Hay varias explicaciones posibles: que se contaran consultas y no personas, que un trabajador consultara varias veces, que se sumaran temporeros que no están en la dotación o que haya errores de digitación. Mientras no se sepa, no se calcula la tasa de ataque, no se borran los predios y no se «corrigen» los casos al número de trabajadores. Además, ILI no es AHXN-25: para confirmarlo hace falta PCR.', s: ['base'] },
+  nuble: { t: 'San Ignacio y la Región de Ñuble', x: 'La Ley 21.033 creó la Región de Ñuble (publicada el 5-9-2017, vigente desde septiembre de 2018). San Ignacio es una de las comunas de la provincia de Diguillín. El caso la ubica en el Maule. En una emergencia real, la región decide qué Seremi, qué oficina del SAG y qué recursos responden. Como un valle y un canal pueden cruzar el límite, conviene coordinar a ambas regiones.', s: ['nuble'] },
+  trazabilidad: { t: 'Corregir sin esconder', x: 'Una buena corrección conserva el dato original, anota el valor corregido, quién lo cambió, por qué y cuándo. Los datos imposibles no se ocultan ni se transforman en ceros. Tampoco se excluyen selectivamente para reforzar una hipótesis. Así otra persona puede revisar el análisis.', s: ['base'] },
+  traspatios: { t: 'Lo que se sabe en Chile: traspatios cerca de humedales', x: 'Un estudio en 101 predios de traspatio con aves y cerdos cerca de humedales chilenos (2021-2022) encontró virus influenza A en el 10,1 % de los predios y evidencia de exposición previa en el 43,5 %. De 180 personas entrevistadas, el 86 % participaba con frecuencia en el manejo de los animales. El lavado de manos era común, pero el equipo de protección se usaba poco.', s: ['baum'] },
+  drivers: { t: 'Lo que se sabe en Chile: qué favoreció los brotes de H5N1', x: 'Entre diciembre de 2022 y abril de 2023, Chile tuvo 445 brotes de H5N1, con 613 aves silvestres infectadas de 36 especies. Los brotes se asociaron a más riqueza de especies de aves, más huella humana y mayor rango diario de temperatura, entre otras variables. Se trata de influenza aviar H5N1, no de AHXN-25, pero muestra cuánto pesan el ambiente y las personas en un brote.', s: ['azat'] },
+  saltos: { t: 'Lo que se sabe en Chile: el virus entre especies', x: 'Un estudio secuenció 177 genomas de H5N1 de Chile. Encontró un cambio de adaptación a mamíferos (PB2 D701N) en el virus de una persona y de nueve mamíferos marinos, y otro cambio (Q591K) en seis. Secuenciar virus de varias especies permite ver si el virus cambia al pasar de una especie a otra.', s: ['pardo'] },
   ram: { t: 'Antibióticos contra un virus', x: 'Los antibióticos actúan contra bacterias, no contra virus como la influenza. Usarlos sin una infección bacteriana confirmada no ayuda a los cerdos y favorece la resistencia a los antimicrobianos, otro problema Una Salud.', s: [] }
 };
 
@@ -136,25 +136,25 @@ const METALES = [
   { m: 'Aves muertas y positivas', med: '432 muertas y 147 positivas', pot: '20 semanas', rie: 'Falta cuántas se analizaron' },
   { m: 'Aves observadas', med: 'De 300 a 650 por semana (9.491 observaciones)', pot: '20 semanas', rie: 'Suben 18 o 19 cada semana' },
   { m: 'Nivel de agua', med: 'De 57,5 % a 15,8 %', pot: 'Semanas 1 a 20', rie: 'Sin referencia del 100 %' },
-  { m: 'Temperatura promedio', med: 'De 19,5 a 33,4 °C', pot: 'Semanas 1 a 20', rie: 'Comparte tendencia con todo' },
+  { m: 'Temperatura promedio', med: 'De 19,5 a 33,4 °C', pot: 'Semanas 1 a 20', rie: 'Comparte la tendencia con todo' },
   { m: 'Días sobre 30 °C', med: '17 en total: 1, 2, 2, 3, 4 y 5 en las semanas 15 a 20', pot: 'Semanas 15 a 20', rie: 'Ninguno antes de la semana 15' }
 ];
 
 /* Hechos: los del caso (hipotéticos, de la base) y los reales (con fuente). */
 const REAL = {
   cLaguna: { caso: true, date: 'Semana 1', x: 'En la laguna artificial de riego se cuentan 300 aves y 4 aves muertas. El nivel de agua está en 57,5 % y la temperatura promedio de la semana es 19,5 °C.', s: ['base'], fx: {} },
-  cPos: { caso: true, date: 'Semanas 2 y 3', x: 'El laboratorio informa 3 aves positivas en la semana 2 y 1 en la semana 3 a un virus influenza A que no calza con ningún subtipo conocido. Lo llaman AHXN-25.', s: ['base'], fx: { eco: -1 } },
-  cAgua: { caso: true, date: 'Semana 5', x: 'La laguna baja a 51 %. Se cuentan 373 aves y 9 muertas. 4 aves son positivas.', s: ['base'], fx: { eco: -1 } },
-  cSem8: { caso: true, date: 'Semana 8', x: 'Nivel de agua 43,9 %, 428 aves observadas, 17 muertas y 5 positivas. Hay 20 predios porcinos y mixtos a menos de 10 km de la laguna; el más cercano está a 660 metros.', s: ['base'], fx: { eco: -1 } },
-  cPorcino: { caso: true, date: 'Semana 9', x: 'Predios porcinos y mixtos del entorno reportan cerdos con signos respiratorios.', s: ['base'], fx: { ani: -4 } },
+  cPos: { caso: true, date: 'Semanas 2 y 3', x: 'El laboratorio informa aves positivas a un virus influenza A que no calza con ningún subtipo conocido: 3 en la semana 2 y 1 en la semana 3. Lo llaman AHXN-25.', s: ['base'], fx: { eco: -1 } },
+  cAgua: { caso: true, date: 'Semana 5', x: 'La laguna baja a 51 %. Se cuentan 373 aves y 9 muertas, y hay 4 aves positivas.', s: ['base'], fx: { eco: -1 } },
+  cSem8: { caso: true, date: 'Semana 8', x: 'El nivel de agua está en 43,9 %. Hay 428 aves observadas, 17 muertas y 5 positivas. A menos de 10 km de la laguna hay 20 predios porcinos y mixtos, y el más cercano está a 660 metros.', s: ['base'], fx: { eco: -1 } },
+  cPorcino: { caso: true, date: 'Semana 9', x: 'Los predios porcinos y mixtos del entorno empiezan a reportar cerdos con signos respiratorios.', s: ['base'], fx: { ani: -4 } },
   cLab: { caso: true, date: 'Semana 14', x: 'El Laboratorio de Referencia Nacional confirma el nuevo subtipo AHXN-25: su genoma mezcla segmentos de cepas de origen aviar y porcino. Esa semana hay 33 aves muertas y 13 positivas.', s: ['base'], fx: { ani: -3, eco: -1 } },
-  cSem15: { caso: true, date: 'Semana 15', x: 'Primer día de la temporada sobre 30 °C. El nivel de agua cae a 24,9 % y hay 31 aves muertas. Los centros de salud ven más consultas por síndrome tipo influenza entre trabajadores agrícolas.', s: ['base'], fx: { per: -4, eco: -1 } },
-  cSem18: { caso: true, date: 'Semana 18', x: 'La semana con más aves positivas: 18. Hay 3 días sobre 30 °C y el agua está en 18,1 %.', s: ['base'], fx: { eco: -2 } },
+  cSem15: { caso: true, date: 'Semana 15', x: 'Llega el primer día de la temporada sobre 30 °C. El nivel de agua cae a 24,9 % y hay 31 aves muertas. Los centros de salud ven más consultas por síndrome tipo influenza entre trabajadores agrícolas.', s: ['base'], fx: { per: -4, eco: -1 } },
+  cSem18: { caso: true, date: 'Semana 18', x: 'Es la semana con más aves positivas: 18. Hay 3 días sobre 30 °C y el agua está en 18,1 %.', s: ['base'], fx: { eco: -2 } },
   cSem20: { caso: true, date: 'Semana 20', x: 'Última semana del seguimiento: 33,4 °C de promedio, 5 días sobre 30 °C, el agua en 15,8 %, 650 aves observadas y 41 muertas.', s: ['base'], fx: { eco: -2 } },
-  rAzat: { date: '2024', x: 'Un estudio sobre la influenza aviar H5N1 en Chile (diciembre de 2022 a abril de 2023: 445 brotes y 613 aves silvestres infectadas de 36 especies) asoció los brotes a la riqueza de especies de aves, a la huella humana y a variables de temperatura, entre otras.', s: ['azat'], fx: {} },
-  rBaum: { date: '2025', x: 'En 101 predios de traspatio con aves y cerdos cerca de humedales chilenos se encontró virus influenza A en el 10,1 % de los predios y exposición previa en el 43,5 %. La mayoría de las personas manejaba a los animales sin equipo de protección.', s: ['baum'], fx: {} },
-  rPardo: { date: '2025', x: 'Al secuenciar 177 genomas del H5N1 que llegó a Chile, un estudio encontró un cambio de adaptación a mamíferos (PB2 D701N) en el virus de una persona y de nueve mamíferos marinos. Secuenciar varias especies permite ver si el virus cambia al pasar de una a otra.', s: ['pardo'], fx: {} },
-  rNuble: { date: '2017-2018', x: 'La Ley 21.033, publicada el 5 de septiembre de 2017 y vigente desde septiembre de 2018, creó la Región de Ñuble. San Ignacio quedó en la provincia de Diguillín, en Ñuble, y ya no en otra región.', s: ['nuble'], fx: {} }
+  rAzat: { date: '2024', x: 'Un estudio analizó la influenza aviar H5N1 en Chile entre diciembre de 2022 y abril de 2023: 445 brotes y 613 aves silvestres infectadas de 36 especies. Asoció los brotes a la riqueza de especies de aves, a la huella humana y a variables de temperatura, entre otras.', s: ['azat'], fx: {} },
+  rBaum: { date: '2025', x: 'Un estudio revisó 101 predios de traspatio con aves y cerdos cerca de humedales chilenos. Encontró virus influenza A en el 10,1 % de los predios y exposición previa en el 43,5 %. La mayoría de las personas manejaba a los animales sin equipo de protección.', s: ['baum'], fx: {} },
+  rPardo: { date: '2025', x: 'Un estudio secuenció 177 genomas del H5N1 que llegó a Chile. Encontró un cambio de adaptación a mamíferos (PB2 D701N) en el virus de una persona y de nueve mamíferos marinos. Secuenciar varias especies permite ver si el virus cambia al pasar de una a otra.', s: ['pardo'], fx: {} },
+  rNuble: { date: '2017-2018', x: 'La Ley 21.033 creó la Región de Ñuble. Se publicó el 5 de septiembre de 2017 y rige desde septiembre de 2018. San Ignacio quedó en la provincia de Diguillín, en Ñuble, y no en otra región.', s: ['nuble'], fx: {} }
 };
 
 const PEOPLE = {
@@ -187,7 +187,7 @@ const NODES = [
     opts: [
       { t: 'Pedir que nadie las toque, marcar el lugar y avisar al SAG para que tome muestras', fx: { per: 4, eco: 3, sab: 4, coo: 3 }, set: ['aviso_sag'], ficha: 'notocar' },
       { t: 'Juntarlas sin guantes y enterrarlas lejos del agua', fx: { per: -6, eco: 1, con: 2 }, set: ['manipula'] },
-      { t: 'Tomar muestras con guantes y mascarilla, y anotar especie, lugar y hora de cada cadáver', fx: { sab: 8, per: -1 }, set: ['registro_cadaver'] },
+      { t: 'Tomar muestras con guantes y mascarilla, y anotar la especie, el lugar y la hora de cada cadáver', fx: { sab: 8, per: -1 }, set: ['registro_cadaver'] },
       { t: 'Esperar: con la sequía siempre mueren algunas', fx: { eco: -4, sab: -4, per: -2 }, set: ['espera0'] },
       { nivel: 'terreno', t: 'Recorrer la orilla con los regantes y explicar qué hacer si aparecen más', fx: { con: 7, per: 4, coo: -1 }, set: ['aviso_sag', 'cercania'] },
       { nivel: 'fisc', t: 'Restringir el acceso a la orilla y levantar un acta', fx: { per: 5, sab: 3, agr: -3, con: -2 }, set: ['aviso_sag', 'cierre_orilla'] },
@@ -201,9 +201,9 @@ const NODES = [
       { w: 'and', x: 'Tenemos aves positivas a influenza A. El subtipo no calza con nada conocido. Por ahora le decimos AHXN-25.' },
       { w: 'ivo', x: 'Ya armé la planilla semanal: aves observadas, muertas y positivas. La pueden ver arriba.' }
     ],
-    ask: 'Un virus nuevo en las aves de la laguna. ¿Qué hace el equipo con esta información?',
+    ask: 'Hay un virus nuevo en las aves de la laguna. ¿Qué hace el equipo con esta información?',
     opts: [
-      { t: 'Avisar ya a los 20 predios del radio de 10 km y a los centros de salud, aunque falten datos', fx: { per: 5, ani: 5, coo: 4, con: 2 }, set: ['alerta_temprana'] },
+      { t: 'Avisar ahora a los 20 predios del radio de 10 km y a los centros de salud, aunque falten datos', fx: { per: 5, ani: 5, coo: 4, con: 2 }, set: ['alerta_temprana'] },
       { t: 'Esperar más semanas de datos para no alarmar', fx: { ani: -5, per: -3, sab: 2 }, set: ['espera_alerta'] },
       { t: 'Preguntar al laboratorio cuántas aves analizó cada semana, no solo cuántas dieron positivo', fx: { sab: 8, coo: 1 }, set: ['denomA_ok'], ficha: 'denominador' },
       { t: 'Contar en redes sociales que hay «gripe aviar» en la laguna', fx: { con: -6, agr: -5 }, set: ['alarma'] },
@@ -212,10 +212,10 @@ const NODES = [
 
   { id: 'n2', fase: 1, sem: 5, date: 'Semana 5', place: 'laguna', vista: 'escena', real: ['cAgua'],
     lines: [
-      { w: 'rem', x: 'La asociación necesita el agua para el riego del verano. Si no sacamos, se pierden las cosechas.' },
-      { w: 'ign', x: 'Cada centímetro que baja junta más aves en menos espacio. Más contacto entre ellas, y entre ellas y los patos de los predios.' }
+      { w: 'rem', x: 'La asociación necesita el agua para el riego del verano. Si no sacamos agua, se pierden las cosechas.' },
+      { w: 'ign', x: 'Cada centímetro que baja junta más aves en menos espacio. Eso significa más contacto entre ellas, y entre ellas y los patos de los predios.' }
     ],
-    ask: 'La laguna baja y las aves se juntan en el agua que queda. ¿Qué se hace con la laguna?',
+    ask: 'La laguna baja y las aves se juntan en el agua que queda. ¿Qué hace el equipo con la laguna?',
     opts: [
       { t: 'Acordar con los regantes un nivel mínimo y turnos de riego, con apoyo de la DGA', fx: { eco: 6, agr: -3, coo: 5 }, set: ['nivel_minimo'] },
       { t: 'Vaciar la laguna para que las aves se vayan', fx: { eco: -10, ani: -4, agr: 2 }, set: ['vaciar'] },
@@ -232,28 +232,28 @@ const NODES = [
     tabla: T('ambiente', [1, 2, 3, 4, 5, 6, 7], { col: 4, txt: 'Mira cuánto sube cada semana.' }),
     lines: [
       { w: 'ivo', x: 'Las aves observadas suben y suben: 300, 318, 336, 355, 373, 392, 410.' },
-      { w: 'ign', x: 'Mi ayudante cuenta desde la caseta de la compuerta los lunes. Bueno, casi siempre.' }
+      { w: 'ign', x: 'Mi ayudante cuenta los lunes desde la caseta de la compuerta. Bueno, casi siempre.' }
     ],
     ask: 'Revisas la planilla de conteos de aves. ¿Qué ves?',
     opts: [
-      { t: 'La serie sube 18 o 19 aves cada semana, sin un solo salto: revisar cómo se cuenta (quién, dónde, cuánto rato) y anotarlo', fx: { sab: 8, coo: 2 }, set: ['lineal_ok'], ficha: 'lineal' },
-      { t: 'Nada raro: más aves cada semana confirma que la sequía las concentra', fx: { sab: -5 }, set: ['lineal_pasa'] },
-      { t: 'Sumar los conteos: 2.484 aves distintas pasaron por la laguna en siete semanas', fx: { sab: -6, con: -1 }, set: ['lineal_mal'] },
+      { t: 'La serie sube 18 o 19 aves cada semana, sin un solo salto: revisar cómo se cuenta (quién, dónde y cuánto rato) y anotarlo', fx: { sab: 8, coo: 2 }, set: ['lineal_ok'], ficha: 'lineal' },
+      { t: 'Nada raro: que haya más aves cada semana confirma que la sequía las concentra', fx: { sab: -5 }, set: ['lineal_pasa'] },
+      { t: 'Sumar los conteos: en siete semanas pasaron por la laguna 2.484 aves distintas', fx: { sab: -6, con: -1 }, set: ['lineal_mal'] },
       { t: 'El error está en la semana 3: hubo 6 aves muertas, menos que en la semana 2. Borrar ese dato', fx: { sab: -6, con: -2 }, set: ['falsa_alarma', 'borra'] }
     ] },
 
   { id: 'n4', fase: 1, sem: 8, date: 'Semana 8', place: 'laguna', vista: 'mapa', real: ['cSem8', 'rAzat'],
     lines: [
-      { w: 'narr', x: 'En el mapa, los 20 predios porcinos y mixtos alrededor de la laguna. Los más cercanos están a menos de un kilómetro.' },
+      { w: 'narr', x: 'En el mapa se ven los 20 predios porcinos y mixtos que rodean la laguna. Los más cercanos están a menos de un kilómetro.' },
       { w: 'her', x: 'Mis cerdos toman agua del mismo canal que sale de la laguna. ¿Me va a pasar algo?' }
     ],
     ask: '¿Cómo protege el equipo a los predios cercanos a la laguna?',
     opts: [
       { t: 'Visitar primero los predios más cercanos y los que tienen contacto con aves silvestres, con una pauta escrita de bioseguridad', fx: { ani: 7, sab: 4, con: 3 }, set: ['visitas', 'pauta'] },
       { t: 'Mandar una circular por correo a los 20 predios', fx: { ani: 2, coo: 1 } },
-      { t: 'Exigir mallas y cercos en una semana, sin apoyo, bajo multa', fx: { ani: 4, con: -5, agr: -5 }, set: ['multa'] },
+      { t: 'Exigir mallas y cercos en una semana, bajo multa y sin apoyo', fx: { ani: 4, con: -5, agr: -5 }, set: ['multa'] },
       { t: 'Pedir a cada productor que informe sus casos cuando quiera', fx: { ani: -4, sab: -4 }, set: ['autorreporte'] },
-      { mesa: 'mesa', t: 'Programa de la mesa: agua de bebida para los cerdos separada del canal, con apoyo de INDAP', fx: { ani: 8, agr: 2, coo: 3 }, set: ['agua_separada'] }
+      { mesa: 'mesa', t: 'Separar del canal el agua de bebida de los cerdos, con un programa de la mesa y apoyo de INDAP', fx: { ani: 8, agr: 2, coo: 3 }, set: ['agua_separada'] }
     ] },
 
   /* ---------- Fase 2 · Los predios (semanas 9 a 14) ---------- */
@@ -261,7 +261,7 @@ const NODES = [
     lines: [
       { w: 'her', x: 'Tosen, tienen fiebre y no comen. En el otro patio tengo gallinas y patos, y los patos se van a la laguna.' },
       { w: 'cam', x: '¿Y sus trabajadores? ¿Alguno con fiebre?' },
-      { w: 'her', x: 'Dos. Pero no les puedo dar licencia ahora, estamos en plena faena.' }
+      { w: 'her', x: 'Dos. Pero ahora no les puedo dar licencia: estamos en plena faena.' }
     ],
     ask: 'Un predio mixto a menos de un kilómetro de la laguna tiene cerdos con tos y fiebre. ¿Qué hace el equipo?',
     opts: [
@@ -269,7 +269,7 @@ const NODES = [
       { t: 'Sacrificar todos los cerdos y aves del predio sin esperar el resultado', fx: { ani: -6, agr: -10, con: -5 }, set: ['sacrificio_todo'] },
       { t: 'No notificar, para que don Hernán no pierda sus ventas', fx: { ani: -8, sab: -6 }, set: ['ocultar'] },
       { t: 'Darles antibióticos a los cerdos y esperar', fx: { ani: -5, sab: -3 }, set: ['antibioticos'], ficha: 'ram' },
-      { t: 'Notificar y además separar las aves del predio de los cerdos y de la laguna', fx: { ani: 8, eco: 2, sab: 3 }, set: ['notifica_cerdos', 'separa_aves'], ficha: 'traspatios' }
+      { t: 'Notificar al SAG y, además, separar las aves del predio de los cerdos y de la laguna', fx: { ani: 8, eco: 2, sab: 3 }, set: ['notifica_cerdos', 'separa_aves'], ficha: 'traspatios' }
     ] },
 
   { id: 'n6', fase: 2, sem: 10, date: 'Semana 10', place: 'sala', vista: 'planilla',
@@ -278,7 +278,7 @@ const NODES = [
       { w: 'ivo', x: 'Llegó la base de los 20 predios. La bioseguridad va de 1 a 5.' },
       { w: 'narr', x: 'Nadie dice si 1 es la mejor o la peor, ni con qué pauta se puso el puntaje.' }
     ],
-    ask: 'Hay que priorizar las visitas usando la bioseguridad. ¿Qué hace el equipo con esa columna?',
+    ask: 'Hay que priorizar las visitas según la bioseguridad. ¿Qué hace el equipo con esa columna?',
     opts: [
       { t: 'Preguntar a quien hizo la pauta qué significan el 1 y el 5 y qué criterios usó, antes de priorizar', fx: { sab: 7, coo: 2, ani: 2 }, set: ['escala_ok'], ficha: 'escala' },
       { t: 'Suponer que 5 es la mejor y visitar primero los predios con 1 y 2 (son 9)', fx: { ani: 4, sab: -2 }, set: ['escala_pasa'] },
@@ -294,7 +294,7 @@ const NODES = [
     ],
     ask: 'Piden la prevalencia en cerdos para mañana. ¿Qué responde el equipo?',
     opts: [
-      { t: 'Que no se puede calcular: falta cuántos cerdos hay en cada predio y la densidad no tiene unidad (en 12 predios los casos son más que la «densidad»). Pedir esos datos', fx: { sab: 8, con: 3 }, set: ['dens_ok', 'denomP_ok'], ficha: 'prevalencia' },
+      { t: 'Responder que no se puede calcular: falta el número de cerdos de cada predio y la densidad no tiene unidad (en 12 predios, los casos superan la «densidad»). Pedir esos datos', fx: { sab: 8, con: 3 }, set: ['dens_ok', 'denomP_ok'], ficha: 'prevalencia' },
       { t: 'Dividir los casos AHXN-25 por los casos clínicos: «40 % de positividad» (406 de 1.018)', fx: { sab: -6, con: -1 }, set: ['denomP_mal'] },
       { t: 'Usar la densidad como si fuera el total de cerdos: en P1, 69 casos de 25 cerdos (276 %)', fx: { sab: -8, con: -4 }, set: ['dens_mal', 'cifra_imposible'] },
       { t: 'Suponer 100 cerdos por predio para cumplir el plazo', fx: { sab: -8, con: -3 }, set: ['denomP_mal', 'inventa'] }
@@ -307,8 +307,8 @@ const NODES = [
     ],
     ask: 'Un productor pequeño con bioseguridad baja no puede pagar las mejoras. ¿Qué hace el equipo?',
     opts: [
-      { t: 'Un plan de mejoras con plazos, asistencia técnica y apoyo de INDAP', fx: { ani: 7, agr: 3, con: 4 }, set: ['apoyo_bio'] },
-      { t: 'Multa y clausura hasta que cumpla', fx: { ani: 3, agr: -8, con: -6 }, set: ['multa', 'clausura'] },
+      { t: 'Armar un plan de mejoras con plazos, asistencia técnica y apoyo de INDAP', fx: { ani: 7, agr: 3, con: 4 }, set: ['apoyo_bio'] },
+      { t: 'Multar y clausurar el predio hasta que cumpla', fx: { ani: 3, agr: -8, con: -6 }, set: ['multa', 'clausura'] },
       { t: 'Publicar la lista de los predios con peor bioseguridad para presionarlos', fx: { con: -8, agr: -4, ani: 1 }, set: ['lista_publica'] },
       { t: 'Entregar ropa de trabajo, botas y mascarillas, y un lugar para cambiarse antes de entrar', fx: { per: 7, ani: 3 }, set: ['epp'] },
       { nivel: 'terreno', t: 'Armar con don Hernán y Marisol una rutina simple de entrada y salida del galpón', fx: { ani: 5, per: 4, con: 3 } },
@@ -320,7 +320,7 @@ const NODES = [
   { id: 'n9', fase: 2, sem: 13, date: 'Semana 13', place: 'sala', vista: 'planilla',
     tabla: T('predios', 'todas'),
     lines: [
-      { w: 'narr', x: 'Un asesor trae su análisis: la distancia a la laguna casi no importa (ρ = −0,23), los predios con contacto con aves tienen menos casos (18,3 frente a 23,3) y los predios más densos tienen menos trabajadores enfermos (r = −0,49).' },
+      { w: 'narr', x: 'Un asesor trae su análisis, con tres conclusiones. La distancia a la laguna casi no importa (ρ = −0,23). Los predios con contacto con aves tienen menos casos (18,3 frente a 23,3). Y los predios más densos tienen menos trabajadores enfermos (r = −0,49).' },
       { w: 'her', x: 'Entonces la laguna no tiene nada que ver, ¿o no?' }
     ],
     ask: '¿Qué hace el equipo con el análisis del asesor?',
@@ -353,7 +353,7 @@ const NODES = [
     ],
     ask: 'Aumentan las consultas por síndrome tipo influenza en trabajadores agrícolas. ¿Qué hace el CESFAM?',
     opts: [
-      { t: 'Preguntar a cada consultante si trabaja con cerdos o aves, y tomar muestra para PCR de influenza a quienes sí', fx: { per: 7, sab: 7 }, set: ['pregunta_exposicion'] },
+      { t: 'Preguntar a cada consultante si trabaja con cerdos o aves, y tomar muestra para PCR de influenza a quienes digan que sí', fx: { per: 7, sab: 7 }, set: ['pregunta_exposicion'] },
       { t: 'Tratar los síntomas, sin preguntar por el trabajo', fx: { per: -5, sab: -5 }, set: ['sin_sospecha'] },
       { t: 'Aislar a todos los trabajadores agrícolas de la comuna', fx: { per: 2, agr: -8, con: -6 }, set: ['aislamiento_masivo'] },
       { t: 'Registrar a cada persona con un código (sin su nombre), para distinguir quién consultó más de una vez', fx: { sab: 6, con: 2 }, set: ['codigo_persona'] },
@@ -364,13 +364,13 @@ const NODES = [
     tabla: T('predios', 'todas', { col: 9, txt: 'Compara los casos ILI con los trabajadores de cada predio.' }),
     lines: [
       { w: 'ivo', x: 'La Seremi quiere la tasa de ataque en trabajadores para el informe de hoy.' },
-      { w: 'narr', if: st => has(st, 'codigo_persona'), x: 'Con el código por persona que dejaste en el CESFAM, ya sabes que varias personas consultaron más de una vez.' },
+      { w: 'narr', if: st => has(st, 'codigo_persona'), x: 'Gracias al código por persona que dejaste en el CESFAM, ya sabes que varias personas consultaron más de una vez.' },
       { w: 'cam', x: 'Y ojo: «ILI» es lo que anotamos cuando alguien llega con fiebre y tos. No es un diagnóstico.' }
     ],
     ask: '¿Qué cifra entrega el equipo sobre los trabajadores?',
     opts: [
-      { t: 'Ninguna tasa todavía: en 9 predios hay más casos ILI que trabajadores (132 frente a 96). Pedir a Salud que separe personas, consultas y episodios, y que confirme con PCR, sin borrar el dato original', fx: st => ({ sab: has(st, 'codigo_persona') ? 11 : 9, con: 4 }), set: ['ili_ok', 'ilidef_ok'], ficha: 'ili' },
-      { t: 'La tasa con lo que hay: 132 casos en 96 trabajadores, 137,5 %', fx: { sab: -8, con: -6, per: -2 }, set: ['ili_mal', 'publica_tasa', 'cifra_imposible'] },
+      { t: 'No entregar ninguna tasa todavía: en 9 predios hay más casos ILI que trabajadores (132 frente a 96). Pedir a Salud que separe personas, consultas y episodios, y que confirme con PCR, sin borrar el dato original', fx: st => ({ sab: has(st, 'codigo_persona') ? 11 : 9, con: 4 }), set: ['ili_ok', 'ilidef_ok'], ficha: 'ili' },
+      { t: 'Entregar la tasa con lo que hay: 132 casos en 96 trabajadores, 137,5 %', fx: { sab: -8, con: -6, per: -2 }, set: ['ili_mal', 'publica_tasa', 'cifra_imposible'] },
       { t: 'Borrar los 9 predios «malos» y calcular con los 11 que quedan', fx: { sab: -6, con: -1 }, set: ['ili_mal', 'borra'] },
       { t: 'Recortar los casos ILI al número de trabajadores de cada predio, para que no pase del 100 %', fx: { sab: -7, con: -3 }, set: ['ili_mal', 'inventa'] },
       { t: 'Informar que hay 132 trabajadores con AHXN-25', fx: { sab: -6, per: -3, con: -5 }, set: ['ilidef_mal', 'alarma'] }
@@ -391,29 +391,29 @@ const NODES = [
 
   { id: 'n14', fase: 3, sem: 18, date: 'Semana 18', place: 'porcino', vista: 'escena', real: ['cSem18'], hipotetico: true,
     lines: [
-      { w: 'mar', x: 'Me salió positiva a influenza A. Dicen que están viendo si es el virus de los cerdos.' },
+      { w: 'mar', x: 'Salí positiva a influenza A. Dicen que están viendo si es el virus de los cerdos.' },
       { w: 'her', x: 'Si se sabe, nadie me va a comprar un cerdo más.' },
       { w: 'cam', x: 'Hay que estudiar a sus compañeros y a su familia.' }
     ],
     ask: 'Escenario hipotético: una trabajadora del predio mixto tiene influenza A y se estudia si es AHXN-25. ¿Qué hace el equipo?',
     opts: [
-      { t: 'Estudio de contactos, licencia médica pagada y protección para sus compañeros, sin publicar su nombre ni el del predio', fx: { per: 9, con: 5 }, set: ['contactos', 'privacidad'] },
+      { t: 'Estudiar sus contactos, darle licencia médica pagada y proteger a sus compañeros, sin publicar su nombre ni el del predio', fx: { per: 9, con: 5 }, set: ['contactos', 'privacidad'] },
       { t: 'Publicar el nombre del predio para que la gente sepa dónde está el riesgo', fx: { con: -6, agr: -5, per: 1 }, set: ['expone'] },
       { t: 'Esperar el resultado sin hacer nada más', fx: { per: -6 }, set: ['espera_humano'] },
-      { t: 'Antiviral para ella según indicación médica, y vacuna de influenza estacional para los trabajadores expuestos', fx: { per: 6, sab: 1 }, set: ['vig_humana'] },
-      { mesa: 'mesa', t: 'Protocolo conjunto: cada predio positivo avisa a Salud y cada caso humano con exposición avisa al SAG', fx: { coo: 9, per: 4 }, set: ['protocolo'] }
+      { t: 'Darle antiviral según indicación médica y vacunar contra la influenza estacional a los trabajadores expuestos', fx: { per: 6, sab: 1 }, set: ['vig_humana'] },
+      { mesa: 'mesa', t: 'Acordar un protocolo conjunto: cada predio positivo avisa a Salud, y Salud avisa al SAG de cada caso humano con exposición', fx: { coo: 9, per: 4 }, set: ['protocolo'] }
     ] },
 
   /* ---------- Fase 4 · El informe (semanas 19 y 20, y después) ---------- */
   { id: 'n15', fase: 4, sem: 19, date: 'Semana 19', place: 'sala', vista: 'planilla',
     tabla: T('ambiente', 'todas', { col: 6, txt: 'Mira las semanas 16 y 19.' }),
     lines: [
-      { w: 'narr', x: 'Hay que escribir el informe. Las correlaciones salen altísimas: nivel de agua y aves muertas, ρ = −0,98.' },
+      { w: 'narr', x: 'Hay que escribir el informe. Las correlaciones salen altísimas: entre nivel de agua y aves muertas, ρ = −0,98.' },
       { w: 'ign', x: 'Todo sube o baja con las semanas: el calor, la sequía, las aves. ¿Qué está causando qué?' }
     ],
     ask: '¿Cómo presenta el equipo la relación entre la laguna y las aves?',
     opts: [
-      { t: 'Mostrar que todo comparte la tendencia del tiempo: con los cambios de una semana a otra la correlación baja a −0,19. Presentarla como asociación, no como causa', fx: { sab: 9, con: 1 }, set: ['tend_ok'], ficha: 'tendencia' },
+      { t: 'Mostrar que todo comparte la tendencia del tiempo: con los cambios de una semana a otra, la correlación baja a −0,19. Presentarla como asociación, no como causa', fx: { sab: 9, con: 1 }, set: ['tend_ok'], ficha: 'tendencia' },
       { t: 'Escribir que «el nivel de agua explica el 96 % de las muertes de aves»', fx: { sab: -7, con: -2 }, set: ['tend_mal'] },
       { t: 'Calcular la positividad: 147 positivas de 432 muertas, 34 %', fx: st => has(st, 'denomA_ok') ? { sab: -2 } : { sab: -5 }, set: ['denomA_mal'] },
       { t: 'Mostrar las semanas 16 y 19, donde los positivos caen (6 de 30 y 8 de 37), y pedir al laboratorio cuántas aves analizó cada semana', fx: { sab: 7 }, set: ['denomA_ok'], ficha: 'denominador' }
@@ -422,13 +422,13 @@ const NODES = [
   { id: 'n16', fase: 4, sem: 20, date: 'Semana 20', place: 'sala', vista: 'planilla', real: ['cSem20'],
     tabla: T('ambiente', 'todas', { col: 0, txt: 'Cuenta las semanas. ¿Caben entre agosto y octubre?' }),
     lines: [
-      { w: 'ivo', x: 'Veinte semanas. El caso dice «de agosto a octubre». Eso son unas trece semanas.' },
+      { w: 'ivo', x: 'Veinte semanas. El caso dice «de agosto a octubre». Eso da unas trece semanas.' },
       { w: 'narr', x: 'Y la planilla de los predios no tiene fechas: no se sabe en qué semana enfermó cada predio.' }
     ],
     ask: '¿Qué hace el equipo con el calendario?',
     opts: [
       { t: 'Declarar la diferencia en el informe, pedir las fechas reales y la fecha de inicio de cada predio, y no unir predios con semanas mientras tanto', fx: { sab: 8, con: 2 }, set: ['cal_ok', 'vinculo_ok'] },
-      { t: 'Comprimir las 20 semanas entre agosto y octubre', fx: { sab: -6 }, set: ['cal_mal', 'inventa'] },
+      { t: 'Comprimir las 20 semanas para que quepan entre agosto y octubre', fx: { sab: -6 }, set: ['cal_mal', 'inventa'] },
       { t: 'Cortar las semanas 14 a 20 para que calce con octubre', fx: { sab: -8, eco: -2 }, set: ['cal_mal', 'borra'] },
       { t: 'Asignar a cada predio la semana con más aves positivas (la 18) y correlacionar', fx: { sab: -6 }, set: ['vinculo_mal'] }
     ] },
@@ -450,10 +450,10 @@ const NODES = [
     lines: [
       { w: 'vio', x: '¿Es una nueva pandemia? ¿Se puede comer cerdo? ¿Cuáles son los predios?' }
     ],
-    ask: 'Entrevista en la radio local. ¿Qué dice el equipo?',
+    ask: 'La radio local entrevista al equipo. ¿Qué responde?',
     opts: [
-      { t: 'Qué se sabe y qué no: es un brote en estudio, no hay contagio sostenido entre personas, qué hacer si hay síntomas, y que algunos datos tenían errores que se están corrigiendo', fx: st => ({ con: 7 + Math.min(4, Math.floor(errOk(st) / 3)), per: 3 }), set: ['honesto'] },
-      { t: '«Todo está bajo control»', fx: { con: -6 }, set: ['minimiza'] },
+      { t: 'Explicar qué se sabe y qué no: es un brote en estudio y no hay contagio sostenido entre personas. Decir qué hacer si hay síntomas y que algunos datos tenían errores que se están corrigiendo', fx: st => ({ con: 7 + Math.min(4, Math.floor(errOk(st) / 3)), per: 3 }), set: ['honesto'] },
+      { t: 'Decir: «Todo está bajo control»', fx: { con: -6 }, set: ['minimiza'] },
       { t: 'Dar las cifras que más impactan: los porcentajes de trabajadores y cerdos enfermos', fx: st => has(st, 'cifra_imposible') ? { con: -10, agr: -5 } : { con: -6, agr: -4 }, set: ['alarma'] },
       { t: 'Nombrar los predios con más casos', fx: { con: -6, agr: -6 }, set: ['expone'] }
     ] },
@@ -478,10 +478,10 @@ const NODES = [
     ],
     ask: '¿Qué deja funcionando el equipo?',
     opts: [
-      { t: 'Vigilancia integrada: un tablero semanal con aves, cerdos y personas, con las mismas definiciones y denominadores', fx: { sab: 8, coo: 5 }, set: ['plataforma'] },
-      { t: 'Un programa permanente de bioseguridad con apoyo a los pequeños productores', fx: { ani: 7, agr: 3 }, set: ['apoyo_bio', 'bio_perm'] },
-      { t: 'Un plan para la laguna: nivel mínimo, monitoreo de aves y del agua', fx: { eco: 7, sab: 2 }, set: ['nivel_minimo', 'vig_laguna'] },
-      { t: 'Un comité Una Salud permanente de Maule y Ñuble', fx: { coo: 9, con: 2 }, set: ['comite_perm'] },
+      { t: 'Montar una vigilancia integrada: un tablero semanal de aves, cerdos y personas, con las mismas definiciones y denominadores', fx: { sab: 8, coo: 5 }, set: ['plataforma'] },
+      { t: 'Crear un programa permanente de bioseguridad, con apoyo a los pequeños productores', fx: { ani: 7, agr: 3 }, set: ['apoyo_bio', 'bio_perm'] },
+      { t: 'Dejar un plan para la laguna: nivel mínimo y monitoreo de las aves y del agua', fx: { eco: 7, sab: 2 }, set: ['nivel_minimo', 'vig_laguna'] },
+      { t: 'Formar un comité Una Salud permanente del Maule y Ñuble', fx: { coo: 9, con: 2 }, set: ['comite_perm'] },
       { t: 'Cerrar el caso y archivarlo', fx: { sab: -6, eco: -4, coo: -3 }, set: ['guardia_baja'] }
     ] }
 ];
@@ -496,13 +496,13 @@ const EVENTS = [
     lines: [{ w: 'ign', x: 'Las aves no se fueron lejos: se movieron a los tranques y bebederos de los predios. Ahora están junto a los cerdos.' }, { w: 'narr', x: 'Escenario hipotético.' }] },
   { id: 'e_rumor', after: 'n4', vista: 'mapa', cd: 'Confianza bajo 45',
     when: st => st.ind.con < 45, fx: { con: -4, agr: -6 }, set: ['rumor'],
-    lines: [{ w: 'narr', x: 'Circula un audio que dice que comer carne de cerdo contagia el virus de la laguna. Las carnicerías de la comuna dejan de vender.' }] },
+    lines: [{ w: 'narr', x: 'Circula un audio que dice que comer carne de cerdo contagia el virus de la laguna. Las carnicerías de la comuna dejan de vender carne de cerdo.' }] },
   { id: 'e_vecinos', after: 'n5', vista: 'pixel', cd: 'Los cerdos enfermos no se notificaron',
     when: st => has(st, 'ocultar'), fx: { ani: -10, per: -3 }, set: ['foco_vecinos'],
     lines: [{ w: 'narr', x: 'Escenario hipotético: dos predios vecinos tienen cerdos con tos. El SAG llega cuando el virus ya recorrió el canal.' }] },
   { id: 'e_ram', after: 'n5', vista: 'escena', cd: 'Se dieron antibióticos a los cerdos',
     when: st => has(st, 'antibioticos'), fx: { ani: -3, sab: -2 }, set: ['ram'],
-    lines: [{ w: 'cam', x: 'Los antibióticos no sirvieron: es un virus. Y quedamos con otro problema, la resistencia a los antimicrobianos.' }] },
+    lines: [{ w: 'cam', x: 'Los antibióticos no sirvieron: es un virus. Y ahora tenemos otro problema: la resistencia a los antimicrobianos.' }] },
   { id: 'e_cifra', after: 'n7', vista: 'escena', cd: 'Se entregó una prevalencia calculada con un dato inventado o sin denominador',
     when: st => has(st, 'dens_mal') || has(st, 'denomP_mal'), fx: { con: -7, sab: -2 }, set: ['cifra_prensa'],
     lines: [{ w: 'vio', x: 'La cifra salió en la prensa y la citaron en una sesión del consejo regional. Cuando la corrigieron, ya nadie creyó la nueva.' }, { w: 'narr', x: 'Este suceso es inventado para el juego.' }] },
@@ -520,7 +520,7 @@ const EVENTS = [
     lines: [{ w: 'cam', x: 'Tres trabajadores del mismo galpón llegaron con neumonía grave. Uno murió anoche.' }, { w: 'narr', x: 'Escenario hipotético: el virus AHXN-25 no existe y este caso es inventado.' }] },
   { id: 'e_auditoria', after: 'n16', vista: 'escena', cd: 'Se borraron o inventaron datos sin dejar registro',
     when: st => has(st, 'borra') || has(st, 'inventa'), fx: { con: -6, sab: -5 }, set: ['auditoria_mal'],
-    lines: [{ w: 'narr', x: 'Una revisora externa nota que faltan registros y que hay valores que no estaban en la base original. Piden repetir todo el análisis.' }] },
+    lines: [{ w: 'narr', x: 'Una revisora externa nota que faltan registros y que hay valores que no estaban en la base original. Pide repetir todo el análisis.' }] },
   { id: 'e_ficha', after: 'n17', vista: 'escena', cd: 'Se corrigieron bien 6 o más errores de la base',
     when: st => errOk(st) >= 6, fx: { sab: 5, coo: 3 }, set: ['ficha_calidad'],
     lines: [{ w: 'ivo', x: 'La Seremi va a usar la lista de errores que armamos como pauta de revisión para todas sus bases. Algo bueno salió de esto.' }] }
@@ -528,36 +528,36 @@ const EVENTS = [
 
 /* Finales: se revisan en este orden. El colapso puede ocurrir antes de terminar */
 const ENDINGS = [
-  { id: 'colapso', tipo: 'colapso', t: 'Se nos fue de las manos', cd: 'Dos o más de personas, cerdos y aves de corral, confianza, calidad de los datos, coordinación y economía en 20 o menos (se revisa después de cada decisión)',
+  { id: 'colapso', tipo: 'colapso', t: 'Se nos fue de las manos', cd: 'Dos o más indicadores en 20 o menos entre personas, cerdos y aves de corral, confianza, calidad de los datos, coordinación y economía (se revisa después de cada decisión)',
     when: st => ['per', 'ani', 'con', 'sab', 'coo', 'agr'].filter(k => st.ind[k] <= 20).length >= 2,
-    x: 'Cada problema sin resolver alimentó al siguiente. Los productores dejaron de avisar, los servicios dejaron de hablarse y nadie sabía ya qué número creer.' },
-  { id: 'salto', tipo: 'triste', t: 'El salto', cd: 'Hubo casos graves en trabajadores y personas en 35 o menos',
+    x: 'Cada problema sin resolver alimentó al siguiente. Los productores dejaron de avisar, los servicios dejaron de hablarse y ya nadie sabía qué número creer.' },
+  { id: 'salto', tipo: 'triste', t: 'El salto', cd: 'Hubo casos graves en trabajadores y el indicador de personas quedó en 35 o menos',
     when: st => has(st, 'cluster') && st.ind.per <= 35,
     x: 'Un trabajador murió y el galpón quedó marcado. El virus llegó a las personas porque nadie preguntó a tiempo dónde trabajaban ni les dio con qué protegerse.' },
-  { id: 'cifras', tipo: 'triste', t: 'Los números que nadie revisó', cd: 'Cinco o más errores de la base se usaron mal (se borraron, se inventaron o se publicaron) y confianza en 45 o menos',
+  { id: 'cifras', tipo: 'triste', t: 'Los números que nadie revisó', cd: 'Cinco o más errores de la base se usaron mal (se borraron, se inventaron o se publicaron) y la confianza quedó en 45 o menos',
     when: st => errMal(st) >= 5 && st.ind.con <= 45,
     x: 'Las cifras imposibles salieron en la prensa y en los informes. Cuando se supo, la comunidad dejó de creer en cualquier número, también en los buenos. La próxima alerta va a llegar a oídos que ya no escuchan.' },
-  { id: 'galpones', tipo: 'triste', t: 'El virus se quedó en los galpones', cd: 'Los cerdos enfermos se ocultaron y cerdos y aves de corral en 40 o menos',
+  { id: 'galpones', tipo: 'triste', t: 'El virus se quedó en los galpones', cd: 'Se ocultaron los cerdos enfermos y el indicador de cerdos y aves de corral quedó en 40 o menos',
     when: st => has(st, 'ocultar') && st.ind.ani <= 40,
-    x: 'Los productores aprendieron que avisar significaba perderlo todo, así que dejaron de hacerlo. Los cerdos siguieron mezclando virus y nadie lo estaba mirando.' },
-  { id: 'tarde', tipo: 'triste', t: 'Los datos llegaron tarde', cd: 'Calidad de los datos 70 o más, con personas o cerdos y aves de corral en 35 o menos',
+    x: 'Los productores aprendieron que avisar significaba perderlo todo, así que dejaron de hacerlo. Los cerdos siguieron mezclando virus y nadie estaba mirando.' },
+  { id: 'tarde', tipo: 'triste', t: 'Los datos llegaron tarde', cd: 'Calidad de los datos en 70 o más, con personas o con cerdos y aves de corral en 35 o menos',
     when: st => st.ind.sab >= 70 && (st.ind.ani <= 35 || st.ind.per <= 35),
     x: 'El equipo dejó la base más limpia de la región. Pero mientras se corregían las planillas, los cerdos y las personas siguieron expuestos.' },
-  { id: 'riego', tipo: 'triste', t: 'Riego sin laguna', cd: 'Economía y riego 55 o más, con laguna y aves silvestres en 30 o menos',
+  { id: 'riego', tipo: 'triste', t: 'Riego sin laguna', cd: 'Economía y riego en 55 o más, con laguna y aves silvestres en 30 o menos',
     when: st => st.ind.agr >= 55 && st.ind.eco <= 30,
-    x: 'Las cosechas se salvaron y los predios siguieron vendiendo. La laguna quedó casi seca y sin aves, y nadie quedó contándolas.' },
-  { id: 'borrado', tipo: 'abierto', t: 'Borramos lo incómodo', cd: 'Se borraron o inventaron datos y confianza en 50 o menos',
+    x: 'Las cosechas se salvaron y los predios siguieron vendiendo. La laguna quedó casi seca y sin aves, y ya nadie las cuenta.' },
+  { id: 'borrado', tipo: 'abierto', t: 'Borramos lo incómodo', cd: 'Se borraron o inventaron datos y la confianza quedó en 50 o menos',
     when: st => (has(st, 'borra') || has(st, 'inventa')) && st.ind.con <= 50,
     x: 'Los gráficos quedaron bonitos y las cifras calzaban. Pero lo que se borró era justo lo que había que entender, y ahora nadie puede repetir el análisis.' },
   { id: 'desconfianza', tipo: 'abierto', t: 'Nadie nos cree', cd: 'Confianza en 25 o menos',
     when: st => st.ind.con <= 25,
     x: 'El equipo acertó en muchas cosas, pero la comunidad dejó de escucharlo.' },
-  { id: 'mitad', tipo: 'abierto', t: 'Una salud a medias', cd: 'Una de personas, cerdos y aves de corral o laguna y aves silvestres en 70 o más, y otra en 40 o menos',
+  { id: 'mitad', tipo: 'abierto', t: 'Una salud a medias', cd: 'Entre personas, cerdos y aves de corral, y laguna y aves silvestres, un indicador en 70 o más y otro en 40 o menos',
     when: st => { const v = ['per', 'ani', 'eco'].map(k => st.ind[k]); return v.some(x => x >= 70) && v.some(x => x <= 40); },
     x: 'El equipo cuidó muy bien una parte del problema y descuidó otra. En este valle, la laguna, los galpones y las personas son el mismo problema.' },
-  { id: 'limpios', tipo: 'feliz', t: 'Datos que se pueden creer', cd: 'Ocho o más errores de la base corregidos bien, calidad de los datos 65 o más, confianza 55 o más, personas 50 o más y cerdos y aves de corral 45 o más',
+  { id: 'limpios', tipo: 'feliz', t: 'Datos que se pueden creer', cd: 'Ocho o más errores de la base bien corregidos, con calidad de los datos en 65 o más, confianza en 55 o más, personas en 50 o más y cerdos y aves de corral en 45 o más',
     when: st => errOk(st) >= 8 && st.ind.sab >= 65 && st.ind.con >= 55 && st.ind.per >= 50 && st.ind.ani >= 45,
-    x: 'El equipo no se quedó con la primera cifra. Encontró los errores, preguntó, corrigió sin esconder y actuó a tiempo. Ahora la región tiene una base que otros pueden revisar, y la comunidad sabe que cuando el equipo dice un número, es de verdad.' },
+    x: 'El equipo no se quedó con la primera cifra. Encontró los errores, preguntó, corrigió sin esconder y actuó a tiempo. Ahora la región tiene una base que otros pueden revisar, y la comunidad sabe que, cuando el equipo da un número, es de verdad.' },
   { id: 'preparados', tipo: 'feliz', t: 'Preparados para la próxima temporada seca', cd: 'Personas y confianza en 55 o más, coordinación en 55 o más, laguna y aves silvestres en 45 o más, y quedaron funcionando dos o más de: comité permanente, plataforma de datos, apoyo en bioseguridad, nivel mínimo de la laguna o protocolo SAG y Salud',
     when: st => st.ind.per >= 55 && st.ind.con >= 55 && st.ind.coo >= 55 && st.ind.eco >= 45 && ['comite_perm', 'plataforma', 'apoyo_bio', 'nivel_minimo', 'protocolo'].filter(f => has(st, f)).length >= 2,
     x: 'La laguna va a volver a bajar. Pero ahora don Remigio sabe hasta dónde puede regar, don Hernán tiene su galpón protegido y el aviso de un CESFAM llega el mismo día al SAG.' },
@@ -566,7 +566,7 @@ const ENDINGS = [
     x: 'Hubo pérdidas que no se pueden deshacer, pero la laguna, los predios y las personas salieron adelante juntos.' },
   { id: 'abierto', tipo: 'abierto', t: 'Vuelve la temporada seca', cd: 'Ninguno de los anteriores',
     when: () => true,
-    x: 'Hubo aciertos y hubo costos. La laguna vuelve a bajar, las aves vuelven a juntarse, y lo que no se resolvió esta vez va a volver.' }
+    x: 'Hubo aciertos y hubo costos. La laguna vuelve a bajar, las aves vuelven a juntarse y lo que no se resolvió esta vez va a volver.' }
 ];
 
 /* ---------- motor (mismo motor que VIBRA: Mapocho) ---------- */
@@ -602,9 +602,9 @@ function noDecidir(st) { return chooseOpt(st, SIN_DECIDIR); }
 
 /* Primera sesión de la mesa Una Salud (decisión del juego, hipotética). */
 const MESA_DEC = {
-  ask: 'Primera sesión de la mesa: ¿qué va a priorizar la mesa en su plan de trabajo?',
+  ask: 'La mesa Una Salud se reúne por primera vez. ¿Qué prioriza en su plan de trabajo?',
   opts: [
-    { t: 'Los trabajadores primero: protección, preguntar por exposición en el CESFAM y licencias pagadas', fx: { per: 6, coo: 3 }, set: ['mesa_personas', 'epp'], abre: 'Cuando lleguen los temporeros con fiebre, el CESFAM ya sabrá qué preguntar.' },
+    { t: 'Los trabajadores primero: protección, pregunta por la exposición en el CESFAM y licencias pagadas', fx: { per: 6, coo: 3 }, set: ['mesa_personas', 'epp'], abre: 'Cuando lleguen los temporeros con fiebre, el CESFAM ya sabrá qué preguntar.' },
     { t: 'Los datos primero: las mismas definiciones y denominadores para aves, cerdos y personas', fx: { sab: 10 }, set: ['mesa_datos'], abre: 'Cada vez que revises una planilla, la mesa te pedirá el dato que falta.' },
     { t: 'Los predios primero: visitas de bioseguridad con apoyo para los pequeños productores', fx: { ani: 6, agr: 3, con: 3 }, set: ['mesa_predios', 'apoyo_bio'], abre: 'Don Hernán tendrá a quién llamar cuando sus cerdos empiecen a toser.' },
     { t: 'La laguna primero: nivel mínimo de agua, retiro seguro de cadáveres y conteo de aves con método', fx: { eco: 8, sab: 2 }, set: ['mesa_laguna', 'nivel_minimo'], abre: 'Los regantes y la DGA tendrán un acuerdo antes del verano.' }
@@ -632,7 +632,7 @@ const INST = [
   { id: 'iDGA', after: 'n2', date: 'Semana 5', rol: 'Director/a regional de la DGA', escena: 'terreno',
     ask: 'Los regantes piden seguir sacando agua y la mesa pide un nivel mínimo. ¿Qué decides?',
     opts: [
-      { t: 'Turnos de riego acordados con los regantes y un nivel mínimo, medido en la compuerta cada semana', fx: { eco: 6, agr: -2, coo: 5 }, set: ['nivel_minimo'] },
+      { t: 'Acordar turnos de riego con los regantes y fijar un nivel mínimo, medido cada semana en la compuerta', fx: { eco: 6, agr: -2, coo: 5 }, set: ['nivel_minimo'] },
       { t: 'Dejar el riego como está: los derechos de agua son de los regantes', fx: { agr: 4, eco: -6 } },
       { t: 'Medir el volumen y la superficie de la laguna para saber qué significa cada porcentaje', fx: { sab: 7, eco: 2 }, set: ['agua_ok'] },
       { t: 'Cerrar la compuerta sin avisar', fx: { eco: 5, agr: -8, con: -6 } }] },
@@ -641,24 +641,24 @@ const INST = [
   { id: 'iSeremiAg', after: 'n7', date: 'Semana 11', rol: 'Seremi de Agricultura', escena: 'prensa',
     ask: 'Conferencia de prensa: preguntan cuántos cerdos están infectados y si se puede comer carne de cerdo. ¿Qué dices?',
     opts: [
-      { t: 'Cuántos predios tienen casos, que todavía no se sabe qué proporción de cerdos, y qué se está haciendo para saberlo', fx: { con: 8, sab: 3 } },
-      { t: 'Un porcentaje, el que sea, para no parecer que no sabemos', fx: { con: -5, sab: -6 }, set: ['denomP_mal'] },
-      { t: 'Que la carne de cerdo cocida y de origen controlado se puede comer, y que se refuerza la inspección', fx: { agr: 6, con: 4 } },
+      { t: 'Decir cuántos predios tienen casos, que aún no se sabe qué proporción de cerdos está infectada y qué se hace para averiguarlo', fx: { con: 8, sab: 3 } },
+      { t: 'Dar un porcentaje, el que sea, para que no parezca que no sabemos', fx: { con: -5, sab: -6 }, set: ['denomP_mal'] },
+      { t: 'Decir que la carne de cerdo cocida y de origen controlado se puede comer, y que se refuerza la inspección', fx: { agr: 6, con: 4 } },
       { t: 'No dar conferencia y mandar un comunicado', fx: { con: -4 } }] },
   { id: 'iEpi', after: 'n12', date: 'Semana 16', rol: 'Encargado/a de epidemiología de la Seremi de Salud', escena: 'sala',
-    ask: 'Tienes que dejar una definición de caso para los CESFAM de la comuna. ¿Cuál?',
+    ask: 'Tienes que dejar una definición de caso para los CESFAM de la comuna. ¿Cuál dejas?',
     opts: [
-      { t: 'Caso sospechoso: ILI con contacto con cerdos o aves en los últimos 10 días; caso confirmado: con PCR positiva. Contar personas, no consultas', fx: { sab: 9, per: 4 }, set: ['definicion_caso'] },
-      { t: 'Todo ILI en la comuna es caso de AHXN-25', fx: { sab: -6, con: -4 }, set: ['ilidef_mal'] },
+      { t: 'Caso sospechoso: ILI con contacto con cerdos o aves en los últimos 10 días. Caso confirmado: con PCR positiva. Contar personas, no consultas', fx: { sab: 9, per: 4 }, set: ['definicion_caso'] },
+      { t: 'Contar todo ILI de la comuna como caso de AHXN-25', fx: { sab: -6, con: -4 }, set: ['ilidef_mal'] },
       { t: 'Seguir con lo que hay: cada consulta suma un caso', fx: { sab: -4 } },
       { t: 'Esperar a que el ministerio mande una definición', fx: { per: -4, coo: -3 } }] },
   { id: 'iMinsal', after: 'n14', date: 'Semana 18', rol: 'Ministro/a de Salud', escena: 'prensa',
     ask: 'Escenario hipotético: el país pregunta si hay contagio a personas. ¿Qué informas?',
     opts: [
-      { t: 'Qué se sabe y qué no: hay un caso en estudio, no hay contagio sostenido entre personas y qué hacer si hay síntomas tras contacto con cerdos o aves', fx: { con: 10, per: 3 } },
-      { t: 'Que no hay ningún riesgo', fx: { con: -6, per: -3 } },
-      { t: 'El nombre del predio de la trabajadora', fx: { con: -6, agr: -4 }, set: ['expone'] },
-      { t: 'Recomendaciones concretas para trabajadores: protección, vacuna estacional y consulta precoz', fx: { per: 6, con: 6 }, set: ['vig_humana'] }] },
+      { t: 'Explicar qué se sabe y qué no: hay un caso en estudio y no hay contagio sostenido entre personas. Decir qué hacer si hay síntomas tras el contacto con cerdos o aves', fx: { con: 10, per: 3 } },
+      { t: 'Decir que no hay ningún riesgo', fx: { con: -6, per: -3 } },
+      { t: 'Dar el nombre del predio de la trabajadora', fx: { con: -6, agr: -4 }, set: ['expone'] },
+      { t: 'Dar recomendaciones concretas a los trabajadores: protección, vacuna estacional y consulta precoz', fx: { per: 6, con: 6 }, set: ['vig_humana'] }] },
   { id: 'imedidas', after: 'n17', date: 'Semana 20', rol: 'Ministro/a de Salud, junto a Agricultura y Medio Ambiente', escena: 'sala', tipo: 'paquete',
     ask: 'Escenario hipotético: arma el paquete de medidas Una Salud para el próximo año. Elige una medida para las personas, una para los animales y una para el ambiente.',
     grupos: [
@@ -680,9 +680,9 @@ const INST = [
   { id: 'iDatos', after: 'n19', date: 'Cierre del informe', rol: 'Jefe/a de estadísticas del Ministerio de Salud', escena: 'sala',
     ask: 'Después de este caso te piden una regla para todas las bases de datos de brotes. ¿Cuál?',
     opts: [
-      { t: 'Toda base trae un diccionario: definición, unidad, escala y denominador de cada variable, con fechas', fx: { sab: 8, coo: 3 }, set: ['diccionario'] },
-      { t: 'Toda corrección queda registrada con el dato original, el motivo, quién y cuándo', fx: { sab: 7, con: 4 }, set: ['registro_cambios'] },
-      { t: 'Las bases con errores se descartan', fx: { sab: -5, coo: -2 } },
+      { t: 'Toda base debe traer un diccionario: definición, unidad, escala y denominador de cada variable, con fechas', fx: { sab: 8, coo: 3 }, set: ['diccionario'] },
+      { t: 'Toda corrección debe quedar registrada con el dato original, el motivo, quién y cuándo', fx: { sab: 7, con: 4 }, set: ['registro_cambios'] },
+      { t: 'Toda base con errores se descarta', fx: { sab: -5, coo: -2 } },
       { t: 'Ninguna regla nueva: cada servicio sabe lo suyo', fx: { sab: -3, coo: -3 } }] }
 ];
 const INST_PESO = 0.5;
@@ -712,14 +712,14 @@ function planFx(sel) {
   fx.sab += 2 * P.length + 2 * M.length;
   const agua = P.some(p => ['laguna', 'canal'].includes(p)), predios = P.some(p => ['porcinos', 'mixtos', 'traspatios'].includes(p)), gente = P.includes('cesfam');
   if (agua && predios) { fx.eco += 2; fx.ani += 2; notas.push('Miras la laguna y los predios a la vez: puedes ver si el virus pasa de las aves silvestres a los cerdos.'); }
-  else notas.push('Sin mirar a la vez la laguna y los predios, no ves cómo pasa el virus de las aves a los cerdos.');
-  if (P.includes('mixtos')) { fx.ani += 2; notas.push('Los predios mixtos, con cerdos y aves, son donde más se pueden mezclar los virus.'); }
+  else notas.push('Si no miras la laguna y los predios a la vez, no ves cómo pasa el virus de las aves a los cerdos.');
+  if (P.includes('mixtos')) { fx.ani += 2; notas.push('En los predios mixtos, con cerdos y aves, es donde más se pueden mezclar los virus.'); }
   const hum = M.includes('trabajadores'), anim = M.some(m => ['cerdos', 'aves_corral'].includes(m)), amb = M.some(m => ['aves_sil', 'agua'].includes(m));
   if (hum) fx.per += 3; if (anim) fx.ani += 2; if (amb) fx.eco += 2;
   if (hum && anim && amb) { fx.sab += 4; fx.coo += 3; notas.push('Cubres personas, animales y ambiente: un plan Una Salud.'); }
   else notas.push('El plan deja fuera ' + [!hum && 'a las personas', !anim && 'a los cerdos y aves de corral', !amb && 'a la laguna y las aves silvestres'].filter(Boolean).join(' y ') + '.');
   if (M.includes('secuencia')) { fx.sab += 3; notas.push('Secuenciar permite ver qué segmentos vienen de aves y cuáles de cerdos.'); }
-  if (hum && !gente) { fx.sab -= 2; notas.push('Para vigilar trabajadores conviene incluir el CESFAM como punto.'); }
+  if (hum && !gente) { fx.sab -= 2; notas.push('Para vigilar a los trabajadores, conviene incluir el CESFAM como punto.'); }
   const q = sel.quien;
   if (q === 'productores') { fx.con -= 5; notas.push('Que midan solo los productores resta confianza y puede esconder casos.'); }
   else if (q === 'univ') { fx.con += 3; notas.push('Una universidad da independencia y capacidad de análisis.'); }
@@ -728,7 +728,7 @@ function planFx(sel) {
   if (q && q !== 'productores' && fuera.length === 0) { fx.coo += 3; notas.push('El organismo elegido es el que sabe medir eso.'); }
   else if (q) { fx.coo -= 2; notas.push('El organismo elegido no suele medir ' + fuera.map(m => (PLAN.matrices.find(x => x[0] === m) || [m, m])[1].toLowerCase()).join(', ') + ': conviene sumar a otro.'); }
   if (sel.cada === 'una') { fx.sab -= 3; notas.push('Una sola ronda no muestra si el brote sube o baja.'); }
-  else if (sel.cada === 'diaria') { fx.sab += 3; fx.coo -= 2; notas.push('Muestrear todos los días da buena serie, pero agota a los equipos.'); }
+  else if (sel.cada === 'diaria') { fx.sab += 3; fx.coo -= 2; notas.push('Muestrear todos los días da una buena serie, pero agota a los equipos.'); }
   Object.keys(fx).forEach(k => { if (!fx[k]) delete fx[k]; });
   return { fx, notas };
 }
@@ -752,7 +752,7 @@ function decidirPaquete(st, sel) {
   elegidas.forEach(o => add(o.fx));
   const activas = m.grupos.filter(g => (sel[g.k] || 0) !== g.opts.length - 1).length;
   const notas = [];
-  if (activas === 3) { add({ coo: 3, con: 2 }); notas.push('Las tres salud a la vez: el paquete se coordina mejor (coordinación +3, confianza +2).'); }
+  if (activas === 3) { add({ coo: 3, con: 2 }); notas.push('Cubres las tres áreas a la vez: el paquete se coordina mejor (coordinación +3, confianza +2).'); }
   else notas.push('Una de las tres quedó sin medida: el paquete pierde fuerza.');
   Object.keys(fx).forEach(k => { fx[k] = Math.round(fx[k] * 0.8); if (!fx[k]) delete fx[k]; });
   add(INST_PRESION);

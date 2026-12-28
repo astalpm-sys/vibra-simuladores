@@ -182,32 +182,32 @@ table.mt{border-collapse:collapse;width:100%;font-size:15px}.mt th,.mt td{text-a
 const CASO = { id: 'erc', titulo: 'VIBRA: Enfermedad renal crónica felina', periodo: 'un año y medio en la vida de Mora (caso docente ficticio)', ficticio: true };
 
 const IND = [
-  { k: 'ani', n: 'Salud de Mora', d: 'Los riñones, la hidratación, la presión y el peso de Mora: si la enfermedad avanza lento o se descompensa.', up: 'Estadificar bien, dieta renal, controlar fósforo, presión y proteinuria, hidratar sin sobrecargar.', dn: 'Decidir con Mora deshidratada, fármacos que dañan el riñón, presión alta sin tratar, saltarse controles.' },
-  { k: 'per', n: 'Bienestar', d: 'Náuseas, apetito, dolor y estrés de Mora en casa y en la clínica.', up: 'Tratar las náuseas y el apetito, analgesia segura, manejo suave, pocas pastillas bien elegidas.', dn: 'Dejarla sin comer, dolor sin tratar, muchas pastillas y pinchazos sin plan.' },
-  { k: 'eco', n: 'Uso racional de fármacos', d: 'Si cada fármaco tiene indicación, dosis y vía correctas para un gato con riñones enfermos. Es el color del mapa.', up: 'Revisar cada fármaco según la función renal, dosis de las guías, evitar nefrotóxicos.', dn: 'AINE a dosis completa, aminoglucósidos, bloquear el SRAA en un gato deshidratado, fármacos sin evidencia.' },
-  { k: 'con', n: 'Confianza de la familia', d: 'Cuánto confían Raúl y Antonia en el equipo, y cuánto cuentan lo que pasa en casa.', up: 'Explicar la etapa con calma, enseñar a dar fluidos y pastillas, decidir juntos.', dn: 'Retarlos, decidir por ellos, ocultar costos o pronóstico, dejarlos solos con la tarea.' },
-  { k: 'sab', n: 'Información clínica', d: 'Cuánto sabe el equipo de verdad sobre Mora: etapa IRIS, presión, orina, fósforo, potasio, hematocrito.', up: 'Creatinina, SDMA y orina con Mora hidratada, presión medida, controles a tiempo.', dn: 'Estadificar deshidratada, no medir la presión ni la orina, tratar a ciegas.' },
-  { k: 'coo', n: 'Trabajo en equipo', d: 'Qué tan bien se coordinan la consulta, el laboratorio, la urgencia, la internista y la familia.', up: 'Un plan escrito, un responsable, controles agendados, interconsulta a tiempo.', dn: 'Cada uno por su cuenta, resultados que nadie mira, nadie a cargo.' },
-  { k: 'agr', n: 'Economía de la familia', d: 'Lo que pueden gastar Raúl y su familia sin endeudarse: exámenes, dieta, fármacos y hospitalización.', up: 'Presupuestos por etapas, priorizar lo que cambia el pronóstico, opciones según lo que pueden pagar.', dn: 'Exámenes repetidos sin pregunta, hospitalizaciones largas sin plan, gastos sin aviso.' }
+  { k: 'ani', n: 'Salud de Mora', d: 'Muestra cómo están los riñones, la hidratación, la presión y el peso de Mora, y si la enfermedad avanza lento o se descompensa.', up: 'Estadificar bien, dar dieta renal, controlar fósforo, presión y proteinuria, e hidratar sin sobrecargar.', dn: 'Decidir con Mora deshidratada, usar fármacos que dañan el riñón, dejar la presión alta sin tratar o saltarse controles.' },
+  { k: 'per', n: 'Bienestar', d: 'Muestra las náuseas, el apetito, el dolor y el estrés de Mora, en casa y en la clínica.', up: 'Tratar las náuseas y el apetito, usar analgesia segura, manejarla con suavidad y elegir bien pocas pastillas.', dn: 'Dejarla sin comer, no tratar su dolor o darle muchas pastillas y pinchazos sin un plan.' },
+  { k: 'eco', n: 'Uso racional de fármacos', d: 'Muestra si cada fármaco tiene la indicación, la dosis y la vía correctas para un gato con los riñones enfermos. Es el color del mapa.', up: 'Revisar cada fármaco según la función renal, usar las dosis de las guías y evitar los nefrotóxicos.', dn: 'Dar AINE a dosis completa o aminoglucósidos, bloquear el SRAA en un gato deshidratado o usar fármacos sin evidencia.' },
+  { k: 'con', n: 'Confianza de la familia', d: 'Muestra cuánto confían Raúl y Antonia en el equipo y cuánto cuentan de lo que pasa en casa.', up: 'Explicarles la etapa con calma, enseñarles a dar fluidos y pastillas, y decidir juntos.', dn: 'Retarlos, decidir por ellos, ocultarles costos o pronóstico, o dejarlos solos con la tarea.' },
+  { k: 'sab', n: 'Información clínica', d: 'Muestra cuánto sabe de verdad el equipo sobre Mora: etapa IRIS, presión, orina, fósforo, potasio y hematocrito.', up: 'Pedir creatinina, SDMA y orina con Mora hidratada, medir la presión y controlar a tiempo.', dn: 'Estadificarla deshidratada, no medir la presión ni la orina, o tratar a ciegas.' },
+  { k: 'coo', n: 'Trabajo en equipo', d: 'Muestra qué tan bien se coordinan la consulta, el laboratorio, la urgencia, la internista y la familia.', up: 'Tener un plan escrito y un responsable, agendar los controles y pedir la interconsulta a tiempo.', dn: 'Que cada uno trabaje por su cuenta, que nadie mire los resultados o que nadie esté a cargo.' },
+  { k: 'agr', n: 'Economía de la familia', d: 'Muestra lo que pueden gastar Raúl y su familia sin endeudarse en exámenes, dieta, fármacos y hospitalización.', up: 'Presupuestar por etapas, priorizar lo que cambia el pronóstico y dar opciones según lo que pueden pagar.', dn: 'Repetir exámenes sin una pregunta clara, hospitalizar por largo tiempo sin plan o generar gastos sin aviso.' }
 ];
-const IND_REGLA = 'Cada indicador va de 0 a 100. Cambian con cada decisión y con la presión de la enfermedad. No hay puntaje: los indicadores deciden cómo termina tu partida. Si dos o más de salud de Mora, bienestar, confianza, información clínica, trabajo en equipo o economía de la familia caen a 20 o menos, la situación se escapa de las manos.';
+const IND_REGLA = 'Cada indicador va de 0 a 100 y cambia con cada decisión y con la presión de la enfermedad. No hay puntaje: los indicadores deciden cómo termina tu partida. Si dos o más de estos caen a 20 o menos, la situación se escapa de las manos: salud de Mora, bienestar, confianza, información clínica, trabajo en equipo o economía de la familia.';
 
 const GLOSARIO = [
   ['ERC', 'Enfermedad renal crónica', 'Pérdida lenta, progresiva e irreversible de la estructura y la función de los riñones. Es muy común en gatos mayores.'],
-  ['IRIS', 'International Renal Interest Society', 'Sociedad internacional que publica cómo estadificar la ERC de perros y gatos (etapas 1 a 4) y qué tratar en cada etapa. Sus guías para gatos se modificaron en 2026.'],
-  ['SDMA', 'Dimetilarginina simétrica', 'Molécula que el riñón elimina. Sube en la sangre cuando el riñón filtra menos. Complementa a la creatinina para estadificar.'],
+  ['IRIS', 'International Renal Interest Society', 'Sociedad internacional que publica cómo estadificar la ERC de perros y gatos (etapas 1 a 4) y qué tratar en cada etapa. Modificó sus guías para gatos en 2026.'],
+  ['SDMA', 'Dimetilarginina simétrica', 'Molécula que elimina el riñón. Sube en la sangre cuando el riñón filtra menos y complementa a la creatinina para estadificar.'],
   ['TFG', 'Tasa de filtración glomerular', 'Cuánta sangre filtran los riñones por minuto. Baja a medida que avanza la ERC.'],
-  ['UPC', 'Relación proteína/creatinina en orina', 'Mide cuánta proteína pierde el gato por la orina. En gatos, sobre 0,4 es proteinúrico; entre 0,2 y 0,4 está en el límite.'],
+  ['UPC', 'Relación proteína/creatinina en orina', 'Mide cuánta proteína pierde el gato por la orina. En gatos, sobre 0,4 es proteinúrico, y entre 0,2 y 0,4 está en el límite.'],
   ['PAS', 'Presión arterial sistólica', 'La presión más alta en cada latido. En gatos, 160 a 179 mm Hg es hipertensión y 180 o más es hipertensión grave.'],
   ['DU', 'Densidad urinaria', 'Qué tan concentrada está la orina. Un riñón que falla concentra menos.'],
   ['SRAA', 'Sistema renina-angiotensina-aldosterona', 'Sistema hormonal que regula la presión y el agua del cuerpo. Su exceso daña el glomérulo.'],
-  ['IECA', 'Inhibidor de la enzima convertidora de angiotensina', 'Fármacos como el benazepril. Bloquean el SRAA y bajan la pérdida de proteínas por la orina.'],
+  ['IECA', 'Inhibidor de la enzima convertidora de angiotensina', 'Fármacos como el benazepril. Bloquean el SRAA y reducen la pérdida de proteínas por la orina.'],
   ['ARA-II', 'Antagonista del receptor de angiotensina II', 'Fármacos como el telmisartán. Bloquean el SRAA en otro punto. También se llaman BRA.'],
-  ['PTH', 'Hormona paratiroidea', 'Hormona que sube cuando el fósforo sube y baja el calcitriol. Es parte del hiperparatiroidismo renal secundario.'],
+  ['PTH', 'Hormona paratiroidea', 'Hormona que sube cuando sube el fósforo y baja el calcitriol. Forma parte del hiperparatiroidismo renal secundario.'],
   ['FGF-23', 'Factor de crecimiento fibroblástico 23', 'Hormona que regula el fósforo. Sube temprano en la ERC.'],
-  ['EPO', 'Eritropoyetina', 'Hormona que produce el riñón y que estimula la formación de glóbulos rojos. Su falta causa la anemia de la ERC.'],
-  ['Hto', 'Hematocrito', 'Porcentaje de la sangre que son glóbulos rojos. IRIS propone tratar la anemia del gato con ERC cuando baja de 25 %.'],
-  ['AINE', 'Antiinflamatorio no esteroidal', 'Fármacos como el meloxicam. Bajan las prostaglandinas que mantienen el flujo de sangre del riñón, sobre todo si el gato está deshidratado.'],
+  ['EPO', 'Eritropoyetina', 'Hormona que produce el riñón para estimular la formación de glóbulos rojos. Su falta causa la anemia de la ERC.'],
+  ['Hto', 'Hematocrito', 'Porcentaje de la sangre que corresponde a glóbulos rojos. IRIS propone tratar la anemia del gato con ERC cuando baja de 25 %.'],
+  ['AINE', 'Antiinflamatorio no esteroidal', 'Fármacos como el meloxicam. Reducen las prostaglandinas que mantienen el flujo de sangre en el riñón, sobre todo si el gato está deshidratado.'],
   ['LRA', 'Lesión renal aguda', 'Daño renal que aparece en horas o días. En un gato con ERC puede sumarse a la enfermedad crónica y producir una crisis.'],
   ['T4', 'Tiroxina', 'Hormona tiroidea. Está alta en el hipertiroidismo, que es frecuente en gatos mayores.'],
   ['SC', 'Vía subcutánea', 'Bajo la piel. Los fluidos subcutáneos se pueden dar en casa.'],
@@ -242,39 +242,39 @@ const SRC = {
 
 /* Evidencia: lo que dicen las fuentes. Aparece en los recuadros de cada decisión. */
 const REAL = {
-  rEstadios: { date: 'IRIS, tabla para gatos', x: 'IRIS estadifica la ERC del gato con la creatinina y la SDMA: etapa 1 con creatinina bajo 1,6 mg/dL y SDMA bajo 18 µg/dL; etapa 2 con 1,6 a 2,8 y 18 a 25; etapa 3 con 2,9 a 5,0 y 26 a 38; etapa 4 sobre 5,0 y sobre 38. Se estadifica con el gato estable e hidratado, con valores repetidos. Si la creatinina y la SDMA dan etapas distintas, IRIS aconseja la etapa más alta y repetir en 2 a 4 semanas.', s: ['irisstage', 'libro21'], fx: {} },
-  rSub: { date: 'IRIS y capítulo 21', x: 'Además de la etapa, IRIS subestadifica por proteinuria y presión. En gatos, una UPC bajo 0,2 es no proteinúrica, de 0,2 a 0,4 está en el límite y sobre 0,4 es proteinúrica. La presión sistólica es normal bajo 140 mm Hg, prehipertensa de 140 a 159, hipertensa de 160 a 179 y con hipertensión grave desde 180.', s: ['irisstage', 'libro21'], fx: {} },
-  rSobrevida: { date: 'Consenso ISFM, 2016', x: 'En los estudios que recoge el consenso ISFM, la sobrevida mediana de los gatos con ERC cae con la etapa: por ejemplo, 1151, 778 y 103 días en las etapas 2, 3 y 4 en un estudio, y 490, 263 y 20 días en otro. En los gatos que comieron una dieta renal, la sobrevida mediana fue de 633 días frente a 264 con dieta normal en un ensayo. El consenso atribuye buena parte del beneficio a la restricción de fósforo.', s: ['isfm2016'], fx: {} },
-  rRaas: { date: 'IRIS 2026', x: 'Los bloqueadores del SRAA (IECA o ARA-II) están contraindicados en el gato deshidratado o hipovolémico: hay que corregir antes la deshidratación, porque la filtración puede caer de golpe. La misma precaución vale para empezar amlodipino en un gato inestable y deshidratado. La meta de presión es una sistólica bajo 160 mm Hg, sin bajar de 120.', s: ['iris2026', 'libro21'], fx: {} },
-  rHta: { date: 'IRIS 2026 y capítulo 21', x: 'En el gato hipertenso, IRIS propone amlodipino 0,125 a 0,25 mg/kg cada 24 horas o telmisartán 2 mg/kg cada 24 horas. Si no basta, el amlodipino se puede doblar a 0,25 a 0,5 mg/kg cada 24 horas, o combinar ambos. La etiqueta del telmisartán no aconseja pasar de 2 mg/kg. El libro recuerda que los IECA no se recomiendan solos en la hipertensión marcada (sistólica sobre 180 mm Hg).', s: ['iris2026', 'libro21'], fx: {} },
-  rProt: { date: 'ISFM 2016 y capítulo 21', x: 'Para el gato proteinúrico (UPC sobre 0,4), las guías proponen dieta renal y un bloqueador del SRAA: telmisartán 1 mg/kg cada 24 horas o benazepril 0,25 a 0,5 mg/kg cada 12 horas. Su uso exige controlar la UPC, la presión, la creatinina y el potasio. Controlar la proteinuria puede frenar la progresión, pero no revierte la fibrosis ya establecida.', s: ['isfm2016', 'libro21'], fx: {} },
-  rFosforo: { date: 'IRIS 2026', x: 'Metas de fósforo después del tratamiento: en la etapa 2, bajo 4,5 mg/dL; en la etapa 3, una meta realista es bajo 5,0 mg/dL; en la etapa 4, bajo 6,0 mg/dL. Primero va la dieta renal. Si no basta, los quelantes de fósforo se empiezan con 30 a 60 mg/kg al día, repartidos y mezclados con cada comida, y se ajustan según el efecto. Los quelantes con calcio se evitan si hay hipercalcemia.', s: ['iris2026', 'libro21'], fx: {} },
-  rFluidosSC: { date: 'ISFM 2016, AAHA 2024 y capítulo 16', x: 'Los fluidos subcutáneos sirven para la deshidratación leve y el tratamiento en casa, pero no para la hipovolemia. En el gato con ERC, el consenso ISFM propone 75 a 150 mL cada uno a tres días, sobre todo en las etapas 3 y 4, con Ringer lactato, vigilando la sobrecarga. La AAHA no recomienda la solución salina al 0,9 % por vía subcutánea, porque duele. En muchos gatos, una sonda de alimentación es una forma más fisiológica de hidratar a largo plazo. Antes que todo: agua fresca en varias fuentes y alimento húmedo.', s: ['isfm2016', 'aaha2024', 'libro16'], fx: {} },
-  rApetito: { date: 'IRIS 2026 y capítulo 21', x: 'Para las náuseas y la falta de apetito: el maropitant (1 mg/kg al día por 2 semanas) redujo los vómitos, pero no mejoró el apetito ni el peso. La mirtazapina oral (1,88 mg por gato cada 48 horas por 3 semanas) redujo los vómitos, mejoró el apetito y el peso. El ondansetrón y la capromorelina también son opciones, y el omeprazol si hay ulceración gastroduodenal. Si los fármacos no bastan, se considera una sonda de alimentación.', s: ['iris2026', 'libro21'], fx: {} },
-  rPotasio: { date: 'IRIS 2026', x: 'Si el gato con ERC tiene el potasio bajo, IRIS propone gluconato o citrato de potasio, típicamente 1 a 2 mmol/kg al día, según el efecto. Si el bicarbonato baja de 16 mmol/L, se suplementa para mantenerlo entre 16 y 24 mmol/L; si además hay hipopotasemia, se usa citrato de potasio.', s: ['iris2026'], fx: {} },
-  rAjuste: { date: 'Capítulo 21 (De Santis y col., 2022)', x: 'En un gato con ERC no se bajan automáticamente las dosis de todos los fármacos. Se decide fármaco por fármaco: por dónde se elimina, su vida media y su margen. Hay dos estrategias: bajar la dosis manteniendo el intervalo, o mantener la dosis y alargar el intervalo. Los AINE y los aminoglucósidos exigen precaución especial. IRIS aconseja, en las etapas 3 y 4, usar con cuidado los fármacos que se eliminan sobre todo por el riñón.', s: ['libro21', 'iris2026'], fx: {} },
-  rAine: { date: 'Gowan y col., 2011 y 2012', x: 'En un estudio retrospectivo, 22 gatos con ERC estable (etapas 1 a 3) y artrosis recibieron meloxicam por largo tiempo, ajustado a la menor dosis eficaz: una mediana de 0,02 mg/kg al día. Su ERC no avanzó más que la de gatos sin meloxicam. En otro estudio retrospectivo, el meloxicam a largo plazo no acortó la vida de gatos con ERC estable. Son estudios retrospectivos y algunos autores tenían vínculo con el fabricante. El libro insiste: los AINE bajan las prostaglandinas que mantienen el flujo renal, sobre todo en el gato deshidratado.', s: ['gowan2011', 'gowan2012', 'libro21', 'libro20'], fx: {} },
-  rHiper: { date: 'Vaske y col., 2016', x: 'El hipertiroidismo aumenta la filtración renal y hace perder músculo, así que la creatinina puede verse normal aunque haya ERC: el hipertiroidismo puede «enmascarar» la enfermedad renal. Entre 15 y 49 % de los gatos hipertiroideos tienen azotemia después del tratamiento. La revisión recomienda vigilar la función renal 6 meses después de normalizar la tiroides y apuntar a una T4 en la mitad baja del rango, sin causar hipotiroidismo: de los gatos que quedaron hipotiroideos, 57 % tuvo azotemia frente a 30 % de los que no.', s: ['vaske'], fx: {} },
-  rAnestesia: { date: 'AAHA 2024 y capítulo 16', x: 'Durante la anestesia, la AAHA propone empezar con 3 a 5 mL/kg/h de fluido en el gato. En la ERC avanzada (etapas 3 y 4) recomienda corregir la deshidratación antes de anestesiar y no tratar la hipotensión con velocidades altas de fluido. El gato tolera mal los volúmenes grandes; una cardiopatía oculta aumenta el riesgo de sobrecarga. Signos de sobrecarga: peso más de 10 % arriba, secreción nasal serosa, respiración más rápida, un soplo o galope nuevo. La presión arterial suele no cambiar.', s: ['aaha2024', 'libro16'], fx: {} },
-  rCrisis: { date: 'IRIS 2024 para lesión renal aguda (capítulo 20)', x: 'En un gato con lesión renal aguda sobre su ERC: si hay hipovolemia, bolos de cristaloide isotónico balanceado de 5 a 10 mL/kg en 1 a 2 horas; la deshidratación se corrige en 6 horas, o en 12 a 24 si hay cardiopatía. Se evitan la salina al 0,9 % y los coloides sintéticos, y la diuresis forzada no mejora el pronóstico. Se suspenden los AINE, los aminoglucósidos, los IECA y los ARA-II. Si no come por más de 48 horas, se empieza apoyo nutricional, sin restringir proteínas ni usar quelantes en la fase aguda. Si el potasio sigue sobre 6,5 mmol/L pese al tratamiento, la indicación es la diálisis.', s: ['irisaki', 'libro20'], fx: {} },
-  rDiureticos: { date: 'IRIS 2024 y Monaghan 2012 (capítulo 20)', x: 'No hay evidencia de que los diuréticos, la dopamina a dosis baja o el fenoldopam mejoren el pronóstico de la lesión renal aguda. La furosemida sirve para manejar la sobrecarga de volumen y el potasio, nunca antes de rehidratar: en el gato, un bolo de 1 a 2 mg/kg IV y, si responde, 0,25 a 1 mg/kg/h. La dopamina no se recomienda en el gato.', s: ['irisaki', 'monaghan', 'libro20'], fx: {} },
-  rAnemia: { date: 'IRIS 2026 y página de anemia de IRIS', x: 'IRIS propone tratar la anemia del gato con ERC si el hematocrito baja de 25 %, o si se mantiene entre 25 y 28 %. Se prefiere la darbepoetina porque provoca menos anticuerpos que la epoetina. La página de anemia de IRIS da una dosis inicial de 0,45 a 1 µg/kg SC una vez por semana, y de mantención cada 2 a 3 semanas. En un estudio, 41 % de los gatos tuvo hipertensión durante el tratamiento, así que hay que medir la presión. El hierro también importa.', s: ['iris2026', 'irisanemia'], fx: {} },
-  rNuevas: { date: 'Capítulo 21', x: 'Los probióticos y las células madre mesenquimales se estudian en la ERC, pero los resultados en gatos son variables: no hay evidencia de que retrasen la progresión ni que prolonguen la vida. En un ensayo controlado, un probiótico comercial no cambió el BUN ni la creatinina a los dos meses.', s: ['libro21'], fx: {} },
-  rGenta: { date: 'IRIS (capítulo 20)', x: 'IRIS aconseja evitar los aminoglucósidos, como la gentamicina, si el paciente está en la etapa 2 o más, salvo una infección grave sin alternativa. Si son indispensables, una sola dosis al día y, en la azotemia, intervalos de 48 horas en las etapas 2 y 3 y de 72 horas en la etapa 4, con creatinina cada 1 a 2 días.', s: ['libro20'], fx: {} }
+  rEstadios: { date: 'IRIS, tabla para gatos', x: 'IRIS estadifica la ERC del gato con la creatinina y la SDMA. Etapa 1: creatinina bajo 1,6 mg/dL y SDMA bajo 18 µg/dL. Etapa 2: 1,6 a 2,8 y 18 a 25. Etapa 3: 2,9 a 5,0 y 26 a 38. Etapa 4: sobre 5,0 y sobre 38. Se estadifica con el gato estable e hidratado y con valores repetidos. Si la creatinina y la SDMA dan etapas distintas, IRIS aconseja usar la etapa más alta y repetir en 2 a 4 semanas.', s: ['irisstage', 'libro21'], fx: {} },
+  rSub: { date: 'IRIS y capítulo 21', x: 'Además de la etapa, IRIS subestadifica por proteinuria y por presión. En gatos, una UPC bajo 0,2 es no proteinúrica, de 0,2 a 0,4 está en el límite y sobre 0,4 es proteinúrica. La presión sistólica es normal bajo 140 mm Hg, prehipertensa de 140 a 159, hipertensa de 160 a 179 y con hipertensión grave desde 180.', s: ['irisstage', 'libro21'], fx: {} },
+  rSobrevida: { date: 'Consenso ISFM, 2016', x: 'En los estudios que recoge el consenso ISFM, la sobrevida mediana de los gatos con ERC cae a medida que avanza la etapa. Un estudio informó 1151, 778 y 103 días en las etapas 2, 3 y 4, y otro, 490, 263 y 20 días. En un ensayo, los gatos con dieta renal tuvieron una sobrevida mediana de 633 días, frente a 264 con dieta normal. El consenso atribuye buena parte del beneficio a la restricción de fósforo.', s: ['isfm2016'], fx: {} },
+  rRaas: { date: 'IRIS 2026', x: 'Los bloqueadores del SRAA (IECA o ARA-II) están contraindicados en el gato deshidratado o hipovolémico, porque la filtración puede caer de golpe. Primero hay que corregir la deshidratación. La misma precaución vale para empezar amlodipino en un gato inestable y deshidratado. La meta es una presión sistólica bajo 160 mm Hg, sin bajar de 120.', s: ['iris2026', 'libro21'], fx: {} },
+  rHta: { date: 'IRIS 2026 y capítulo 21', x: 'En el gato hipertenso, IRIS propone amlodipino 0,125 a 0,25 mg/kg cada 24 horas o telmisartán 2 mg/kg cada 24 horas. Si no basta, se puede doblar el amlodipino a 0,25 a 0,5 mg/kg cada 24 horas o combinar ambos. La etiqueta del telmisartán no aconseja pasar de 2 mg/kg. El libro recuerda que los IECA solos no se recomiendan en la hipertensión marcada (sistólica sobre 180 mm Hg).', s: ['iris2026', 'libro21'], fx: {} },
+  rProt: { date: 'ISFM 2016 y capítulo 21', x: 'Para el gato proteinúrico (UPC sobre 0,4), las guías proponen dieta renal y un bloqueador del SRAA: telmisartán 1 mg/kg cada 24 horas o benazepril 0,25 a 0,5 mg/kg cada 12 horas. Con estos fármacos hay que controlar la UPC, la presión, la creatinina y el potasio. Controlar la proteinuria puede frenar la progresión, pero no revierte la fibrosis ya establecida.', s: ['isfm2016', 'libro21'], fx: {} },
+  rFosforo: { date: 'IRIS 2026', x: 'Metas de fósforo después del tratamiento: bajo 4,5 mg/dL en la etapa 2; bajo 5,0 mg/dL en la etapa 3, como meta realista, y bajo 6,0 mg/dL en la etapa 4. Lo primero es la dieta renal. Si no basta, se suman quelantes de fósforo: se parte con 30 a 60 mg/kg al día, repartidos y mezclados con cada comida, y se ajustan según el efecto. Los quelantes con calcio se evitan si hay hipercalcemia.', s: ['iris2026', 'libro21'], fx: {} },
+  rFluidosSC: { date: 'ISFM 2016, AAHA 2024 y capítulo 16', x: 'Los fluidos subcutáneos sirven para la deshidratación leve y para el tratamiento en casa, pero no para la hipovolemia. En el gato con ERC, el consenso ISFM propone 75 a 150 mL cada uno a tres días, sobre todo en las etapas 3 y 4, con Ringer lactato y vigilando la sobrecarga. La AAHA no recomienda la solución salina al 0,9 % por vía subcutánea, porque duele. En muchos gatos, una sonda de alimentación es una forma más fisiológica de hidratar a largo plazo. Pero lo primero es agua fresca en varias fuentes y alimento húmedo.', s: ['isfm2016', 'aaha2024', 'libro16'], fx: {} },
+  rApetito: { date: 'IRIS 2026 y capítulo 21', x: 'Para las náuseas y la falta de apetito, el maropitant (1 mg/kg al día por 2 semanas) redujo los vómitos, pero no mejoró el apetito ni el peso. La mirtazapina oral (1,88 mg por gato cada 48 horas por 3 semanas) redujo los vómitos y mejoró el apetito y el peso. El ondansetrón y la capromorelina también son opciones, y el omeprazol, si hay ulceración gastroduodenal. Si los fármacos no bastan, se considera una sonda de alimentación.', s: ['iris2026', 'libro21'], fx: {} },
+  rPotasio: { date: 'IRIS 2026', x: 'Si el gato con ERC tiene el potasio bajo, IRIS propone gluconato o citrato de potasio, típicamente 1 a 2 mmol/kg al día, según el efecto. Si el bicarbonato baja de 16 mmol/L, se suplementa para mantenerlo entre 16 y 24 mmol/L. Si además hay hipopotasemia, se usa citrato de potasio.', s: ['iris2026'], fx: {} },
+  rAjuste: { date: 'Capítulo 21 (De Santis y col., 2022)', x: 'En un gato con ERC no se bajan automáticamente las dosis de todos los fármacos. Se decide fármaco por fármaco, según su vía de eliminación, su vida media y su margen. Hay dos estrategias: bajar la dosis y mantener el intervalo, o mantener la dosis y alargar el intervalo. Los AINE y los aminoglucósidos exigen precaución especial. En las etapas 3 y 4, IRIS aconseja usar con cuidado los fármacos que se eliminan sobre todo por el riñón.', s: ['libro21', 'iris2026'], fx: {} },
+  rAine: { date: 'Gowan y col., 2011 y 2012', x: 'En un estudio retrospectivo, 22 gatos con ERC estable (etapas 1 a 3) y artrosis recibieron meloxicam por largo tiempo, ajustado a la menor dosis eficaz: una mediana de 0,02 mg/kg al día. Su ERC no avanzó más que la de los gatos sin meloxicam. En otro estudio retrospectivo, el meloxicam a largo plazo no acortó la vida de gatos con ERC estable. Ambos estudios son retrospectivos, y algunos autores tenían vínculos con el fabricante. El libro insiste en que los AINE reducen las prostaglandinas que mantienen el flujo renal, sobre todo en el gato deshidratado.', s: ['gowan2011', 'gowan2012', 'libro21', 'libro20'], fx: {} },
+  rHiper: { date: 'Vaske y col., 2016', x: 'El hipertiroidismo aumenta la filtración renal y hace perder músculo. Por eso la creatinina puede verse normal aunque haya ERC: el hipertiroidismo puede «enmascarar» la enfermedad renal. Entre 15 y 49 % de los gatos hipertiroideos tienen azotemia después del tratamiento. La revisión recomienda vigilar la función renal 6 meses después de normalizar la tiroides. También aconseja apuntar a una T4 en la mitad baja del rango, sin causar hipotiroidismo: 57 % de los gatos que quedaron hipotiroideos tuvo azotemia, frente a 30 % de los que no.', s: ['vaske'], fx: {} },
+  rAnestesia: { date: 'AAHA 2024 y capítulo 16', x: 'Durante la anestesia, la AAHA propone partir con 3 a 5 mL/kg/h de fluido en el gato. En la ERC avanzada (etapas 3 y 4), recomienda corregir la deshidratación antes de anestesiar y no tratar la hipotensión con velocidades altas de fluido. El gato tolera mal los volúmenes grandes, y una cardiopatía oculta aumenta el riesgo de sobrecarga. Signos de sobrecarga: aumento de peso de más de 10 %, secreción nasal serosa, respiración más rápida y un soplo o galope nuevo. La presión arterial suele no cambiar.', s: ['aaha2024', 'libro16'], fx: {} },
+  rCrisis: { date: 'IRIS 2024 para lesión renal aguda (capítulo 20)', x: 'En un gato con lesión renal aguda sobre su ERC, si hay hipovolemia, se dan bolos de cristaloide isotónico balanceado de 5 a 10 mL/kg en 1 a 2 horas. La deshidratación se corrige en 6 horas, o en 12 a 24 si hay cardiopatía. Se evitan la salina al 0,9 % y los coloides sintéticos, y la diuresis forzada no mejora el pronóstico. Se suspenden los AINE, los aminoglucósidos, los IECA y los ARA-II. Si no come por más de 48 horas, se inicia apoyo nutricional, sin restringir proteínas ni usar quelantes en la fase aguda. Si el potasio sigue sobre 6,5 mmol/L pese al tratamiento, la indicación es la diálisis.', s: ['irisaki', 'libro20'], fx: {} },
+  rDiureticos: { date: 'IRIS 2024 y Monaghan 2012 (capítulo 20)', x: 'No hay evidencia de que los diuréticos, la dopamina a dosis baja o el fenoldopam mejoren el pronóstico de la lesión renal aguda. La furosemida sirve para manejar la sobrecarga de volumen y el potasio, pero nunca antes de rehidratar. En el gato se da un bolo de 1 a 2 mg/kg IV y, si responde, 0,25 a 1 mg/kg/h. La dopamina no se recomienda en el gato.', s: ['irisaki', 'monaghan', 'libro20'], fx: {} },
+  rAnemia: { date: 'IRIS 2026 y página de anemia de IRIS', x: 'IRIS propone tratar la anemia del gato con ERC si el hematocrito baja de 25 % o si se mantiene entre 25 y 28 %. Se prefiere la darbepoetina, porque provoca menos anticuerpos que la epoetina. La página de anemia de IRIS da una dosis inicial de 0,45 a 1 µg/kg SC una vez por semana, y una de mantención cada 2 a 3 semanas. En un estudio, 41 % de los gatos tuvo hipertensión durante el tratamiento, así que hay que medir la presión. El hierro también importa.', s: ['iris2026', 'irisanemia'], fx: {} },
+  rNuevas: { date: 'Capítulo 21', x: 'Los probióticos y las células madre mesenquimales se estudian en la ERC, pero los resultados en gatos son variables: no hay evidencia de que retrasen la progresión ni de que prolonguen la vida. En un ensayo controlado, un probiótico comercial no cambió el BUN ni la creatinina a los dos meses.', s: ['libro21'], fx: {} },
+  rGenta: { date: 'IRIS (capítulo 20)', x: 'IRIS aconseja evitar los aminoglucósidos, como la gentamicina, desde la etapa 2, salvo en una infección grave sin alternativa. Si son indispensables, se da una sola dosis al día. En la azotemia, los intervalos son de 48 horas en las etapas 2 y 3 y de 72 horas en la etapa 4, con creatinina cada 1 a 2 días.', s: ['libro20'], fx: {} }
 };
 
 /* Lo que el equipo no sabe de Mora. En cada partida el juego sortea qué es verdad. */
 const VERDADES = {
   edad: { n: 'La edad de Mora', vacio: 'Raúl no recuerda bien cuándo la adoptaron.', op: [['once', 0.35], ['catorce', 0.4], ['dieciseis', 0.25]] },
   hidratacion: { n: 'Si Mora está deshidratada', vacio: 'Mora bebe mucho, pero también orina mucho. A simple vista no se sabe si está deshidratada.', op: [['deshidratada', 0.55], ['hidratada', 0.45]] },
-  estadio: { n: 'En qué etapa IRIS está Mora', vacio: 'Que beba más y adelgace dice que algo pasa, pero no cuánto ha perdido el riñón. Solo la creatinina y la SDMA, con Mora hidratada, lo dicen.', op: [['e2', 0.4], ['e3', 0.4], ['e4', 0.2]] },
-  presion: { n: 'La presión arterial de Mora', vacio: 'Nadie le ha medido la presión. Mora no se ve distinta por fuera.', op: [['normo', 0.45], ['hta', 0.35], ['grave', 0.2]] },
-  proteinuria: { n: 'Si Mora pierde proteínas por la orina', vacio: 'Solo la UPC en una muestra de orina lo dice.', op: [['no', 0.5], ['limite', 0.25], ['si', 0.25]] },
+  estadio: { n: 'En qué etapa IRIS está Mora', vacio: 'Que beba más y adelgace indica que algo pasa, pero no cuánta función ha perdido el riñón. Solo la creatinina y la SDMA, medidas con Mora hidratada, lo dicen.', op: [['e2', 0.4], ['e3', 0.4], ['e4', 0.2]] },
+  presion: { n: 'La presión arterial de Mora', vacio: 'Nadie le ha medido la presión, y por fuera Mora no se ve distinta.', op: [['normo', 0.45], ['hta', 0.35], ['grave', 0.2]] },
+  proteinuria: { n: 'Si Mora pierde proteínas por la orina', vacio: 'Solo la UPC de una muestra de orina lo dice.', op: [['no', 0.5], ['limite', 0.25], ['si', 0.25]] },
   fosforo: { n: 'Cómo está el fósforo de Mora', vacio: 'El fósforo sube a medida que el riñón elimina menos. No se ve por fuera.', op: [['meta', 0.4], ['alto', 0.6]] },
   potasio: { n: 'Si Mora tiene el potasio bajo', vacio: 'Con tanta orina, Mora puede estar perdiendo potasio. Solo se sabe midiendo.', op: [['bajo', 0.3], ['normal', 0.7]] },
   comorb: { n: 'Qué otra enfermedad tiene Mora', vacio: 'A su edad es común tener más de una enfermedad. Las otras cambian qué fármacos sirven y cuáles dañan.', op: [['hiper', 0.33], ['cardio', 0.33], ['artrosis', 0.34]] },
   hto: { n: 'Si Mora tiene anemia', vacio: 'Las mucosas se ven algo pálidas, pero sin hemograma no se sabe.', op: [['bajo', 0.35], ['limite', 0.25], ['normal', 0.4]] },
-  bolsillo: { n: 'Cuánto puede gastar la familia', vacio: 'Raúl vive de su pensión y no ha dicho cuánto puede pagar; nadie le ha preguntado.', op: [['ajustado', 0.55], ['holgado', 0.45]] }
+  bolsillo: { n: 'Cuánto puede gastar la familia', vacio: 'Raúl vive de su pensión y no ha dicho cuánto puede pagar. Nadie se lo ha preguntado.', op: [['ajustado', 0.55], ['holgado', 0.45]] }
 };
 const RESULTADOS = {
   edad: {
@@ -283,22 +283,22 @@ const RESULTADOS = {
     dieciseis: { t: 'Mora tiene 16 años', x: 'En la libreta de vacunas está la fecha de adopción: Mora tiene 16 años.', fx: { sab: 2 } }
   },
   hidratacion: {
-    deshidratada: { t: 'Mora está deshidratada', x: 'Mucosas pegajosas, el pliegue de la piel vuelve lento y los ojos algo hundidos. Con Mora así, la creatinina sale más alta de lo que es: hay que hidratarla antes de estadificar.', fx: { sab: 6 }, set: ['ve_desh'] },
-    hidratada: { t: 'Mora está bien hidratada', x: 'Mucosas húmedas y el pliegue de la piel vuelve rápido. Se puede estadificar con estos exámenes.', fx: { sab: 5 } }
+    deshidratada: { t: 'Mora está deshidratada', x: 'Tiene las mucosas pegajosas, el pliegue de la piel vuelve lento y los ojos están algo hundidos. Así, la creatinina sale más alta de lo que es: hay que hidratarla antes de estadificar.', fx: { sab: 6 }, set: ['ve_desh'] },
+    hidratada: { t: 'Mora está bien hidratada', x: 'Tiene las mucosas húmedas y el pliegue de la piel vuelve rápido. Se puede estadificar con estos exámenes.', fx: { sab: 5 } }
   },
   estadio: {
-    e2: { t: 'Mora está en la etapa 2 de IRIS', x: 'Creatinina 2,3 mg/dL y SDMA 22 µg/dL, repetidas con Mora hidratada, y densidad urinaria 1,018. Según IRIS es una etapa 2: azotemia leve, pocos signos.', fx: { sab: 8 }, s: ['irisstage'] },
-    e3: { t: 'Mora está en la etapa 3 de IRIS', x: 'Creatinina 3,6 mg/dL y SDMA 30 µg/dL, repetidas con Mora hidratada, y densidad urinaria 1,014. Según IRIS es una etapa 3: azotemia moderada, con pérdida de peso y menos apetito.', fx: { sab: 8 }, s: ['irisstage'] },
-    e4: { t: 'Mora está en la etapa 4 de IRIS', x: 'Creatinina 5,8 mg/dL y SDMA 44 µg/dL, repetidas con Mora hidratada. Según IRIS es una etapa 4: azotemia marcada y mayor riesgo de crisis urémica.', fx: { sab: 8 }, s: ['irisstage'] }
+    e2: { t: 'Mora está en la etapa 2 de IRIS', x: 'Creatinina 2,3 mg/dL y SDMA 22 µg/dL, repetidas con Mora hidratada, y densidad urinaria de 1,018. Según IRIS, es una etapa 2: azotemia leve y pocos signos.', fx: { sab: 8 }, s: ['irisstage'] },
+    e3: { t: 'Mora está en la etapa 3 de IRIS', x: 'Creatinina 3,6 mg/dL y SDMA 30 µg/dL, repetidas con Mora hidratada, y densidad urinaria de 1,014. Según IRIS, es una etapa 3: azotemia moderada, con pérdida de peso y menos apetito.', fx: { sab: 8 }, s: ['irisstage'] },
+    e4: { t: 'Mora está en la etapa 4 de IRIS', x: 'Creatinina 5,8 mg/dL y SDMA 44 µg/dL, repetidas con Mora hidratada. Según IRIS, es una etapa 4: azotemia marcada y mayor riesgo de crisis urémica.', fx: { sab: 8 }, s: ['irisstage'] }
   },
   presion: {
-    normo: { t: 'La presión de Mora es normal', x: 'Tres mediciones con Doppler, tranquila y con su dueño al lado: sistólica de 135 mm Hg.', fx: { sab: 5 } },
-    hta: { t: 'Mora es hipertensa', x: 'Repetida en dos visitas: sistólica de 168 mm Hg. El fondo de ojo es normal.', fx: { sab: 6 } },
-    grave: { t: 'Mora tiene hipertensión grave con daño en el ojo', x: 'Sistólica de 188 mm Hg, y en el fondo de ojo hay pequeñas hemorragias en la retina: ya hay daño en un órgano.', fx: { sab: 7 }, set: ['ve_ojo'] }
+    normo: { t: 'La presión de Mora es normal', x: 'Tres mediciones con Doppler, con Mora tranquila y su dueño al lado: sistólica de 135 mm Hg.', fx: { sab: 5 } },
+    hta: { t: 'Mora es hipertensa', x: 'Se repitió en dos visitas: sistólica de 168 mm Hg. El fondo de ojo es normal.', fx: { sab: 6 } },
+    grave: { t: 'Mora tiene hipertensión grave con daño en el ojo', x: 'Sistólica de 188 mm Hg. En el fondo de ojo hay pequeñas hemorragias en la retina: ya hay daño en un órgano.', fx: { sab: 7 }, set: ['ve_ojo'] }
   },
   proteinuria: {
     no: { t: 'Mora no es proteinúrica', x: 'UPC de 0,12 en orina tomada por cistocentesis.', fx: { sab: 5 } },
-    limite: { t: 'Mora está en el límite de proteinuria', x: 'UPC de 0,3. Está en el límite: hay que repetir y vigilar.', fx: { sab: 5 } },
+    limite: { t: 'Mora está en el límite de proteinuria', x: 'UPC de 0,3: está en el límite. Hay que repetirla y vigilar.', fx: { sab: 5 } },
     si: { t: 'Mora es proteinúrica', x: 'UPC de 0,8 en dos muestras, sin infección urinaria. Es proteinúrica según IRIS.', fx: { sab: 6 } }
   },
   fosforo: {
@@ -310,8 +310,8 @@ const RESULTADOS = {
     normal: { t: 'El potasio de Mora es normal', x: 'Potasio de 4,3 mmol/L.', fx: { sab: 4 } }
   },
   comorb: {
-    hiper: { t: 'Mora tiene hipertiroidismo', x: 'La T4 total está alta y hay un nódulo palpable en el cuello. El hipertiroidismo puede estar escondiendo parte de la enfermedad renal.', fx: { sab: 7 } },
-    cardio: { t: 'Mora tiene una cardiopatía que nadie había visto', x: 'Al auscultarla con calma aparece un galope. El ecocardiograma muestra el ventrículo izquierdo engrosado. Mora tolerará mal los fluidos en exceso.', fx: { sab: 7 } },
+    hiper: { t: 'Mora tiene hipertiroidismo', x: 'La T4 total está alta y se palpa un nódulo en el cuello. El hipertiroidismo puede estar escondiendo parte de la enfermedad renal.', fx: { sab: 7 } },
+    cardio: { t: 'Mora tiene una cardiopatía que nadie había visto', x: 'Al auscultarla con calma se oye un galope. El ecocardiograma muestra el ventrículo izquierdo engrosado. Mora tolerará mal el exceso de fluidos.', fx: { sab: 7 } },
     artrosis: { t: 'Mora tiene artrosis', x: 'Las radiografías muestran artrosis en los codos y las caderas. Por eso ya no salta a la ventana.', fx: { sab: 6 } }
   },
   hto: {
@@ -321,31 +321,31 @@ const RESULTADOS = {
   },
   bolsillo: {
     ajustado: { t: 'La familia puede gastar poco', x: 'Raúl cuenta que vive de su pensión. Puede pagar la dieta y los controles, pero no hospitalizaciones largas. Con eso a la vista, el equipo arma un plan por etapas.', fx: { con: 5, agr: 4 } },
-    holgado: { t: 'La familia puede cubrir el tratamiento', x: 'Raúl cuenta que su hija le ayuda con los gastos de Mora y que prefieren saber cada costo antes. Con eso a la vista, el equipo arma un plan por etapas.', fx: { con: 5, agr: 2 } }
+    holgado: { t: 'La familia puede cubrir el tratamiento', x: 'Raúl cuenta que su hija lo ayuda con los gastos de Mora y que prefieren conocer cada costo antes. Con eso a la vista, el equipo arma un plan por etapas.', fx: { con: 5, agr: 2 } }
   }
 };
 
 /* Fichas de apoyo con fuente */
 const FICHAS = {
-  estadificar: { t: 'Estadificar bien', x: 'IRIS estadifica con la creatinina y la SDMA en un gato estable e hidratado, con valores repetidos. La SDMA complementa a la creatinina; si dan etapas distintas, se usa la más alta y se repite en 2 a 4 semanas. Además se mide la UPC y la presión.', s: ['irisstage', 'libro21'] },
+  estadificar: { t: 'Estadificar bien', x: 'IRIS estadifica con la creatinina y la SDMA, en un gato estable e hidratado y con valores repetidos. La SDMA complementa a la creatinina. Si dan etapas distintas, se usa la más alta y se repite en 2 a 4 semanas. Además, se miden la UPC y la presión.', s: ['irisstage', 'libro21'] },
   dieta: { t: 'Dieta renal', x: 'IRIS propone considerar la dieta renal desde la etapa 2, antes de que aparezca la falta de apetito, y usarla en las etapas 3 y 4. En el consenso ISFM, los gatos con dieta renal vivieron más; buena parte del efecto se atribuye a la restricción de fósforo.', s: ['iris2026', 'isfm2016'] },
-  amlodipino: { t: 'Amlodipino', x: 'Bloqueador de los canales de calcio. Es el fármaco de primera elección para la hipertensión del gato: 0,125 a 0,25 mg/kg VO cada 24 horas, y se puede doblar a 0,25 a 0,5 mg/kg. No se empieza en un gato inestable y deshidratado. Meta: sistólica bajo 160 mm Hg.', s: ['iris2026', 'libro21'] },
-  telmisartan: { t: 'Telmisartán', x: 'ARA-II. Para la proteinuria, 1 mg/kg VO cada 24 horas; para la hipertensión, 2 mg/kg VO cada 24 horas, sin pasar de esa dosis según su etiqueta. Contraindicado en el gato deshidratado. Se controlan la UPC, la presión, la creatinina y el potasio.', s: ['isfm2016', 'iris2026', 'libro21'] },
+  amlodipino: { t: 'Amlodipino', x: 'Bloqueador de los canales de calcio y fármaco de primera elección para la hipertensión del gato: 0,125 a 0,25 mg/kg VO cada 24 horas. Se puede doblar a 0,25 a 0,5 mg/kg. No se empieza en un gato inestable y deshidratado. Meta: sistólica bajo 160 mm Hg.', s: ['iris2026', 'libro21'] },
+  telmisartan: { t: 'Telmisartán', x: 'ARA-II. Para la proteinuria, 1 mg/kg VO cada 24 horas. Para la hipertensión, 2 mg/kg VO cada 24 horas, sin pasar de esa dosis según su etiqueta. Contraindicado en el gato deshidratado. Hay que controlar la UPC, la presión, la creatinina y el potasio.', s: ['isfm2016', 'iris2026', 'libro21'] },
   benazepril: { t: 'Benazepril', x: 'IECA. Para la proteinuria del gato, 0,25 a 0,5 mg/kg VO cada 12 horas. No se recomienda solo para la hipertensión marcada, pero se puede combinar con amlodipino. Contraindicado en el gato deshidratado.', s: ['isfm2016', 'libro21'] },
-  quelantes: { t: 'Quelantes de fósforo', x: 'Se mezclan con la comida y atrapan el fósforo de los alimentos. IRIS propone empezar con 30 a 60 mg/kg al día, repartidos con cada comida, y ajustar. Con calcio: carbonato de calcio, que se evita si hay hipercalcemia. Sin calcio: hidróxido de aluminio, sevelámero y carbonato de lantano. Se controlan calcio y fósforo cada 4 a 6 semanas hasta estabilizar.', s: ['iris2026', 'libro21'] },
-  fluidos: { t: 'Fluidos subcutáneos en casa', x: 'Consenso ISFM: 75 a 150 mL cada uno a tres días, sobre todo en las etapas 3 y 4, con Ringer lactato. AAHA: no más de 10 a 20 mL/kg por sitio de punción, y no usar salina al 0,9 % por esta vía. No sirven para la hipovolemia. Vigilar la sobrecarga, sobre todo si hay una cardiopatía.', s: ['isfm2016', 'aaha2024', 'libro16'] },
+  quelantes: { t: 'Quelantes de fósforo', x: 'Se mezclan con la comida y atrapan el fósforo de los alimentos. IRIS propone partir con 30 a 60 mg/kg al día, repartidos en cada comida, y ajustar. Con calcio: carbonato de calcio, que se evita si hay hipercalcemia. Sin calcio: hidróxido de aluminio, sevelámero y carbonato de lantano. Se controlan el calcio y el fósforo cada 4 a 6 semanas hasta estabilizar.', s: ['iris2026', 'libro21'] },
+  fluidos: { t: 'Fluidos subcutáneos en casa', x: 'Consenso ISFM: 75 a 150 mL cada uno a tres días, sobre todo en las etapas 3 y 4, con Ringer lactato. AAHA: no más de 10 a 20 mL/kg por sitio de punción, y no usar salina al 0,9 % por esta vía. No sirven para la hipovolemia. Hay que vigilar la sobrecarga, sobre todo si hay una cardiopatía.', s: ['isfm2016', 'aaha2024', 'libro16'] },
   salina: { t: 'Salina al 0,9 %', x: 'Tiene mucho más cloro que el plasma. En volúmenes grandes produce acidosis hiperclorémica y vasoconstricción renal. La guía IRIS de lesión renal aguda aconseja evitarla, y la AAHA no la recomienda por vía subcutánea porque duele.', s: ['libro16', 'libro20'] },
   apetito: { t: 'Náuseas y apetito', x: 'Maropitant 1 mg/kg cada 24 horas: menos vómitos, sin mejor apetito ni peso en el estudio que cita IRIS. Mirtazapina 1,88 mg por gato cada 48 horas por 3 semanas: menos vómitos, más apetito y peso. También ondansetrón y capromorelina, y omeprazol si se sospecha úlcera. Si nada basta, sonda de alimentación.', s: ['iris2026', 'libro21'] },
-  potasio: { t: 'Potasio oral', x: 'Gluconato o citrato de potasio, típicamente 1 a 2 mmol/kg al día, según el efecto. El citrato además alcaliniza, útil si hay acidosis.', s: ['iris2026'] },
-  aine: { t: 'AINE en el gato con ERC', x: 'Los AINE bajan las prostaglandinas que mantienen el flujo renal, y el riesgo sube si el gato está deshidratado o en una crisis. En estudios retrospectivos, meloxicam a la menor dosis eficaz (mediana 0,02 mg/kg al día) no empeoró la ERC estable. En la lesión renal aguda, IRIS aconseja suspenderlos.', s: ['gowan2011', 'gowan2012', 'libro20', 'libro21'] },
-  ajuste: { t: 'Ajustar la dosis en el paciente renal', x: 'No se bajan todas las dosis por tener ERC. Fármaco por fármaco: vía de eliminación, vida media y margen terapéutico. Dos estrategias: menos dosis con el mismo intervalo, o la misma dosis con más intervalo.', s: ['libro21'] },
-  metimazol: { t: 'Tratar el hipertiroidismo de un gato con ERC', x: 'Al normalizar la tiroides, la filtración baja y puede aparecer o empeorar la azotemia: pasa en 15 a 49 % de los gatos. Se vigila la función renal durante 6 meses y se apunta a una T4 en la mitad baja del rango, sin hipotiroidismo. La dosis del fármaco antitiroideo va según el formulario del curso.', s: ['vaske'] },
-  darbe: { t: 'Darbepoetina', x: 'IRIS propone tratar si el hematocrito baja de 25 % o se mantiene entre 25 y 28 %. Dosis de la página de anemia de IRIS: 0,45 a 1 µg/kg SC una vez por semana al inicio, y cada 2 a 3 semanas de mantención. Se mide la presión: en un estudio, 41 % de los gatos tuvo hipertensión durante el tratamiento.', s: ['iris2026', 'irisanemia'] },
-  crisis: { t: 'La crisis urémica', x: 'Bolos de 5 a 10 mL/kg de cristaloide balanceado si hay hipovolemia; rehidratar en 6 horas, o en 12 a 24 si hay cardiopatía; sin salina al 0,9 % ni coloides; sin diuresis forzada. Suspender AINE, aminoglucósidos, IECA y ARA-II. Apoyo nutricional si no come por más de 48 horas.', s: ['irisaki', 'libro20'] },
-  furosemida: { t: 'Furosemida en la crisis', x: 'No mejora el pronóstico de la lesión renal. Sirve para la sobrecarga de volumen y el potasio, y nunca antes de rehidratar. En el gato: bolo de 1 a 2 mg/kg IV y, si responde, 0,25 a 1 mg/kg/h. La dopamina no se recomienda en el gato.', s: ['irisaki', 'monaghan', 'libro20'] },
-  genta: { t: 'Aminoglucósidos', x: 'Son nefrotóxicos: se acumulan en el túbulo proximal. IRIS aconseja evitarlos desde la etapa 2, salvo una infección grave sin alternativa, y en ese caso una dosis al día con intervalos de 48 horas (etapas 2 y 3) o 72 horas (etapa 4), con creatinina cada 1 a 2 días.', s: ['libro20'] },
-  paracetamol: { t: 'Paracetamol: tóxico para gatos', x: 'Los gatos tienen poca capacidad de glucuronidación y el paracetamol les produce metahemoglobinemia en pocas horas: mucosas café, dificultad para respirar, hinchazón de la cara y las patas. Hay signos desde 10 mg/kg.', s: ['merck'] },
-  probio: { t: 'Probióticos y células madre', x: 'Tienen fundamento biológico para investigarse, pero en gatos con ERC no han demostrado retrasar la progresión ni prolongar la vida.', s: ['libro21'] }
+  potasio: { t: 'Potasio oral', x: 'Gluconato o citrato de potasio, típicamente 1 a 2 mmol/kg al día, según el efecto. El citrato además alcaliniza, lo que sirve si hay acidosis.', s: ['iris2026'] },
+  aine: { t: 'AINE en el gato con ERC', x: 'Los AINE reducen las prostaglandinas que mantienen el flujo renal, y el riesgo sube si el gato está deshidratado o en crisis. En estudios retrospectivos, el meloxicam a la menor dosis eficaz (mediana de 0,02 mg/kg al día) no empeoró la ERC estable. En la lesión renal aguda, IRIS aconseja suspenderlos.', s: ['gowan2011', 'gowan2012', 'libro20', 'libro21'] },
+  ajuste: { t: 'Ajustar la dosis en el paciente renal', x: 'Tener ERC no obliga a bajar todas las dosis. Se revisa fármaco por fármaco: vía de eliminación, vida media y margen terapéutico. Hay dos estrategias: menos dosis con el mismo intervalo, o la misma dosis con un intervalo más largo.', s: ['libro21'] },
+  metimazol: { t: 'Tratar el hipertiroidismo de un gato con ERC', x: 'Al normalizar la tiroides, la filtración baja y puede aparecer o empeorar la azotemia, lo que pasa en 15 a 49 % de los gatos. Se vigila la función renal durante 6 meses y se apunta a una T4 en la mitad baja del rango, sin hipotiroidismo. La dosis del fármaco antitiroideo va según el formulario del curso.', s: ['vaske'] },
+  darbe: { t: 'Darbepoetina', x: 'IRIS propone tratar si el hematocrito baja de 25 % o se mantiene entre 25 y 28 %. Según la página de anemia de IRIS, la dosis inicial es de 0,45 a 1 µg/kg SC una vez por semana, y la de mantención, cada 2 a 3 semanas. Hay que medir la presión: en un estudio, 41 % de los gatos tuvo hipertensión durante el tratamiento.', s: ['iris2026', 'irisanemia'] },
+  crisis: { t: 'La crisis urémica', x: 'Si hay hipovolemia, bolos de 5 a 10 mL/kg de cristaloide balanceado. Rehidratar en 6 horas, o en 12 a 24 si hay cardiopatía. Sin salina al 0,9 %, sin coloides y sin diuresis forzada. Suspender AINE, aminoglucósidos, IECA y ARA-II. Dar apoyo nutricional si no come por más de 48 horas.', s: ['irisaki', 'libro20'] },
+  furosemida: { t: 'Furosemida en la crisis', x: 'No mejora el pronóstico de la lesión renal. Sirve para la sobrecarga de volumen y el potasio, pero nunca antes de rehidratar. En el gato: bolo de 1 a 2 mg/kg IV y, si responde, 0,25 a 1 mg/kg/h. La dopamina no se recomienda en el gato.', s: ['irisaki', 'monaghan', 'libro20'] },
+  genta: { t: 'Aminoglucósidos', x: 'Son nefrotóxicos: se acumulan en el túbulo proximal. IRIS aconseja evitarlos desde la etapa 2, salvo en una infección grave sin alternativa. En ese caso, una dosis al día, con intervalos de 48 horas (etapas 2 y 3) o de 72 horas (etapa 4) y creatinina cada 1 a 2 días.', s: ['libro20'] },
+  paracetamol: { t: 'Paracetamol: tóxico para gatos', x: 'Los gatos tienen poca capacidad de glucuronidación, y el paracetamol les produce metahemoglobinemia en pocas horas: mucosas café, dificultad para respirar e hinchazón de la cara y las patas. Hay signos desde 10 mg/kg.', s: ['merck'] },
+  probio: { t: 'Probióticos y células madre', x: 'Tienen fundamento biológico para investigarse, pero en gatos con ERC no han demostrado que retrasen la progresión ni que prolonguen la vida.', s: ['libro21'] }
 };
 
 /* Exámenes realizados: la ficha clínica que el jugador abre con el botón «Exámenes». Valores e informes del juego.
@@ -358,11 +358,11 @@ const EXAMENES = [
   { id: 'xCrea', t: 'Creatinina', fecha: 'Mayo · primera consulta', origen: 'valor del juego', s: ['msdbio'],
     si: st => has(st, 'solo_crea'),
     filas: st => { const d = st.ver.hidratacion === 'deshidratada'; const c = { e2: d ? '2,9' : '2,3', e3: d ? '4,3' : '3,6', e4: d ? '6,6' : '5,8' }[st.ver.estadio]; return [['Creatinina', c, 'mg/dL', '0,9–2,2']]; },
-    concl: st => 'Creatinina alta. Sola, sin SDMA, orina ni hidratación evaluada, no permite poner una etapa.' },
+    concl: st => 'Creatinina alta. Sola, sin SDMA, sin orina y sin evaluar la hidratación, no permite asignar una etapa.' },
   { id: 'xRenal', t: 'Perfil renal', fecha: st => mesInv(st, 'estadio', 'Mayo') + (has(st, 'estadio_desh') ? ' · con Mora deshidratada' : ' · con Mora hidratada'), origen: 'valores del juego', s: ['msdbio', 'irisstage'],
     si: st => has(st, 'sabe_estadio'),
     filas: st => { const r = RV[st.ver.estadio]; return [['Creatinina', r.cr, 'mg/dL', '0,9–2,2'], ['SDMA', r.sdma, 'µg/dL', '≤ 14'], ['Urea (BUN)', r.bun, 'mg/dL', '19–34'], ['Densidad urinaria', r.du, '', '']]; },
-    concl: st => ({ e2: 'Etapa 2 de IRIS.', e3: 'Etapa 3 de IRIS.', e4: 'Etapa 4 de IRIS.' })[st.ver.estadio] + ' Orina poco concentrada.' + (has(st, 'estadio_desh') ? ' Ojo: se tomó deshidratada y puede sobrestimar la etapa.' : '') },
+    concl: st => ({ e2: 'Etapa 2 de IRIS.', e3: 'Etapa 3 de IRIS.', e4: 'Etapa 4 de IRIS.' })[st.ver.estadio] + ' Orina poco concentrada.' + (has(st, 'estadio_desh') ? ' Ojo: se tomó con Mora deshidratada y puede sobrestimar la etapa.' : '') },
   { id: 'xUpc', t: 'Relación proteína/creatinina en orina (UPC)', fecha: st => mesInv(st, 'proteinuria', 'Mayo'), origen: 'valor del juego', s: ['irisstage'],
     si: st => has(st, 'sabe_proteinuria'),
     filas: st => [['UPC', { no: '0,1', limite: '0,3', si: '0,8' }[st.ver.proteinuria], '', '< 0,2']],
@@ -447,18 +447,18 @@ const NODES = [
   { id: 'n0', fase: 1, date: 'Mayo · consulta', place: 'consulta', vista: 'pixel', real: ['rSobrevida'],
     lines: [
       { w: 'rau', get x() { const s = S_(); return 'Mora bebe agua todo el día y la caja de arena está siempre mojada. Y la veo más flaca' + (s && s.ver.comorb === 'hiper' ? ', aunque come como nunca.' : '.'); } },
-      { w: 'narr', get x() { const s = S_(); return 'Mora es una gata mestiza, esterilizada, de pelo largo y 3,4 kilos. En la ficha, hace un año, pesaba 4,1. Raúl calcula que tiene ' + (s && s.ver.edad === 'once' ? 'unos diez u once' : 'unos catorce o quince') + ' años.'; } },
+      { w: 'narr', get x() { const s = S_(); return 'Mora es una gata mestiza, esterilizada, de pelo largo y 3,4 kilos. Hace un año pesaba 4,1, según la ficha. Raúl calcula que tiene ' + (s && s.ver.edad === 'once' ? 'unos diez u once' : 'unos catorce o quince') + ' años.'; } },
       { w: 'jav', x: '¿Le saco sangre ahora o esperamos a que coma?' }
     ],
     ask: 'Mora bebe y orina más, y bajó de peso. ¿Qué hace el equipo?',
     opts: [
-      { t: 'Examen físico completo, con hidratación, y pedir creatinina, SDMA, urianálisis con densidad y UPC, y medir la presión', fx: { sab: 4, agr: -3, con: 3 }, inv: 'hidratacion', set: ['pide_todo', 'pide_pa'] },
-      { t: 'Solo creatinina, para ver si es el riñón', fx: { sab: 1, agr: -1 }, set: ['solo_crea'] },
+      { t: 'Hacer un examen físico completo que incluya la hidratación, pedir creatinina, SDMA, urianálisis con densidad y UPC, y medir la presión', fx: { sab: 4, agr: -3, con: 3 }, inv: 'hidratacion', set: ['pide_todo', 'pide_pa'] },
+      { t: 'Pedir solo creatinina, para ver si es el riñón', fx: { sab: 1, agr: -1 }, set: ['solo_crea'] },
       { t: 'Cambiar a comida para gatos mayores y volver en seis meses', fx: { sab: -5, agr: 2 }, set: ['sin_control'] },
-      { t: 'Un probiótico renal mientras tanto, «para proteger el riñón»', fx: { eco: -4, agr: -2 }, set: ['probio'], ficha: 'probio' },
+      { t: 'Dar un probiótico renal mientras tanto, «para proteger el riñón»', fx: { eco: -4, agr: -2 }, set: ['probio'], ficha: 'probio' },
       { nivel: 'terreno', t: 'Pedirle a tu supervisor/a que revise contigo la hidratación antes de pedir exámenes', fx: { coo: 5, sab: 2 }, inv: 'hidratacion', set: ['pide_todo'] },
       { nivel: 'fisc', t: 'Pesar y examinar con calma, preguntar desde cuándo bebe más y revisar la libreta de vacunas', fx: { sab: 4, con: 3 }, inv: 'edad', set: ['pide_todo', 'pide_pa'] },
-      { nivel: 'reg', t: 'Examen completo y, por su edad, sumar T4 total a los exámenes', fx: { sab: 5, agr: -3 }, inv: 'comorb', set: ['pide_todo', 'pide_pa'] },
+      { nivel: 'reg', t: 'Hacer el examen completo y, por su edad, sumar la T4 total a los exámenes', fx: { sab: 5, agr: -3 }, inv: 'comorb', set: ['pide_todo', 'pide_pa'] },
       { nivel: 'nac', t: 'Ofrecer un control de gatos mayores con sangre, orina y presión a precio fijo', fx: { agr: 3, con: 3, coo: 2, sab: 2 }, set: ['pide_todo', 'pide_pa', 'programa_senior'] }
     ] },
 
@@ -471,11 +471,11 @@ const NODES = [
     opts: [
       { si: st => !has(st, 'sabe_estadio'), t: 'Hidratarla primero y repetir creatinina y SDMA en 2 a 4 semanas, con orina y presión', fx: st => ({ sab: 3, agr: -3, eco: 3, ani: st.ver.hidratacion === 'deshidratada' ? 4 : 0 }), inv: 'estadio', set: ['hidrata', 'estadio_bien'] },
       { si: st => !has(st, 'sabe_estadio'), t: 'Poner la etapa hoy con la creatinina que hay', fx: st => (st.ver.hidratacion === 'deshidratada' ? { sab: -3, eco: -3 } : { sab: 2 }), inv: 'estadio', set: st => (st.ver.hidratacion === 'deshidratada' ? ['estadio_desh'] : []) },
-      { t: 'Medir la presión con Doppler, tranquila y repetida', fx: { sab: 2, per: -1 }, inv: 'presion' },
+      { t: 'Medir la presión con Doppler, con Mora tranquila, y repetir la medición', fx: { sab: 2, per: -1 }, inv: 'presion' },
       { t: 'Pedir la UPC en orina tomada por cistocentesis', fx: { sab: 2, agr: -1 }, inv: 'proteinuria' },
-      { t: 'Conversar con Raúl cuánto puede gastar y armar los exámenes por etapas', fx: { con: 4, agr: 2 }, inv: 'bolsillo' },
+      { t: 'Conversar con Raúl sobre cuánto puede gastar y armar los exámenes por etapas', fx: { con: 4, agr: 2 }, inv: 'bolsillo' },
       { t: 'Presentar el caso de Mora en la reunión clínica del equipo', fx: { coo: 8, sab: 1 }, set: ['mesa'] },
-      { nivel: 'reg', t: 'Ecocardiograma y T4 antes de decidir nada, porque las dos cambian el plan', fx: { sab: 4, agr: -4 }, inv: 'comorb' }
+      { nivel: 'reg', t: 'Pedir ecocardiograma y T4 antes de decidir nada, porque ambos cambian el plan', fx: { sab: 4, agr: -4 }, inv: 'comorb' }
     ] },
 
   { id: 'n2', fase: 1, date: 'Junio · el primer plan', place: 'consulta', vista: 'mapa', real: ['rRaas', 'rHta', 'rProt'],
@@ -485,13 +485,13 @@ const NODES = [
     ],
     ask: '¿Con qué parte el tratamiento de Mora?',
     opts: [
-      { t: 'Dieta renal, introducida poco a poco, con agua fresca en varias fuentes y alimento húmedo', fx: { ani: 5, eco: 4, agr: -2 }, set: ['dieta_renal'], ficha: 'dieta' },
-      { si: st => has(st, 'sabe_presion') && st.ver.presion !== 'normo', t: 'Amlodipino 0,125 a 0,25 mg/kg VO cada 24 horas, ya con Mora hidratada', fx: st => (st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') ? { eco: -3, ani: -3 } : { ani: 6, eco: 6 }), set: st => ['amlo'].concat(st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') ? ['amlo_desh'] : []), ficha: 'amlodipino' },
-      { si: st => has(st, 'sabe_proteinuria') && st.ver.proteinuria === 'si', t: 'Telmisartán 1 mg/kg VO cada 24 horas por la proteinuria', fx: st => (st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') ? { eco: -5, ani: -4 } : { ani: 4, eco: 6 }), set: st => ['raas'].concat(st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') ? ['raas_desh'] : []), ficha: 'telmisartan' },
-      { t: 'Benazepril «para proteger el riñón», aunque no sepamos si pierde proteínas', fx: st => (!has(st, 'sabe_proteinuria') || st.ver.proteinuria !== 'si' ? { eco: -4 } : { eco: 3, ani: 2 }), set: st => ['raas'].concat(st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') ? ['raas_desh'] : []), ficha: 'benazepril' },
-      { t: 'Todo de una vez: dieta, amlodipino, telmisartán, quelante y potasio', fx: st => ({ per: -6, con: -4, agr: -5, eco: has(st, 'sabe_estadio') ? -2 : -5 }), set: st => ['dieta_renal', 'amlo', 'raas', 'polifarmacia'].concat(st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') ? ['raas_desh', 'amlo_desh'] : []) },
+      { t: 'Indicar dieta renal, introducida poco a poco, con agua fresca en varias fuentes y alimento húmedo', fx: { ani: 5, eco: 4, agr: -2 }, set: ['dieta_renal'], ficha: 'dieta' },
+      { si: st => has(st, 'sabe_presion') && st.ver.presion !== 'normo', t: 'Empezar amlodipino 0,125 a 0,25 mg/kg VO cada 24 horas, ya con Mora hidratada', fx: st => (st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') ? { eco: -3, ani: -3 } : { ani: 6, eco: 6 }), set: st => ['amlo'].concat(st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') ? ['amlo_desh'] : []), ficha: 'amlodipino' },
+      { si: st => has(st, 'sabe_proteinuria') && st.ver.proteinuria === 'si', t: 'Empezar telmisartán 1 mg/kg VO cada 24 horas por la proteinuria', fx: st => (st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') ? { eco: -5, ani: -4 } : { ani: 4, eco: 6 }), set: st => ['raas'].concat(st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') ? ['raas_desh'] : []), ficha: 'telmisartan' },
+      { t: 'Dar benazepril «para proteger el riñón», aunque no sepamos si pierde proteínas', fx: st => (!has(st, 'sabe_proteinuria') || st.ver.proteinuria !== 'si' ? { eco: -4 } : { eco: 3, ani: 2 }), set: st => ['raas'].concat(st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') ? ['raas_desh'] : []), ficha: 'benazepril' },
+      { t: 'Empezar todo de una vez: dieta, amlodipino, telmisartán, quelante y potasio', fx: st => ({ per: -6, con: -4, agr: -5, eco: has(st, 'sabe_estadio') ? -2 : -5 }), set: st => ['dieta_renal', 'amlo', 'raas', 'polifarmacia'].concat(st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') ? ['raas_desh', 'amlo_desh'] : []) },
       { t: 'Esperar al próximo control para decidir', fx: { sab: -2, ani: -3 }, set: ['sin_control'] },
-      { nivel: 'reg', t: 'Un plan por prioridades: dieta hoy; presión y proteinuria cuando esté hidratada; revisar en 4 semanas', fx: { ani: 5, eco: 7, coo: 3 }, set: ['dieta_renal', 'control_4s', 'plan_prioridad'] },
+      { nivel: 'reg', t: 'Armar un plan por prioridades: dieta hoy; presión y proteinuria cuando esté hidratada; revisar en 4 semanas', fx: { ani: 5, eco: 7, coo: 3 }, set: ['dieta_renal', 'control_4s', 'plan_prioridad'] },
       { nivel: 'nac', t: 'Dejar escrita una pauta de la clínica para gatos con ERC: estadificar hidratado, medir presión y UPC, revisar cada fármaco', fx: { coo: 7, eco: 4, sab: 2 }, set: ['protocolo', 'dieta_renal'] }
     ] },
 
@@ -502,11 +502,11 @@ const NODES = [
     ],
     ask: '¿Qué le enseña el equipo a la familia?',
     opts: [
-      { si: st => avanzada(st), t: 'Fluidos subcutáneos en casa: Ringer lactato, 75 a 150 mL cada uno a tres días, y cómo reconocer si son demasiados', fx: st => ({ ani: 5, con: 3, agr: -2, eco: 4, per: st.ver.comorb === 'cardio' && !has(st, 'sabe_comorb') ? -1 : 1 }), set: ['fluidos_casa'], ficha: 'fluidos' },
-      { t: 'Agua fresca en varias fuentes, alimento húmedo y pesarla cada semana', fx: { ani: 3, con: 3, sab: 2 }, set: ['agua_humedo', 'peso_casa'] },
-      { si: st => avanzada(st), t: 'Fluidos subcutáneos con suero fisiológico al 0,9 %, que es lo que hay en la farmacia', fx: { eco: -4, per: -4 }, set: ['fluidos_casa', 'salina_sc'], ficha: 'salina' },
+      { si: st => avanzada(st), t: 'Enseñar a poner fluidos subcutáneos en casa (Ringer lactato, 75 a 150 mL cada uno a tres días) y a reconocer si son demasiados', fx: st => ({ ani: 5, con: 3, agr: -2, eco: 4, per: st.ver.comorb === 'cardio' && !has(st, 'sabe_comorb') ? -1 : 1 }), set: ['fluidos_casa'], ficha: 'fluidos' },
+      { t: 'Ofrecer agua fresca en varias fuentes y alimento húmedo, y pesarla cada semana', fx: { ani: 3, con: 3, sab: 2 }, set: ['agua_humedo', 'peso_casa'] },
+      { si: st => avanzada(st), t: 'Poner fluidos subcutáneos con suero fisiológico al 0,9 %, que es lo que hay en la farmacia', fx: { eco: -4, per: -4 }, set: ['fluidos_casa', 'salina_sc'], ficha: 'salina' },
       { t: 'Darle a Raúl una hoja con los signos de alarma: deja de comer, vomita o está decaída', fx: { con: 4, per: 2 }, set: ['alarma'] },
-      { t: 'Nada especial: «si pasa algo, nos llaman»', fx: { con: -3 } },
+      { t: 'No indicar nada especial: «si pasa algo, nos llaman»', fx: { con: -3 } },
       { nivel: 'terreno', t: 'Practicar con Antonia cómo poner los fluidos, paso a paso, hasta que le salga sola', fx: { con: 6, coo: 2 }, set: ['fluidos_casa', 'apoyo_casa'] },
       { nivel: 'fisc', t: 'Agendar un control en 4 semanas con fósforo, potasio y presión', fx: { sab: 3, coo: 3 }, set: ['control_4s'] }
     ] },
@@ -514,7 +514,7 @@ const NODES = [
   /* ---------- Fase 2 · Los meses ---------- */
   { id: 'm0', fase: 2, date: 'Julio · control a las 4 semanas', place: 'laboratorio', vista: 'escena', real: ['rFosforo', 'rPotasio'],
     lines: [
-      { w: 'car', x: 'Hoy toca ver si la dieta bastó para el fósforo, cómo va el potasio y la presión.' },
+      { w: 'car', x: 'Hoy toca ver si la dieta bastó para el fósforo y cómo van el potasio y la presión.' },
       { w: 'rau', get x() { const s = S_(); return s && has(s, 'salina_sc') ? 'Le cuesta mucho cuando le ponemos el suero: llora y se esconde.' : 'Come mejor que antes, aunque no todo.'; } }
     ],
     ask: '¿Qué controla y ajusta el equipo?',
@@ -524,29 +524,29 @@ const NODES = [
       { si: st => !has(st, 'sabe_potasio'), t: 'Medir el potasio', fx: { sab: 2, agr: -1 }, inv: 'potasio' },
       { si: st => !has(st, 'sabe_presion'), t: 'Medir la presión, que nadie ha medido', fx: { sab: 2 }, inv: 'presion' },
       { si: st => has(st, 'sabe_fosforo') && st.ver.fosforo === 'alto', t: 'Sumar un quelante de fósforo: 30 a 60 mg/kg al día, repartido en cada comida', fx: { ani: 5, eco: 6, agr: -2 }, set: ['quelante'], ficha: 'quelantes' },
-      { si: st => has(st, 'sabe_potasio') && st.ver.potasio === 'bajo', t: 'Gluconato de potasio oral, 1 a 2 mmol/kg al día, según el efecto', fx: { ani: 5, eco: 5, per: 2 }, set: ['k_sup'], ficha: 'potasio' },
+      { si: st => has(st, 'sabe_potasio') && st.ver.potasio === 'bajo', t: 'Dar gluconato de potasio oral, 1 a 2 mmol/kg al día, según el efecto', fx: { ani: 5, eco: 5, per: 2 }, set: ['k_sup'], ficha: 'potasio' },
       { si: st => has(st, 'sabe_presion') && st.ver.presion !== 'normo' && !has(st, 'amlo'), t: 'Empezar amlodipino 0,125 a 0,25 mg/kg cada 24 horas', fx: { ani: 6, eco: 6 }, set: ['amlo'], ficha: 'amlodipino' },
       { si: st => has(st, 'salina_sc'), t: 'Cambiar el suero al 0,9 % por Ringer lactato y revisar cómo lo ponen', fx: { eco: 5, per: 4, con: 3 }, set: ['corrige_sc'] },
-      { si: st => has(st, 'sabe_proteinuria') && st.ver.proteinuria === 'si' && !has(st, 'raas') && !(st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata')), t: 'Telmisartán 1 mg/kg cada 24 horas, ahora que está hidratada', fx: { ani: 4, eco: 6 }, set: ['raas'], ficha: 'telmisartan' },
-      { t: 'Bajar a la mitad todas las dosis, porque es una gata renal', fx: { eco: -5, ani: -2 }, set: ['baja_todo'], ficha: 'ajuste' },
-      { t: 'Saltarse el control: se ve bien', fx: { sab: -4, agr: 2 }, set: ['sin_control'] },
+      { si: st => has(st, 'sabe_proteinuria') && st.ver.proteinuria === 'si' && !has(st, 'raas') && !(st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata')), t: 'Empezar telmisartán 1 mg/kg cada 24 horas, ahora que está hidratada', fx: { ani: 4, eco: 6 }, set: ['raas'], ficha: 'telmisartan' },
+      { t: 'Bajar todas las dosis a la mitad, porque es una gata renal', fx: { eco: -5, ani: -2 }, set: ['baja_todo'], ficha: 'ajuste' },
+      { t: 'Saltarse el control, porque se ve bien', fx: { sab: -4, agr: 2 }, set: ['sin_control'] },
       { mesa: 'mesa', t: 'Seguir la pauta que acordó el equipo en la reunión clínica', fx: st => has(st, 'mesa_dosis') ? { eco: 6, coo: 4 } : { coo: 3 }, set: ['control_4s'] }
     ] },
 
   { id: 'm2a', fase: 2, date: 'Septiembre · Mora ya no salta', place: 'consulta', vista: 'pixel', real: ['rAine'], solo: st => st.ver.comorb === 'artrosis',
     lines: [
       { w: 'ant', x: 'Mora ya no sube a la ventana y baja la escalera como un robot. Creo que le duele algo.' },
-      { w: 'car', get x() { const s = S_(); return s && has(s, 'sabe_comorb') ? 'La artrosis de Mora le duele. El problema es qué analgésico usar con sus riñones.' : 'Puede ser dolor articular. Hay que examinarla, y después pensar en qué le podemos dar con sus riñones.'; } }
+      { w: 'car', get x() { const s = S_(); return s && has(s, 'sabe_comorb') ? 'La artrosis de Mora le duele. El problema es qué analgésico usar con sus riñones.' : 'Puede ser dolor articular. Hay que examinarla y después pensar qué le podemos dar con sus riñones.'; } }
     ],
     ask: 'Mora tiene dolor articular y ERC. ¿Qué indica el equipo?',
     opts: [
       { si: st => !has(st, 'sabe_comorb'), t: 'Examinar las articulaciones y tomar radiografías', fx: { sab: 3, agr: -2 }, inv: 'comorb' },
-      { t: 'Meloxicam a la menor dosis eficaz, solo con Mora estable e hidratada, y creatinina a las 2 semanas', fx: st => (st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') && !has(st, 'fluidos_casa') ? { per: 5, eco: -3, ani: -3 } : { per: 8, eco: 4 }), set: st => ['aine_bajo'].concat(st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') && !has(st, 'fluidos_casa') ? ['aine_full'] : []), ficha: 'aine' },
-      { t: 'Meloxicam a la dosis de etiqueta, cada día, sin controles', fx: { per: 6, eco: -7 }, set: ['aine_full'], ficha: 'aine' },
-      { t: 'Ningún analgésico: con los riñones así, mejor no arriesgar', fx: { per: -8, con: -2 } },
-      { t: 'Rampas, una caja de arena de borde bajo y una cama con calor', fx: { per: 4, con: 3 }, set: ['ambiente'] },
-      { t: 'Paracetamol, que es suave para el riñón', fx: { eco: -10, ani: -12, per: -5 }, set: ['paracetamol'], ficha: 'paracetamol' },
-      { nivel: 'reg', t: 'Plan multimodal: cambios en la casa, meloxicam a la menor dosis eficaz con controles, y revaluar el dolor cada mes', fx: st => (st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') && !has(st, 'fluidos_casa') ? { per: 7, eco: 1 } : { per: 10, eco: 6, coo: 2 }), set: ['aine_bajo', 'ambiente'], ficha: 'aine' }
+      { t: 'Dar meloxicam a la menor dosis eficaz, solo con Mora estable e hidratada, y pedir creatinina a las 2 semanas', fx: st => (st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') && !has(st, 'fluidos_casa') ? { per: 5, eco: -3, ani: -3 } : { per: 8, eco: 4 }), set: st => ['aine_bajo'].concat(st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') && !has(st, 'fluidos_casa') ? ['aine_full'] : []), ficha: 'aine' },
+      { t: 'Dar meloxicam a la dosis de etiqueta, todos los días y sin controles', fx: { per: 6, eco: -7 }, set: ['aine_full'], ficha: 'aine' },
+      { t: 'No dar ningún analgésico: con los riñones así, mejor no arriesgar', fx: { per: -8, con: -2 } },
+      { t: 'Poner rampas, una caja de arena de borde bajo y una cama con calor', fx: { per: 4, con: 3 }, set: ['ambiente'] },
+      { t: 'Dar paracetamol, que es suave para el riñón', fx: { eco: -10, ani: -12, per: -5 }, set: ['paracetamol'], ficha: 'paracetamol' },
+      { nivel: 'reg', t: 'Armar un plan multimodal: cambios en la casa, meloxicam a la menor dosis eficaz con controles y revaluar el dolor cada mes', fx: st => (st.ver.hidratacion === 'deshidratada' && !has(st, 'hidrata') && !has(st, 'fluidos_casa') ? { per: 7, eco: 1 } : { per: 10, eco: 6, coo: 2 }), set: ['aine_bajo', 'ambiente'], ficha: 'aine' }
     ] },
 
   { id: 'm2c', fase: 2, date: 'Septiembre · una limpieza dental', place: 'pabellon', vista: 'escena', real: ['rAnestesia'], solo: st => st.ver.comorb === 'cardio',
@@ -558,7 +558,7 @@ const NODES = [
     opts: [
       { si: st => !has(st, 'sabe_comorb'), t: 'Auscultarla con calma antes de la anestesia y, si hay galope, ecocardiograma', fx: { sab: 3, agr: -2 }, inv: 'comorb' },
       { t: 'Corregir antes la deshidratación y, durante la anestesia, 3 a 5 mL/kg/h, vigilando la respiración', fx: { ani: 5, eco: 6 }, set: ['anestesia_bien'] },
-      { t: 'Suero a 10 mL/kg/h todo el procedimiento, para proteger el riñón', fx: { eco: -5 }, set: ['fluidos_altos'] },
+      { t: 'Dejar el suero a 10 mL/kg/h todo el procedimiento, para proteger el riñón', fx: { eco: -5 }, set: ['fluidos_altos'] },
       { t: 'Si baja la presión en la anestesia, subir el suero al máximo', fx: { eco: -4 }, set: ['fluidos_altos'] },
       { t: 'Postergar la limpieza: el dolor dental puede esperar', fx: { per: -6, ani: -2 } },
       { nivel: 'reg', t: 'Pedir ecocardiograma antes, anestesiar con fluidos a 3 mL/kg/h y pesarla antes y después', fx: { ani: 6, eco: 7, sab: 3, agr: -3 }, set: ['anestesia_bien'], inv: 'comorb' }
@@ -566,17 +566,17 @@ const NODES = [
 
   { id: 'm2h', fase: 2, date: 'Septiembre · sigue adelgazando', place: 'consulta', vista: 'escena', real: ['rHiper'], solo: st => st.ver.comorb === 'hiper',
     lines: [
-      { w: 'rau', x: 'Come el doble y sigue bajando de peso. Y está inquieta de noche, maúlla por la casa.' },
+      { w: 'rau', x: 'Come el doble y sigue bajando de peso. Y de noche está inquieta: maúlla por toda la casa.' },
       { w: 'car', get x() { const s = S_(); return s && has(s, 'sabe_comorb') ? 'La T4 está alta. Tratar la tiroides es necesario, pero puede destapar más enfermedad renal.' : 'A su edad, con hambre y bajando de peso, hay que pensar en la tiroides.'; } }
     ],
     ask: '¿Cómo trata el equipo el hipertiroidismo de una gata con ERC?',
     opts: [
       { si: st => !has(st, 'sabe_comorb'), t: 'Medir la T4 total y palpar el cuello', fx: { sab: 3, agr: -1 }, inv: 'comorb' },
-      { t: 'Fármaco antitiroideo según el formulario, buscando una T4 en la mitad baja del rango, con creatinina y T4 cada pocas semanas', fx: { ani: 4, eco: 6, per: 3 }, set: ['metimazol', 'control_renal_hiper'], ficha: 'metimazol' },
-      { t: 'Antitiroideo a dosis alta para bajar la T4 lo más posible', fx: { eco: -5 }, set: ['metimazol', 'hipo_iatro'], ficha: 'metimazol' },
+      { t: 'Dar un antitiroideo según el formulario, buscando una T4 en la mitad baja del rango, con creatinina y T4 cada pocas semanas', fx: { ani: 4, eco: 6, per: 3 }, set: ['metimazol', 'control_renal_hiper'], ficha: 'metimazol' },
+      { t: 'Dar un antitiroideo a dosis alta para bajar la T4 lo más posible', fx: { eco: -5 }, set: ['metimazol', 'hipo_iatro'], ficha: 'metimazol' },
       { t: 'No tratar la tiroides para no empeorar el riñón', fx: { ani: -6, per: -4 }, set: ['sin_tiroides'] },
       { t: 'Tratar la tiroides y dejar de controlar los riñones, porque ya sabemos lo que tiene', fx: { eco: -2, sab: -3 }, set: ['metimazol', 'hipo_iatro'] },
-      { nivel: 'reg', t: 'Antitiroideo según el formulario, con controles renales durante 6 meses, antes de pensar en un tratamiento definitivo', fx: { ani: 5, eco: 7, sab: 3 }, set: ['metimazol', 'control_renal_hiper'], ficha: 'metimazol' }
+      { nivel: 'reg', t: 'Dar un antitiroideo según el formulario, con controles renales durante 6 meses, antes de pensar en un tratamiento definitivo', fx: { ani: 5, eco: 7, sab: 3 }, set: ['metimazol', 'control_renal_hiper'], ficha: 'metimazol' }
     ] },
 
   { id: 'm1', fase: 2, date: 'Noviembre · deja de comer', place: 'casa', vista: 'pixel', real: ['rApetito'],
@@ -586,13 +586,13 @@ const NODES = [
     ],
     ask: 'Mora tiene náuseas y no come. ¿Qué indica el equipo?',
     opts: [
-      { t: 'Revisar primero lo que puede causarlo: deshidratación, potasio, anemia; luego maropitant 1 mg/kg cada 24 horas', fx: { per: 5, eco: 5, sab: 2 }, inv: 'hto', set: ['antiemetico'], ficha: 'apetito' },
-      { t: 'Mirtazapina 1,88 mg por gato cada 48 horas, por 3 semanas', fx: { per: 7, eco: 6, ani: 3 }, set: ['mirta'], ficha: 'apetito' },
-      { t: 'Esperar: los gatos mayores comen menos', fx: { per: -6, ani: -5 }, set: ['sin_apetito'] },
+      { t: 'Revisar primero lo que puede causarlo (deshidratación, potasio, anemia) y luego dar maropitant 1 mg/kg cada 24 horas', fx: { per: 5, eco: 5, sab: 2 }, inv: 'hto', set: ['antiemetico'], ficha: 'apetito' },
+      { t: 'Dar mirtazapina 1,88 mg por gato cada 48 horas, por 3 semanas', fx: { per: 7, eco: 6, ani: 3 }, set: ['mirta'], ficha: 'apetito' },
+      { t: 'Esperar, porque los gatos mayores comen menos', fx: { per: -6, ani: -5 }, set: ['sin_apetito'] },
       { t: 'Dejar que coma lo que quiera, aunque no sea dieta renal: lo importante es que coma', fx: { per: 3, con: 3, eco: -1 } },
       { si: st => avanzada(st), t: 'Proponer una sonda de esofagostomía para alimentarla e hidratarla', fx: { ani: 6, per: 2, agr: -5, con: -1 }, set: ['sonda'] },
       { nivel: 'fisc', t: 'Llamar a Raúl en 48 horas para saber si comió, y verla si no', fx: { con: 4, coo: 3 }, set: ['seguimiento'] },
-      { nivel: 'nac', t: 'Instalar llamadas de seguimiento para gatos con ERC después de cada cambio de tratamiento', fx: { coo: 6, con: 3 }, set: ['seguimiento'] }
+      { nivel: 'nac', t: 'Instalar llamadas de seguimiento a los gatos con ERC después de cada cambio de tratamiento', fx: { coo: 6, con: 3 }, set: ['seguimiento'] }
     ] },
 
   /* ---------- Fase 3 · La crisis ---------- */
@@ -604,11 +604,11 @@ const NODES = [
     ],
     ask: 'Mora llega en crisis urémica. ¿Qué hace primero el equipo de urgencia?',
     opts: [
-      { t: 'Cristaloide balanceado: bolos de 5 a 10 mL/kg si hay hipovolemia y rehidratar en 6 horas, suspendiendo los fármacos que dañan el riñón', fx: { ani: 9, eco: 7 }, set: ['crisis_fluidos', 'suspende_nefro'], ficha: 'crisis' },
-      { si: st => st.ver.comorb === 'cardio', t: 'Rehidratar más lento, en 12 a 24 horas, por su cardiopatía, con peso y respiración cada pocas horas', fx: st => (has(st, 'sabe_comorb') ? { ani: 9, eco: 8, sab: 2 } : { ani: 6, eco: 4 }), set: ['crisis_fluidos', 'suspende_nefro', 'lento'], ficha: 'crisis' },
-      { t: 'Suero fisiológico al 0,9 % a goteo alto para «lavar» el riñón', fx: { eco: -7 }, set: ['diuresis_forzada'], ficha: 'salina' },
-      { t: 'Furosemida y dopamina para que orine, antes de rehidratar', fx: { eco: -8, ani: -6 }, set: ['furo_antes'], ficha: 'furosemida' },
-      { t: 'Maropitant y analgesia para las úlceras de la boca, además de los fluidos', fx: { per: 7, eco: 4 }, set: ['antiemetico', 'crisis_fluidos'] },
+      { t: 'Dar cristaloide balanceado en bolos de 5 a 10 mL/kg si hay hipovolemia, rehidratar en 6 horas y suspender los fármacos que dañan el riñón', fx: { ani: 9, eco: 7 }, set: ['crisis_fluidos', 'suspende_nefro'], ficha: 'crisis' },
+      { si: st => st.ver.comorb === 'cardio', t: 'Rehidratar más lento, en 12 a 24 horas, por su cardiopatía, y controlar peso y respiración cada pocas horas', fx: st => (has(st, 'sabe_comorb') ? { ani: 9, eco: 8, sab: 2 } : { ani: 6, eco: 4 }), set: ['crisis_fluidos', 'suspende_nefro', 'lento'], ficha: 'crisis' },
+      { t: 'Poner suero fisiológico al 0,9 % a goteo alto para «lavar» el riñón', fx: { eco: -7 }, set: ['diuresis_forzada'], ficha: 'salina' },
+      { t: 'Dar furosemida y dopamina para que orine, antes de rehidratar', fx: { eco: -8, ani: -6 }, set: ['furo_antes'], ficha: 'furosemida' },
+      { t: 'Dar maropitant y analgesia para las úlceras de la boca, además de los fluidos', fx: { per: 7, eco: 4 }, set: ['antiemetico', 'crisis_fluidos'] },
       { t: 'Seguir con el meloxicam y el telmisartán para no cortar el tratamiento', fx: { eco: -8, ani: -6 }, set: ['sigue_nefro'] },
       { nivel: 'terreno', t: 'Pedir al médico/a de turno que te supervise y anotar el peso al llegar', fx: { coo: 5, sab: 2 } },
       { mesa: 'mesa', t: 'Seguir lo que acordó el equipo en la reunión clínica', fx: st => has(st, 'mesa_crisis') ? { ani: 7, eco: 6, coo: 4 } : { coo: 3 }, set: ['crisis_fluidos'] }
@@ -637,11 +637,11 @@ const NODES = [
     ],
     ask: '¿Qué decide el equipo con la familia a las 72 horas?',
     opts: [
-      { t: 'Alta con un plan escrito: fluidos SC, dieta, antiemético, controles, y retomar con cuidado los fármacos que se suspendieron', fx: { con: 5, agr: 3, coo: 3 }, set: ['alta'] },
+      { t: 'Dar el alta con un plan escrito (fluidos SC, dieta, antiemético y controles) y retomar con cuidado los fármacos suspendidos', fx: { con: 5, agr: 3, coo: 3 }, set: ['alta'] },
       { si: st => !has(st, 'sonda'), t: 'Poner una sonda de esofagostomía y dar el alta con ella', fx: { ani: 5, agr: -5, con: 2 }, set: ['alta', 'sonda'] },
-      { t: 'Seguir hospitalizada tres días más', fx: st => (has(st, 'evol_no') ? { agr: -8, per: -6 } : { agr: -6, ani: 3 }), set: ['mas_hosp'] },
-      { si: st => has(st, 'evol_no') || has(st, 'evol_parcial'), t: 'Eutanasia humanitaria: Mora no se recupera y sufre', fx: { per: 6, con: 2 }, set: ['eutanasia'] },
-      { t: 'Alta y retomar de inmediato todos los fármacos de antes', fx: { eco: -5, con: 2 }, set: ['alta', 'retoma_todo'] },
+      { t: 'Mantenerla hospitalizada tres días más', fx: st => (has(st, 'evol_no') ? { agr: -8, per: -6 } : { agr: -6, ani: 3 }), set: ['mas_hosp'] },
+      { si: st => has(st, 'evol_no') || has(st, 'evol_parcial'), t: 'Optar por la eutanasia humanitaria: Mora no se recupera y sufre', fx: { per: 6, con: 2 }, set: ['eutanasia'] },
+      { t: 'Dar el alta y retomar de inmediato todos los fármacos de antes', fx: { eco: -5, con: 2 }, set: ['alta', 'retoma_todo'] },
       { nivel: 'nac', t: 'Revisar con la familia la cuenta y ofrecer un plan de pago', fx: { con: 4, agr: 6 }, set: ['alta'] }
     ] },
 
@@ -655,7 +655,7 @@ const NODES = [
     opts: [
       { t: 'Repetir creatinina, SDMA, UPC, fósforo, potasio, presión y hemograma', fx: { sab: 5, agr: -3 }, inv: 'hto', set: ['control_anual'] },
       { t: 'Revisar fármaco por fármaco si sigue siendo necesario y si la dosis está bien para sus riñones', fx: { eco: 6, coo: 2 }, set: ['revisa_dosis'], ficha: 'ajuste' },
-      { t: 'Solo vacunar: si está bien, no hay que buscar problemas', fx: { sab: -4, agr: 2 } },
+      { t: 'Solo vacunarla: si está bien, no hay que buscar problemas', fx: { sab: -4, agr: 2 } },
       { t: 'Agregar un probiótico y vitaminas «por si acaso»', fx: { eco: -3, agr: -2 }, set: ['probio'], ficha: 'probio' },
       { nivel: 'nac', t: 'Revisar cuántos gatos con ERC de la clínica tienen su presión medida en el último año y llamar a los que faltan', fx: { coo: 6, sab: 3 }, set: ['programa_senior'] }
     ] },
@@ -668,12 +668,12 @@ const NODES = [
     ],
     ask: '¿Qué hace el equipo con la posible anemia de Mora?',
     opts: [
-      { si: st => !has(st, 'sabe_hto'), t: 'Hemograma con hematocrito y revisar el hierro', fx: { sab: 3, agr: -2 }, inv: 'hto' },
-      { si: st => has(st, 'sabe_hto') && st.ver.hto !== 'normal', t: 'Darbepoetina 0,45 a 1 µg/kg SC una vez por semana, con presión y hierro controlados', fx: { ani: 7, per: 5, eco: 6, agr: -4 }, set: ['darbe'], ficha: 'darbe' },
+      { si: st => !has(st, 'sabe_hto'), t: 'Pedir un hemograma con hematocrito y revisar el hierro', fx: { sab: 3, agr: -2 }, inv: 'hto' },
+      { si: st => has(st, 'sabe_hto') && st.ver.hto !== 'normal', t: 'Dar darbepoetina 0,45 a 1 µg/kg SC una vez por semana, controlando la presión y el hierro', fx: { ani: 7, per: 5, eco: 6, agr: -4 }, set: ['darbe'], ficha: 'darbe' },
       { si: st => has(st, 'sabe_hto') && st.ver.hto === 'normal', t: 'No tratar: su hematocrito es normal, y revisar en el próximo control', fx: { eco: 4, agr: 2 } },
-      { t: 'Darbepoetina sin hemograma, porque los gatos renales siempre tienen anemia', fx: st => (st.ver.hto === 'normal' ? { eco: -6, agr: -4 } : { eco: -2, ani: 3, agr: -4 }), set: ['darbe'], ficha: 'darbe' },
-      { t: 'Esteroides anabólicos para el apetito y la anemia', fx: { eco: -6 } },
-      { nivel: 'reg', t: 'Hemograma, hierro y presión; darbepoetina solo si el hematocrito baja de 25 % o se mantiene entre 25 y 28 %', fx: { eco: 8, sab: 3, agr: -2 }, inv: 'hto', set: st => (st.ver.hto !== 'normal' ? ['darbe'] : []) }
+      { t: 'Dar darbepoetina sin hemograma, porque los gatos renales siempre tienen anemia', fx: st => (st.ver.hto === 'normal' ? { eco: -6, agr: -4 } : { eco: -2, ani: 3, agr: -4 }), set: ['darbe'], ficha: 'darbe' },
+      { t: 'Dar esteroides anabólicos para el apetito y la anemia', fx: { eco: -6 } },
+      { nivel: 'reg', t: 'Pedir hemograma, hierro y presión, y dar darbepoetina solo si el hematocrito baja de 25 % o se mantiene entre 25 y 28 %', fx: { eco: 8, sab: 3, agr: -2 }, inv: 'hto', set: st => (st.ver.hto !== 'normal' ? ['darbe'] : []) }
     ] },
 
   { id: 'f1', fase: 4, date: 'Un año y medio después de las primeras señales', place: 'casa', vista: 'pixel', real: [], solo: st => vivo(st),
@@ -686,7 +686,7 @@ const NODES = [
       { t: 'Usar con ellos una escala de calidad de vida en cada control y anotar los días buenos y malos', fx: { per: 5, con: 5 }, set: ['calidad_vida'] },
       { t: 'Seguir igual mientras coma', fx: { con: 1 } },
       { si: st => st.ind.ani < 45, t: 'Hablar de cuidados paliativos en casa y de cuándo considerar la eutanasia', fx: { per: 4, con: 5 }, set: ['paliativo'] },
-      { si: st => st.ind.ani < 35, t: 'Eutanasia humanitaria, con la familia presente', fx: st => ({ per: 6, con: has(st, 'calidad_vida') || has(st, 'pronostico') ? 4 : 0 }), set: ['eutanasia'] },
+      { si: st => st.ind.ani < 35, t: 'Optar por la eutanasia humanitaria, con la familia presente', fx: st => ({ per: 6, con: has(st, 'calidad_vida') || has(st, 'pronostico') ? 4 : 0 }), set: ['eutanasia'] },
       { t: 'Sumar un tratamiento con células madre que ofrece otra clínica', fx: { eco: -5, agr: -8 }, ficha: 'probio' },
       { nivel: 'terreno', t: 'Llamar a Raúl cada semana para preguntar cómo va Mora', fx: { con: 5, coo: 2 } }
     ] },
@@ -698,11 +698,11 @@ const NODES = [
     ],
     ask: '¿Qué deja instalado el equipo en la clínica?',
     opts: [
-      { t: 'Una pauta de ERC felina: estadificar hidratado, medir presión y UPC, dieta renal, metas de fósforo', fx: { coo: 7, eco: 5, sab: 3 }, set: ['protocolo'] },
-      { t: 'Una tabla de fármacos con riesgo renal y cómo ajustar cada uno, pegada en la farmacia', fx: { eco: 7, coo: 3 }, set: ['tabla_dosis'] },
-      { t: 'Un taller para tutores sobre fluidos subcutáneos en casa', fx: { con: 6, per: 2 }, set: ['taller'] },
-      { t: 'Nada nuevo: cada caso es distinto', fx: { coo: -5 } },
-      { nivel: 'nac', t: 'Un control anual para gatos mayores con sangre, orina y presión, con recordatorio', fx: { coo: 6, sab: 4, agr: 2 }, set: ['programa_senior'] }
+      { t: 'Instalar una pauta de ERC felina: estadificar hidratado, medir presión y UPC, dieta renal y metas de fósforo', fx: { coo: 7, eco: 5, sab: 3 }, set: ['protocolo'] },
+      { t: 'Pegar en la farmacia una tabla de fármacos con riesgo renal y cómo ajustar cada uno', fx: { eco: 7, coo: 3 }, set: ['tabla_dosis'] },
+      { t: 'Organizar un taller para tutores sobre fluidos subcutáneos en casa', fx: { con: 6, per: 2 }, set: ['taller'] },
+      { t: 'No instalar nada nuevo: cada caso es distinto', fx: { coo: -5 } },
+      { nivel: 'nac', t: 'Crear un control anual para gatos mayores con sangre, orina y presión, con recordatorio', fx: { coo: 6, sab: 4, agr: 2 }, set: ['programa_senior'] }
     ] }
 ];
 
@@ -740,7 +740,7 @@ const EVENTS = [
     lines: [{ w: 'car', x: 'La T4 quedó muy baja y la creatinina subió. Bajamos demasiado la tiroides.' }, { w: 'narr', x: 'Este suceso es inventado para el juego. La azotemia en gatos que quedan hipotiroideos sí está descrita (Vaske 2016).' }] },
   { id: 'e_crisis', after: 'm1', vista: 'escena', cd: 'La etapa de Mora, los fármacos que dañan el riñón, la deshidratación o la falta de controles se sumaron',
     when: st => crisis(st), fx: {}, set: ['crisis'],
-    lines: [{ w: 'narr', x: 'Pasan unas semanas. Mora come cada vez menos y bebe menos. En sus riñones se suma un daño agudo a la enfermedad de siempre. Este suceso es del juego.' }] },
+    lines: [{ w: 'narr', x: 'Pasan unas semanas. Mora come cada vez menos y bebe menos. A la enfermedad de siempre se le suma un daño agudo en los riñones. Este suceso es del juego.' }] },
   { id: 'e_estable', after: 'm1', vista: 'escena', cd: 'La enfermedad de Mora avanzó lento',
     when: st => !crisis(st), fx: { ani: 3 }, set: ['estable'],
     lines: [{ w: 'narr', x: 'Pasan los meses. Mora pierde algo de peso, pero sigue durmiendo al sol y pidiendo su comida. Por ahora no hay crisis. Este suceso es del juego.' }] },
@@ -757,18 +757,18 @@ const EVENTS = [
 
 /* Finales: se revisan en este orden. Los marcados «pronto» pueden ocurrir antes de terminar. */
 const ENDINGS = [
-  { id: 'colapso', tipo: 'colapso', pronto: true, t: 'Se nos fue de las manos', cd: 'Dos o más de salud de Mora, bienestar, confianza, información clínica, trabajo en equipo y economía de la familia en 20 o menos (se revisa después de cada decisión)',
+  { id: 'colapso', tipo: 'colapso', pronto: true, t: 'Se nos fue de las manos', cd: 'Dos o más de estos indicadores en 20 o menos: salud de Mora, bienestar, confianza, información clínica, trabajo en equipo y economía de la familia (se revisa después de cada decisión)',
     when: st => ['ani', 'per', 'con', 'sab', 'coo', 'agr'].filter(k => st.ind[k] <= 20).length >= 2,
     x: 'Cada decisión pendiente se sumó a la siguiente. Las náuseas de Mora, las cuentas de Raúl y los controles que nadie miraba terminaron decidiendo por todos.' },
   { id: 'murio', tipo: 'triste', pronto: true, t: 'Mora murió en la clínica', cd: 'Mora murió durante la crisis',
     when: st => has(st, 'muerte'),
-    x: 'Mora murió lejos de su casa. Algunas cosas no se podían cambiar: sus riñones llevaban años perdiendo nefronas. Otras sí: cuándo se la hidrató, qué fármacos se suspendieron y a tiempo.' },
+    x: 'Mora murió lejos de su casa. Algunas cosas no se podían cambiar: sus riñones llevaban años perdiendo nefronas. Otras sí: cuándo se la hidrató, qué fármacos se suspendieron y si fue a tiempo.' },
   { id: 'despedida', tipo: 'abierto', pronto: true, t: 'Una despedida sin dolor', cd: 'Eutanasia humanitaria con bienestar en 45 o más y confianza en 50 o más',
     when: st => has(st, 'eutanasia') && st.ind.per >= 45 && st.ind.con >= 50,
     x: 'Mora se fue tranquila, con Raúl y Antonia a su lado. No hubo un final feliz, pero sí uno cuidado: la familia entendió qué pasaba y decidió con la información en la mano.' },
   { id: 'despedida_dura', tipo: 'triste', pronto: true, t: 'Una despedida apurada', cd: 'Eutanasia con bienestar bajo 45 o confianza bajo 50',
     when: st => has(st, 'eutanasia'),
-    x: 'Mora se fue en medio de la prisa y las náuseas. Raúl sigue preguntándose si había otra forma, y si alguien le explicó lo que estaba pasando.' },
+    x: 'Mora se fue en medio de la prisa y las náuseas. Raúl sigue preguntándose si había otra forma y si alguien le explicó lo que estaba pasando.' },
   { id: 'deuda', tipo: 'triste', t: 'Mora vive, Raúl quedó endeudado', cd: 'Economía de la familia en 25 o menos',
     when: st => st.ind.agr <= 25,
     x: 'Mora está en casa, pero Raúl paga la cuenta en cuotas con su pensión. La próxima vez que algo le pase, quizás no puedan volver a la clínica.' },
@@ -804,7 +804,7 @@ const MESA_DEC = {
   opts: [
     { t: 'Revisar las dosis de cada fármaco según la función renal antes de indicarlo', fx: { eco: 6, coo: 3 }, set: ['mesa_dosis', 'revisa_dosis'], abre: 'Cada fármaco nuevo de Mora se revisará contra su función renal.' },
     { t: 'Estadificar solo con el gato hidratado y medir siempre presión y UPC', fx: { sab: 6 }, set: ['programa_senior'], abre: 'Los próximos gatos se estadificarán hidratados, con presión y orina.' },
-    { t: 'Qué hacer en la urgencia si llega un gato renal en crisis', fx: { coo: 6, ani: 2 }, set: ['mesa_crisis'], abre: 'Si Mora llega en crisis, el equipo sabrá qué hacer en la primera hora.' },
+    { t: 'Definir qué hacer en la urgencia si llega un gato renal en crisis', fx: { coo: 6, ani: 2 }, set: ['mesa_crisis'], abre: 'Si Mora llega en crisis, el equipo sabrá qué hacer en la primera hora.' },
     { t: 'Enseñar a los tutores a poner fluidos y llamarlos a la semana', fx: { con: 5, coo: 2 }, set: ['apoyo_casa', 'seguimiento'], abre: 'Las familias aprenderán con calma y recibirán una llamada.' }
   ]
 };
@@ -815,10 +815,10 @@ const INST = [
   { id: 'iDir', after: 'n2', date: 'Junio', rol: 'Director/a médico/a de la clínica', escena: 'sala', hipotetico: true,
     ask: 'Tu clínica atiende muchos gatos mayores. ¿Qué cambias?',
     opts: [
-      { t: 'Un control para gatos mayores con sangre, orina y presión', fx: { sab: 5, coo: 3 }, set: ['programa_senior'] },
+      { t: 'Crear un control para gatos mayores con sangre, orina y presión', fx: { sab: 5, coo: 3 }, set: ['programa_senior'] },
       { t: 'Comprar un Doppler para medir la presión en la consulta', fx: { sab: 3, agr: -1 } },
-      { t: 'Nada: cada médico/a decide', fx: { coo: -4 } },
-      { t: 'Precios más bajos para la dieta renal', fx: { agr: 4, con: 3 } }] },
+      { t: 'No cambiar nada: cada médico/a decide', fx: { coo: -4 } },
+      { t: 'Bajar los precios de la dieta renal', fx: { agr: 4, con: 3 } }] },
   { id: 'iTel', after: 'n3', date: 'Julio', rol: 'Recepcionista de la clínica', escena: 'consulta', hipotetico: true,
     ask: 'Llama un tutor: «mi gata renal no come hace tres días y vomitó». ¿Qué haces?',
     opts: [
@@ -869,15 +869,15 @@ const MAPA = { titulo: 'El mundo de Mora', sub: 'Una ciudad ficticia', lugares: 
 
 const FASES = { 1: 'Fase 1 · Las señales', 2: 'Fase 2 · Los meses', 3: 'Fase 3 · La crisis o un año estable', 4: 'Fase 4 · El tiempo' };
 const TXT = {
-  lead: 'El segundo simulador de Farmacología acompaña a Mora, una gata mayor que bebe más y adelgaza, durante un año y medio. En cada partida el juego sortea su edad, su etapa IRIS, su presión, su proteinuria y otra enfermedad: hipertiroidismo, una cardiopatía oculta o artrosis. Estadificar bien, elegir los fármacos según sus riñones, enseñar a la familia y, si llega, enfrentar una crisis urémica. Ningún final es "correcto": cada uno muestra qué pasó con Mora y su familia.',
+  lead: 'El segundo simulador de Farmacología acompaña durante un año y medio a Mora, una gata mayor que bebe más y adelgaza. En cada partida, el juego sortea su edad, su etapa IRIS, su presión, su proteinuria y otra enfermedad: hipertiroidismo, una cardiopatía oculta o artrosis. Tu tarea: estadificarla bien, elegir los fármacos según sus riñones, enseñar a la familia y, si llega, enfrentar una crisis urémica. Ningún final es "correcto": cada uno muestra qué pasó con Mora y su familia.',
   vistas: '<b>Mapa:</b> el mundo de Mora, con la clínica, su casa, el laboratorio, la farmacia, la urgencia y la internista. <b>Escena:</b> conversaciones en el laboratorio, la urgencia y la sala con la familia. <b>Pixel:</b> la consulta, la casa y la hospitalización.',
   revisar: [
     '<b>Caso ficticio:</b> Mora, su familia, el equipo y los valores de laboratorio son inventados. Solo es real lo que va en los recuadros «Evidencia» y en las fichas, con su fuente (capítulos 16, 20 y 21 del libro, IRIS 2026, IRIS para la lesión renal aguda 2024, consenso ISFM 2016, AAHA 2024, Gowan 2011 y 2012, Vaske 2016).',
-    '<b>Dosis:</b> solo van las de esas fuentes: telmisartán, benazepril, amlodipino, quelantes, potasio, maropitant, mirtazapina, darbepoetina, fluidos subcutáneos e intravenosos, furosemida y meloxicam. Donde el libro e IRIS dan cifras distintas (potasio oral y darbepoetina), van solo las de IRIS, como pidió el profesor. El antitiroideo va «según el formulario», porque la fuente leída no da dosis.',
+    '<b>Dosis:</b> solo van las de esas fuentes: telmisartán, benazepril, amlodipino, quelantes, potasio, maropitant, mirtazapina, darbepoetina, fluidos subcutáneos e intravenosos, furosemida y meloxicam. Donde el libro e IRIS dan cifras distintas (potasio oral y darbepoetina), van solo las de IRIS, como pidió el profesor. El antitiroideo va «según el formulario», porque la fuente consultada no da la dosis.',
     '<b>Gato sorteado:</b> en cada partida el juego sortea diez cosas que el equipo no sabe de Mora (edad, hidratación, etapa IRIS, presión, proteinuria, fósforo, potasio, otra enfermedad, hematocrito y cuánto puede gastar la familia). La otra enfermedad abre una decisión distinta en la fase 2.',
     '<b>La crisis llega o no:</b> depende de la etapa, de si se bloqueó el SRAA o se dio amlodipino con Mora deshidratada, de los AINE, del tratamiento de la tiroides, de la hidratación en casa y de los controles. Es una regla del juego inspirada en las guías, no un cálculo de riesgo real.',
     '<b>Sucesos inventados:</b> la creatinina que sube, la ceguera, la sobrecarga, la intoxicación, la cuenta y la muerte en la clínica son del juego. Los mecanismos detrás sí están descritos en las fuentes.',
-    '<b>Equilibrio:</b> los valores de cada efecto y los umbrales de los finales son una primera propuesta y se ajustan fácil.'
+    '<b>Equilibrio:</b> los valores de cada efecto y los umbrales de los finales son una primera propuesta y se pueden ajustar fácilmente.'
   ]
 };
 

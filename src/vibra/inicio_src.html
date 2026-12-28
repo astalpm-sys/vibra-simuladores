@@ -63,9 +63,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 <div class="top"><span id="cuenta"></span></div>
 <header class="hero"><h1>VIBRA</h1>
 <p class="sig"><b>V</b>eterinary <b>I</b>nteractive <b>B</b>ranching <b>R</b>ole-play <b>A</b>dventures</p>
-<p class="sub">Simuladores tipo videojuego: cada decisión cambia lo que pasa</p></header>
+<p class="sub">Simuladores tipo videojuego en los que cada decisión cambia la historia</p></header>
 <section class="acc" aria-label="Tu cuenta"><!--CUENTA--></section>
-<p class="lead">Elige una categoría y luego un juego. Cada juego es un caso de Chile, real, hipotético o de docencia ficticio, con personajes inventados; los hechos reales llevan su fuente. No hay puntaje: cada partida termina distinta. Usas la misma cuenta en todos los juegos.</p>
+<p class="lead">Abre una categoría y elige un juego. Cada juego es un caso de Chile: real, hipotético o ficticio para la docencia. Los personajes son inventados y los hechos reales llevan su fuente. No hay puntaje ni respuestas correctas: cada partida termina distinta según lo que decidas. Tu cuenta sirve para todos los juegos.</p>
 <div id="cats"></div>
 <p class="foot" id="foot"><!--FOOT--></p>
 </div>
@@ -73,10 +73,10 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 /*JUEGOS*/
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CATS=[{id:'una-salud',t:'Una Salud',d:'Casos donde la salud de las personas, los animales y el ambiente se cruzan.'},{id:'farmacologia',t:'Farmacología',d:'Casos de farmacología veterinaria.'}];
+const CATS=[{id:'una-salud',t:'Una Salud',d:'Casos en que la salud de las personas, la de los animales y la del ambiente se cruzan.'},{id:'farmacologia',t:'Farmacología',d:'Casos clínicos para elegir, dosificar y vigilar fármacos en pacientes veterinarios.'}];
 const jHTML=j=>'<details class="juego"><summary><canvas class="mini" width="192" height="108" data-arte="'+esc(j.arte)+'" aria-hidden="true"></canvas><span class="jt"><b>'+esc(j.titulo)+'</b><span>'+esc(j.periodo)+'</span></span><span class="chev" aria-hidden="true">›</span></summary><div class="jb"><canvas width="192" height="108" data-arte="'+esc(j.arte)+'" role="img" aria-label="'+esc(j.titulo)+'"></canvas><div class="in"><p>'+esc(j.resumen)+'</p><span class="meta">'+j.decisiones+' decisiones · '+j.nfinales+' finales posibles</span><a class="go" href="'+esc(j.ruta)+'index.html">Jugar</a></div></div></details>';
 document.getElementById('cats').innerHTML=CATS.map((c,i)=>{const js=JUEGOS.filter(j=>(j.categoria||'una-salud')===c.id);
- return '<details class="cat"'+(i===0?' open':'')+'><summary>'+esc(c.t)+' <span class="num">'+(js.length?js.length+(js.length===1?' juego':' juegos'):'Próximamente')+'</span><span class="chev" aria-hidden="true">›</span></summary><div class="body"><p class="catd">'+esc(c.d)+'</p>'+(js.length?js.map(jHTML).join(''):'<div class="vacio">Todavía no hay simuladores en esta categoría. Aquí aparecerán los próximos.</div>')+'</div></details>';}).join('');
+ return '<details class="cat"><summary>'+esc(c.t)+' <span class="num">'+(js.length?js.length+(js.length===1?' juego':' juegos'):'Próximamente')+'</span><span class="chev" aria-hidden="true">›</span></summary><div class="body"><p class="catd">'+esc(c.d)+'</p>'+(js.length?js.map(jHTML).join(''):'<div class="vacio">Todavía no hay juegos en esta categoría. Aquí aparecerán los próximos.</div>')+'</div></details>';}).join('');
 /* miniaturas en pixel art */
 const ARTE={
 gato:(R,t)=>{R(0,0,192,108,'#dfe7ea');R(0,0,192,6,'#6a4fa0');R(0,90,192,18,'#b9c4c9');for(let i=0;i<192;i+=12)R(i,90,1,18,'#a9b4b9');R(56,66,80,4,'#c9ced3');R(62,70,3,20,'#8a93a3');R(128,70,3,20,'#8a93a3');

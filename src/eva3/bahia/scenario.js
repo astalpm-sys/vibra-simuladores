@@ -8,41 +8,41 @@
 const CASO = { id: 'bahia', titulo: 'VIBRA: Bahía del Sol', periodo: 'doce semanas de una floración algal nociva', ficticio: true };
 
 const IND = [
-  { k: 'per', n: 'Personas', d: 'La salud de quienes comen mariscos, recolectan en la orilla, pescan o viven frente al mar: niñas y niños, personas mayores y familias de la caleta.', up: 'Alerta clínica, cierre de extracción a tiempo, control de la venta informal, mensajes claros de que la cocción no sirve.', dn: 'Dejar abierta la extracción, no preguntar qué comieron ni de dónde, decir que un sector es seguro sin muestras al día.' },
-  { k: 'ani', n: 'Fauna marina', d: 'Lobos marinos, aves marinas, peces y moluscos de la bahía, y su bienestar cuando agonizan en la playa.', up: 'Necropsias y análisis de toxinas, manejo veterinario de animales varados, eutanasia solo tras evaluación.', dn: 'Devolver animales intoxicados al mar, dejarlos agonizar sin evaluación, no analizar los cadáveres.' },
-  { k: 'eco', n: 'Mar y bahía', d: 'El estado del agua, el estuario y los bancos de mariscos: nutrientes, temperatura, oxígeno y la propia floración. Es el color del mar en el mapa.', up: 'Medir nutrientes en ríos y descargas, fiscalizar los RILES, acuerdos con agricultores, monitoreo sostenido.', dn: 'Seguir descargando o fertilizando en plena floración, dejar de medir cuando baja la noticia.' },
-  { k: 'con', n: 'Confianza', d: 'Cuánto cree la comunidad en lo que dicen la Seremi, la municipalidad y el equipo, y cuánto avisa de lo que ve.', up: 'Decir qué se sabe y qué no, publicar resultados por sector, escuchar a recolectoras y pescadores.', dn: 'Decir que no hay riesgo, culpar sin pruebas, culpar a las familias, callar.' },
-  { k: 'sab', n: 'Datos', d: 'Cuánto se sabe de verdad: toxinas por sector y especie, procedencia de lo que se comió, nutrientes, causa de muerte de la fauna. Aquí se cierran los vacíos del caso.', up: 'Muestrear por sector y especie, trazar cada caso, necropsias, series en el tiempo.', dn: 'Una sola muestra, suponer en vez de medir, no cruzar datos entre servicios.' },
-  { k: 'coo', n: 'Coordinación', d: 'Qué tan bien trabajan juntos Seremi de Salud, Sernapesca, SMA, Medio Ambiente, municipalidad, salmonera, agricultores, pescadores y recolectoras.', up: 'Una mesa territorial, un solo vocero, datos compartidos, responsables claros.', dn: 'Cada servicio por su lado, la municipalidad contra la salmonera, mensajes contradictorios.' },
-  { k: 'agr', n: 'Sustento', d: 'El ingreso de las 300 familias de pesca artesanal, de las recolectoras de orilla, del comercio local y de la planta salmonera.', up: 'Apoyo económico mientras dura el cierre, empleo en el monitoreo, reapertura por sectores con datos.', dn: 'Cierres sin apoyo, cerrar todo sin criterio, rumores que hunden la venta de todo lo que sale del mar.' }
+  { k: 'per', n: 'Personas', d: 'La salud de quienes comen mariscos, recolectan en la orilla, pescan o viven frente al mar: niñas y niños, personas mayores y familias de la caleta.', up: 'Dar la alerta clínica, cerrar la extracción a tiempo, controlar la venta informal y explicar con claridad que la cocción no sirve.', dn: 'Dejar abierta la extracción, no preguntar qué comieron ni de dónde venía, o decir que un sector es seguro sin muestras al día.' },
+  { k: 'ani', n: 'Fauna marina', d: 'Los lobos marinos, las aves marinas, los peces y los moluscos de la bahía, y su bienestar cuando agonizan en la playa.', up: 'Hacer necropsias y análisis de toxinas, dar manejo veterinario a los animales varados y aplicar eutanasia solo después de evaluarlos.', dn: 'Devolver al mar animales intoxicados, dejarlos agonizar sin evaluarlos o no analizar los cadáveres.' },
+  { k: 'eco', n: 'Mar y bahía', d: 'El estado del agua, el estuario y los bancos de mariscos: nutrientes, temperatura, oxígeno y la propia floración. Es el color del mar en el mapa.', up: 'Medir los nutrientes en ríos y descargas, fiscalizar los RILES, llegar a acuerdos con los agricultores y mantener el monitoreo.', dn: 'Seguir descargando o fertilizando en plena floración, o dejar de medir cuando el tema sale de las noticias.' },
+  { k: 'con', n: 'Confianza', d: 'Cuánto cree la comunidad en lo que dicen la Seremi, la municipalidad y el equipo, y cuánto avisa de lo que ve.', up: 'Decir qué se sabe y qué no, publicar los resultados por sector y escuchar a recolectoras y pescadores.', dn: 'Decir que no hay riesgo, culpar sin pruebas, apuntar a las familias o quedarse callado.' },
+  { k: 'sab', n: 'Datos', d: 'Cuánto se sabe de verdad: la toxina por sector y especie, de dónde salió lo que se comió, los nutrientes y la causa de muerte de la fauna. Aquí se cierran los vacíos del caso.', up: 'Muestrear por sector y especie, rastrear el origen de cada caso, hacer necropsias y medir a lo largo del tiempo.', dn: 'Tomar una sola muestra, suponer en vez de medir o no cruzar datos entre servicios.' },
+  { k: 'coo', n: 'Coordinación', d: 'Qué tan bien trabajan juntos Seremi de Salud, Sernapesca, SMA, Medio Ambiente, municipalidad, salmonera, agricultores, pescadores y recolectoras.', up: 'Armar una mesa territorial, tener un solo vocero, compartir los datos y definir responsables claros.', dn: 'Que cada servicio trabaje por su lado, que la municipalidad se enfrente a la salmonera y que circulen mensajes contradictorios.' },
+  { k: 'agr', n: 'Sustento', d: 'El ingreso de las 300 familias de pesca artesanal, de las recolectoras de orilla, del comercio local y de la planta salmonera.', up: 'Dar apoyo económico mientras dura el cierre, ofrecer empleo en el monitoreo y reabrir por sectores según los datos.', dn: 'Cerrar sin dar apoyo, cerrar todo sin criterio o dejar correr rumores que hunden la venta de todo lo que sale del mar.' }
 ];
-const IND_REGLA = 'Cada indicador va de 0 a 100. Cambian con cada decisión y con la presión de la floración. No hay puntaje: los indicadores deciden cómo termina tu partida. Si dos o más de personas, fauna marina, confianza, datos, coordinación o sustento caen a 20 o menos, la situación se escapa de las manos.';
+const IND_REGLA = 'Cada indicador va de 0 a 100. Los indicadores cambian con cada decisión y con la presión de la floración. No hay puntaje: ellos deciden cómo termina tu partida. Si dos o más indicadores caen a 20 o menos, la situación se escapa de las manos. Cuentan personas, fauna marina, confianza, datos, coordinación y sustento.';
 
 const GLOSARIO = [
-  ['FAN', 'Floración algal nociva', 'Crecimiento explosivo de microalgas que dañan a personas, animales o al ambiente. Se le dice «marea roja», aunque no siempre colorea el agua.'],
+  ['FAN', 'Floración algal nociva', 'Crecimiento explosivo de microalgas que dañan a las personas, a los animales o al ambiente. Se le llama «marea roja», aunque no siempre tiñe el agua.'],
   ['Alexandrium catenella', 'Microalga dinoflagelada', 'Produce las toxinas paralizantes. En Chile causa la mayoría de los episodios tóxicos del sur.'],
   ['VPM', 'Veneno paralizante de los mariscos', 'Toxinas del grupo de la saxitoxina que se acumulan en mariscos filtradores. Pueden paralizar los músculos de la respiración.'],
-  ['AITP', 'Intoxicación por toxina paralizante', 'El cuadro en personas que comen mariscos con VPM: hormigueo en labios y lengua, debilidad, dificultad para respirar.'],
+  ['AITP', 'Intoxicación por toxina paralizante', 'Es el cuadro de las personas que comen mariscos con VPM: hormigueo en labios y lengua, debilidad y dificultad para respirar.'],
   ['Saxitoxina', 'Toxina paralizante', 'Bloquea la transmisión nerviosa. No tiene antídoto: se trata con soporte, a veces con ventilación mecánica.'],
   ['RILES', 'Residuos industriales líquidos', 'Aguas que descarga una industria, como la planta salmonera del caso.'],
   ['DS 90', 'Decreto Supremo 90 de 2000', 'Norma que fija los límites de contaminantes en las descargas de RILES a aguas marinas y continentales.'],
-  ['PSMB', 'Programa de Sanidad de Moluscos Bivalvos', 'Programa de Sernapesca que muestrea áreas de mariscos; sus resultados sirven para abrir o cerrar la extracción.'],
+  ['PSMB', 'Programa de Sanidad de Moluscos Bivalvos', 'Programa de Sernapesca que muestrea las áreas de mariscos. Con sus resultados se abre o se cierra la extracción.'],
   ['Seremi', 'Secretaría Regional Ministerial', 'Representa a un ministerio en la región. La Seremi de Salud decide los cierres sanitarios.'],
   ['Sernapesca', 'Servicio Nacional de Pesca y Acuicultura', 'Fiscaliza la pesca y la acuicultura, muestrea mariscos y atiende a los animales marinos varados.'],
   ['Subpesca', 'Subsecretaría de Pesca y Acuicultura', 'Fija la política y las reglas de pesca y acuicultura.'],
   ['SMA', 'Superintendencia del Medio Ambiente', 'Fiscaliza que las empresas cumplan sus permisos y normas ambientales, como el DS 90, y sanciona.'],
   ['MMA', 'Ministerio del Medio Ambiente', 'A cargo de la política ambiental y la biodiversidad.'],
   ['IFOP', 'Instituto de Fomento Pesquero', 'Instituto técnico que hace monitoreos marinos, incluidos los de floraciones algales.'],
-  ['ISP', 'Instituto de Salud Pública', 'Laboratorio nacional de referencia; analiza toxinas marinas.'],
-  ['UCI', 'Unidad de cuidados intensivos', 'Donde se atiende a pacientes graves, por ejemplo con ventilación mecánica.'],
+  ['ISP', 'Instituto de Salud Pública', 'Laboratorio nacional de referencia. Analiza las toxinas marinas.'],
+  ['UCI', 'Unidad de cuidados intensivos', 'Unidad del hospital donde se atiende a pacientes graves, por ejemplo con ventilación mecánica.'],
   ['Bivalvo', 'Molusco de dos conchas', 'Almejas, choritos, machas, ostras. Filtran el agua y acumulan toxinas.'],
   ['Recolectora de orilla', 'Mujer que extrae mariscos y algas a pie en la costa', 'Muchas trabajan de manera informal, fuera de los registros y de los sectores con muestreo.'],
   ['Trazabilidad', 'Poder seguir un producto hasta su origen', 'Saber de qué sector, qué día y quién extrajo lo que alguien comió.'],
   ['Necropsia', 'Examen de un animal muerto', 'Sirve para saber de qué murió y tomar muestras de tejidos.'],
   ['Eutanasia', 'Muerte sin dolor', 'Solo la indica un médico/a veterinario/a cuando el sufrimiento no tiene salida.'],
-  ['Estratificación', 'Capas de agua que no se mezclan', 'Agua más cálida arriba y fría abajo; favorece algunas floraciones.'],
+  ['Estratificación', 'Capas de agua que no se mezclan', 'Agua más cálida arriba y más fría abajo. Favorece algunas floraciones.'],
   ['Una Salud', 'Enfoque One Health', 'La salud de las personas, los animales y el ambiente es una sola y se trabaja en conjunto.'],
-  ['Vacío del caso', 'Dato que el enunciado no informa', 'En el juego se puede investigar. Lo que resulta es inventado y cambia en cada partida.']
+  ['Vacío del caso', 'Dato que el enunciado no informa', 'En el juego puedes investigarlo. El resultado es inventado y cambia en cada partida.']
 ];
 
 const START = { per: 60, ani: 50, eco: 52, con: 45, sab: 20, coo: 30, agr: 50 };
@@ -57,59 +57,59 @@ const SRC = {
 
 /* Datos reales de contexto: no ocurren en Bahía del Sol (que es ficticia), pero son ciertos en Chile. */
 const REAL = {
-  rCoccion: { date: 'ISP, marzo de 2026', x: 'La cocción, el limón o el vinagre no eliminan las toxinas de la marea roja. La toxina paralizante es la más crítica: puede causar la muerte en minutos tras el consumo. El ISP recomienda comprar mariscos solo en establecimientos autorizados.', s: ['ispMarea'], fx: {} },
-  rAspecto: { date: 'Chiloé, 2026', x: 'Las toxinas no cambian necesariamente el olor, el color, el sabor ni el aspecto de los mariscos. En un cierre preventivo reciente, la Seremi de Salud prohibió por resolución la extracción de todos los recursos afectados dentro del polígono cerrado.', s: ['cnnChonchi'], fx: {} },
-  rApertura: { date: 'Los Lagos, julio de 2016', x: 'Las reaperturas se deciden con los resultados del Programa de Sanidad de Moluscos Bivalvos de Sernapesca y se oficializan con una resolución de la Seremi de Salud. No todas las especies se limpian al mismo ritmo: los locos retuvieron la toxina por más tiempo, y no se pudo abrir toda la costa.', s: ['minsalApertura'], fx: {} },
-  rCatenella: { date: 'Sur de Chile, 2016', x: 'En 2016 una floración de Alexandrium catenella afectó a Los Lagos y llegó por primera vez a Los Ríos. La especie responde por más del 90 % de los episodios tóxicos de la zona y obligó a un gran cierre preventivo de mariscos de Aysén a Los Ríos.', s: ['cmr2016'], fx: {} },
-  rCausa: { date: 'Comisión Marea Roja, 2016', x: 'En 2016 se vertieron unas 4.600 toneladas de salmones muertos al mar y la floración tóxica coincidió con protestas en Chiloé. La comisión científica no encontró una relación causal entre ese vertimiento y la floración, y dejó escrito que quedan vacíos de conocimiento. Coincidir no es causar, y tampoco descarta responsabilidades: hay que medir.', s: ['cmr2016'], fx: {} },
-  rSalmon: { date: 'Sur de Chile, 2016', x: 'Antes, en febrero de 2016, otra microalga, Pseudochattonella verruculosa, mató 39.942 toneladas de salmones en centros de cultivo. En una misma temporada pueden actuar varias microalgas con efectos distintos.', s: ['cmr2016'], fx: {} }
+  rCoccion: { date: 'ISP, marzo de 2026', x: 'La cocción, el limón o el vinagre no eliminan las toxinas de la marea roja. La toxina paralizante es la más crítica: puede matar a los pocos minutos de comer el marisco. El ISP recomienda comprar mariscos solo en establecimientos autorizados.', s: ['ispMarea'], fx: {} },
+  rAspecto: { date: 'Chiloé, 2026', x: 'Un marisco con toxina puede tener el olor, el color, el sabor y el aspecto de siempre. En un cierre preventivo reciente, la Seremi de Salud dictó una resolución que prohibió extraer todos los recursos afectados dentro del polígono cerrado.', s: ['cnnChonchi'], fx: {} },
+  rApertura: { date: 'Los Lagos, julio de 2016', x: 'Las reaperturas se deciden con los resultados del Programa de Sanidad de Moluscos Bivalvos de Sernapesca. Después, la Seremi de Salud las oficializa con una resolución. No todas las especies se limpian al mismo ritmo: los locos retuvieron la toxina por más tiempo y no se pudo abrir toda la costa.', s: ['minsalApertura'], fx: {} },
+  rCatenella: { date: 'Sur de Chile, 2016', x: 'En 2016, una floración de Alexandrium catenella afectó a Los Lagos y llegó por primera vez a Los Ríos. Esta especie causa más del 90 % de los episodios tóxicos de la zona. Esa vez obligó a un gran cierre preventivo de mariscos desde Aysén hasta Los Ríos.', s: ['cmr2016'], fx: {} },
+  rCausa: { date: 'Comisión Marea Roja, 2016', x: 'En 2016 se vertieron al mar unas 4.600 toneladas de salmones muertos, y la floración tóxica coincidió con protestas en Chiloé. La comisión científica no encontró una relación causal entre ese vertimiento y la floración. También dejó escrito que quedan vacíos de conocimiento. Que dos cosas coincidan no prueba que una cause la otra, pero tampoco descarta responsabilidades: hay que medir.', s: ['cmr2016'], fx: {} },
+  rSalmon: { date: 'Sur de Chile, 2016', x: 'Antes, en febrero de 2016, otra microalga (Pseudochattonella verruculosa) mató 39.942 toneladas de salmones en centros de cultivo. En una misma temporada pueden actuar varias microalgas, cada una con efectos distintos.', s: ['cmr2016'], fx: {} }
 };
 
 /* Vacíos del caso: lo que el enunciado no informa. El juego sortea qué era verdad en cada partida. */
 const VERDADES = {
   procedencia: { n: 'De dónde salieron las almejas de la niña', vacio: 'El caso dice que las almejas venían de sectores «considerados seguros», pero no dice quién los consideraba seguros.', op: [['habilitado', 0.45], ['informal', 0.55]] },
-  riles: { n: 'Si la salmonera cumple su norma de descarga', vacio: 'El caso informa una descarga de RILES, pero no sus análisis ni si cumple el DS 90.', op: [['cumple', 0.5], ['excede', 0.5]] },
-  nutrientes: { n: 'De dónde viene el exceso de nitrógeno y fósforo', vacio: 'El caso da nitrógeno y fósforo «elevados» sin cifras, sin puntos de muestreo y sin separar fuentes.', op: [['agricola', 0.35], ['mixto', 0.4], ['salmonera', 0.25]] },
-  respiratorio: { n: 'Qué causa los síntomas respiratorios en las marejadas', vacio: 'El caso habla de «aerosoles», pero la toxina paralizante se adquiere comiendo mariscos; no informa ninguna otra microalga ni otra causa.', op: [['otra_alga', 0.4], ['descomposicion', 0.35], ['alarma', 0.25]] },
-  fauna: { n: 'De qué murió la fauna', vacio: 'El caso informa toxina en peces y moluscos, pero ningún análisis en lobos marinos ni aves, ni el oxígeno del agua.', op: [['toxina', 0.55], ['mixta', 0.45]] },
+  riles: { n: 'Si la salmonera cumple su norma de descarga', vacio: 'El caso informa una descarga de RILES, pero no entrega sus análisis ni dice si cumple el DS 90.', op: [['cumple', 0.5], ['excede', 0.5]] },
+  nutrientes: { n: 'De dónde viene el exceso de nitrógeno y fósforo', vacio: 'El caso dice que el nitrógeno y el fósforo están «elevados», pero no da cifras ni puntos de muestreo, ni separa las fuentes.', op: [['agricola', 0.35], ['mixto', 0.4], ['salmonera', 0.25]] },
+  respiratorio: { n: 'Qué causa los síntomas respiratorios en las marejadas', vacio: 'El caso habla de «aerosoles», pero la toxina paralizante se adquiere al comer mariscos. Tampoco informa otra microalga ni otra causa.', op: [['otra_alga', 0.4], ['descomposicion', 0.35], ['alarma', 0.25]] },
+  fauna: { n: 'De qué murió la fauna', vacio: 'El caso informa toxina en peces y moluscos, pero no hay análisis de lobos marinos ni de aves, ni mediciones del oxígeno del agua.', op: [['toxina', 0.55], ['mixta', 0.45]] },
   especies: { n: 'Qué especie retiene más tiempo la toxina', vacio: 'El caso no da niveles de toxina por especie ni por sector.', op: [['almeja', 0.5], ['chorito', 0.5]] }
 };
 const RESULTADOS = {
   procedencia: {
-    habilitado: { t: 'las almejas venían de un sector oficialmente abierto', x: 'Con la familia y los registros se reconstruye: el familiar recogió las almejas en un sector que estaba habilitado, pero su última muestra tenía doce días. La toxina subió en ese tiempo. Es una falla de vigilancia: el muestreo no alcanzó al ritmo de la floración.', fx: { sab: 6, con: -3 }, set: ['falla_vigilancia'] },
-    informal: { t: 'las almejas venían de un sector sin clasificar', x: 'Con la familia se reconstruye: el familiar recogió las almejas en una roquería donde «siempre se ha sacado», que nunca fue muestreada ni cerrada porque no está en ningún registro. Es una falla de comunicación del riesgo y de control de la recolección informal, no de una muestra.', fx: { sab: 6 }, set: ['falla_comunicacion'] }
+    habilitado: { t: 'las almejas venían de un sector oficialmente abierto', x: 'Con la familia y los registros se reconstruye lo que pasó. El familiar recogió las almejas en un sector habilitado, pero la última muestra de ese sector tenía doce días. En ese tiempo, la toxina subió. Es una falla de vigilancia: el muestreo no siguió el ritmo de la floración.', fx: { sab: 6, con: -3 }, set: ['falla_vigilancia'] },
+    informal: { t: 'las almejas venían de un sector sin clasificar', x: 'Con la familia se reconstruye lo que pasó. El familiar recogió las almejas en una roquería donde «siempre se ha sacado». Nunca se muestreó ni se cerró, porque no está en ningún registro. La falla no está en una muestra: está en cómo se comunicó el riesgo y en el control de la recolección informal.', fx: { sab: 6 }, set: ['falla_comunicacion'] }
   },
   riles: {
-    cumple: { t: 'la descarga de la salmonera cumple el DS 90', x: 'Las muestras del efluente, tomadas por la SMA sin aviso en tres días distintos, están dentro de los límites del DS 90 para nitrógeno y fósforo. Eso no la deja fuera del problema: sigue sumando nutrientes a una bahía cálida, pero no es la causa única ni hay base para una sanción.', fx: { sab: 7 } },
-    excede: { t: 'la descarga de la salmonera supera el DS 90', x: 'Las muestras del efluente, tomadas por la SMA sin aviso en tres días distintos, superan los límites del DS 90 de nitrógeno y fósforo dos de los tres días. Hay base para un procedimiento sancionatorio. Aun así, la descarga no explica sola la floración: el calor y los nutrientes agrícolas también cuentan.', fx: { sab: 7 }, set: ['riles_ilegal'] }
+    cumple: { t: 'la descarga de la salmonera cumple el DS 90', x: 'La SMA tomó muestras del efluente sin aviso, en tres días distintos. Están dentro de los límites del DS 90 para nitrógeno y fósforo. Eso no deja a la planta fuera del problema: sigue sumando nutrientes a una bahía cálida. Pero no es la única causa ni hay base para sancionarla.', fx: { sab: 7 } },
+    excede: { t: 'la descarga de la salmonera supera el DS 90', x: 'La SMA tomó muestras del efluente sin aviso, en tres días distintos. En dos de esos tres días superan los límites del DS 90 de nitrógeno y fósforo. Hay base para un procedimiento sancionatorio. Aun así, la descarga no explica sola la floración: el calor y los nutrientes agrícolas también cuentan.', fx: { sab: 7 }, set: ['riles_ilegal'] }
   },
   nutrientes: {
-    agricola: { t: 'la mayor parte de los nutrientes llega por los ríos tras las lluvias', x: 'El muestreo en la desembocadura de los ríos, en el emisario de la planta y en mar abierto muestra que la mayor parte del nitrógeno y del fósforo entra por los ríos, arrastrado desde los campos fertilizados por las lluvias. La planta aporta una fracción pequeña.', fx: { sab: 7, eco: 2 } },
-    mixto: { t: 'los nutrientes llegan de los campos y de la planta en partes parecidas', x: 'El muestreo en la desembocadura de los ríos, en el emisario de la planta y en mar abierto muestra aportes parecidos de los campos y de la planta. Ninguno basta solo; juntos, con el agua 3 °C más caliente, sostienen la floración.', fx: { sab: 7, eco: 2 } },
-    salmonera: { t: 'la mayor parte de los nutrientes sale cerca del emisario de la planta', x: 'El muestreo en la desembocadura de los ríos, en el emisario de la planta y en mar abierto muestra que las concentraciones más altas están junto al emisario de la planta salmonera. Los ríos aportan, pero menos.', fx: { sab: 7, eco: 2 } }
+    agricola: { t: 'la mayor parte de los nutrientes llega por los ríos tras las lluvias', x: 'Se muestreó la desembocadura de los ríos, el emisario de la planta y el mar abierto. La mayor parte del nitrógeno y del fósforo entra por los ríos: las lluvias lo arrastran desde los campos fertilizados. La planta aporta una fracción pequeña.', fx: { sab: 7, eco: 2 } },
+    mixto: { t: 'los nutrientes llegan de los campos y de la planta en partes parecidas', x: 'Se muestreó la desembocadura de los ríos, el emisario de la planta y el mar abierto. Los campos y la planta aportan en partes parecidas. Ninguna fuente basta sola, pero juntas, con el agua 3 °C más caliente, sostienen la floración.', fx: { sab: 7, eco: 2 } },
+    salmonera: { t: 'la mayor parte de los nutrientes sale cerca del emisario de la planta', x: 'Se muestreó la desembocadura de los ríos, el emisario de la planta y el mar abierto. Las concentraciones más altas están junto al emisario de la planta salmonera. Los ríos también aportan, pero menos.', fx: { sab: 7, eco: 2 } }
   },
   respiratorio: {
-    otra_alga: { t: 'hay otra microalga irritante en el agua', x: 'El conteo de fitoplancton muestra, junto a Alexandrium catenella, otra microalga capaz de irritar las vías respiratorias cuando las olas la pulverizan. Los síntomas en las marejadas no son la toxina paralizante.', fx: { sab: 6, per: 2 } },
-    descomposicion: { t: 'los síntomas vienen de la fauna muerta en la orilla', x: 'Con una definición de caso y un mapa de domicilios, las consultas se concentran donde se acumulan peces y aves muertas en descomposición. Retirarlos reduce las consultas. No es la toxina paralizante.', fx: { sab: 6, per: 2 } },
-    alarma: { t: 'las consultas respiratorias no superan lo esperado', x: 'Con una definición de caso, las consultas respiratorias de estas semanas resultan parecidas a las del mismo mes del año anterior. Lo que creció fue la alarma: más gente consulta por síntomas que antes no habría consultado.', fx: { sab: 6, con: 2 } }
+    otra_alga: { t: 'hay otra microalga irritante en el agua', x: 'El conteo de fitoplancton encuentra otra microalga junto a Alexandrium catenella. Cuando las olas la pulverizan, puede irritar las vías respiratorias. Los síntomas de las marejadas no se deben a la toxina paralizante.', fx: { sab: 6, per: 2 } },
+    descomposicion: { t: 'los síntomas vienen de la fauna muerta en la orilla', x: 'Con una definición de caso y un mapa de domicilios se ve el patrón: las consultas se concentran donde se acumulan peces y aves muertos en descomposición. Al retirarlos, bajan las consultas. No es la toxina paralizante.', fx: { sab: 6, per: 2 } },
+    alarma: { t: 'las consultas respiratorias no superan lo esperado', x: 'Con una definición de caso, las consultas respiratorias de estas semanas resultan parecidas a las del mismo mes del año anterior. Lo que creció fue la alarma: más gente consulta por síntomas que antes habría dejado pasar.', fx: { sab: 6, con: 2 } }
   },
   fauna: {
-    toxina: { t: 'los lobos marinos y las aves murieron por toxina paralizante', x: 'Las necropsias encuentran toxina paralizante en el contenido gástrico y el hígado de lobos marinos y aves. Comieron peces y moluscos cargados de toxina.', fx: { sab: 6, ani: 3 } },
-    mixta: { t: 'la fauna murió por más de una causa', x: 'Las necropsias encuentran toxina en los lobos marinos, pero los peces bentónicos murieron sobre todo por falta de oxígeno en el fondo y daño en las branquias, y varias aves estaban desnutridas. Hay más de un problema a la vez.', fx: { sab: 6, ani: 3 } }
+    toxina: { t: 'los lobos marinos y las aves murieron por toxina paralizante', x: 'Las necropsias encuentran toxina paralizante en el contenido gástrico y en el hígado de lobos marinos y aves. Se intoxicaron al comer peces y moluscos cargados de toxina.', fx: { sab: 6, ani: 3 } },
+    mixta: { t: 'la fauna murió por más de una causa', x: 'Las necropsias encuentran toxina en los lobos marinos. Pero los peces bentónicos murieron sobre todo por falta de oxígeno en el fondo y por daño en las branquias, y varias aves estaban desnutridas. Hay más de un problema a la vez.', fx: { sab: 6, ani: 3 } }
   },
   especies: {
-    almeja: { t: 'las almejas retienen la toxina más tiempo que los choritos', x: 'Las muestras por sector y especie muestran que los choritos bajan de nivel antes, mientras las almejas siguen con toxina varias semanas más. Una reapertura pareja para todas las especies sería un riesgo.', fx: { sab: 6 } },
-    chorito: { t: 'los choritos retienen la toxina más tiempo que las almejas', x: 'Las muestras por sector y especie muestran que las almejas bajan de nivel antes, mientras los choritos siguen con toxina varias semanas más. Una reapertura pareja para todas las especies sería un riesgo.', fx: { sab: 6 } }
+    almeja: { t: 'las almejas retienen la toxina más tiempo que los choritos', x: 'Las muestras por sector y especie lo dejan claro: la toxina baja antes en los choritos, y las almejas siguen con toxina varias semanas más. Reabrir todas las especies a la vez sería un riesgo.', fx: { sab: 6 } },
+    chorito: { t: 'los choritos retienen la toxina más tiempo que las almejas', x: 'Las muestras por sector y especie lo dejan claro: la toxina baja antes en las almejas, y los choritos siguen con toxina varias semanas más. Reabrir todas las especies a la vez sería un riesgo.', fx: { sab: 6 } }
   }
 };
 
 /* Fichas de apoyo con fuente */
 const FICHAS = {
-  coccion: { t: 'Cocer no sirve', x: 'La cocción, el limón o el vinagre no eliminan las toxinas de la marea roja, y los mariscos con toxina pueden verse, oler y saber normal. Síntomas de alerta: náuseas, vómitos, hormigueo en labios, lengua o extremidades y dificultad para respirar. Comprar solo en lugares autorizados.', s: ['ispMarea', 'cnnChonchi'] },
-  reabrir: { t: 'Cómo se reabre un sector', x: 'En Chile las aperturas se deciden con los resultados del Programa de Sanidad de Moluscos Bivalvos de Sernapesca, y la Seremi de Salud las oficializa con una resolución. Cada especie se limpia a su ritmo: en 2016 los locos retuvieron la toxina por más tiempo que otros recursos.', s: ['minsalApertura'] },
-  causa: { t: 'Coincidir no es causar', x: 'En 2016, en el sur de Chile, una floración tóxica coincidió con el vertimiento de 4.600 toneladas de salmones muertos al mar. La comisión científica no encontró una relación causal, pero reconoció vacíos de conocimiento. La lección para Bahía del Sol: la salmonera, los fertilizantes y el calor son hipótesis, y se contrastan midiendo.', s: ['cmr2016'] },
-  varias: { t: 'Más de una microalga', x: 'En febrero de 2016, antes de la marea roja, otra microalga (Pseudochattonella verruculosa) mató casi 40.000 toneladas de salmones. En una misma temporada pueden actuar varias microalgas con efectos distintos: una toxina en los mariscos no explica por sí sola cada síntoma ni cada animal muerto.', s: ['cmr2016'] },
-  vacios: { t: 'Lo que el caso no dice', x: 'El enunciado no informa: de dónde salieron las almejas de la niña, si la salmonera cumple su norma de descarga, de dónde vienen los nutrientes, qué causa los síntomas respiratorios, de qué murió la fauna ni cuánta toxina tiene cada especie. Los informes del curso los señalan como vacíos. En el juego puedes investigarlos; el resultado cambia en cada partida.', s: ['caso'] }
+  coccion: { t: 'Cocer no sirve', x: 'La cocción, el limón o el vinagre no eliminan las toxinas de la marea roja. Un marisco con toxina puede verse, oler y saber normal. Síntomas de alerta: náuseas, vómitos, hormigueo en labios, lengua o extremidades, y dificultad para respirar. Compra mariscos solo en lugares autorizados.', s: ['ispMarea', 'cnnChonchi'] },
+  reabrir: { t: 'Cómo se reabre un sector', x: 'En Chile, las aperturas se deciden con los resultados del Programa de Sanidad de Moluscos Bivalvos de Sernapesca. La Seremi de Salud las oficializa con una resolución. Cada especie se limpia a su ritmo: en 2016, los locos retuvieron la toxina por más tiempo que otros recursos.', s: ['minsalApertura'] },
+  causa: { t: 'Coincidir no es causar', x: 'En 2016, en el sur de Chile, una floración tóxica coincidió con el vertimiento al mar de 4.600 toneladas de salmones muertos. La comisión científica no encontró una relación causal, pero reconoció vacíos de conocimiento. La lección para Bahía del Sol: la salmonera, los fertilizantes y el calor son hipótesis, y para contrastarlas hay que medir.', s: ['cmr2016'] },
+  varias: { t: 'Más de una microalga', x: 'En febrero de 2016, antes de la marea roja, otra microalga (Pseudochattonella verruculosa) mató casi 40.000 toneladas de salmones. En una misma temporada pueden actuar varias microalgas, cada una con efectos distintos. Por eso, una toxina en los mariscos no explica por sí sola cada síntoma ni cada animal muerto.', s: ['cmr2016'] },
+  vacios: { t: 'Lo que el caso no dice', x: 'El enunciado no informa de dónde salieron las almejas de la niña, si la salmonera cumple su norma de descarga ni de dónde vienen los nutrientes. Tampoco dice qué causa los síntomas respiratorios, de qué murió la fauna ni cuánta toxina tiene cada especie. Los informes del curso los señalan como vacíos. En el juego puedes investigarlos, y el resultado cambia en cada partida.', s: ['caso'] }
 };
 
 /* Cifras del caso (todas del enunciado docente) */
@@ -139,18 +139,18 @@ const NODES = [
   { id: 'n0', fase: 1, date: 'Semana 1 · lunes', place: 'caleta', vista: 'pixel', real: ['rCatenella'],
     lines: [
       { w: 'ros', x: 'El agua amaneció de otro color y la orilla está llena de peces muertos. Igual las chiquillas salieron a sacar almejas: si no sacamos, no comemos.' },
-      { w: 'tom', x: 'El monitoreo dio Alexandrium catenella alto y el agua está tres grados más caliente que lo normal. Esto es una floración algal nociva.' }
+      { w: 'tom', x: 'El monitoreo salió alto en Alexandrium catenella, y el agua está tres grados más caliente que lo normal. Estamos ante una floración algal nociva.' }
     ],
     ask: 'La floración llegó a la bahía y las recolectoras siguen extrayendo. ¿Qué hace el equipo?',
     opts: [
-      { t: 'Pedir a la Seremi de Salud un cierre preventivo de extracción en toda la bahía mientras llegan resultados por sector', fx: { per: 8, agr: -8, con: -2, sab: 2 }, set: ['cierre_total'] },
-      { t: 'Recorrer la orilla con las recolectoras explicando el riesgo y que la cocción no sirve', fx: { per: 5, con: 6, coo: -1 }, set: ['educa'], ficha: 'coccion' },
-      { t: 'Esperar los análisis de toxina en mariscos antes de decir algo', fx: { per: -7, sab: 3, con: -3 }, set: ['espera0'] },
-      { t: 'Muestrear mariscos en cada sector donde se extrae, también los que no están en ningún registro', fx: { sab: 8, per: 2, coo: -2 }, set: ['muestreo_sectores'] },
+      { t: 'Pedir a la Seremi de Salud que cierre de forma preventiva la extracción en toda la bahía mientras llegan los resultados por sector', fx: { per: 8, agr: -8, con: -2, sab: 2 }, set: ['cierre_total'] },
+      { t: 'Recorrer la orilla con las recolectoras para explicarles el riesgo y que la cocción no sirve', fx: { per: 5, con: 6, coo: -1 }, set: ['educa'], ficha: 'coccion' },
+      { t: 'Esperar los análisis de toxina en mariscos antes de decir nada', fx: { per: -7, sab: 3, con: -3 }, set: ['espera0'] },
+      { t: 'Muestrear mariscos en cada sector donde se extrae, incluidos los que no están en ningún registro', fx: { sab: 8, per: 2, coo: -2 }, set: ['muestreo_sectores'] },
       { nivel: 'terreno', t: 'Armar con Rosa una lista de los puntos donde realmente se recolecta, con o sin registro', fx: { sab: 6, con: 5 }, set: ['mapa_informal'] },
-      { nivel: 'fisc', t: 'Fiscalizar desembarques y ventas de mariscos en la caleta y la feria desde hoy', fx: { per: 6, agr: -4, con: -2 }, set: ['control_venta'] },
-      { nivel: 'reg', t: 'Convocar a Salud, Sernapesca, SMA, Medio Ambiente, municipio, pescadores y recolectoras en una mesa Una Salud', fx: { coo: 12, con: 2 }, set: ['mesa'] },
-      { nivel: 'nac', t: 'Pedir al ISP y a Sernapesca refuerzo de laboratorio para analizar toxinas en 24 horas', fx: { sab: 8, coo: 3 }, set: ['lab_refuerzo'] }
+      { nivel: 'fisc', t: 'Fiscalizar desde hoy los desembarques y la venta de mariscos en la caleta y la feria', fx: { per: 6, agr: -4, con: -2 }, set: ['control_venta'] },
+      { nivel: 'reg', t: 'Convocar a una mesa Una Salud a Salud, Sernapesca, SMA, Medio Ambiente, municipio, pescadores y recolectoras', fx: { coo: 12, con: 2 }, set: ['mesa'] },
+      { nivel: 'nac', t: 'Pedir al ISP y a Sernapesca refuerzo de laboratorio para tener los análisis de toxina en 24 horas', fx: { sab: 8, coo: 3 }, set: ['lab_refuerzo'] }
     ] },
 
   { id: 'n1', fase: 1, date: 'Semana 1 · miércoles', place: 'hospital', vista: 'escena', real: ['rCoccion'],
@@ -160,12 +160,12 @@ const NODES = [
     ],
     ask: '¿Cómo responde la red de salud?',
     opts: [
-      { t: 'Alerta clínica en urgencias y consultorios, con ruta de derivación a UCI para compromiso respiratorio', fx: { per: 9, coo: 3 }, set: ['alerta_clinica'] },
-      { t: 'Encuesta a cada paciente: qué comió, cuándo, de qué sector y quién lo sacó o vendió', fx: { sab: 8, per: 3 }, set: ['encuesta'] },
+      { t: 'Activar una alerta clínica en urgencias y consultorios, con derivación a UCI ante compromiso respiratorio', fx: { per: 9, coo: 3 }, set: ['alerta_clinica'] },
+      { t: 'Encuestar a cada paciente: qué comió, cuándo, de qué sector y quién lo sacó o se lo vendió', fx: { sab: 8, per: 3 }, set: ['encuesta'] },
       { t: 'Atender a quienes lleguen, sin cambiar nada', fx: { per: -6, sab: -2 } },
       { si: st => !has(st, 'mesa'), t: 'Proponer una mesa Una Salud con Salud, Sernapesca, SMA, municipio, pescadores y recolectoras', fx: { coo: 10, sab: 2 }, set: ['mesa'] },
-      { t: 'Dar de alta a los pacientes leves sin seguimiento para liberar camas', fx: { per: -8 }, set: ['alta_sin_seg'] },
-      { mesa: 'mesa', t: 'Que la mesa una los casos clínicos con los resultados de toxina por sector en un solo tablero', fx: { sab: 7, coo: 5 }, set: ['tablero', 'encuesta'] },
+      { t: 'Dar de alta sin seguimiento a los pacientes leves para liberar camas', fx: { per: -8 }, set: ['alta_sin_seg'] },
+      { mesa: 'mesa', t: 'Pedir a la mesa que junte en un solo tablero los casos clínicos y los resultados de toxina por sector', fx: { sab: 7, coo: 5 }, set: ['tablero', 'encuesta'] },
       { nivel: 'terreno', t: 'Buscar casa por casa a quienes comieron mariscos con los pacientes', fx: { per: 7, sab: 4, con: 3 }, set: ['busqueda_activa'] }
     ] },
 
@@ -176,22 +176,22 @@ const NODES = [
     ],
     ask: '¿Qué cierre de extracción y venta propone el equipo?',
     opts: [
-      { t: 'Cierre de toda la bahía hasta tener resultados por sector, con control de la venta informal', fx: { per: 9, agr: -9, con: -2 }, set: ['cierre_total', 'control_venta'] },
+      { t: 'Cerrar toda la bahía hasta tener resultados por sector y controlar la venta informal', fx: { per: 9, agr: -9, con: -2 }, set: ['cierre_total', 'control_venta'] },
       { t: 'Cerrar solo los sectores con resultados sobre el límite y dejar abierto el resto', fx: { per: -3, agr: 2, sab: 1 }, set: ['cierre_parcial'] },
-      { t: 'No cerrar y recomendar no comer mariscos', fx: { per: -8, con: -4, agr: 1 }, set: ['sin_cierre'] },
-      { t: 'Cierre total y un calendario de muestreo de cada sector, publicado cada semana', fx: { per: 8, agr: -7, sab: 4, con: 3 }, set: ['cierre_total', 'muestreo_sectores', 'datos_abiertos'] },
+      { t: 'No cerrar y recomendar que no se coman mariscos', fx: { per: -8, con: -4, agr: 1 }, set: ['sin_cierre'] },
+      { t: 'Cerrar todo y publicar cada semana un calendario de muestreo de cada sector', fx: { per: 8, agr: -7, sab: 4, con: 3 }, set: ['cierre_total', 'muestreo_sectores', 'datos_abiertos'] },
       { nivel: 'fisc', t: 'Cerrar y fiscalizar también ferias, restaurantes y ventas por redes sociales', fx: { per: 8, agr: -6, con: -3 }, set: ['cierre_total', 'control_venta'] },
       { nivel: 'reg', t: 'Decretar el cierre y pedir apoyo económico inmediato para las familias afectadas', fx: { per: 7, agr: -3, con: 4 }, set: ['cierre_total', 'apoyo'] }
     ] },
 
   { id: 'n3', fase: 1, date: 'Semana 1 · sábado', place: 'planta', vista: 'escena', real: ['rCausa'],
     lines: [
-      { w: 'mar', x: 'Nuestra planta descarga RILES tratados. Cumplimos la norma. Esto es el calor y los fertilizantes.' },
+      { w: 'mar', x: 'Nuestra planta descarga RILES tratados. Cumplimos la norma. Esto es culpa del calor y de los fertilizantes.' },
       { w: 'narr', x: 'En redes sociales ya circula que «la salmonera envenenó la bahía». La municipalidad pide cerrarla.' }
     ],
     ask: '¿Qué hace el equipo con la planta salmonera?',
     opts: [
-      { t: 'Pedir a la SMA muestras sin aviso del efluente para ver si cumple el DS 90', fx: { sab: 4, coo: 2 }, inv: 'riles' },
+      { t: 'Pedir a la SMA que tome muestras del efluente sin aviso para ver si cumple el DS 90', fx: { sab: 4, coo: 2 }, inv: 'riles' },
       { t: 'Exigir el cierre inmediato de la planta: es la culpable', fx: { eco: 2, agr: -6, con: 3, coo: -5 }, set: ['culpa_salmonera'] },
       { t: 'Aceptar su informe de autocontrol y seguir con otros temas', fx: { sab: -3, con: -5 }, set: ['confia_empresa'] },
       { t: 'Pedir a la planta que reduzca su descarga de forma voluntaria mientras dura la floración, sin acusarla', fx: { eco: 4, coo: 3, agr: -2 }, set: ['reduce_descarga'], ficha: 'causa' },
@@ -201,7 +201,7 @@ const NODES = [
 
   { id: 'n4', fase: 2, date: 'Semana 2 · martes', place: 'hospital', vista: 'escena',
     lines: [
-      { w: 'bel', x: 'Ingresó Isidora, siete años. Hormigueo, no puede tragar bien y le cuesta respirar. Comió almejas que su abuelo sacó de un sector que la familia creía seguro.' },
+      { w: 'bel', x: 'Ingresó Isidora, de siete años. Tiene hormigueo, no puede tragar bien y le cuesta respirar. Comió almejas que su abuelo sacó de un sector que la familia creía seguro.' },
       { w: 'narr', x: 'El caso no dice quién consideraba seguro ese sector. Ese dato cambia todo lo que viene.' }
     ],
     ask: 'Isidora está grave. ¿Qué hace el equipo además de atenderla?',
@@ -216,29 +216,29 @@ const NODES = [
 
   { id: 'n5', fase: 2, date: 'Semana 2 · jueves', place: 'radio', vista: 'escena',
     lines: [
-      { w: 'vio', x: 'El video de Isidora tiene medio millón de reproducciones. Hay gente frente a la Seremi de Salud. Me preguntan si los congelados también son peligrosos.' },
+      { w: 'vio', x: 'El video de Isidora tiene medio millón de reproducciones. Hay gente reunida frente a la Seremi de Salud. Y a mí me preguntan si los mariscos congelados también son peligrosos.' },
       { w: 'narr', x: 'La gente quiere saber quién tiene la culpa.' }
     ],
     ask: '¿Qué dice el equipo a la comunidad?',
     opts: [
-      { t: 'Qué se sabe, qué no y qué hacer: no consumir mariscos de la bahía, la cocción no sirve, a qué síntomas consultar', fx: { con: 8, per: 6 }, set: ['campana'], ficha: 'coccion' },
+      { t: 'Explicar qué se sabe, qué no y qué hacer: no comer mariscos de la bahía, que la cocción no sirve y con qué síntomas consultar', fx: { con: 8, per: 6 }, set: ['campana'], ficha: 'coccion' },
       { t: 'Contar lo que se investigó del sector de las almejas, sin culpar a la familia', fx: st => sabe(st, 'procedencia') ? { con: 9, sab: 2 } : { con: -4 }, set: ['transparencia'] },
-      { t: '«No hay ningún riesgo si se compra en el comercio»', fx: { con: -5, per: -4, agr: 2 }, set: ['minimiza'] },
-      { t: '«La salmonera es la responsable»', fx: st => es(st, 'riles', 'excede') && sabe(st, 'riles') ? { con: 3, coo: -3 } : { con: -2, coo: -6 }, set: ['culpa_salmonera'] },
+      { t: 'Decir: «No hay ningún riesgo si se compra en el comercio»', fx: { con: -5, per: -4, agr: 2 }, set: ['minimiza'] },
+      { t: 'Decir: «La salmonera es la responsable»', fx: st => es(st, 'riles', 'excede') && sabe(st, 'riles') ? { con: 3, coo: -3 } : { con: -2, coo: -6 }, set: ['culpa_salmonera'] },
       { t: 'No hablar hasta tener todos los datos', fx: { con: -8, per: -3 }, set: ['silencio'] },
-      { mesa: 'mesa', t: 'Un solo vocero de la mesa, con recolectoras y pescadores en la conferencia', fx: { con: 9, coo: 6 }, set: ['campana', 'vocero'] }
+      { mesa: 'mesa', t: 'Hablar con un solo vocero de la mesa, con recolectoras y pescadores en la conferencia', fx: { con: 9, coo: 6 }, set: ['campana', 'vocero'] }
     ] },
 
   { id: 'n6', fase: 2, date: 'Semana 2 · sábado', place: 'costa', vista: 'pixel', real: ['rSalmon'],
     lines: [
-      { w: 'tom', x: 'Hay tres lobos marinos en la playa con temblores y sin poder levantar la cabeza. Hay aves muertas en toda la orilla.' },
+      { w: 'tom', x: 'Hay tres lobos marinos en la playa. Tiemblan y no pueden levantar la cabeza. Y hay aves muertas en toda la orilla.' },
       { w: 'narr', x: 'Unos vecinos quieren empujarlos al agua para «ayudarlos».' }
     ],
     ask: '¿Qué hace el equipo con la fauna agonizante?',
     opts: [
-      { t: 'Que un médico/a veterinario/a evalúe a cada animal: soporte si hay esperanza, eutanasia si no, y necropsia con muestras', fx: { ani: 8, sab: 3, con: 2 }, set: ['manejo_etico'], inv: 'fauna' },
+      { t: 'Pedir que un médico/a veterinario/a evalúe a cada animal: soporte si hay esperanza, eutanasia si no, y necropsia con muestras', fx: { ani: 8, sab: 3, con: 2 }, set: ['manejo_etico'], inv: 'fauna' },
       { t: 'Devolverlos al mar entre varios', fx: { ani: -7, per: -2 }, set: ['devolver'] },
-      { t: 'Dejarlos: la naturaleza sigue su curso', fx: { ani: -6, con: -4 } },
+      { t: 'Dejarlos ahí: la naturaleza sigue su curso', fx: { ani: -6, con: -4 } },
       { t: 'Sacrificar a todos los animales enfermos de la playa sin evaluarlos', fx: { ani: -4, con: -5, sab: -2 }, set: ['sacrificio_masivo'] },
       { nivel: 'terreno', t: 'Cercar el sector, alejar a la gente y a los perros y llamar a Sernapesca', fx: { per: 3, ani: 4 }, set: ['cerco'] },
       { nivel: 'reg', t: 'Pedir a Sernapesca y a una universidad un protocolo regional de varamientos con necropsias', fx: { ani: 6, sab: 4, coo: 4 }, set: ['manejo_etico'], inv: 'fauna' }
@@ -246,7 +246,7 @@ const NODES = [
 
   { id: 'n7', fase: 2, date: 'Semana 3 · lunes', place: 'playa', vista: 'pixel', hipotetico: true,
     lines: [
-      { w: 'bel', x: 'Con cada marejada llegan personas con tos, ardor de ojos y garganta. Dicen que es la toxina en el aire.' },
+      { w: 'bel', x: 'Con cada marejada llegan personas con tos y ardor de ojos y garganta. Dicen que es la toxina en el aire.' },
       { w: 'narr', x: 'La toxina paralizante se adquiere comiendo mariscos, no respirando.' }
     ],
     ask: '¿Qué hace el equipo con los síntomas respiratorios?',
@@ -254,29 +254,29 @@ const NODES = [
       { t: 'Investigarlos con una definición de caso, un mapa de domicilios y un conteo de fitoplancton', fx: { sab: 4, per: 2 }, inv: 'respiratorio', ficha: 'varias' },
       { t: 'Decir que es la toxina paralizante en el aire y pedir cerrar las playas', fx: { con: -4, agr: -5, sab: -3 }, set: ['error_aerosol'] },
       { t: 'No hacer nada: son consultas por alarma', fx: st => es(st, 'respiratorio', 'alarma') ? { con: -1 } : { per: -6, con: -3 } },
-      { t: 'Retirar los peces y aves muertas de la orilla con protección', fx: st => es(st, 'respiratorio', 'descomposicion') ? { per: 6, ani: 2 } : { per: 2, ani: 2 }, set: ['retiro'] },
+      { t: 'Retirar con protección los peces y las aves muertas de la orilla', fx: st => es(st, 'respiratorio', 'descomposicion') ? { per: 6, ani: 2 } : { per: 2, ani: 2 }, set: ['retiro'] },
       { nivel: 'nac', t: 'Pedir al ISP que analice si hay otras microalgas además de Alexandrium catenella', fx: { sab: 5, coo: 2 }, inv: 'respiratorio' }
     ] },
 
   { id: 'n8', fase: 3, date: 'Semana 4', place: 'caleta', vista: 'pixel',
     lines: [
-      { w: 'her', x: 'Un mes sin trabajar. Algunos ya están vendiendo almejas por redes sociales, a escondidas.' },
+      { w: 'her', x: 'Llevamos un mes sin trabajar. Algunos ya venden almejas a escondidas por redes sociales.' },
       { w: 'ros', x: 'Las recolectoras ni siquiera estamos en los registros. A nosotras no nos llega ningún bono.' }
     ],
     ask: '¿Cómo se apoya a quienes viven del mar?',
     opts: [
-      { t: 'Apoyo económico para pescadores y también para las recolectoras, aunque no estén inscritas', fx: { agr: 9, con: 6, per: 3 }, set: ['apoyo', 'incluye_recolectoras'] },
-      { t: 'Empleo temporal pagado en el monitoreo: muestreo, retiro de fauna muerta y vigilancia de la orilla', fx: { agr: 6, sab: 5, con: 5 }, set: ['empleo_monitoreo', 'apoyo'] },
-      { t: 'Bono solo para los pescadores inscritos', fx: { agr: 4, con: -4 }, set: ['apoyo'] },
-      { t: 'Reabrir antes de tiempo los sectores menos malos para que trabajen', fx: { agr: 6, per: -10 }, set: ['reapertura_temprana'] },
-      { t: 'Nada: es un fenómeno natural', fx: { agr: -8, con: -7 }, set: ['sin_apoyo'] },
+      { t: 'Dar apoyo económico a los pescadores y también a las recolectoras, aunque no estén inscritas', fx: { agr: 9, con: 6, per: 3 }, set: ['apoyo', 'incluye_recolectoras'] },
+      { t: 'Ofrecer empleo temporal pagado en el monitoreo: muestreo, retiro de fauna muerta y vigilancia de la orilla', fx: { agr: 6, sab: 5, con: 5 }, set: ['empleo_monitoreo', 'apoyo'] },
+      { t: 'Dar un bono solo a los pescadores inscritos', fx: { agr: 4, con: -4 }, set: ['apoyo'] },
+      { t: 'Reabrir antes de tiempo los sectores menos afectados para que puedan trabajar', fx: { agr: 6, per: -10 }, set: ['reapertura_temprana'] },
+      { t: 'No hacer nada: es un fenómeno natural', fx: { agr: -8, con: -7 }, set: ['sin_apoyo'] },
       { nivel: 'reg', t: 'Gestionar con el gobierno regional un fondo de emergencia y un registro de recolectoras', fx: { agr: 8, coo: 4, con: 4 }, set: ['apoyo', 'incluye_recolectoras', 'registro'] }
     ] },
 
   { id: 'n9', fase: 3, date: 'Semana 5', place: 'campo', vista: 'mapa',
     lines: [
       { w: 'agu', x: 'Estamos en plena temporada de fertilizar. Si no abono ahora, pierdo la cosecha. ¿Y quién dice que es mi culpa?' },
-      { w: 'tom', x: 'El caso dice «nitrógeno y fósforo elevados». No sabemos cuánto, ni dónde, ni de quién.' }
+      { w: 'tom', x: 'El caso dice «nitrógeno y fósforo elevados». No sabemos cuánto hay, ni dónde, ni de quién viene.' }
     ],
     ask: '¿Qué hace el equipo con los nutrientes que llegan a la bahía?',
     opts: [
@@ -289,8 +289,8 @@ const NODES = [
 
   { id: 'n10', fase: 3, date: 'Semana 6', place: 'radio', vista: 'escena', hipotetico: true,
     lines: [
-      { w: 'vio', x: 'Circula un audio: dice que con ajo y limón se quita la toxina, y otro que dice que el pescado de toda la región está envenenado.' },
-      { w: 'narr', x: 'Las ventas de pescado de mar adentro, que no tiene el problema de los mariscos, cayeron a la mitad.' }
+      { w: 'vio', x: 'Circulan dos audios. Uno dice que con ajo y limón se quita la toxina. El otro, que el pescado de toda la región está envenenado.' },
+      { w: 'narr', x: 'La venta de pescado de mar adentro cayó a la mitad, aunque ese pescado no tiene el problema de los mariscos.' }
     ],
     ask: '¿Cómo responde el equipo a los rumores?',
     opts: [
@@ -298,7 +298,7 @@ const NODES = [
       { t: 'Publicar cada semana los resultados por sector y especie en un mapa abierto', fx: { con: 7, sab: 3 }, set: ['datos_abiertos'] },
       { t: 'Ignorar los rumores', fx: { con: -6, agr: -5, per: -3 }, set: ['rumor'] },
       { t: 'Pedir a las plataformas que bajen los audios', fx: { con: -3 } },
-      { nivel: 'terreno', t: 'Talleres en escuelas, sindicatos y juntas de vecinos con las recolectoras como voceras', fx: { con: 8, per: 4 }, set: ['contra_rumor', 'educa'] }
+      { nivel: 'terreno', t: 'Hacer talleres en escuelas, sindicatos y juntas de vecinos, con las recolectoras como voceras', fx: { con: 8, per: 4 }, set: ['contra_rumor', 'educa'] }
     ] },
 
   { id: 'n11', fase: 3, date: 'Semana 7', place: 'sala', vista: 'escena',
@@ -310,15 +310,15 @@ const NODES = [
     opts: [
       { t: 'Recomendar según lo que mostró la fiscalización de su descarga', si: st => sabe(st, 'riles'), fx: st => es(st, 'riles', 'excede') ? { eco: 6, con: 6, coo: 3, agr: -3 } : { con: 5, coo: 4, agr: 2 }, set: ['decision_datos'] },
       { t: 'Pedir el cierre temporal mientras dura la floración', fx: st => es(st, 'riles', 'excede') ? { eco: 6, agr: -6, con: 3 } : { eco: 2, agr: -8, con: -3, coo: -4 }, set: ['cierre_planta'] },
-      { t: 'Que la planta siga, sin condiciones', fx: st => es(st, 'riles', 'excede') ? { eco: -8, con: -7 } : { con: -3 }, set: ['sin_condiciones'] },
-      { t: 'Que siga con un plan de reducción de descargas y monitoreo público de su efluente', fx: { eco: 4, con: 4, coo: 4, agr: -1 }, set: ['plan_planta'] },
+      { t: 'Dejar que la planta siga funcionando, sin condiciones', fx: st => es(st, 'riles', 'excede') ? { eco: -8, con: -7 } : { con: -3 }, set: ['sin_condiciones'] },
+      { t: 'Dejar que siga funcionando con un plan para reducir sus descargas y un monitoreo público de su efluente', fx: { eco: 4, con: 4, coo: 4, agr: -1 }, set: ['plan_planta'] },
       { nivel: 'fisc', t: 'Esperar el resultado del procedimiento de la SMA antes de opinar', fx: st => sabe(st, 'riles') ? { con: 3, coo: 3 } : { con: -3 } }
     ] },
 
   { id: 'n12', fase: 4, date: 'Semana 9', place: 'caleta', vista: 'mapa', real: ['rApertura'],
     lines: [
       { w: 'her', x: 'Los choritos y las almejas ya salen bien en algunos sectores. ¿Cuándo volvemos?' },
-      { w: 'tom', x: 'No todas las especies se limpian igual. Sin datos por especie, una reapertura pareja es una apuesta.' }
+      { w: 'tom', x: 'No todas las especies se limpian igual. Sin datos por especie, reabrir todo parejo es una apuesta.' }
     ],
     ask: '¿Con qué criterio se reabre la extracción?',
     opts: [
@@ -326,7 +326,7 @@ const NODES = [
       { t: 'Reabrir toda la bahía en una fecha fija, como piden los sindicatos', fx: st => ({ agr: 8, per: sabe(st, 'especies') ? -6 : -10, con: 2 }), set: ['reapertura_fecha'] },
       { t: 'Mantener todo cerrado tres meses más por precaución', fx: { per: 3, agr: -10, con: -4 } },
       { t: 'Reabrir sectores de a uno, con las recolectoras ayudando a tomar las muestras', fx: { per: 5, agr: 4, con: 6, sab: 3 }, set: ['reapertura_datos', 'monitoreo_participativo'], inv: 'especies' },
-      { nivel: 'reg', t: 'Reabrir solo choritos y almejas de cultivo con certificación, y los bancos naturales después', fx: { agr: 5, per: 3 }, set: ['reapertura_datos'] }
+      { nivel: 'reg', t: 'Reabrir primero solo los choritos y las almejas de cultivo con certificación, y después los bancos naturales', fx: { agr: 5, per: 3 }, set: ['reapertura_datos'] }
     ] },
 
   { id: 'n13', fase: 4, date: 'Semana 12', place: 'sala', vista: 'mapa',
@@ -336,10 +336,10 @@ const NODES = [
     ],
     ask: '¿Qué deja instalado el equipo?',
     opts: [
-      { t: 'Vigilancia permanente de todos los puntos donde se recolecta, también los informales, con recolectoras capacitadas', fx: { sab: 7, per: 5, con: 4 }, set: ['vig_perm', 'monitoreo_participativo'] },
-      { t: 'Un sistema de alerta que una monitoreo del agua, toxinas en mariscos y casos clínicos', fx: { sab: 6, coo: 5, per: 4 }, set: ['alerta_temprana'] },
-      { t: 'Trazabilidad obligatoria de lo que se vende: sector, día y quién extrajo', fx: { per: 5, agr: -1, sab: 3 }, set: ['trazabilidad'] },
-      { t: 'Una mesa territorial permanente de la bahía', fx: { coo: 7, con: 4 }, set: ['mesa_perm'] },
+      { t: 'Instalar vigilancia permanente en todos los puntos donde se recolecta, incluidos los informales, con recolectoras capacitadas', fx: { sab: 7, per: 5, con: 4 }, set: ['vig_perm', 'monitoreo_participativo'] },
+      { t: 'Crear un sistema de alerta que una el monitoreo del agua, la toxina en mariscos y los casos clínicos', fx: { sab: 6, coo: 5, per: 4 }, set: ['alerta_temprana'] },
+      { t: 'Exigir trazabilidad de lo que se vende: sector, día y quién lo extrajo', fx: { per: 5, agr: -1, sab: 3 }, set: ['trazabilidad'] },
+      { t: 'Dejar una mesa territorial permanente de la bahía', fx: { coo: 7, con: 4 }, set: ['mesa_perm'] },
       { t: 'Cerrar la emergencia y volver a lo de siempre', fx: { sab: -6, coo: -4, eco: -3 }, set: ['guardia_baja'] }
     ] }
 ];
@@ -362,7 +362,7 @@ const EVENTS = [
     lines: [{ w: 'tom', x: 'Los lobos que empujamos al mar volvieron a varar en otra playa. Uno mordió a un niño que se acercó a tocarlo.' }, { w: 'narr', x: 'Este suceso es inventado para el juego.' }] },
   { id: 'e_redes', after: 'n8', vista: 'mapa', cd: 'No hubo apoyo económico o se reabrió antes de tiempo',
     when: st => has(st, 'sin_apoyo') || has(st, 'reapertura_temprana'), fx: { per: -10, con: -4 }, set: ['venta_informal'],
-    lines: [{ w: 'bel', x: 'Tres casos nuevos en una semana. Todos compraron mariscos por redes sociales.' }, { w: 'narr', x: 'Este suceso es inventado para el juego.' }] },
+    lines: [{ w: 'bel', x: 'Tenemos tres casos nuevos en una semana. Todos compraron mariscos por redes sociales.' }, { w: 'narr', x: 'Este suceso es inventado para el juego.' }] },
   { id: 'e_otravez', after: 'n9', vista: 'mapa', cd: 'Nadie hizo nada con los nutrientes',
     when: st => !has(st, 'sabe_nutrientes') && !has(st, 'acuerdo_agro') && !has(st, 'prohibe_fert') && !has(st, 'reduce_descarga'), fx: { eco: -6, ani: -3 }, set: ['rebrote'],
     lines: [{ w: 'tom', x: 'La floración volvió a crecer después de las lluvias de la semana. Los nutrientes siguen entrando.' }, { w: 'narr', x: 'Escenario hipotético del juego.' }] },
@@ -371,11 +371,11 @@ const EVENTS = [
     lines: [{ w: 'bel', x: 'Uno de los adultos mayores graves murió esta madrugada. La UCI no alcanzó a recibirlo.' }, { w: 'narr', x: 'Este suceso es inventado para el juego. El enunciado no informa muertes.' }] },
   { id: 'e_reabre', after: 'n12', vista: 'escena', cd: 'Se reabrió en fecha fija sin muestras por especie',
     when: st => has(st, 'reapertura_fecha') && !sabe(st, 'especies'), fx: { per: -10, con: -6, agr: -4 }, set: ['casos_reapertura'],
-    lines: [{ w: 'bel', x: 'Cuatro intoxicaciones el fin de semana de la reapertura.' }, { w: 'narr', x: 'Este suceso es inventado para el juego.' }] }
+    lines: [{ w: 'bel', x: 'Hubo cuatro intoxicaciones el fin de semana de la reapertura.' }, { w: 'narr', x: 'Este suceso es inventado para el juego.' }] }
 ];
 
 const ENDINGS = [
-  { id: 'colapso', tipo: 'colapso', t: 'Se nos fue de las manos', cd: 'Dos o más de personas, fauna marina, confianza, datos, coordinación y sustento en 20 o menos (se revisa después de cada decisión)',
+  { id: 'colapso', tipo: 'colapso', t: 'Se nos fue de las manos', cd: 'Dos o más indicadores en 20 o menos entre personas, fauna marina, confianza, datos, coordinación y sustento (se revisa después de cada decisión)',
     when: st => ['per', 'ani', 'con', 'sab', 'coo', 'agr'].filter(k => st.ind[k] <= 20).length >= 2,
     x: 'Cada problema sin resolver alimentó al siguiente. La venta informal siguió, la gente dejó de avisar y cada servicio se defendió solo. Cuando la floración terminó, nadie sabía bien qué había pasado.' },
   { id: 'luto', tipo: 'triste', t: 'La bahía de luto', cd: 'Hubo una muerte o nuevos casos por venta informal o reapertura, y personas en 35 o menos',
@@ -396,10 +396,10 @@ const ENDINGS = [
   { id: 'desconfianza', tipo: 'abierto', t: 'Nadie nos cree', cd: 'Confianza en 25 o menos',
     when: st => st.ind.con <= 25,
     x: 'El equipo acertó en varias cosas, pero la comunidad dejó de escucharlo. La próxima alerta va a correr más lento que el próximo audio.' },
-  { id: 'mitad', tipo: 'abierto', t: 'Una salud a medias', cd: 'Una de personas, fauna marina o mar y bahía en 70 o más, y otra en 40 o menos',
+  { id: 'mitad', tipo: 'abierto', t: 'Una salud a medias', cd: 'Uno de estos indicadores en 70 o más y otro en 40 o menos: personas, fauna marina o mar y bahía',
     when: st => { const v = ['per', 'ani', 'eco'].map(k => st.ind[k]); return v.some(x => x >= 70) && v.some(x => x <= 40); },
     x: 'El equipo cuidó muy bien una parte del problema y descuidó otra. En una floración, lo que le pasa al mar, a los lobos marinos y a las personas termina siendo lo mismo.' },
-  { id: 'preparados', tipo: 'feliz', t: 'Sabemos antes que los niños', cd: 'Personas, confianza y coordinación en 55 o más, mar y bahía en 45 o más, cuatro o más vacíos del caso investigados, y quedaron funcionando dos o más de: vigilancia permanente, alerta temprana, trazabilidad, mesa permanente o monitoreo participativo',
+  { id: 'preparados', tipo: 'feliz', t: 'Sabemos antes que los niños', cd: 'Personas, confianza y coordinación en 55 o más; mar y bahía en 45 o más; cuatro o más vacíos del caso investigados, y al menos dos de estas medidas funcionando: vigilancia permanente, alerta temprana, trazabilidad, mesa permanente o monitoreo participativo',
     when: st => st.ind.per >= 55 && st.ind.con >= 55 && st.ind.coo >= 55 && st.ind.eco >= 45 && Object.keys(VERDADES).filter(k => sabe(st, k)).length >= 4 && ['vig_perm', 'alerta_temprana', 'trazabilidad', 'mesa_perm', 'monitoreo_participativo'].filter(f => has(st, f)).length >= 2,
     x: 'La floración va a volver. Pero ahora Rosa y sus compañeras muestrean los puntos que antes nadie miraba, el hospital ve los casos en el mismo tablero que los resultados del mar, y una almeja vendida dice de dónde salió.' },
   { id: 'resiste', tipo: 'feliz', t: 'La bahía resiste', cd: 'Personas, fauna marina y mar y bahía en 50 o más, y confianza en 45 o más',
@@ -410,13 +410,13 @@ const ENDINGS = [
     x: 'Hubo aciertos y hubo costos. La floración terminó, pero lo que no se resolvió esta vez va a volver con el próximo verano caliente.' }
 ];
 /* el suceso e_reabre nombra la especie de la partida */
-EVENTS.find(e => e.id === 'e_reabre').lines = [{ w: 'bel', get x() { return 'Cuatro intoxicaciones el fin de semana de la reapertura. Todas por ' + ((VER_ACT && VER_ACT.especies === 'chorito') ? 'choritos' : 'almejas') + ', la especie que todavía tenía toxina.'; } }, { w: 'narr', x: 'Este suceso es inventado para el juego.' }];
+EVENTS.find(e => e.id === 'e_reabre').lines = [{ w: 'bel', get x() { return 'Hubo cuatro intoxicaciones el fin de semana de la reapertura. Todas por ' + ((VER_ACT && VER_ACT.especies === 'chorito') ? 'choritos' : 'almejas') + ', la especie que todavía tenía toxina.'; } }, { w: 'narr', x: 'Este suceso es inventado para el juego.' }];
 
 const MESA_DEC = {
-  ask: 'Primera sesión de la mesa: ¿qué va a priorizar la mesa en su plan de trabajo?',
+  ask: 'Primera sesión de la mesa: ¿qué priorizará en su plan de trabajo?',
   opts: [
     { t: 'Las personas primero: alerta clínica, búsqueda de expuestos y control de la venta', fx: { per: 6, coo: 3 }, set: ['alerta_clinica', 'control_venta'], abre: 'El hospital y la fiscalización trabajarán con la misma lista de sectores cerrados.' },
-    { t: 'Los vacíos primero: muestrear cada sector y especie, la descarga de la planta y los ríos', fx: { sab: 10 }, set: ['muestreo_sectores'], abre: 'Cada vez que investigues un vacío del caso tendrás más apoyo de laboratorio.' },
+    { t: 'Los vacíos primero: muestrear cada sector y especie, la descarga de la planta y los ríos', fx: { sab: 10 }, set: ['muestreo_sectores'], abre: 'Cada vez que investigues un vacío del caso, tendrás más apoyo de laboratorio.' },
     { t: 'Las familias del mar primero: apoyo para pescadores y recolectoras, inscritas o no', fx: { agr: 6, con: 4 }, set: ['incluye_recolectoras'], abre: 'Rosa y sus compañeras tendrán dónde inscribirse cuando llegue el apoyo.' },
     { t: 'El mar primero: reducir descargas y fertilización mientras dura la floración', fx: { eco: 8, agr: -2 }, set: ['reduce_descarga'], abre: 'La planta y los agricultores llegarán a la siguiente reunión con una propuesta.' }
   ]
@@ -434,18 +434,18 @@ const INST = [
   { id: 'iSMA', after: 'n3', date: 'Semana 1 · sábado', rol: 'Jefe/a regional de la SMA', escena: 'planta', hipotetico: true,
     ask: 'La municipalidad denuncia a la planta salmonera. ¿Qué haces?',
     opts: [
-      { t: 'Inspección sin aviso con toma de muestras del efluente', fx: { sab: 6, con: 3 }, inv: 'riles' },
+      { t: 'Inspeccionar sin aviso y tomar muestras del efluente', fx: { sab: 6, con: 3 }, inv: 'riles' },
       { t: 'Pedirle a la empresa su último informe de autocontrol', fx: { sab: -2, con: -3 } },
-      { t: 'Medidas provisionales de inmediato, antes de muestrear', fx: { eco: 3, agr: -4, coo: -2 } },
+      { t: 'Dictar medidas provisionales de inmediato, antes de muestrear', fx: { eco: 3, agr: -4, coo: -2 } },
       { t: 'Archivar la denuncia: la floración es natural', fx: { con: -6, eco: -3 } }] },
   { id: 'iplan', after: 'n9', date: 'Semana 5', rol: 'Coordinador/a de monitoreo de la mesa Una Salud', escena: 'terreno', tipo: 'plan', hipotetico: true,
-    ask: 'Tienes tres equipos por un mes. Arma el plan de monitoreo: dónde, qué, quién y cada cuánto.' },
+    ask: 'Tienes tres equipos durante un mes. Arma el plan de monitoreo: dónde, qué, quién y cada cuánto.' },
   { id: 'iAlcalde', after: 'n8', date: 'Semana 4', rol: 'Alcalde/sa de Bahía del Sol', escena: 'caleta', hipotetico: true,
     ask: 'Las recolectoras llegan a la municipalidad. ¿Qué haces?',
     opts: [
       { t: 'Abrir un registro municipal de recolectoras para que accedan al apoyo', fx: { agr: 5, con: 6 }, set: ['registro', 'incluye_recolectoras'] },
       { t: 'Decirles que es tema del gobierno central', fx: { con: -6 } },
-      { t: 'Contratar a algunas para el retiro de fauna muerta de las playas', fx: { agr: 4, per: 2 }, set: ['retiro'] },
+      { t: 'Contratar a algunas para retirar la fauna muerta de las playas', fx: { agr: 4, per: 2 }, set: ['retiro'] },
       { t: 'Repartir cajas de alimentos esta semana', fx: { agr: 3, con: 2 } }] },
   { id: 'iMinistro', after: 'n11', date: 'Semana 7', rol: 'Ministro/a de Salud', escena: 'prensa', hipotetico: true,
     ask: 'El caso de Bahía del Sol llega a la prensa nacional. ¿Qué anuncias?',
@@ -458,18 +458,18 @@ const INST = [
     ask: 'Arma el paquete de medidas Una Salud para la próxima temporada. Elige una medida para las personas, una para los animales y una para el ambiente.',
     grupos: [
       { k: 'hum', t: 'Salud de las personas', opts: [
-        { t: 'Notificación y encuesta de procedencia obligatorias en cada intoxicación por mariscos', fx: { per: 5, sab: 4 }, set: ['trazabilidad'] },
-        { t: 'Educación en escuelas y caletas: la cocción no sirve', fx: { per: 5, con: 3 } },
+        { t: 'Hacer obligatorias la notificación y la encuesta de procedencia en cada intoxicación por mariscos', fx: { per: 5, sab: 4 }, set: ['trazabilidad'] },
+        { t: 'Educar en escuelas y caletas: la cocción no sirve', fx: { per: 5, con: 3 } },
         { t: 'Prohibir la recolección de orilla', fx: { per: 3, agr: -6, con: -5 } },
         { t: 'Mantener solo lo que ya existe', fx: { per: -2 } }] },
       { k: 'ani', t: 'Salud de los animales', opts: [
-        { t: 'Red de varamientos con necropsias y análisis de toxinas', fx: { ani: 6, sab: 3 } },
-        { t: 'Protocolo de bienestar animal para fauna agonizante', fx: { ani: 5, con: 2 } },
+        { t: 'Crear una red de varamientos con necropsias y análisis de toxinas', fx: { ani: 6, sab: 3 } },
+        { t: 'Crear un protocolo de bienestar animal para la fauna agonizante', fx: { ani: 5, con: 2 } },
         { t: 'Retirar a los lobos marinos de las caletas', fx: { ani: -4, con: -2 } },
-        { t: 'Ninguna medida nueva para animales', fx: { ani: -4 } }] },
+        { t: 'No sumar medidas nuevas para los animales', fx: { ani: -4 } }] },
       { k: 'amb', t: 'Salud del ambiente', opts: [
-        { t: 'Monitoreo de nutrientes en ríos y emisarios con datos públicos', fx: { eco: 6, sab: 3 } },
-        { t: 'Calendario de fertilización según el riesgo de floración', fx: { eco: 5, agr: -2 } },
+        { t: 'Monitorear los nutrientes en ríos y emisarios, con datos públicos', fx: { eco: 6, sab: 3 } },
+        { t: 'Fijar un calendario de fertilización según el riesgo de floración', fx: { eco: 5, agr: -2 } },
         { t: 'Revisar los permisos de descarga de toda la costa', fx: { eco: 5, coo: -1 } },
         { t: 'Esperar a que el mar se recupere solo', fx: { eco: -5 } }] }] }
 ];
@@ -481,7 +481,7 @@ const PLAN = {
   quien: [['seremi', 'Seremi de Salud', ['pacientes', 'mariscos']], ['sernapesca', 'Sernapesca', ['mariscos', 'fauna']], ['sma', 'SMA', ['nutr', 'oxi']], ['ifop', 'IFOP', ['fito', 'nutr', 'oxi', 'mariscos'], 'indep'], ['univ', 'Universidad', ['fito', 'nutr', 'oxi', 'fauna', 'mariscos'], 'indep'], ['planta', 'La propia planta salmonera', ['nutr'], 'interesado']],
   cada: [['una', 'Una sola vez'], ['semanal', 'Una vez por semana'], ['diaria', 'Todos los días']],
   maxPuntos: 3, maxMatrices: 3,
-  contraste: ['rios', 'emisario'], contrasteNota: 'Comparas la desembocadura de los ríos con el emisario: así se separan las fuentes de nutrientes.', sinContrasteNota: 'Sin comparar ríos y emisario no sabrás de dónde vienen los nutrientes.',
+  contraste: ['rios', 'emisario'], contrasteNota: 'Comparas la desembocadura de los ríos con el emisario: así se separan las fuentes de nutrientes.', sinContrasteNota: 'Si no comparas los ríos con el emisario, no sabrás de dónde vienen los nutrientes.',
   revela: [[s => (s.puntos || []).includes('rios') && (s.puntos || []).includes('emisario') && (s.matrices || []).includes('nutr'), 'nutrientes'], [s => (s.matrices || []).includes('mariscos') && (s.puntos || []).includes('bancos'), 'especies'], [s => (s.matrices || []).includes('fauna'), 'fauna']]
 };
 
@@ -490,7 +490,7 @@ const MAPA = { titulo: 'Bahía del Sol', sub: 'Comuna ficticia de la Región del
 
 const FASES = { 1: 'Fase 1 · La floración (semana 1)', 2: 'Fase 2 · La niña (semanas 2 y 3)', 3: 'Fase 3 · El costo (semanas 4 a 7)', 4: 'Fase 4 · Reabrir (semanas 9 a 12)' };
 const TXT = {
-  lead: 'El cuarto simulador lleva al aula el Caso N.º 2 de la evaluación sumativa 3: una floración de Alexandrium catenella en Bahía del Sol, comuna ficticia del Biobío, con 14 intoxicaciones, una niña de 7 años grave, 300 familias de pesca artesanal sin trabajo y una planta salmonera bajo sospecha. Ningún final es "correcto": cada uno muestra qué pasó con las personas, la fauna marina y la bahía.',
+  lead: 'El cuarto simulador lleva al aula el Caso N.º 2 de la evaluación sumativa 3: una floración de Alexandrium catenella en Bahía del Sol, una comuna ficticia del Biobío. Hay 14 intoxicaciones, una niña de 7 años grave, 300 familias de pesca artesanal sin trabajo y una planta salmonera bajo sospecha. Ningún final es «correcto»: cada uno muestra qué pasó con las personas, la fauna marina y la bahía.',
   vistas: '<b>Mapa:</b> la bahía con la caleta, el hospital, la planta, la roquería y la desembocadura. <b>Escena:</b> conversaciones en el hospital, la planta, la radio y la sala de la mesa. <b>Pixel:</b> recorridos por la caleta, la orilla y la playa de los lobos.',
   revisar: [
     '<b>Caso ficticio:</b> el juego dice al inicio que Bahía del Sol es un caso docente ficticio y que los datos reales de contexto (ISP, Minsal, Comisión Marea Roja 2016) son de otros lugares de Chile.',
