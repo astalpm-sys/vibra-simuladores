@@ -2822,8 +2822,8 @@ const PJ0={nombre:'',prof:'',otra:'',cargo:'',cargoOtro:'',nivelOtro:'terreno',m
 function applyPJ(){const pj=ui.pj||PJ0;VN.setTu(pj);PX.setTu(pj);PEOPLE.tu.n=pj.nombre?pj.nombre+' (tú)':'Tú';PEOPLE.tu.r=rolPJ(pj)+', equipo de la clínica';}
 
 /* ---------- estado ---------- */
-let st,ui;
-function save(){try{localStorage.setItem(KEY,JSON.stringify({st,ui}));}catch(e){}}
+let st,ui;window.__VIBRA={get st(){return st},set st(v){st=v},get ui(){return ui},set ui(v){ui=v},save:()=>save(),render:()=>render()};
+function save(){if(window.__VIBRA&&window.__VIBRA.onSave)try{window.__VIBRA.onSave();}catch(e){}try{localStorage.setItem(KEY,JSON.stringify({st,ui}));}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.st&&d.ui&&NODES.some(n=>n.id===d.st.node))return d;}catch(e){}return null;}
 function fresh(){const pj=ui&&ui.pj;st=startState(pj?nivelPJ(pj):'terreno',pj&&pj.modo||'facil');ui={stage:pj?'intro2':'intro',ri:0,li:0,last:null,pj};}
 const node=()=>NODES.find(n=>n.id===st.node);
@@ -2857,7 +2857,7 @@ function pxScene(place,w,cap){const el=$('stage');el.innerHTML='<canvas width="1
 const retrato=w=>{if(!w||w==='narr')return '';const p=w==='tu'?RETRATOS.deJugador(ui.pj||PJ0):RETRATOS.PJ[w];return p?'<div class="retr habla">'+RETRATOS.svg(p,'',(PEOPLE[w]||{}).n)+'</div>':'';};
 
 /* ---------- pantallas ---------- */
-function render(){exBtn();etapas();inds(ui.prevInd);const b=$('box');
+function render(){if(window.__VIBRA&&window.__VIBRA.onRender)try{window.__VIBRA.onRender();}catch(e){}exBtn();etapas();inds(ui.prevInd);const b=$('box');
  if(ui.stage==='intro'||ui.stage==='intro2'){ui.pj=ui.pj||{...PJ0};applyPJ();pxScene(UI_X.lugarIntro,'tu','<span class="when">'+esc(CASO.titulo)+'</span>');
   const sw=(k,arr)=>'<div class="sw" role="radiogroup" aria-label="'+k+'">'+arr.map(c=>Array.isArray(c)?'<button class="opt'+(ui.pj[k]===c[0]?' on':'')+'" data-k="'+k+'" data-v="'+c[0]+'">'+c[1]+'</button>':'<button class="dotc'+(ui.pj[k]===c?' on':'')+'" style="background:'+c+'" data-k="'+k+'" data-v="'+c+'" aria-label="'+k+' '+c+'"></button>').join('')+'</div>';
   b.innerHTML='<div class="intro"><div class="who">Bienvenida al equipo</div><p class="txt">'+UI_X.equipo+'</p>'+
@@ -3011,5 +3011,6 @@ render();
 </script>
 <script>window.VIBRA_GUIA={"cat": "farmacologia", "id": "ate"};</script>
 <script src="../guia.js"></script>
+<script src="../atras.js"></script>
 </body>
 </html>

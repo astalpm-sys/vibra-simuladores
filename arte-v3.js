@@ -767,10 +767,16 @@ const INTERIOR=new Set(['consulta','urgencia','hosp','hospital','pabellon','labo
 function animo(st){const v=st&&st.ind?Object.values(st.ind).filter(x=>typeof x==='number'&&isFinite(x)):[];return v.length?v.reduce((a,b)=>a+b,0)/v.length:60;}
 const ROPAS=[{piel:'#c99a6e',pelo:'#2a1c14',ropa:'#7a5aa8',peinado:'largo',extra:[]},{piel:'#f1c9a5',pelo:'#8a5a34',ropa:'#3b8a6a',peinado:'corto',extra:['barba']},{piel:'#8d5a3b',pelo:'#1f1a17',ropa:'#c8603a',peinado:'mono',extra:[]},{piel:'#e0b08a',pelo:'#cfc8bd',ropa:'#4a6a9a',peinado:'corto',extra:['bigote'],viejo:true}];
 const STAFF=[{piel:'#e0b08a',pelo:'#3a2418',ropa:'#3b6fb0',peinado:'coleta',extra:['bata']},{piel:'#a26d48',pelo:'#1f1a17',ropa:'#2f8a7a',peinado:'corto',extra:['bata']}];
+const CALLE=new Set(['municipio','clinica','hospital','radio','escuela_ext','feria']);
+const AGUA_FONDO=new Set(['humedal','estero','rio','caleta','costa','playa','muelle','laguna','arica']);
 function fondoVivo(place,T,dentro,m){const {persona,gato,lit,rect,line,ellipse}=VX;
- if(!dentro){/* paseantes y un perro o gato que cruzan al fondo; con el caso mal, lluvia y cielo gris */
-  for(let k=0;k<2;k++){const per=26+k*11,ph=((T+k*13)%per)/per;if(ph>.62)continue;const dir=k%2?-1:1;const x=dir>0?-20+ph/.62*360:340-ph/.62*360;persona(ROPAS[(k+Math.floor(T/per))%ROPAS.length],x,138-k*3,{walk:Math.floor(T*7+k)%4,flip:dir<0});}
-  {const ph=((T+5)%31)/31;if(ph<.4){const x=-30+ph/.4*380;gato({pelo:'#6a5040',raya:'#4a3830',panza:'#d8c8b0',ojo:'#c9d65a'},x,146,T,'camina');}}
+ if(!dentro){/* paseantes y un perro o gato que cruzan al fondo; con el caso mal, lluvia y cielo gris. Donde hay agua al fondo no cruza nadie, para que nadie camine sobre el agua */
+  const agua=AGUA_FONDO.has(place);
+  if(!agua)for(let k=0;k<2;k++){const per=26+k*11,ph=((T+k*13)%per)/per;if(ph>.62)continue;const dir=k%2?-1:1;const x=dir>0?-20+ph/.62*360:340-ph/.62*360;persona(ROPAS[(k+Math.floor(T/per))%ROPAS.length],x,138-k*3,{walk:Math.floor(T*7+k)%4,flip:dir<0});}
+  if(CALLE.has(place)){/* a veces pasa alguien paseando a su perro por la vereda */const per=34,ph=((T+17)%per)/per;if(ph<.5){const dir=1;const x=dir>0?-30+ph/.5*390:350-ph/.5*390;const y=142;
+   persona(ROPAS[(2+Math.floor(T/per))%ROPAS.length],x,y,{walk:Math.floor(T*6)%4,flip:dir<0});const dx=x+dir*22;perro(dx-10,y-14,T,1,false,['#a8743a','#2a2420','#e8e0d0'][Math.floor(T/per)%3]);
+   line(x+dir*5,y-14,dx+(dir>0?-4:4),y-9,'#5a3a2a');}}
+  if(!agua){const ph=((T+5)%31)/31;if(ph<.4){const x=-30+ph/.4*380;gato({pelo:'#6a5040',raya:'#4a3830',panza:'#d8c8b0',ojo:'#c9d65a'},x,146,T,'camina');}}
   if(m<35){rect(0,0,VX.W,VX.H,'#3a4250',.22);for(let k=0;k<70;k++){const x=((k*53.7+T*40)%(VX.W+30))-15,y=((k*97.3+T*190)%(VX.H+20))-10;line(x,y,x-2,y+5,'#c8d4e4',.45);}}}
  else{/* en interiores pasa alguien del equipo de salud o de la casa; con el caso mal, la luz parpadea */
   if(place!=='casa'&&place!=='sala'){const per=19,ph=(T%per)/per;if(ph<.45){const x=340-ph/.45*380;persona(STAFF[Math.floor(T/per)%2],x,140,{walk:Math.floor(T*7)%4,flip:true});}}
